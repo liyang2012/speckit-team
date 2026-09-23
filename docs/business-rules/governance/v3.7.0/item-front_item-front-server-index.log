@@ -1,0 +1,22 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+[2K
+Previous analyze ended at an embedding checkpoint (15024/23905 nodes); resuming from persisted hashes and regenerating 5008 pending node(s).
+[2K
+Previous analyze run did not complete cleanly (incrementalInProgress flag set); last dirty state: phase=full-rebuild, toWrite=0; forcing full rebuild to restore a known-good index.
+[2K
+embedding dimensions changed (index built with FLOAT[1024], this run embeds at 384); forcing a full rebuild so the vector column is recreated at the new width. Tip: set GITNEXUS_EMBEDDING_DIMS (or --embedding-dims) to pin it across runs.
+{"level":40,"time":1789814751377,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":734,"entryPointsUnexplored":0,"walksCutByBudget":25,"tracesDepthCapped":0,"calleesDropped":2308,"processesDropped":0},"msg":"[processes] 480 flows reported, but whole flows are MISSING: 734 of 934 candidate entry point(s) never ranked in, 0 ranked entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 2308 callee(s) skipped at maxBranching, 25 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code path does not exist."}
+[2K
+Rebuilt the graph and FTS while reusing cached parser output for 866 file(s) (parse cache 99+1.6.12). For same-version capture/query development changes, increment SCHEMA_BUMP in src/storage/parse-cache.ts to invalidate parser output.
+[2K
+Embedding dimensions changed (1024d -> 384d), discarding cache
+{"level":30,"time":1789815206326,"name":"gitnexus","msg":"name-fallback resolution: 1 call site (1 distinct caller-file/name pairs), 0 refused as impossible (guessed/refused by language: java 1/0)"}
+
+  Repository indexed successfully (460.9s)
+
+  44,588 nodes | 93,439 edges | 269 clusters | 480 flows
+  /Users/liyang/dev/ziyws/dev2/item-front/item-front-server
+

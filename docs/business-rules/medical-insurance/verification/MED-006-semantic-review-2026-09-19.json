@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "rule_id": "MED-006",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "医保区域消息到Kafka的字段映射与重试边界；逐段源码复核并更正规则及运行证据边界。",
+  "source_hashes": {
+    "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+    "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "按type查未删除GROUP_CONCAT，映射三字段，缺配置字符串null；Kafka未等ack。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "DB读、MQ和Kafka无统一事务，不把消费者返回当ES提交。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "区域消费者查配置/商品→组装→异步send；缓存消费者两轮发区域后才写Redis。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "异常计数严格等于16吞，否则抛；[]和混合type无防护。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+      ]
+    }
+  ]
+}

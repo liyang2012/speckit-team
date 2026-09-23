@@ -1,0 +1,951 @@
+{
+  "capability": {
+    "slug": "front-query-operations",
+    "wiki_revision": 17
+  },
+  "rules": {
+    "FQ-ACTIVE-001": {
+      "assessment": {
+        "change_summary": "活动标签填充、条件售罄与通知边界；保留原证据并核实实际分支/异常。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "StoreServiceImpl.fillActiveInfoDetailList 构造客户/商品/库存条件并设置 paramSource。MarketFacade 的统一详情方法对6路由诊所、7路由网店，其他值走详情接口；失败或空结果返回空/已累积的映射。独立 itemActivityLabel 每批60个商品，重复ID取后值。\n\n售罄处理仅适用于 isDuplicate=1、activeType非空且当前effectiveStatus=ACTIVE：未返回活动、活动类型不匹配，或第一个匹配活动的最小购买量大于库存时，将库存置0、状态STORAGE_OVER、storageStrategy清空并continue。不能推广为普通品都售罄；continue分支不执行尾部活动价毛利率重算。移除库存不足活动标签的过滤调用已注释，不能声明标签必被移除。\n\nScheduleController.attentionPriceNotify 是HTTP调度入口。它分页按客户查询关注记录、价格与商品信息，降价时尝试发送通知后更新发送标记。sendNotify 捕获异常，因此标记更新不证明短信已送达。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "先基础毛利率、再活动赋值和条件售罄；正常继续时才重算活动毛利率。通知先尝试发送再更新标记。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "活动入口和Facade捕获异常，返回可能已经部分修改的数据；空活动映射会使符合条件活动品售罄。通知发送吞错，不能承诺下次自动补偿。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "FQ-ACTIVE-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java": "b73ee80fbbb415189ee8d2b3c109dc28c26b0bb03affc72c84dce83cb9e874ca",
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java": "1ec50a1e6a969713821e24999d2559b6985f5a5917dffda4bfda0e73d597100f",
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+          "rules/FQ-ACTIVE-001.md": "49572a8485d10d0da90bf2f69fffc3bf8a086dac22c0225a40b785fd32bade2c"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验商品详情页活动标签与折扣价格组装规则：区分调用渠道，无有效活动时活动品库存置 0 并设售罄。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "商品详情页通过 BFF 层调用营销中心获取活动标签与折扣价；活动品若无匹配的有效活动类型，库存置 0 且状态设为 STORAGE_OVER（售罄）。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java",
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "前台展示组装只读链路，无数据库事务。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先读取商品基础与原品关系 -> 调用营销中心匹配活动规则 -> 无活动则置售罄，有活动则组装标签与折扣价。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "营销中心调用超时或异常时降级返回原价与普通商品展示，不阻断详情主流程。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "FQ-ACTIVE-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java": "b73ee80fbbb415189ee8d2b3c109dc28c26b0bb03affc72c84dce83cb9e874ca",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java": "1ec50a1e6a969713821e24999d2559b6985f5a5917dffda4bfda0e73d597100f",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+              "rules/FQ-ACTIVE-001.md": "ac873fb55f6d9717aa8b37e72b3edda5ef9e3a58b6c7405c5e7a3667e167b4a8"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java": "b73ee80fbbb415189ee8d2b3c109dc28c26b0bb03affc72c84dce83cb9e874ca",
+            "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java": "1ec50a1e6a969713821e24999d2559b6985f5a5917dffda4bfda0e73d597100f",
+            "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+            "rules/FQ-ACTIVE-001.md": "ac873fb55f6d9717aa8b37e72b3edda5ef9e3a58b6c7405c5e7a3667e167b4a8"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "源码逐项复核；外围/运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java": "b73ee80fbbb415189ee8d2b3c109dc28c26b0bb03affc72c84dce83cb9e874ca",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java": "1ec50a1e6a969713821e24999d2559b6985f5a5917dffda4bfda0e73d597100f",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+        "rules/FQ-ACTIVE-001.md": "49572a8485d10d0da90bf2f69fffc3bf8a086dac22c0225a40b785fd32bade2c"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "FQ-CACHE-001": {
+      "assessment": {
+        "change_summary": "局部修复文档缺失的真实方法名：补 ItemLimitSaleEsHandler#getItemDetailFromEs 及 ItemLimitSaleEsV2Handler#getItemDetailFromEs。实际读取 V1:223 起及 V2:87 起声明、委派与 Redis 管道/ES兜底片段。四份源码与2026-09-19完整审校指纹一致，复用其分支、事务、顺序和异常结论；本次未宣称重新遍历全部文件，也未执行运行验证。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "复用2026-09-19完整审校，涉及源码整文件指纹未变化。本次只补入口方法名，未改变该结论：ItemLimitSaleEsHandler 在 physicalDelProp.isSearchEnabled=true 时委托 V2。V1/V2 的 Redis基础+限销管道读取都受 itemDetailNewVersionFlag 控制；基础键存在即可解析 DTO，限销键不存在也会移除缺失ID，不是要求两个键都命中。转换失败的局部catch不覆盖管道读取和前面的JSON解析。\n\nV2 对剩余ID：无名称/厂家条件使用 Jest MultiGet；有条件使用 size=2000 的_search，按ID和名称/厂家构造过滤。主索引仍缺失的ID先查 ITEM_ACTIVE_DEL 标记，仅有标记者查备份索引。V2名称不等于ES8。回写受同一开关控制，局部catch写失败。\n\nsaveRedis按字段集合拆info/limit：distribution_channel字符串以btwob开头时SET不带过期，否则86400秒。initRestrictEsInfo将DTO中数值为0的月/周/日数量次数、orderCount、minUnit、startNum置null；它处理DTO，不能声称写回的原始Map字段一定已归null。\n\nEsFactory总连接/单route默认均20并传入构造器。ItemStoreInfoEsServerImpl.joinSearchEs的is_delete/is_sale/is_erp_sale过滤属于另一个查询构造器，不能套入V2详情查询。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "复用2026-09-19完整审校，涉及源码整文件指纹未变化。本次只补入口方法名，未改变该结论：本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "复用2026-09-19完整审校，涉及源码整文件指纹未变化。本次只补入口方法名，未改变该结论：可选Redis读、剩余ID主索引、按删除标记备份索引，最后可选回写；基础键成功即可跳过该ID的ES查询。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "复用2026-09-19完整审校，涉及源码整文件指纹未变化。本次只补入口方法名，未改变该结论：Redis读取或ES请求异常没有本方法统一fallback/返回部分结果保证；只有DTO转换及最终Redis回写有局部catch。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "rule",
+            "conclusion": "今日局部读取确认 V1 与 V2 均声明 getItemDetailFromEs(List<Long>, String)；V1在physicalDelProp.isSearchEnabled时委派V2。文档补回两处真实入口名，继续保持受开关控制的Redis基础/限销键读取与ES缺失兜底边界，不新增无条件两级缓存保证。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reuse_basis": {
+          "current_review_scope": "entrypoint_method_names_and_dispatch_cache_gate",
+          "prior_assessment": "docs/business-rules/front-query-operations/verification/semantic-assessments/FQ-CACHE-001-2026-09-19.json",
+          "prior_assessment_sha256": "f207a73533a17985268517f0790d5d8613bffab06592950bfee06eb5af31358d",
+          "prior_full_reviewed_at": "2026-09-19",
+          "runtime_verified": false,
+          "source_files_unchanged": 4
+        },
+        "reviewed_at": "2026-09-20",
+        "rule_id": "FQ-CACHE-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea",
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+          "rules/FQ-CACHE-001.md": "f14b9aafb77de117b3e1f8c48ccaddb925ab844accf9b6a3e33fbae28148bd69"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验商品详情 ES 数据 Redis 管道批量读取 + ES 兜底的两级缓存架构与拆键存储（ITEMS_KEY/ITEMS_LIMIT_KEY）策略。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "商品详情采用 Redis pipeline 批量读取与 ES 兜底的两级缓存；拆分为基础信息与限销信息独立缓存键；B2B 分销不设 TTL，其他模式设有限 TTL。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "只读多级缓存读取与回填逻辑，无写事务。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "Redis pipeline 批量获取 -> 缺失商品收集 -> 批量查询 ES 兜底 -> 异步或同步回填 Redis 缓存。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "Redis 缓存穿透或异常安全回退直接查询 ES，保障可用性。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "FQ-CACHE-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+              "rules/FQ-CACHE-001.md": "87c5a3106a8308b4990819923381b01c394e4a4e60724e1dc9818406ebccf9e4"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+            "rules/FQ-CACHE-001.md": "87c5a3106a8308b4990819923381b01c394e4a4e60724e1dc9818406ebccf9e4"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        },
+        {
+          "assessment": {
+            "change_summary": "详情缓存命中条件、ES兜底与写回边界；保留原证据并核实实际分支/异常。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "ItemLimitSaleEsHandler 在 physicalDelProp.isSearchEnabled=true 时委托 V2。V1/V2 的 Redis基础+限销管道读取都受 itemDetailNewVersionFlag 控制；基础键存在即可解析 DTO，限销键不存在也会移除缺失ID，不是要求两个键都命中。转换失败的局部catch不覆盖管道读取和前面的JSON解析。\n\nV2 对剩余ID：无名称/厂家条件使用 Jest MultiGet；有条件使用 size=2000 的_search，按ID和名称/厂家构造过滤。主索引仍缺失的ID先查 ITEM_ACTIVE_DEL 标记，仅有标记者查备份索引。V2名称不等于ES8。回写受同一开关控制，局部catch写失败。\n\nsaveRedis按字段集合拆info/limit：distribution_channel字符串以btwob开头时SET不带过期，否则86400秒。initRestrictEsInfo将DTO中数值为0的月/周/日数量次数、orderCount、minUnit、startNum置null；它处理DTO，不能声称写回的原始Map字段一定已归null。\n\nEsFactory总连接/单route默认均20并传入构造器。ItemStoreInfoEsServerImpl.joinSearchEs的is_delete/is_sale/is_erp_sale过滤属于另一个查询构造器，不能套入V2详情查询。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "可选Redis读、剩余ID主索引、按删除标记备份索引，最后可选回写；基础键成功即可跳过该ID的ES查询。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "Redis读取或ES请求异常没有本方法统一fallback/返回部分结果保证；只有DTO转换及最终Redis回写有局部catch。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "FQ-CACHE-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+              "rules/FQ-CACHE-001.md": "1de87ec4c25821481586ee37a104f2b3be41a00117a2161de6fc9cf91e232b58"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "源码逐项复核；外围/运行未验证。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+            "rules/FQ-CACHE-001.md": "1de87ec4c25821481586ee37a104f2b3be41a00117a2161de6fc9cf91e232b58"
+          },
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "补回V1/V2真实getItemDetailFromEs入口；局部源码复核，四份源码指纹未变，复用2026-09-19完整审校。保留历史，未发布，未进行运行验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+        "rules/FQ-CACHE-001.md": "f14b9aafb77de117b3e1f8c48ccaddb925ab844accf9b6a3e33fbae28148bd69"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-20"
+    },
+    "FQ-CLASSIFY-001": {
+      "assessment": {
+        "change_summary": "销售分类与品牌树的不同查询路径；保留原证据并核实实际分支/异常。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "front ItemSaleClassifyServiceImpl.selectSaleClassifyList 从DB查询：无名称时按classifySort升序，根为parentId为空或父ID不在当前结果集，递归通过已访问集合减少重复；不能把任意脏数据的树完整性视为已保证。\n\nquerySaleClassifyList 首先检查ES8开关，开启则走ES8 reader，跳过旧缓存路径。旧ES路径在未指定分类ID时使用平台内存（platFormFlag开启）或Redis；过滤is_show=true/is_delete=false、平台/店铺类型，店铺要求storeId并限制level1/2，按classify_sort升序。店铺查询结果空时保留分类ID转查平台；不是异常后转DB。isStoreClassifyByStoreId旧路径只有true缓存可直接返回，false不在此处写入，仍会查询。\n\nCC SaleClassifyEsApiImpl也分ES7/ES8路径；ES7失败返回failure，与front抛异常不同。BrandApiImpl.queryBrandTree查询启用品牌，buildBrandTree按parentBrandNo将直接子品牌挂到根，并非复用销售分类递归、排序或缓存策略。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "先ES8路由，否则适用条件下查缓存，再ES和空结果平台回退；DB树是独立入口。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "front ES查询捕获后重抛，CC ES7路径返回失败；ES失败不是店铺结果空，不会因此自动转DB。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "FQ-CLASSIFY-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java": "2526d074b7df30449188c37924a0190a903c24c7b4f18e8ab526c5f5ac3435c5",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java": "9fe7d021f93bc7e0c9c4aecdf81593f7166a8670c9a53a830ba91aaabc756bb4",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java": "c100573b5203fd5b15fac14272d478ae294754b92609df16e413eed3c5a681d3",
+          "rules/FQ-CLASSIFY-001.md": "621ebcecc0d2c457e05526384e84f89460d7cdf0b8dcf9abb688c2796ba5bb94"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验销售分类树平台级/店铺级递归父子匹配构建算法、classify_sort 升序排序与多级缓存读取逻辑。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "销售分类树优先查缓存，未命中查 ES/DB；先分离根节点再递归挂载子节点，统一按 classify_sort 升序排序；店铺级覆盖平台级分类。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "只读树形构建与多级缓存查询，无事务。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "读取全量有效分类平铺列表 -> 提取根节点 -> 递归构建子节点树 -> 排序并回填缓存输出。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "孤儿节点或层级循环引用节点自动归入根节点兜底，不发生栈溢出死循环。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "FQ-CLASSIFY-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java": "2526d074b7df30449188c37924a0190a903c24c7b4f18e8ab526c5f5ac3435c5",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java": "9fe7d021f93bc7e0c9c4aecdf81593f7166a8670c9a53a830ba91aaabc756bb4",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java": "c100573b5203fd5b15fac14272d478ae294754b92609df16e413eed3c5a681d3",
+              "rules/FQ-CLASSIFY-001.md": "6b640ef0ec3ab9700a7570306913caa317cee6c8d001fe59021270025513abf7"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java": "2526d074b7df30449188c37924a0190a903c24c7b4f18e8ab526c5f5ac3435c5",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java": "9fe7d021f93bc7e0c9c4aecdf81593f7166a8670c9a53a830ba91aaabc756bb4",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java": "c100573b5203fd5b15fac14272d478ae294754b92609df16e413eed3c5a681d3",
+            "rules/FQ-CLASSIFY-001.md": "6b640ef0ec3ab9700a7570306913caa317cee6c8d001fe59021270025513abf7"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "源码逐项复核；外围/运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java": "2526d074b7df30449188c37924a0190a903c24c7b4f18e8ab526c5f5ac3435c5",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java": "9fe7d021f93bc7e0c9c4aecdf81593f7166a8670c9a53a830ba91aaabc756bb4",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java": "c100573b5203fd5b15fac14272d478ae294754b92609df16e413eed3c5a681d3",
+        "rules/FQ-CLASSIFY-001.md": "621ebcecc0d2c457e05526384e84f89460d7cdf0b8dcf9abb688c2796ba5bb94"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "FQ-DETAIL-001": {
+      "assessment": {
+        "change_summary": "详情聚合的同步前置、三路并行与失败传播；保留原证据并核实实际分支/异常。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "ItemStoreInfoMergeServerImpl.loadItemInfo先校验/装配参数、读取基础详情、获取客户店铺黑名单和迎检开关、初始化商品状态，之后建立三路 CompletableFuture.runAsync(RunnableWrapper.of(...))。黑名单命中把effectiveStatus设13并写effectiveMap，仍加入结果集合，不是过滤删除。\n\n一路按开关加载库存与限购、处理库存不足、加载效期；二路按开关加载价格；三路加载图片并按开关补截单、在线支付、标签、分类、证照等。allOf(...).join()等待后返回，此处没有显式executor、orTimeout或get超时参数。价格是择一分支：saleType=2且有效priceType，随后saleType=3，随后openPlatformCode非空，最后标准路径，不能解释为失败逐级降价。\n\nStoreServiceImpl.pcDetailInfo先查购物车/关注，再Dubbo详情，设置冷链提示和活动。虽然有匿名/默认公司设置状态11的判断，但前面已经解引用用户和response数据，不能保证null用户/空响应一定顺利到该分支。catch返回失败响应。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "同步基础/状态后启动三路，再join；PC BFF购物车与关注先于详情RPC，活动后置。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "聚合catch包装为ItemException；价格特定路径捕获后重抛，不会自动切B2B。黑名单外调没有此方法内的默认放行catch，Future等待没有本地超时保证。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "FQ-DETAIL-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+          "rules/FQ-DETAIL-001.md": "0213f1cb0ac0c5030862fa5ca96c47e12cb575fcfc4faa679cdc97fd421a1298"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验商品详情页 CompletableFuture 三路并行加载（库存/限购、价格、附加信息）与 allOf 聚合等待规则。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "商品详情页在完成 ES 基础数据与黑名单过滤后，启动并行线程池三路并发加载库存/限购、价格、扩展信息，全部完成后聚合返回。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "多线程并行只读组装，无数据库事务。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "主线程查询 ES 基础信息与门店黑名单 -> 并行派发三路异步任务 -> allOf().join() 阻塞聚合 -> BFF 层叠加营销数据。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "单路异步任务异常捕获并记录日志，按安全默认值降级，不导致整个详情页崩溃。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "FQ-DETAIL-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+              "rules/FQ-DETAIL-001.md": "e1a3dc2723c6b3486fb3458cf951ee7afe9f759306cad1ce139c35b2c28d3c6e"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+            "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+            "rules/FQ-DETAIL-001.md": "e1a3dc2723c6b3486fb3458cf951ee7afe9f759306cad1ce139c35b2c28d3c6e"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "源码逐项复核；外围/运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+        "rules/FQ-DETAIL-001.md": "0213f1cb0ac0c5030862fa5ca96c47e12cb575fcfc4faa679cdc97fd421a1298"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "FQ-PRICE-001": {
+      "assessment": {
+        "change_summary": "毛利率格式与价格路由边界；保留原证据并核实实际分支/异常。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "StoreServiceImpl.getGrossProfitInfoDetail先检查retailPrice为空或<=0则返回“-”。activeImmediatePrice只要非null就优先（没有>0门禁），若它>=retailPrice则返回“-”，否则计算；仅活动价为空才使用salePrice，后者为空或>=retailPrice也返回“-”。\n\n计算为(retail-effective)/retail先除到4位HALF_UP，再乘100，stripTrailingZeros后toPlainString加%。100/80显示20%，不是固定20.0000%；活动价为0会显示100%，负值可能显示超过100%。存在活动价时不会先用原salePrice>=retail作否决。\n\n聚合层按saleType、priceType和openPlatformCode择一调用价格服务。CC getSalePriceListV5样例先处理活动品原品映射，汇总查询条件、加载/合并策略、过滤排序、计算策略价、调用底价匹配，再在公司类型和地区具备时合营环形加价，最后恢复活动品映射。本卡不重复价格能力的完整公式与优先级事实。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "零售价检查优先，非空活动价优先于salePrice；除法舍入在乘100前。V5底价匹配在最终策略价之后，合营加价受首项公司类型/地区条件控制。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "聚合价格异常传播而非自动切下一级；V5正常底价匹配不是catch后的异常兜底，不能承诺任何价格故障都返回基础价。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "FQ-PRICE-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93",
+          "rules/FQ-PRICE-001.md": "0e9105aa75ba2b1a4a7d0fc23e90a1303ccd520a0dee40a08ceb4ee416bdf094"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验前台多维度价格展示与毛利率精确计算规则（零售价 - 销售价）/ 零售价，活动直降价替代逻辑与异常防除零兜底。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "详情页展示零售价、销售价、活动价；毛利率按公式精确计算至 4 位小数；存在活动价时以活动价替代销售价计算；零价或倒挂不计算毛利率。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "展示层内存指标计算，无数据库写事务。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "提取各维度价格 -> 判定是否存在生效活动直降价 -> 计算价差与毛利率比值 -> 格式化输出。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "零售价为 0 或空值直接返回毛利率为空，严禁除以零抛出 ArithmeticException。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "FQ-PRICE-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93",
+              "rules/FQ-PRICE-001.md": "0d2455fff73257d3d59f21a80dff26af9f28ffc8488228d487e908595ef02e25"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+            "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93",
+            "rules/FQ-PRICE-001.md": "0d2455fff73257d3d59f21a80dff26af9f28ffc8488228d487e908595ef02e25"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "源码逐项复核；外围/运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93",
+        "rules/FQ-PRICE-001.md": "0e9105aa75ba2b1a4a7d0fc23e90a1303ccd520a0dee40a08ceb4ee416bdf094"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "FQ-RATE-001": {
+      "assessment": {
+        "change_summary": "PC/APP频控检查、非原子重置与验证码边界；保留原证据并核实实际分支/异常。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "PC/APP使用独立key前缀，检查userBasicId为空返回null；先读已有ISLIMIT并返回其存储值，再INCR日计数（>=阈值写1），最后分钟RRateLimiter获取许可失败写2。计数前3次设置24小时TTL；分钟速率配置由各实例的checkTime字段按超过60秒检查，不保证每个用户都立即更新。检查catch Exception后返回null，Redisson异常不等于取许可false。\n\n解锁方法依次删除分钟限流器、删除当天计数、以Random.nextInt(日阈值/2)生成计数、设置24小时过期、删除ISLIMIT。这些是多步操作，不是事务；阈值小于2可能使随机上界非法。\n\nSlipValidateController检查入参后委托旧/新service。旧service明确验签非100返回失败，新service需校验时非T001返回失败；但两版验证码RPC catch后都会继续解锁，因此不能写“只有验证成功才解锁”。新版还受校验开关控制。旧版传companyId给重置，新版传userBasicId，两者身份维度不同。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "已有受限标记优先，其次日计数、分钟许可；解锁先删分钟，再重置日计数，最后删标记；RPC异常catch后仍到解锁。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "检查异常返回null；解锁多步失败可能留下部分状态，不保证TTL自动恢复全部状态。验证码异常继续解锁属于已确认源码风险，本轮不改业务代码。",
+            "evidence": [
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "FQ-RATE-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java": "d50dec81410b1e30dc6b67fe4e9fcace0334c9d3bbec3b64f70c664470c69a1b",
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java": "bbcd92652fcf4aa656404e2dcb01562c28bd214d16505b805a4c14a999278c04",
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java": "90c38ac2426fa9e15a83cd427cfb60ec856db8e1fe926d470616099cba539fa2",
+          "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java": "c4cd03f460badabad9823c7e652cd5cb378337f9ebba5c5f8e8b29a1b68feb96",
+          "rules/FQ-RATE-001.md": "44d5ceb0d1d8c1bcc759538bcc9227637037e19ae5b554047aad3b4139fe17fb"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验商品详情页用户访问三层频率控制（已限流标记、日访问计数、分钟令牌桶 Redisson RRateLimiter）与滑块解锁机制。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "商品详情页实施三层频率控制：检查 ISLIMIT 标记 -> 累加检查 DAYLIMIT_COUNT -> Redisson 分钟级令牌桶限流；限流触发后需滑块验证解锁。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "分布式频率控制，使用 Redis 原子计数与令牌桶，无数据库事务。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先查白名单与已限流标记 -> 检查日访问计数器 -> 尝试获取分钟令牌桶许可 -> 未获取到则抛出限流异常提示滑块验证。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "Redis 限流组件故障时默认放行并告警，防止风控反噬正常业务访问。",
+                "evidence": [
+                  "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "FQ-RATE-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java": "d50dec81410b1e30dc6b67fe4e9fcace0334c9d3bbec3b64f70c664470c69a1b",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java": "bbcd92652fcf4aa656404e2dcb01562c28bd214d16505b805a4c14a999278c04",
+              "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java": "90c38ac2426fa9e15a83cd427cfb60ec856db8e1fe926d470616099cba539fa2",
+              "rules/FQ-RATE-001.md": "54216ffb822e5e9e7e6a97e25ee7f21fde2626432c0002cefb45855115edba12"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java": "d50dec81410b1e30dc6b67fe4e9fcace0334c9d3bbec3b64f70c664470c69a1b",
+            "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java": "bbcd92652fcf4aa656404e2dcb01562c28bd214d16505b805a4c14a999278c04",
+            "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java": "90c38ac2426fa9e15a83cd427cfb60ec856db8e1fe926d470616099cba539fa2",
+            "rules/FQ-RATE-001.md": "54216ffb822e5e9e7e6a97e25ee7f21fde2626432c0002cefb45855115edba12"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "源码逐项复核；外围/运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java": "d50dec81410b1e30dc6b67fe4e9fcace0334c9d3bbec3b64f70c664470c69a1b",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java": "bbcd92652fcf4aa656404e2dcb01562c28bd214d16505b805a4c14a999278c04",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java": "90c38ac2426fa9e15a83cd427cfb60ec856db8e1fe926d470616099cba539fa2",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java": "c4cd03f460badabad9823c7e652cd5cb378337f9ebba5c5f8e8b29a1b68feb96",
+        "rules/FQ-RATE-001.md": "44d5ceb0d1d8c1bcc759538bcc9227637037e19ae5b554047aad3b4139fe17fb"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

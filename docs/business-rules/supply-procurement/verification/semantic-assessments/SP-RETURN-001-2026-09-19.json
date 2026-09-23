@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "rule_id": "SP-RETURN-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "退库审核角色、超时筛选与可退数量边界：纠正旧卡过度顺序/事务/交付结论。",
+  "source_hashes": {
+    "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java": "c4afd5b405021e1491a8cf55f1351951d1ef83f4fb837f6d4b98398d6aef393b",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ReturnTypeEnum.java": "30804a00be7dbfc2ad036847bec479196b98f51a343125599e6cac69ca1c6c0b",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/returnOrder/api/ItemReturnPlanApi.java": "400bbee6820f39be139d7371181a10eb96c5df7c3719c218de0d017189e1c758",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java": "c407373d4964fc801be0a085c68acca4ef74411c005e7abb0baa7398d3dc859d",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java": "8ffe25f1bb20bee68dc73356233455bd4bdf3fc2b7ba4d049d15064921f8c4ca",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml": "7a8b1f8c6f2498970e9b9a7fd24c6f3cef38fba82fbb1841e9b2dcb710172c99",
+    "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java": "aa287b054f70a05e3d20f4a764b5a0cd6bc7b361605c431fde8d338b04b524f7",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "981147e2bc21cac84bde19b03302f7f15aa818b1d30c5060ce8082385f670377"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "ItemReturnPlanAuditEnum的1=待商户审核、2=待运营审核是待审类别，不能推导每单必经1→2。addItemReturnPlan按auditorType=2拆审核人组，配置审核人组设置checkUserId和status=2；未配置组沿用入参状态。checkItemReturnPlan允许当前1或2进入处理，按dto状态更新；dto=3时尝试生成退库单，源码没有强制先后两级。\n\nsystemCheckList筛选未删除、status=1、check_user_id IS NULL、create_time早于当前时间减一天的计划。XXL systemBatchCheckJobHandler经Web服务取得列表、补合作方信息后调用CC systemBatchCheck；该批方法按传入ID更新status=3并尝试建退库单，没有再次核对时间、原状态和审核人条件。不能把接口注释的“24小时”当所有计划的时限承诺。\n\n可退量按具名查询入口/ERP来源分支：ItemReturnDetailApiImpl部分流通ERP路径先actualQuantity-returnQuantity，再与可得批次库存取较小值；电商路径和SupplyOrderMapper.getReturnPlanDetailForErpList可使用item_jzzcerp_batch_storage.available_quantity或明细max_return_num。缺远端映射时部分路径保留原值。共享批次多明细会按已申请量扣减；不存在本卡已证的全局单一“入库-已退”公式。\n\nReturnTypeEnum的1正常/2虚拟/3调账/4不入仓仅为类型定义，不证明四类使用相同库存与外围流程。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ReturnTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/returnOrder/api/ItemReturnPlanApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "add/check/systemBatchCheck声明本地事务，但生成退库单的失败响应未统一转异常；状态更新和“返回失败”不天然整体回滚。远端库存快照不与本地计划锁定为一笔事务。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ReturnTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/returnOrder/api/ItemReturnPlanApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先筛选符合超时条件的候选，再Web补信息，再CC批更新并逐计划建单；筛选到执行之间条件可变化。人工1/2均可直接处理成3。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ReturnTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/returnOrder/api/ItemReturnPlanApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "批审不再校验候选条件，存在筛选后状态变化风险。建单返回失败可被忽略，Web也不检查批审返回值；任务正常返回不能证明全部退库单生成。远端库存、框架调度和退库后续交付未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ReturnTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/returnOrder/api/ItemReturnPlanApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+      ]
+    }
+  ]
+}

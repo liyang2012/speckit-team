@@ -1,0 +1,181 @@
+{
+  "capability": {
+    "slug": "product-admission",
+    "wiki_revision": 34
+  },
+  "pending_gaps": {},
+  "risks": {
+    "RISK-APPLY-PARTIAL-WRITE-EXTERNAL-FAILURE": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "先落库后同步签署/MQ，失败不自动回滚已落记录；普通 ERP handle 捕获异常及取锁失败返回不会保证触发 MQ 重试。当前只能确认此失败边界，运行补偿状态未验证。 源码确认；待业务所有者处置，不代表已接受或已修复。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-85A3DC0F2C5C": "5149ab4be2dd3aeaf363cb81f13b46395e6142bbe71ebb9f78bb6692138b1a50",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "apply-partial-write-external-failure",
+      "severity": "medium",
+      "source_gap_fingerprint": "5149ab4be2dd3aeaf363cb81f13b46395e6142bbe71ebb9f78bb6692138b1a50",
+      "source_gap_id": "COV-85A3DC0F2C5C",
+      "status": "identified",
+      "title": "先落库后同步签署/MQ，失败不自动回滚已落记录；普通 ERP handle 捕获异常及取锁失败返回不会保证触发 MQ 重试。当前只能确认此失败边界，运行补偿状态未验证。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-FIRST-SALE-ELIGIBILITY-NOT-ENFORCED": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java"
+      ],
+      "drift_sources": [],
+      "history": [
+        {
+          "accepted_until": null,
+          "basis": "code",
+          "code_evidence_paths": [
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java"
+          ],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "源码、PA-APPLY-002 与 PA-V-003 系列已一致说明：近三年购进记录不拦截非新品正式提交，列表标记和批量匹配使用各自语义。原记录属于文档风险分类错误，已纠正为当前代码边界。",
+          "owner": "business-wiki-governance",
+          "reviewed_at": "2026-07-11",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "052afb5f3fd2dcb002723f0e40c2923e5803eb2782e158d58c4cb569aac41d67",
+            "verification/lifecycle-cases.md": "724ee82019640fe183b8ad373288738796140a8a74e29ee5e9c75e55fb4ca74f"
+          },
+          "reviewer": "codex-source-review",
+          "risk_key": "first-sale-eligibility-not-enforced",
+          "severity": "medium",
+          "source_gap_fingerprint": "c254452ed4538a32df571c5ab2e10c3f00963a9d715c6a4647f105673c5ceb13",
+          "source_gap_id": "COV-9516A50794AE",
+          "status": "resolved",
+          "title": "`getFistSaleTimeNum` 调用已被注释掉（`ItemSalesApplyApiImpl.java` 行 596），近三年购进校验实际已禁用。上级候选也不再按 `first_sale_time` 返回 `newProductType=0`，统一标记为 `2`；调用方不能将该标记视为提交拦截结果。",
+          "verification_evidence": [
+            "case:PA-V-003"
+          ],
+          "work_item_ref": null,
+          "work_item_url": null
+        },
+        {
+          "accepted_until": null,
+          "basis": "code",
+          "code_evidence_paths": [
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java"
+          ],
+          "drift_sources": [
+            "verification/lifecycle-cases.md"
+          ],
+          "needs_recheck": true,
+          "notes": "本条关闭的是旧文档把三年购进条件推断成提交门禁的分类错误，不是业务代码修复。本轮实际读取saveSalesApply及PA-APPLY-002涉及Mapper：非新品fistSaleTimeNum固定0、statusHint仅提示；当前候选SQL已无旧三年门禁。本轮更正列表固定类型与批量SQL边界。PA-V-003是案例定义并未执行；运行重复或业务意图未验证。",
+          "owner": "business-wiki-governance",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291",
+            "verification/lifecycle-cases.md": "fb87aee6f9b1afdc78868109992370b1273e225657b4cbf86e3fcedd1e311426"
+          },
+          "reviewer": "codex-source-review",
+          "risk_key": "first-sale-eligibility-not-enforced",
+          "severity": "medium",
+          "source_gap_fingerprint": "c254452ed4538a32df571c5ab2e10c3f00963a9d715c6a4647f105673c5ceb13",
+          "source_gap_id": "COV-9516A50794AE",
+          "status": "resolved",
+          "title": "`getFistSaleTimeNum` 调用已被注释掉（`ItemSalesApplyApiImpl.java` 行 596），近三年购进校验实际已禁用。上级候选也不再按 `first_sale_time` 返回 `newProductType=0`，统一标记为 `2`；调用方不能将该标记视为提交拦截结果。",
+          "verification_evidence": [
+            "case:PA-V-003"
+          ],
+          "work_item_ref": null,
+          "work_item_url": null
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本条关闭的是旧文档把三年购进条件推断成提交门禁的分类错误，不是业务代码修复。本轮实际读取saveSalesApply及PA-APPLY-002涉及Mapper：非新品fistSaleTimeNum固定0、statusHint仅提示；当前候选SQL已无旧三年门禁。本轮更正列表固定类型与批量SQL边界。PA-V-003是案例定义并未执行；运行重复或业务意图未验证。\n2026-09-20矩阵PA-V-003系列同步当前候选固定标记与日期无关匹配，README同步无三年门禁；源码指纹不变。此风险仍仅关闭旧文档误报，实际资质分流、失败重提和外部运行边界独立保留，不将案例文字当执行证据。",
+      "owner": "business-wiki-governance",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291",
+        "verification/lifecycle-cases.md": "78d4f0a417685dff62cc008bc56146072a5aaeac9293e050befd7d5b9f2c8083"
+      },
+      "reviewer": "Codex",
+      "risk_key": "first-sale-eligibility-not-enforced",
+      "severity": "medium",
+      "source_gap_fingerprint": "c254452ed4538a32df571c5ab2e10c3f00963a9d715c6a4647f105673c5ceb13",
+      "source_gap_id": "COV-9516A50794AE",
+      "status": "resolved",
+      "title": "`getFistSaleTimeNum` 调用已被注释掉（`ItemSalesApplyApiImpl.java` 行 596），近三年购进校验实际已禁用。上级候选也不再按 `first_sale_time` 返回 `newProductType=0`，统一标记为 `2`；调用方不能将该标记视为提交拦截结果。",
+      "verification_evidence": [
+        "case:PA-V-003"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-PROCESS-TAG-WEAK-MATCH": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "工艺标签匹配（糖度/浓缩/人工或天然）存在已确认的代码级弱匹配风险：糖度允许源商品未标注时匹配目标\"有糖\"并写入 `sugarTag=2`，浓缩仅区分\"非浓缩\"/\"浓缩\"/双方未标注，人工/天然分支存在复用糖度未标注变量的实现；该风险不影响当前状态机事实，但需要业务确认是否接受该弱匹配口径。 源码确认；待业务所有者处置，不代表已接受或已修复。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E09400B48375": "9b31f7d796cc778fea3eedc1ebabed3838f9d3bcfd9fe03f072275e9dea9d664",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "5476dadc59454222701b5da613a8ebafd251d662c19f41a6e8f6aa0ac7d2e785"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "process-tag-weak-match",
+      "severity": "medium",
+      "source_gap_fingerprint": "9b31f7d796cc778fea3eedc1ebabed3838f9d3bcfd9fe03f072275e9dea9d664",
+      "source_gap_id": "COV-E09400B48375",
+      "status": "identified",
+      "title": "工艺标签匹配（糖度/浓缩/人工或天然）存在已确认的代码级弱匹配风险：糖度允许源商品未标注时匹配目标\"有糖\"并写入 `sugarTag=2`，浓缩仅区分\"非浓缩\"/\"浓缩\"/双方未标注，人工/天然分支存在复用糖度未标注变量的实现；该风险不影响当前状态机事实，但需要业务确认是否接受该弱匹配口径。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-THIRD-BATCH-EXCEPTION-RESIDUE": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "`ItemSalesApplyToSfApiImpl#batchSaveSaleApplySfByMq` 在 `BATCH_JK` 批量创建中，单条商品写库或补充信息异常时只回滚该条事务并记录日志，不额外落失败申码记录；后续条目继续处理。失败商品可能无法通过 `item_sales_apply` 追踪。syncItemStoreIds 在单条事务提交前加入 ID，回滚时未移除，外层提交后通知也可能包含该 ID；需结合日志与实际记录确认补偿，不将通知 ID 等同于成功商品。 源码确认；待业务所有者处置，不代表已接受或已修复。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-4071C205B679": "1f8668c16e2f38e95c22ca7c4c704c72eeb6ed82f784b710a07bbe445706d53c",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java": "b05422452ec68a3306d66f7d1b64ca0f7cf0cb6f14e135305816462db9b780e1"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "third-batch-exception-residue",
+      "severity": "medium",
+      "source_gap_fingerprint": "1f8668c16e2f38e95c22ca7c4c704c72eeb6ed82f784b710a07bbe445706d53c",
+      "source_gap_id": "COV-4071C205B679",
+      "status": "identified",
+      "title": "`ItemSalesApplyToSfApiImpl#batchSaveSaleApplySfByMq` 在 `BATCH_JK` 批量创建中，单条商品写库或补充信息异常时只回滚该条事务并记录日志，不额外落失败申码记录；后续条目继续处理。失败商品可能无法通过 `item_sales_apply` 追踪。syncItemStoreIds 在单条事务提交前加入 ID，回滚时未移除，外层提交后通知也可能包含该 ID；需结合日志与实际记录确认补偿，不将通知 ID 等同于成功商品。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-COMP-002",
+  "reviewed_at": "2026-09-21",
+  "change_summary": "重读refreshRedisActiveRelation及Job：服务空列表不加in条件，Job只在非空解析列表时调用；DB查询没有显式删除态筛选。 基于revision36进行增量复核，未变化的既有审校结论按源码diff及指纹复用，非全域重扫。",
+  "source_hashes": {
+    "rules/MC-COMP-002.md": "ac44c2883e1ec920ab85abab74eda8858c815916b77cbad50c6a598d330a20b8",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java": "b8e25ed4cb8a565050fa1390f5a367c3e30b12888f340c5510eb0978770c3586",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "af8f8dc5f835031509ac3fe93c48e90cd92f156c63b43b0bb126c3883d315504"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "重读refreshRedisActiveRelation及Job：服务空列表不加in条件，Job只在非空解析列表时调用；DB查询没有显式删除态筛选。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "DB读取后delete key再逐项SADD，没有Redis原子事务；不因新增创建事务Handler变成可回滚关系修复。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "先查关系再按原品分组删除/重建正向集合；不写反向Key；MinApi与Xxl其他变动未调整此方法。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "无关系整体返回，部分缺失原品不进入分组删除；DB或Redis异常向Job传播并标失败，空Job输入仍可成功。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ]
+    }
+  ]
+}

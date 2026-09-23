@@ -1,0 +1,334 @@
+{
+  "scope": "当前扫描新增/漂移；原44另存ledger，证据快照差待release",
+  "gaps": [
+    {
+      "id": "COV-03623BB2E31A",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemRestrictDubboApiClient.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-07746999B93B",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-09AC818E2DB3",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRatioSyncErpRestrictRecordListener.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-0D86942972FB",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemRestrictCustDO.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-11D0E3772C6C",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordService.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-16E836D29A6E",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictCustMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-1AECC937B8F4",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioService.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-21E1F287DE76",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictCustMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-2380AB178E6A",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/ItemRestrictRecordMatcher.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-242DE37CD4CE",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-2C94CE968801",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-2EDEFB1BA46C",
+      "classification": "confirmed",
+      "notes": "PR-STEP-001：CC输入可变/front空列表/库存状态入口证据不足，PR-V-014/072/073/088覆盖待验边界；文档已纠正，源码风险未修/运行未验。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-30E29B2F8799",
+      "classification": "confirmed",
+      "notes": "PR-CHANNEL-001：渠道仅日月、失败空统计及CC合同删除，PR-V-025～030/047；需依赖版本与失败输入验证；文档已纠正，源码风险未修/运行未验。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-3137018B2EFA",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-3304A97B52D5",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/nacos/NacosConfig.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-34759C864184",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordApiImpl.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-3D99C2A21C29",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-471EEA687036",
+      "classification": "promoted",
+      "notes": "限购短别名加入原词组，七规则当前源码与查询合同已核实；继承原COV-A401D2F517AB导航分类，不代表业务运行。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-55515248512C",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-630896255B40",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/change/remote/ItemThirdChangeAuditDubboApiClient.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-66EEA5144575",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/third/store/service/ItemThirdRestrictService.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-7167C5497CA7",
+      "classification": "confirmed",
+      "notes": "PR-AUDIT-001：待审竞态、addExamine直写、日志先DB与失败Response，PR-V-001/002/021/036/051/086；文档已纠正，源码风险未修/运行未验。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-72348B6F9A8C",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-7E1540C2B98A",
+      "classification": "confirmed",
+      "notes": "PR-THIRD-001：批量字段、映射、无序首条、外部链及系数字段未写，PR-V-042～045/058～060/087；文档已纠正，源码风险未修/运行未验。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-97ABA8FC75FA",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-9B75B5CE58FE",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-9DFE88D42374",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-9E75A8BB0B3A",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item-front/item-front-server/item-front-service/src/main/resources/mapper/restrict/ItemRestrictRecordMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-A6E8552F3D90",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemRestrictDubboApiClient.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-A87238E05E66",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-A9B653AE4D2E",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-AC20E8D7E762",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-B17B18891A56",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/ItemRestrictRecordMatcher.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-B39982615A86",
+      "classification": "deferred",
+      "notes": "全域afterCommit词组须逐调用方证明，PR-SYNC/AUDIT已分别注明真实事务与先发日志；其他能力入口由IC-TXMQ及具体卡接续，不能推广统一保证。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-B7EFCC02CD3A",
+      "classification": "confirmed",
+      "notes": "PR-CUST-001：before差集、批量关系、500行、日期维度、三方活动先删，PR-V-008/009/022/039/085/090；文档已纠正，源码风险未修/运行未验。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-BB3CDE3C6FFC",
+      "classification": "confirmed",
+      "notes": "PR-SYNC-001：提交后中断、删除和ratio无总事务、同ID跳过及过期source遗漏，PR-V-052～065/082～084/091；文档已纠正，源码风险未修/运行未验。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-BEAD1C07E3EB",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-C7E6AAE8F18A",
+      "classification": "confirmed",
+      "notes": "PR-QUOTA-001：单侧日期历史冲突、DB与北京时间、首条无序及双失败空视图，PR-V-066～069/081/089；文档已纠正，源码风险未修/运行未验。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-DEE103D163BE",
+      "classification": "promoted",
+      "notes": "Consumer runtime全量Job→producer→front广播Builder已实读，PR-SYNC与生命周期承接；是否部署和全实例收到待运行核验。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-E33DF738016D",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SaveItemRestrictCustRelationListener.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-EEBC58C50D5E",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRestrictApi.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-EEE771C6F3EF",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdRestrictDubboApiClient.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-F04986A8C4E0",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioService.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-F12F0D0C92B1",
+      "classification": "deferred",
+      "notes": "PR-CHANNEL-001已确认Web残留调用、CC合同缺失；部署依赖版本和实调行为本轮未验证。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-F3B514720889",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-F3D43E11CE09",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/config/nacos/NacosConfig.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    },
+    {
+      "id": "COV-F66AFBC0799D",
+      "classification": "confirmed",
+      "notes": "逐卡当前源码已核验，补充证据 item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/dubbo/ItemRestrictDubboImpl.java；旧发布快照尚未登记，等待统一release，不提前snapshot绕过门禁。 维护责任待指定；不把源码默认配置或消息发送当运行验收。",
+      "owner": "待指定",
+      "runtime_verification": "unverified"
+    }
+  ]
+}

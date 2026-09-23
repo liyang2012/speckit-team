@@ -1,0 +1,205 @@
+{
+  "capability": {
+    "slug": "integration-consistency",
+    "wiki_revision": 19
+  },
+  "pending_gaps": {},
+  "risks": {
+    "RISK-AFTER-COMMIT-DELIVERY-AND-SWALLOWED-FAILURE": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/activetag/service/ItemActiveTagApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemThirdRegistrationLicenseApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoService.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "提交后发送失败不能回滚已提交DB；普通发送和价格回调存在吞错。进程崩溃、回调未运行、外围处理失败需逐业务找到补偿与运行证据，不能以有XXL-Job替代证明。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-078171550BAB": "8ec4daa136779d33a319f38f40938878cc135ac1d6cb4b60451add6905c8c935",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/activetag/service/ItemActiveTagApiImpl.java": "51ba0eedc25e816f01217c165558d5cf26bd82eab455c5aaf1116975632110c0",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java": "c56d2cef99f5e04fd7f368438d04dbb5ed69cf1c829bbd4411fb899af62e84d8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemThirdRegistrationLicenseApiImpl.java": "7b80b195af27b317508a59cda6efe2257f2f52e2cd5c6d6b9a28151fc6feae82",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java": "e501aef23b8276a0087c317673fd19631d789c60645d4d8d6486dd91ce8c76d2",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoService.java": "f45d4e06c36340c01462e2f377c5372abd79ae8e08000d4b896f13f285573213",
+        "verification/lifecycle-cases.md": "894fb7965d2736c68542efd19cdc85375bba52edcb085f4af3d2bc17b9e5f616"
+      },
+      "reviewer": "Codex",
+      "risk_key": "after-commit-delivery-and-swallowed-failure",
+      "severity": "medium",
+      "source_gap_fingerprint": "8ec4daa136779d33a319f38f40938878cc135ac1d6cb4b60451add6905c8c935",
+      "source_gap_id": "COV-078171550BAB",
+      "status": "identified",
+      "title": "提交后发送失败不能回滚已提交DB；普通发送和价格回调存在吞错。进程崩溃、回调未运行、外围处理失败需逐业务找到补偿与运行证据，不能以有XXL-Job替代证明。",
+      "verification_evidence": [
+        "case:IC-V-001"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-DZSY-THRESHOLD-AND-EMPTY-RESULT-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/DzsyFacade.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/config/RabbitmqConfiguration.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/InspectReportHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/RegistrationFromSYHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemLicenseFilePathTXListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SalesApplyRejectedFromDzsyListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/JzzcLicenseValidityListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToSYListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "SalesApplyToSY MAX=3，UpdateLicenseToDzsy与ItemLicenseToSY MAX=16；异常达到精确阈值告警并返回，其余重抛。false、空token、空回传可正常返回，无全局重试/补偿保证。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-366202B5BCDB": "d118353c5d8fff1a4bdf2d45ff74885cda870c9dcbbeaba1e97f52082d5740df",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/DzsyFacade.java": "5d82e4ca767b515c6a6f81143193ac1ff7ac1aa41abec116bcce1486c59fddbf",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/config/RabbitmqConfiguration.java": "ab1d8845239bcad3c18079076701b1d367a17b69a99065c43ecb5ba5a29bfed5",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/InspectReportHandler.java": "53d6bcdfa22b6d15288b455195f576fb4bc0b77ef060672d5766c37e8d5a501d",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/RegistrationFromSYHandler.java": "2f577098665c602d6fe8ea89db74b64daa0d3bba66c8b1eaed1135440f598270",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemLicenseFilePathTXListener.java": "1f58a5b2db14b10b8440e51fd1b4e512297cf141508716f4e8e1605adf5bbed8",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SalesApplyRejectedFromDzsyListener.java": "e3abd9e0a1bba29272701e0d5e055c042dfb73898c45b895e3c43ab1b1a05f13",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java": "0bd9b8723033d814d6d2c256951850416f4f2a3b0503060b65274e502cabd9fc",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/JzzcLicenseValidityListener.java": "5ec68e1727c330a04cab52ee0be955ce12082f0c8d59bf67c7163bbdd8687991",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToSYListener.java": "8722caac5d8c3896270f99458feeb9523cd2df6b13f989de9b863d74040865ec",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java": "fcf626d9eb2c41d7111158f0916ac234b37a921112f252770371d818422679b1",
+        "verification/lifecycle-cases.md": "894fb7965d2736c68542efd19cdc85375bba52edcb085f4af3d2bc17b9e5f616"
+      },
+      "reviewer": "Codex",
+      "risk_key": "dzsy-threshold-and-empty-result-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "d118353c5d8fff1a4bdf2d45ff74885cda870c9dcbbeaba1e97f52082d5740df",
+      "source_gap_id": "COV-366202B5BCDB",
+      "status": "identified",
+      "title": "SalesApplyToSY MAX=3，UpdateLicenseToDzsy与ItemLicenseToSY MAX=16；异常达到精确阈值告警并返回，其余重抛。false、空token、空回传可正常返回，无全局重试/补偿保证。",
+      "verification_evidence": [
+        "case:IC-V-008",
+        "case:IC-V-009"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-REDIS-PROJECTION-SWALLOWED-CONSUME-FAILURE": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/KafkaTopic.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/KafkaToRedisConsumer.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/RedisConsumerSave.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/EsCommonOptionServiceImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "RedisConsumerSave将ItemException重抛，JSON解析和其他Exception记录后吞掉；InterruptedException在内部转抛后仍可能被外层通用catch吞掉。因此不能声称所有消费失败都会重试或最终由Job修复。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-2503A5EC5AB3": "8e1821c9f96e3f76c7bc09d0818f0456a56b2910e89770f192e714b89fc9c0dc",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/KafkaTopic.java": "e00f14f76ebbb25325eb5e5813bbf28e709c8a370b76fef1b3564b29355cf202",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/KafkaToRedisConsumer.java": "d420c17583a12ee2e2b66a2f2e0d5b424ceee4eee6b69a3d5bdc6b1ef7acd88e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/RedisConsumerSave.java": "4ff0b52ed3d41520e7fddfe10b6a1da595497a5b13deecd31dc20b91b70bb14a",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/EsCommonOptionServiceImpl.java": "08866bff3f283f7beb6f291c56c855f44b26c7e54a792b7eefc94832b1a5af79",
+        "verification/lifecycle-cases.md": "894fb7965d2736c68542efd19cdc85375bba52edcb085f4af3d2bc17b9e5f616"
+      },
+      "reviewer": "Codex",
+      "risk_key": "redis-projection-swallowed-consume-failure",
+      "severity": "medium",
+      "source_gap_fingerprint": "8e1821c9f96e3f76c7bc09d0818f0456a56b2910e89770f192e714b89fc9c0dc",
+      "source_gap_id": "COV-2503A5EC5AB3",
+      "status": "identified",
+      "title": "RedisConsumerSave将ItemException重抛，JSON解析和其他Exception记录后吞掉；InterruptedException在内部转抛后仍可能被外层通用catch吞掉。因此不能声称所有消费失败都会重试或最终由Job修复。",
+      "verification_evidence": [
+        "case:IC-V-002",
+        "case:IC-V-003"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-RETRY-THRESHOLD-AND-DEAD-LETTER-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/consumer/HysKafkaConsumer.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/config/RabbitmqConfiguration.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemValidityIncrementRetryHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/AutoCrossStoreApplyListener.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "精确次数分支返回可终止该次异常传播，但告警不是补偿；死信处理吞错；框架确认/重试策略及任务可用性未验证。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-227F80A00D8F": "1cdfa65037f8d5fb621f7ea9ea60b5f39032b5b81b29547377e9f26783447704",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/consumer/HysKafkaConsumer.java": "410b56a3505323c103da5baad7e702e242883c7c1d9f167fec3b9af20ce1e082",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/config/RabbitmqConfiguration.java": "ab1d8845239bcad3c18079076701b1d367a17b69a99065c43ecb5ba5a29bfed5",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemValidityIncrementRetryHandler.java": "0377a0aca55548363427b667c3f178fed3a0a7968228678a505956adfa7c280e",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/AutoCrossStoreApplyListener.java": "d86391cf78c88dd1e3dcdb2ef005c21397905aed2c9b09ebba7c850576ecbb4a",
+        "verification/lifecycle-cases.md": "894fb7965d2736c68542efd19cdc85375bba52edcb085f4af3d2bc17b9e5f616"
+      },
+      "reviewer": "Codex",
+      "risk_key": "retry-threshold-and-dead-letter-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "1cdfa65037f8d5fb621f7ea9ea60b5f39032b5b81b29547377e9f26783447704",
+      "source_gap_id": "COV-227F80A00D8F",
+      "status": "identified",
+      "title": "精确次数分支返回可终止该次异常传播，但告警不是补偿；死信处理吞错；框架确认/重试策略及任务可用性未验证。",
+      "verification_evidence": [
+        "case:IC-V-004",
+        "case:IC-V-005"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-TASK-SUCCESS-AND-CACHE-RELOAD-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "XXL异常报告失败不等于自动重试，空参数报告成功不等于修复；税务刷新失败可能留下空缓存，实际调度、失败告警和恢复需运行核验。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-DC8BC92C6282": "e2b9ebca870d1d5b43d61cec801e86af5b6d34cfd87a02012cd3fac38933e954",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java": "5e8978f2115c8a9ff7adbaf4ad765baa6ba18545c1a028fd2ccee6a34ef873b7",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java": "025d4f27ea6241157fb3586b070b5e5754427164f68956987fe46089d42c652b",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java": "35c70e4f7cec36ecb008208267ab20860973318db560d9024224ad07b7d0b811",
+        "verification/lifecycle-cases.md": "894fb7965d2736c68542efd19cdc85375bba52edcb085f4af3d2bc17b9e5f616"
+      },
+      "reviewer": "Codex",
+      "risk_key": "task-success-and-cache-reload-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "e2b9ebca870d1d5b43d61cec801e86af5b6d34cfd87a02012cd3fac38933e954",
+      "source_gap_id": "COV-DC8BC92C6282",
+      "status": "identified",
+      "title": "XXL异常报告失败不等于自动重试，空参数报告成功不等于修复；税务刷新失败可能留下空缓存，实际调度、失败告警和恢复需运行核验。",
+      "verification_evidence": [
+        "case:IC-V-010"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

@@ -1,0 +1,2525 @@
+{
+  "capability": {
+    "slug": "inventory",
+    "wiki_revision": 14
+  },
+  "gaps": {
+    "COV-127ACE32B0E7": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "127ACE32B0E780F7B883C798B68FA755F9CE29F747CB799A48256CEE4B243EBF",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "GitNexus库存领域目录是主题聚合。已核实AMS/展示/预占清零/预售六卡；不足以把整个库存领域提升为完整规则。 原始证据：item2/jzt-item-cc:库存；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-127ACE32B0E7": "5ff46c79860ed3b6e0c664ad55916cbaa4bab0290d661676ad4d507bbc87bf49"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5ff46c79860ed3b6e0c664ad55916cbaa4bab0290d661676ad4d507bbc87bf49"
+    },
+    "COV-1B42177F22DC": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "1B42177F22DC401818C5CE872D1257CE258969A7E814CC1BF492CFB2228EB2B4",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "1B42177F22DC401818C5CE872D1257CE258969A7E814CC1BF492CFB2228EB2B4",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "三方申码候选跨商品准入生命周期；本轮INV001是AMS入口，不等价于申码后库存投递，需商品准入能力补生产消费链。 原始证据：aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-1B42177F22DC": "b54d48c90dc4221d15d36e8a3d8b52d9a10dfecf44806ba21fec5d7bad2974aa"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b54d48c90dc4221d15d36e8a3d8b52d9a10dfecf44806ba21fec5d7bad2974aa"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "1B42177F22DC401818C5CE872D1257CE258969A7E814CC1BF492CFB2228EB2B4",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "三方申码候选跨商品准入生命周期；本轮INV001是AMS入口，不等价于申码后库存投递，需商品准入能力补生产消费链。 原始证据：aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-1B42177F22DC": "b54d48c90dc4221d15d36e8a3d8b52d9a10dfecf44806ba21fec5d7bad2974aa"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b54d48c90dc4221d15d36e8a3d8b52d9a10dfecf44806ba21fec5d7bad2974aa"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "1B42177F22DC401818C5CE872D1257CE258969A7E814CC1BF492CFB2228EB2B4",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：三方申码候选跨商品准入生命周期；本轮INV001是AMS入口，不等价于申码后库存投递，需商品准入能力补生产消费链。 原始证据：aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-1B42177F22DC": "b54d48c90dc4221d15d36e8a3d8b52d9a10dfecf44806ba21fec5d7bad2974aa"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b54d48c90dc4221d15d36e8a3d8b52d9a10dfecf44806ba21fec5d7bad2974aa"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：三方申码候选跨商品准入生命周期；本轮INV001是AMS入口，不等价于申码后库存投递，需商品准入能力补生产消费链。 原始证据：aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-1B42177F22DC": "b54d48c90dc4221d15d36e8a3d8b52d9a10dfecf44806ba21fec5d7bad2974aa"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "b54d48c90dc4221d15d36e8a3d8b52d9a10dfecf44806ba21fec5d7bad2974aa"
+    },
+    "COV-1E2A82107144": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "1E2A8210714497FDB3791DFE429EA5D42B2DDEB09E0C087CCF26CAAF90075203",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "INV006已核实两个固定锁及realStorageSync空实现；保留源码风险，需并发及真实实现专项验收。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-1E2A82107144": "53dc817e80eb14955f63c38672a84392f3159c183e4dbb110c11e7b4b2d3e1cf"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "53dc817e80eb14955f63c38672a84392f3159c183e4dbb110c11e7b4b2d3e1cf"
+    },
+    "COV-230BB6CAE5C1": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "230BB6CAE5C187CE044F54304C3232746CDE23FBB043294CE6AA727346410847",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：药九九价格库存是目录标题，非规则；需选择具体storage/storageGrade/storageToRedis配置并沿Service链审校。 原始证据：aliases.md:456: ### 药九九价格库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-AC0699C284EA，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-230BB6CAE5C1": "697c3c2e4fa10c14373030495837291161270571f0201358345c6ceefb77259b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "697c3c2e4fa10c14373030495837291161270571f0201358345c6ceefb77259b"
+    },
+    "COV-25A609E48C3F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "25A609E48C3FD159B9D7098AE95F16F2220763E462B4887C56DFE05E47D7C21A",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：无库存自动上下架属于shelf-status生命周期，INV001只是同步入口；需单独调度和状态写入证据。 原始证据：aliases.md:583: - 90日无库存自动上下架、缺货自动上架；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-E3FD25E1DD47，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-25A609E48C3F": "2a07c2de8f5083709512ea8fc643b923daf9643b4c5598a679930f19d014fdb3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2a07c2de8f5083709512ea8fc643b923daf9643b4c5598a679930f19d014fdb3"
+    },
+    "COV-3191D1DD810F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3191D1DD810F7A8C3AA7945EA6B0AD44CDE54206B02A5DB6E77CBD1372EB64DF",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX ERP syncJzzcErp批号入口须区分initdata和realtime，不从别名推导相同规则。 原始证据：aliases.md:498: | JZZC ERP 库存批号同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/syncJzzcErp` | JZZC ERP 库存批号同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-67A984AE4060，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-3191D1DD810F": "66b6a11374eb462af778608857c542c1522a736bd81b5ff323ba397a682b1a3d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "66b6a11374eb462af778608857c542c1522a736bd81b5ff323ba397a682b1a3d"
+    },
+    "COV-3A76652AEBA2": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3A76652AEBA2D4878F92621E12AB50E999A4FC9833EBC82568AE16F772D34851",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "新增前台范围说明已对照 FQ-DETAIL/CACHE/PRICE 和 loadItemInfo 当前源码：PC 详情具名加载入口已定位；本段同时列出列表、APP、搜索、下单、取消等尚需分别核验场景，不能把局部入口提升为本能力完整调用链。按实际请求继续追踪连接与运行结果，保留 deferred。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-3A76652AEBA2": "9e7096f15aae290d725a180de027663bcb054e4a019933f4f194bc3067c42a63"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "9e7096f15aae290d725a180de027663bcb054e4a019933f4f194bc3067c42a63"
+    },
+    "COV-3C4FEA8E7F70": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3C4FEA8E7F70203445856A2D1EC651541F8E2B46987345A04B98F4D68183957F",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "库存预警策略不在六张卡本次读取范围，历史分析不作为当前确认；需重新读取StorageWarningStrategyApiImpl并追输入库存源。 原始证据：facts.json；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3C4FEA8E7F70": "ab7c76a51cb0674bddaac867d3d24e46f6ba176c69e1a1c37d7245467925c9f2"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ab7c76a51cb0674bddaac867d3d24e46f6ba176c69e1a1c37d7245467925c9f2"
+    },
+    "COV-3D04CF3EFD4D": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3D04CF3EFD4D59B636CBF2665C187AB239AD04BDC1A52345899F31F0D37370D4",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "ItemStorageApiImpl两条AMS分支及ItemPreSellApiImpl变更已核实，领域聚合文档剩余服务须逐入口确认。 原始证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 领域服务与实现；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3D04CF3EFD4D": "794ac786a1a1d0227041fcbaa65f80c131119a6f2e50a4a4c0e04ce5dcf65659"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "794ac786a1a1d0227041fcbaa65f80c131119a6f2e50a4a4c0e04ce5dcf65659"
+    },
+    "COV-3DA696A90927": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3DA696A909274F94159C7A2EFD131921155299312652DD7DF11C400BD1FE16D3",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "INV001源码可见5秒租约、严格旧>新版本判断和catch吞异常；需失败日志与DB/MQ/Redis对账，不改业务代码。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3DA696A90927": "cf2c85e60af5b3f6a69f06fae70db7e13a3cb9ca628a7c023b06d8618043ec9a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "cf2c85e60af5b3f6a69f06fae70db7e13a3cb9ca628a7c023b06d8618043ec9a"
+    },
+    "COV-3E4F4C014046": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3E4F4C014046F9D1C2026768F4E977C744D75FA2DEAC73E07FA423F4E880177F",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX ERP storageToRedis涉及成本与库存映射；本轮库存API未替代配置核验。 原始证据：aliases.md:497: | 自营库存到 Redis | `datax-item-erp/product/jzzc-prod-ali/*/item*/storageToRedis` | 自营库存 / 成本价到 Redis |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-E0CBBF8DC61B，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-3E4F4C014046": "272b957bc6435ad5f2428697763eeb4bf784b2ff820b66b60d6e13ebcd17af9c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "272b957bc6435ad5f2428697763eeb4bf784b2ff820b66b60d6e13ebcd17af9c"
+    },
+    "COV-4003ED320E98": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "4003ED320E984AF0FD8F96B4BCA6843CE2C98461D982471EA4C59DFE0BB6460E",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4003ED320E984AF0FD8F96B4BCA6843CE2C98461D982471EA4C59DFE0BB6460E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "CC生产者send仅是导航符号；需调用条件及消费处理后方能完整提升申码库存规则。 原始证据：aliases.md:348: | `ItemApplySendOpenStorageRocketService#send` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenStorageRocketService.java` | 三方申码成功后库存同步 MQ |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-4003ED320E98": "43a4cf3a8ececf3b54d241439a7daabf628e92dec3f610182cda5c945dcc35f6"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "43a4cf3a8ececf3b54d241439a7daabf628e92dec3f610182cda5c945dcc35f6"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4003ED320E984AF0FD8F96B4BCA6843CE2C98461D982471EA4C59DFE0BB6460E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "CC生产者send仅是导航符号；需调用条件及消费处理后方能完整提升申码库存规则。 原始证据：aliases.md:348: | `ItemApplySendOpenStorageRocketService#send` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenStorageRocketService.java` | 三方申码成功后库存同步 MQ |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-4003ED320E98": "43a4cf3a8ececf3b54d241439a7daabf628e92dec3f610182cda5c945dcc35f6"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "43a4cf3a8ececf3b54d241439a7daabf628e92dec3f610182cda5c945dcc35f6"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4003ED320E984AF0FD8F96B4BCA6843CE2C98461D982471EA4C59DFE0BB6460E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：CC生产者send仅是导航符号；需调用条件及消费处理后方能完整提升申码库存规则。 原始证据：aliases.md:348: | `ItemApplySendOpenStorageRocketService#send` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenStorageRocketService.java` | 三方申码成功后库存同步 MQ |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-4003ED320E98": "43a4cf3a8ececf3b54d241439a7daabf628e92dec3f610182cda5c945dcc35f6"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "43a4cf3a8ececf3b54d241439a7daabf628e92dec3f610182cda5c945dcc35f6"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：CC生产者send仅是导航符号；需调用条件及消费处理后方能完整提升申码库存规则。 原始证据：aliases.md:348: | `ItemApplySendOpenStorageRocketService#send` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenStorageRocketService.java` | 三方申码成功后库存同步 MQ |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-4003ED320E98": "43a4cf3a8ececf3b54d241439a7daabf628e92dec3f610182cda5c945dcc35f6"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "43a4cf3a8ececf3b54d241439a7daabf628e92dec3f610182cda5c945dcc35f6"
+    },
+    "COV-46FF7DCF1E96": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "46FF7DCF1E96FD185E81A5310BC99D6455E48CE2289B7CC8E4F4CBDC95989A55",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：StockStatusEnum是Java查询分类，不证明DataX storageGrade落库/ES链；该候选仍待映射取证。 原始证据：aliases.md:464: | 库存等级同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storageGrade` | 库存等级落库与 ES |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-D0E55C62860C，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-46FF7DCF1E96": "c4f80e8bd32b2f52be032b413271c52b34731f994d1d2b950771cd5799336609"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "c4f80e8bd32b2f52be032b413271c52b34731f994d1d2b950771cd5799336609"
+    },
+    "COV-47DF7A3AA39D": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "47DF7A3AA39D64586A97E3984381315203E8B54B4FD767EDE577DC8C0322F26B",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "已核实ItemThirdStorageInfoApi及ItemPreSellApi所述入口契约；领域其余接口与模型未全量核实。 原始证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 接口契约与数据模型；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-47DF7A3AA39D": "6b41d6fe35c8b8f6f64b7f9eb881d5a7c8f2d8da85539ebd1b947a98bc0df015"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "6b41d6fe35c8b8f6f64b7f9eb881d5a7c8f2d8da85539ebd1b947a98bc0df015"
+    },
+    "COV-4E8C0676D0E4": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "4E8C0676D0E4CF808DF365DEC962D62F1361EF7BABA7507AB683DC309456771E",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4E8C0676D0E4CF808DF365DEC962D62F1361EF7BABA7507AB683DC309456771E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "aliases库存词组对应已核实INV001–006，新增库存同义词不改变六卡语义；原COV-033C765BB763处置保留于原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-4E8C0676D0E4": "bb95fa1068e249b599f63a4611fc06c4ed253c16221c8555418d6563f8a52987"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "bb95fa1068e249b599f63a4611fc06c4ed253c16221c8555418d6563f8a52987"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4E8C0676D0E4CF808DF365DEC962D62F1361EF7BABA7507AB683DC309456771E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "aliases库存词组对应已核实INV001–006，新增库存同义词不改变六卡语义；原COV-033C765BB763处置保留于原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-4E8C0676D0E4": "bb95fa1068e249b599f63a4611fc06c4ed253c16221c8555418d6563f8a52987"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "bb95fa1068e249b599f63a4611fc06c4ed253c16221c8555418d6563f8a52987"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4E8C0676D0E4CF808DF365DEC962D62F1361EF7BABA7507AB683DC309456771E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：aliases库存词组对应已核实INV001–006，新增库存同义词不改变六卡语义；原COV-033C765BB763处置保留于原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-4E8C0676D0E4": "bb95fa1068e249b599f63a4611fc06c4ed253c16221c8555418d6563f8a52987"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "bb95fa1068e249b599f63a4611fc06c4ed253c16221c8555418d6563f8a52987"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：aliases库存词组对应已核实INV001–006，新增库存同义词不改变六卡语义；原COV-033C765BB763处置保留于原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-4E8C0676D0E4": "bb95fa1068e249b599f63a4611fc06c4ed253c16221c8555418d6563f8a52987"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "bb95fa1068e249b599f63a4611fc06c4ed253c16221c8555418d6563f8a52987"
+    },
+    "COV-4EF977CE5BDF": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "4EF977CE5BDF22827A0C42FF5B0C75948ADBACC0FD9711F06DADDD5CEB8415E1",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4EF977CE5BDF22827A0C42FF5B0C75948ADBACC0FD9711F06DADDD5CEB8415E1",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "ThirdItemCreateAfterStorageSyncHandler是未申码后置创建入口，不属于本轮已核实的AMS写入/预占清零规则；需独立审校。 原始证据：aliases.md:362: | `ThirdItemCreateAfterStorageSyncHandler` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ThirdItemCreateAfterStorageSyncHandler.java` | 三方未申码商品库存同步后触发创建 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-4EF977CE5BDF": "61dd8e65893623828053ee1542abb9bf61582e51f910b070b99071e96aa0a488"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "61dd8e65893623828053ee1542abb9bf61582e51f910b070b99071e96aa0a488"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4EF977CE5BDF22827A0C42FF5B0C75948ADBACC0FD9711F06DADDD5CEB8415E1",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "ThirdItemCreateAfterStorageSyncHandler是未申码后置创建入口，不属于本轮已核实的AMS写入/预占清零规则；需独立审校。 原始证据：aliases.md:362: | `ThirdItemCreateAfterStorageSyncHandler` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ThirdItemCreateAfterStorageSyncHandler.java` | 三方未申码商品库存同步后触发创建 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-4EF977CE5BDF": "61dd8e65893623828053ee1542abb9bf61582e51f910b070b99071e96aa0a488"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "61dd8e65893623828053ee1542abb9bf61582e51f910b070b99071e96aa0a488"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4EF977CE5BDF22827A0C42FF5B0C75948ADBACC0FD9711F06DADDD5CEB8415E1",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：ThirdItemCreateAfterStorageSyncHandler是未申码后置创建入口，不属于本轮已核实的AMS写入/预占清零规则；需独立审校。 原始证据：aliases.md:362: | `ThirdItemCreateAfterStorageSyncHandler` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ThirdItemCreateAfterStorageSyncHandler.java` | 三方未申码商品库存同步后触发创建 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-4EF977CE5BDF": "61dd8e65893623828053ee1542abb9bf61582e51f910b070b99071e96aa0a488"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "61dd8e65893623828053ee1542abb9bf61582e51f910b070b99071e96aa0a488"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：ThirdItemCreateAfterStorageSyncHandler是未申码后置创建入口，不属于本轮已核实的AMS写入/预占清零规则；需独立审校。 原始证据：aliases.md:362: | `ThirdItemCreateAfterStorageSyncHandler` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ThirdItemCreateAfterStorageSyncHandler.java` | 三方未申码商品库存同步后触发创建 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-4EF977CE5BDF": "61dd8e65893623828053ee1542abb9bf61582e51f910b070b99071e96aa0a488"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "61dd8e65893623828053ee1542abb9bf61582e51f910b070b99071e96aa0a488"
+    },
+    "COV-51B774AE7CCD": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "51B774AE7CCD35F7C7E0FCAD99A0E44526C3F3DC09D3A4188E0853BFBF5E9D05",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "51B774AE7CCD35F7C7E0FCAD99A0E44526C3F3DC09D3A4188E0853BFBF5E9D05",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "未申码库存触发与已申码库存写入前提不同；现有六卡没有声明该创建触发规则，待沿ThirdItemCreateAfterStorageSyncHandler追踪。 原始证据：aliases.md:284: - 三方未申码库存触发；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-51B774AE7CCD": "0e1faa7e410992d22a74001c1aa0eff84d9910b19cb216b8c36bbb318f6b26c2"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "0e1faa7e410992d22a74001c1aa0eff84d9910b19cb216b8c36bbb318f6b26c2"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "51B774AE7CCD35F7C7E0FCAD99A0E44526C3F3DC09D3A4188E0853BFBF5E9D05",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "未申码库存触发与已申码库存写入前提不同；现有六卡没有声明该创建触发规则，待沿ThirdItemCreateAfterStorageSyncHandler追踪。 原始证据：aliases.md:284: - 三方未申码库存触发；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-51B774AE7CCD": "0e1faa7e410992d22a74001c1aa0eff84d9910b19cb216b8c36bbb318f6b26c2"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "0e1faa7e410992d22a74001c1aa0eff84d9910b19cb216b8c36bbb318f6b26c2"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "51B774AE7CCD35F7C7E0FCAD99A0E44526C3F3DC09D3A4188E0853BFBF5E9D05",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：未申码库存触发与已申码库存写入前提不同；现有六卡没有声明该创建触发规则，待沿ThirdItemCreateAfterStorageSyncHandler追踪。 原始证据：aliases.md:284: - 三方未申码库存触发；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-51B774AE7CCD": "0e1faa7e410992d22a74001c1aa0eff84d9910b19cb216b8c36bbb318f6b26c2"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "0e1faa7e410992d22a74001c1aa0eff84d9910b19cb216b8c36bbb318f6b26c2"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：未申码库存触发与已申码库存写入前提不同；现有六卡没有声明该创建触发规则，待沿ThirdItemCreateAfterStorageSyncHandler追踪。 原始证据：aliases.md:284: - 三方未申码库存触发；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-51B774AE7CCD": "0e1faa7e410992d22a74001c1aa0eff84d9910b19cb216b8c36bbb318f6b26c2"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0e1faa7e410992d22a74001c1aa0eff84d9910b19cb216b8c36bbb318f6b26c2"
+    },
+    "COV-539368B947EA": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "539368B947EABC5C5709A78B5A98D912C93FAF365DF56F598D8B3C7DD2DE77C0",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "539368B947EABC5C5709A78B5A98D912C93FAF365DF56F598D8B3C7DD2DE77C0",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "申码库存同步与AMS同步不同；需把ItemApplySendOpenStorageRocketService的生产条件和消费者连接取证。 原始证据：aliases.md:285: - 三方申码库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-539368B947EA": "a36caa93d96d9782bca88297e1cb4c11a97545cc6422a298ff58ba58885be408"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a36caa93d96d9782bca88297e1cb4c11a97545cc6422a298ff58ba58885be408"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "539368B947EABC5C5709A78B5A98D912C93FAF365DF56F598D8B3C7DD2DE77C0",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "申码库存同步与AMS同步不同；需把ItemApplySendOpenStorageRocketService的生产条件和消费者连接取证。 原始证据：aliases.md:285: - 三方申码库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-539368B947EA": "a36caa93d96d9782bca88297e1cb4c11a97545cc6422a298ff58ba58885be408"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a36caa93d96d9782bca88297e1cb4c11a97545cc6422a298ff58ba58885be408"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "539368B947EABC5C5709A78B5A98D912C93FAF365DF56F598D8B3C7DD2DE77C0",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：申码库存同步与AMS同步不同；需把ItemApplySendOpenStorageRocketService的生产条件和消费者连接取证。 原始证据：aliases.md:285: - 三方申码库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-539368B947EA": "a36caa93d96d9782bca88297e1cb4c11a97545cc6422a298ff58ba58885be408"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a36caa93d96d9782bca88297e1cb4c11a97545cc6422a298ff58ba58885be408"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：申码库存同步与AMS同步不同；需把ItemApplySendOpenStorageRocketService的生产条件和消费者连接取证。 原始证据：aliases.md:285: - 三方申码库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-539368B947EA": "a36caa93d96d9782bca88297e1cb4c11a97545cc6422a298ff58ba58885be408"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a36caa93d96d9782bca88297e1cb4c11a97545cc6422a298ff58ba58885be408"
+    },
+    "COV-5924E0ADB0C8": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5924E0ADB0C81CE347D46A8B6BF4A2D39153BC07193DFD78D88BA9AED3BF8723",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "已读取ReservationMapper的reset/SUM/init查询，不能由这些SQL认定全部库存持久化与基础设施已覆盖。 原始证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 持久化与基础设施；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-5924E0ADB0C8": "44caacac7f01c140fd1ea25ad37fcb64ae16d8ef9664e294828b5a1c98f5db44"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "44caacac7f01c140fd1ea25ad37fcb64ae16d8ef9664e294828b5a1c98f5db44"
+    },
+    "COV-5942D58D9E4C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5942D58D9E4CFDAE4FDB5967DCD6D5FBC13DF8D140EB6FA1A26A67FD192F785C",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：syncJzzcErp批号同步与AMS默认/仓库库存路径不同；批号字段及回写未本轮审校。 原始证据：aliases.md:466: | JZZC ERP 库存批号同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/syncJzzcErp` | 回写 / 同步 JZZC ERP 库存批号 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-417B064A6039，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-5942D58D9E4C": "36a3d05c0eb8ca8a53b5c602c9b4e2b8bc477bad42d0d41e65fcf0ea29f557bf"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "36a3d05c0eb8ca8a53b5c602c9b4e2b8bc477bad42d0d41e65fcf0ea29f557bf"
+    },
+    "COV-59DB7EA78F7F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "59DB7EA78F7F741F47238217C3CE6A80EDA233AE8D57805D198969BF6FC34459",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "历史库存实体字段不代表物理DDL；README已纠正，写入全链待从ItemJzzcerpStoragePriceDO对应Mapper/Listener及DataX Repo/Schema核验，不能由缺JSON推出没有同步。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-59DB7EA78F7F": "0202beb35bb9bb58e00775f40105f656c5085f30d1d71d086c1b8847709bfdb5"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0202beb35bb9bb58e00775f40105f656c5085f30d1d71d086c1b8847709bfdb5"
+    },
+    "COV-5A48DEF3747C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5A48DEF3747C40089E4958A6C332B29E662FDCB78888D2E80EBC5388BE45FF14",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：通配DataX ERP storage含多环境/多仓维度，不能由AMS两个Java分支证明全部映射。 原始证据：aliases.md:495: | ERP 库存同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/storage` | ERP 库存、仓库库存、批号库存、仓库分仓 schema |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-4EC3573D8B7A，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-5A48DEF3747C": "79e06a09caaad75e70f5d06707834a7280366cc218e32e55bb2b0912f9483601"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "79e06a09caaad75e70f5d06707834a7280366cc218e32e55bb2b0912f9483601"
+    },
+    "COV-5E36467230C9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5E36467230C9BC05B18607A191EC47F3D187077F86BBD7808C76B4714AC1287C",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "5E36467230C9BC05B18607A191EC47F3D187077F86BBD7808C76B4714AC1287C",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "consumer仓库级创建后置/失败重提职责不是已核实AMS handler，需独立逐消息审校。 原始证据：aliases.md:298: | `jzt-item-consumer` | 三方商品创建 MQ 消费、开放平台商品创建后置、失败重提消费、库存同步触发 | `jzt-item-consumer` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-5E36467230C9": "7d76c0331defe7ede427e4410a53b248f3919fa496978d99ce76f8139fa6b7e1"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "7d76c0331defe7ede427e4410a53b248f3919fa496978d99ce76f8139fa6b7e1"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "5E36467230C9BC05B18607A191EC47F3D187077F86BBD7808C76B4714AC1287C",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "consumer仓库级创建后置/失败重提职责不是已核实AMS handler，需独立逐消息审校。 原始证据：aliases.md:298: | `jzt-item-consumer` | 三方商品创建 MQ 消费、开放平台商品创建后置、失败重提消费、库存同步触发 | `jzt-item-consumer` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-5E36467230C9": "7d76c0331defe7ede427e4410a53b248f3919fa496978d99ce76f8139fa6b7e1"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "7d76c0331defe7ede427e4410a53b248f3919fa496978d99ce76f8139fa6b7e1"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "5E36467230C9BC05B18607A191EC47F3D187077F86BBD7808C76B4714AC1287C",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：consumer仓库级创建后置/失败重提职责不是已核实AMS handler，需独立逐消息审校。 原始证据：aliases.md:298: | `jzt-item-consumer` | 三方商品创建 MQ 消费、开放平台商品创建后置、失败重提消费、库存同步触发 | `jzt-item-consumer` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-5E36467230C9": "7d76c0331defe7ede427e4410a53b248f3919fa496978d99ce76f8139fa6b7e1"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "7d76c0331defe7ede427e4410a53b248f3919fa496978d99ce76f8139fa6b7e1"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：consumer仓库级创建后置/失败重提职责不是已核实AMS handler，需独立逐消息审校。 原始证据：aliases.md:298: | `jzt-item-consumer` | 三方商品创建 MQ 消费、开放平台商品创建后置、失败重提消费、库存同步触发 | `jzt-item-consumer` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-5E36467230C9": "7d76c0331defe7ede427e4410a53b248f3919fa496978d99ce76f8139fa6b7e1"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "7d76c0331defe7ede427e4410a53b248f3919fa496978d99ce76f8139fa6b7e1"
+    },
+    "COV-6169B7228097": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6169B722809767C711A721EEAA8E9871BA4AE0622571673B0925968C7874A52E",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：混合价格与库存查询词没有单一可提升门禁，需分别进入price及DataX明确入口。 原始证据：aliases.md:517: 价格库存同步 custLevelPrice merchandiseLevelPrice priceStrategyToES storageGrade storageToRedis；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-704219C3E28A，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-6169B7228097": "24ff9a02a7a7a2d0f1ef7ad92b50e22f02d3160e64aa7fbc5295e6d73dcf21de"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "24ff9a02a7a7a2d0f1ef7ad92b50e22f02d3160e64aa7fbc5295e6d73dcf21de"
+    },
+    "COV-662813A8B665": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "662813A8B6653CD0FF8E7160005E0E83A633CF7D32998DD6C1A8052118E57A8B",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "662813A8B6653CD0FF8E7160005E0E83A633CF7D32998DD6C1A8052118E57A8B",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "整条申码生命周期包含匹配/首营/重提，库存六卡不能承接整条候选，保留跨能力导航待准入治理。 原始证据：aliases.md:290: 三方店铺商品进入商品中心后的申码 / 首营申请链路，包含后台批量导入、标品 / 行业库匹配、开放平台商品创建同步、失败申码重提、数药通对码，以及申码成功后的库存和价格同步。；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-662813A8B665": "f5d4fdc7d7554254d255a6212f432d1436032a2695a5b15b0e9771872258f0ae"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f5d4fdc7d7554254d255a6212f432d1436032a2695a5b15b0e9771872258f0ae"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "662813A8B6653CD0FF8E7160005E0E83A633CF7D32998DD6C1A8052118E57A8B",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "整条申码生命周期包含匹配/首营/重提，库存六卡不能承接整条候选，保留跨能力导航待准入治理。 原始证据：aliases.md:290: 三方店铺商品进入商品中心后的申码 / 首营申请链路，包含后台批量导入、标品 / 行业库匹配、开放平台商品创建同步、失败申码重提、数药通对码，以及申码成功后的库存和价格同步。；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-662813A8B665": "f5d4fdc7d7554254d255a6212f432d1436032a2695a5b15b0e9771872258f0ae"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f5d4fdc7d7554254d255a6212f432d1436032a2695a5b15b0e9771872258f0ae"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "662813A8B6653CD0FF8E7160005E0E83A633CF7D32998DD6C1A8052118E57A8B",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：整条申码生命周期包含匹配/首营/重提，库存六卡不能承接整条候选，保留跨能力导航待准入治理。 原始证据：aliases.md:290: 三方店铺商品进入商品中心后的申码 / 首营申请链路，包含后台批量导入、标品 / 行业库匹配、开放平台商品创建同步、失败申码重提、数药通对码，以及申码成功后的库存和价格同步。；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-662813A8B665": "f5d4fdc7d7554254d255a6212f432d1436032a2695a5b15b0e9771872258f0ae"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f5d4fdc7d7554254d255a6212f432d1436032a2695a5b15b0e9771872258f0ae"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：整条申码生命周期包含匹配/首营/重提，库存六卡不能承接整条候选，保留跨能力导航待准入治理。 原始证据：aliases.md:290: 三方店铺商品进入商品中心后的申码 / 首营申请链路，包含后台批量导入、标品 / 行业库匹配、开放平台商品创建同步、失败申码重提、数药通对码，以及申码成功后的库存和价格同步。；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-662813A8B665": "f5d4fdc7d7554254d255a6212f432d1436032a2695a5b15b0e9771872258f0ae"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f5d4fdc7d7554254d255a6212f432d1436032a2695a5b15b0e9771872258f0ae"
+    },
+    "COV-6DA3ED22D129": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6DA3ED22D1297B37BF5C9CE4325A2F6353EF4DA6591D161946B104CAC2062229",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX thirdStorage配置不等于reset预占接口；需Service/Repo/Schema映射和Java消费链。 原始证据：aliases.md:467: | 三方库存同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/thirdStorage` | 第三方库存同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-C238BD3887EF，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-6DA3ED22D129": "288bcbaaeaeba1ab4cd115a7c67fcae74e4ebee4133ef0fb4863975b978f33c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "288bcbaaeaeba1ab4cd115a7c67fcae74e4ebee4133ef0fb4863975b978f33c3"
+    },
+    "COV-730A9210D8B6": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "730A9210D8B6D4C2E5B3051AF5AD9E7603A57FC51588BF453B27E15F17E0AF92",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "三方库存主题只有reset与init被本轮核实；订单预占创建/手工录入/Redis回写仍须独立入口审校。 原始证据：item2/jzt-item-cc:库存 / 三方库存；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-730A9210D8B6": "8209b659d4cd886343f6df5ecddf869acfede0230e260372a3e47948a5c540ac"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8209b659d4cd886343f6df5ecddf869acfede0230e260372a3e47948a5c540ac"
+    },
+    "COV-754D8AB2E051": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "754D8AB2E05103670BF37728CC1D65F8CD38DB1154A8BCDAE0F87EC6EE54BBA4",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "754D8AB2E05103670BF37728CC1D65F8CD38DB1154A8BCDAE0F87EC6EE54BBA4",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "front-server仓库职责不能用CC组装规则替代；需加载器和RPC入口源码。 原始证据：aliases.md:409: | `item-front/item-front-server` | 前台服务侧项目，承接前台商品查询、价格库存展示、限销规则、对外 Dubbo client / service 接口等链路 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-754D8AB2E051": "247ee17ab983788ded22d36b5fca4f23c7b6b746350e39e257c5f1dbff967cdf"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "247ee17ab983788ded22d36b5fca4f23c7b6b746350e39e257c5f1dbff967cdf"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "754D8AB2E05103670BF37728CC1D65F8CD38DB1154A8BCDAE0F87EC6EE54BBA4",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "front-server仓库职责不能用CC组装规则替代；需加载器和RPC入口源码。 原始证据：aliases.md:409: | `item-front/item-front-server` | 前台服务侧项目，承接前台商品查询、价格库存展示、限销规则、对外 Dubbo client / service 接口等链路 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-754D8AB2E051": "247ee17ab983788ded22d36b5fca4f23c7b6b746350e39e257c5f1dbff967cdf"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "247ee17ab983788ded22d36b5fca4f23c7b6b746350e39e257c5f1dbff967cdf"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "754D8AB2E05103670BF37728CC1D65F8CD38DB1154A8BCDAE0F87EC6EE54BBA4",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：front-server仓库职责不能用CC组装规则替代；需加载器和RPC入口源码。 原始证据：aliases.md:409: | `item-front/item-front-server` | 前台服务侧项目，承接前台商品查询、价格库存展示、限销规则、对外 Dubbo client / service 接口等链路 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-754D8AB2E051": "247ee17ab983788ded22d36b5fca4f23c7b6b746350e39e257c5f1dbff967cdf"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "247ee17ab983788ded22d36b5fca4f23c7b6b746350e39e257c5f1dbff967cdf"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：front-server仓库职责不能用CC组装规则替代；需加载器和RPC入口源码。 原始证据：aliases.md:409: | `item-front/item-front-server` | 前台服务侧项目，承接前台商品查询、价格库存展示、限销规则、对外 Dubbo client / service 接口等链路 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-754D8AB2E051": "247ee17ab983788ded22d36b5fca4f23c7b6b746350e39e257c5f1dbff967cdf"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "247ee17ab983788ded22d36b5fca4f23c7b6b746350e39e257c5f1dbff967cdf"
+    },
+    "COV-7B8157FEF872": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7B8157FEF872B3FD32089F7B4822BE389C06958237B329CFAB23E2BB66ADCEA7",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "INV006增减不共锁，单商品事务不等于批次并发安全，锁效果没有运行证据。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-7B8157FEF872": "534476a3004a445d753d960d7d3d5b21ca8b381a80d068b9e156eeef4aa5afca"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "534476a3004a445d753d960d7d3d5b21ca8b381a80d068b9e156eeef4aa5afca"
+    },
+    "COV-7CBEB7C83E74": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7CBEB7C83E74AC2F637F0321F674F362D38037C1ED2EFC6A1CEC79389205EEDB",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：thirdStorage/presell/saleclassify混合导航只有预售API被核实，DataX同步层仍未覆盖。 原始证据：aliases.md:521: 三方库存同步 thirdStorage presell saleclassify；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-524FE04EA18E，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-7CBEB7C83E74": "ad2b37f0ce0c92b948f854a13a463fe5237533588bfa6deb38c4f977d3c1dd1e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ad2b37f0ce0c92b948f854a13a463fe5237533588bfa6deb38c4f977d3c1dd1e"
+    },
+    "COV-7D523BED1BB9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7D523BED1BB90635A4CB0F9E3951706EA3672A64A9499140D54C3135109432FE",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "新增推荐检索词均为 FQ-DETAIL/CACHE/PRICE 已维护的 PC 详情、V1/V2基础详情缓存和价格/库存加载入口；对照 loadItemInfo 及其 getItemDetailFromEs 调用，属于跨能力重复导航，没有新增独立价格/库存规则。关闭的是重复导航，不是完整链或运行验证缺口。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-7D523BED1BB9": "bb90be52f01351a42b7f96ad4e4a493e42df620b1c182136e6110f4bc8360cd6"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "bb90be52f01351a42b7f96ad4e4a493e42df620b1c182136e6110f4bc8360cd6"
+    },
+    "COV-81FFED0F6250": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "81FFED0F6250508D31C072EC8D17099E69AF6FF97456489E82EEB63B213C2A6D",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "81FFED0F6250508D31C072EC8D17099E69AF6FF97456489E82EEB63B213C2A6D",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：此新别名为FQ-DETAIL-001详情聚合导航，已由front-query-operations/rules/FQ-DETAIL-001.md与其源码审校承接，不是库存能力新增规则。库存独立AMS/展示边界维持；关闭的是重复跨能力导航，不表示运行验证。责任待指定。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 本条承接旧 COV-22AB82C78823 的导航行；新增词只改善检索入口，原记录及历史保存在 retired 队列，处置状态仍为 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-81FFED0F6250": "f4e16c48b926025082dd4fe09a058a4acd8712ca53d40808fd3d8ad83c8e59c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f4e16c48b926025082dd4fe09a058a4acd8712ca53d40808fd3d8ad83c8e59c3"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此新别名为FQ-DETAIL-001详情聚合导航，已由front-query-operations/rules/FQ-DETAIL-001.md与其源码审校承接，不是库存能力新增规则。库存独立AMS/展示边界维持；关闭的是重复跨能力导航，不表示运行验证。责任待指定。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 本条承接旧 COV-22AB82C78823 的导航行；新增词只改善检索入口，原记录及历史保存在 retired 队列，处置状态仍为 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 dismissed；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-81FFED0F6250": "f4e16c48b926025082dd4fe09a058a4acd8712ca53d40808fd3d8ad83c8e59c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f4e16c48b926025082dd4fe09a058a4acd8712ca53d40808fd3d8ad83c8e59c3"
+    },
+    "COV-82BF8D1258DE": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "82BF8D1258DE4C52DFFCB3A595CCF5089174E3C2F7B7C035673E572E4D05309C",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX yjj realtime storage配置未纳入INV001 KafkaAMS路径；需真实YAML与目标写入确认。 原始证据：aliases.md:463: | 库存同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storage` | 库存等级、保有量等库存同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-AAE455C8BE65，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-82BF8D1258DE": "27df607a922ccd9b6174e4faad76f6d08e9591592a9733cbb6c24ab4e38cc692"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "27df607a922ccd9b6174e4faad76f6d08e9591592a9733cbb6c24ab4e38cc692"
+    },
+    "COV-837A7849FDA1": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "837A7849FDA1FA74ADE76D14DE99ADDB2EAEA707B113C0912B76A428026B6CD7",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "StockRule的supupsItemStoreId自赋值已读到，是否由先前加载补齐须补调用上下文，不能关闭。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-837A7849FDA1": "33e1c79ebe45162af5034e2622591050a0ba326166e1e6f7395b5eeebc0f39d9"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "33e1c79ebe45162af5034e2622591050a0ba326166e1e6f7395b5eeebc0f39d9"
+    },
+    "COV-8863CED2C9A9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "8863CED2C9A9401E1739FC2B492918A3B4438C0A6568321B51D591ABE9C0AA5F",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "8863CED2C9A9401E1739FC2B492918A3B4438C0A6568321B51D591ABE9C0AA5F",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "该组查询词含未申码创建与生产者，非AMS当前审校链路；保留定位线索。 原始证据：aliases.md:398: 三方未申码库存触发 ThirdItemCreateAfterStorageSyncHandler ItemThirdStoreOriginalInfoApiImpl ItemApplySendOpenStorageRocketService；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-8863CED2C9A9": "b4c3301ba24fe7a4c79b7800806cf420ea98ad9ff48e1504772b3d1039fe0971"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b4c3301ba24fe7a4c79b7800806cf420ea98ad9ff48e1504772b3d1039fe0971"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "8863CED2C9A9401E1739FC2B492918A3B4438C0A6568321B51D591ABE9C0AA5F",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "该组查询词含未申码创建与生产者，非AMS当前审校链路；保留定位线索。 原始证据：aliases.md:398: 三方未申码库存触发 ThirdItemCreateAfterStorageSyncHandler ItemThirdStoreOriginalInfoApiImpl ItemApplySendOpenStorageRocketService；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-8863CED2C9A9": "b4c3301ba24fe7a4c79b7800806cf420ea98ad9ff48e1504772b3d1039fe0971"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b4c3301ba24fe7a4c79b7800806cf420ea98ad9ff48e1504772b3d1039fe0971"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "8863CED2C9A9401E1739FC2B492918A3B4438C0A6568321B51D591ABE9C0AA5F",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：该组查询词含未申码创建与生产者，非AMS当前审校链路；保留定位线索。 原始证据：aliases.md:398: 三方未申码库存触发 ThirdItemCreateAfterStorageSyncHandler ItemThirdStoreOriginalInfoApiImpl ItemApplySendOpenStorageRocketService；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-8863CED2C9A9": "b4c3301ba24fe7a4c79b7800806cf420ea98ad9ff48e1504772b3d1039fe0971"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b4c3301ba24fe7a4c79b7800806cf420ea98ad9ff48e1504772b3d1039fe0971"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：该组查询词含未申码创建与生产者，非AMS当前审校链路；保留定位线索。 原始证据：aliases.md:398: 三方未申码库存触发 ThirdItemCreateAfterStorageSyncHandler ItemThirdStoreOriginalInfoApiImpl ItemApplySendOpenStorageRocketService；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-8863CED2C9A9": "b4c3301ba24fe7a4c79b7800806cf420ea98ad9ff48e1504772b3d1039fe0971"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "b4c3301ba24fe7a4c79b7800806cf420ea98ad9ff48e1504772b3d1039fe0971"
+    },
+    "COV-8AE4EF0C2DE9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "8AE4EF0C2DE96620C8E8130E3F02A428592B62AF905E8B590B839958EB95D9AE",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "共享库存主题在StockRule/SaleInventoryReasonRule只核实读取与组装；策略写入和传播链未覆盖。 原始证据：item2/jzt-item-cc:库存 / 共享库存；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-8AE4EF0C2DE9": "62e20dbfc825ceda2c8fb8b3fd7072e09b06c60bcf5e4b6a7046110c93d45bc1"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "62e20dbfc825ceda2c8fb8b3fd7072e09b06c60bcf5e4b6a7046110c93d45bc1"
+    },
+    "COV-8F41B49FA541": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "8F41B49FA541F5850294A5154C4A5EE0E63C09239170E317AD829693620155A2",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "INV004 reset注册afterCommit三方通知，但未读取消息实际投递消费结果，保持运行未验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-8F41B49FA541": "77fefea9d69da413dd00b38511bc31362f09ccb251dbaa1564b1b91da374f568"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "77fefea9d69da413dd00b38511bc31362f09ccb251dbaa1564b1b91da374f568"
+    },
+    "COV-964E95A1BAB1": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "964E95A1BAB1A565529771DB26B470275BD1ED3365864CFBFA71070CC9CD49A3",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：ERP价格库存目录标题仅定位；需按initdata/realtime与分公司具体配置核实。 原始证据：aliases.md:487: ### ERP 价格库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-BE6DB5B86B67，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-964E95A1BAB1": "fa8045014bff6cb7a4c36edfa95f2a43613a7a362bdf10cc796eec8e5cf957ec"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "fa8045014bff6cb7a4c36edfa95f2a43613a7a362bdf10cc796eec8e5cf957ec"
+    },
+    "COV-9F1060F53DB0": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "9F1060F53DB0AD5762022D7E689B934FD1470C19B15D92B73C4EB81B4B53E8BE",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "INV004 mapper的count含正预占而page没有，另无SUM行跳过，两个具体源码边界待专项复现。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-9F1060F53DB0": "f87f5cda8437970c0d3f97eb9c1aec40e89168fda58cb21f5934760907f7c3d7"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f87f5cda8437970c0d3f97eb9c1aec40e89168fda58cb21f5934760907f7c3d7"
+    },
+    "COV-9F1687245C22": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "9F1687245C22508FDC1071A9FC5BD3399B1F999BB33132BC60FA37F3315B1DAA",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "9F1687245C22508FDC1071A9FC5BD3399B1F999BB33132BC60FA37F3315B1DAA",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "aliases新增事务提交后发消息等词仍是跨DataX/Java导航，INV001仓库afterCommit仅证明本路径；完整映射继续待DataX与消费链审校。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-9F1687245C22": "01a1efad2aef473d6647774503c53b48e1375fb99df49544367d0add6fe07c0f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "01a1efad2aef473d6647774503c53b48e1375fb99df49544367d0add6fe07c0f"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "9F1687245C22508FDC1071A9FC5BD3399B1F999BB33132BC60FA37F3315B1DAA",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "aliases新增事务提交后发消息等词仍是跨DataX/Java导航，INV001仓库afterCommit仅证明本路径；完整映射继续待DataX与消费链审校。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-9F1687245C22": "01a1efad2aef473d6647774503c53b48e1375fb99df49544367d0add6fe07c0f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "01a1efad2aef473d6647774503c53b48e1375fb99df49544367d0add6fe07c0f"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "9F1687245C22508FDC1071A9FC5BD3399B1F999BB33132BC60FA37F3315B1DAA",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：aliases新增事务提交后发消息等词仍是跨DataX/Java导航，INV001仓库afterCommit仅证明本路径；完整映射继续待DataX与消费链审校。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-9F1687245C22": "01a1efad2aef473d6647774503c53b48e1375fb99df49544367d0add6fe07c0f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "01a1efad2aef473d6647774503c53b48e1375fb99df49544367d0add6fe07c0f"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：aliases新增事务提交后发消息等词仍是跨DataX/Java导航，INV001仓库afterCommit仅证明本路径；完整映射继续待DataX与消费链审校。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-9F1687245C22": "01a1efad2aef473d6647774503c53b48e1375fb99df49544367d0add6fe07c0f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "01a1efad2aef473d6647774503c53b48e1375fb99df49544367d0add6fe07c0f"
+    },
+    "COV-AA6E179A2FB1": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AA6E179A2FB10E9768984BFD2ADE3EBDA2D185046324FA086C6F7B6CF5195809",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AA6E179A2FB10E9768984BFD2ADE3EBDA2D185046324FA086C6F7B6CF5195809",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "consumer同名库存生产者不能假设与CC行为一致；待独立当前源码和接收方取证。 原始证据：aliases.md:364: | `ItemApplySendOpenStorageRocketService#send` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenStorageRocketService.java` | 三方申码成功后库存同步 MQ |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-AA6E179A2FB1": "a1777fcd86ec96b8b1e3a83b7953d404af287d0690f86f72debec798d3c276d9"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a1777fcd86ec96b8b1e3a83b7953d404af287d0690f86f72debec798d3c276d9"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AA6E179A2FB10E9768984BFD2ADE3EBDA2D185046324FA086C6F7B6CF5195809",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "consumer同名库存生产者不能假设与CC行为一致；待独立当前源码和接收方取证。 原始证据：aliases.md:364: | `ItemApplySendOpenStorageRocketService#send` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenStorageRocketService.java` | 三方申码成功后库存同步 MQ |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-AA6E179A2FB1": "a1777fcd86ec96b8b1e3a83b7953d404af287d0690f86f72debec798d3c276d9"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a1777fcd86ec96b8b1e3a83b7953d404af287d0690f86f72debec798d3c276d9"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AA6E179A2FB10E9768984BFD2ADE3EBDA2D185046324FA086C6F7B6CF5195809",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：consumer同名库存生产者不能假设与CC行为一致；待独立当前源码和接收方取证。 原始证据：aliases.md:364: | `ItemApplySendOpenStorageRocketService#send` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenStorageRocketService.java` | 三方申码成功后库存同步 MQ |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-AA6E179A2FB1": "a1777fcd86ec96b8b1e3a83b7953d404af287d0690f86f72debec798d3c276d9"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a1777fcd86ec96b8b1e3a83b7953d404af287d0690f86f72debec798d3c276d9"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：consumer同名库存生产者不能假设与CC行为一致；待独立当前源码和接收方取证。 原始证据：aliases.md:364: | `ItemApplySendOpenStorageRocketService#send` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenStorageRocketService.java` | 三方申码成功后库存同步 MQ |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-AA6E179A2FB1": "a1777fcd86ec96b8b1e3a83b7953d404af287d0690f86f72debec798d3c276d9"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a1777fcd86ec96b8b1e3a83b7953d404af287d0690f86f72debec798d3c276d9"
+    },
+    "COV-AC8425C1A874": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AC8425C1A874BB8CB28D33473668A86BB49D32B66E68D6140E8319A579A08227",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AC8425C1A874BB8CB28D33473668A86BB49D32B66E68D6140E8319A579A08227",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "CC仓库级申码职责仅提供定位，不是具体库存门禁；待准入入口及ItemApplySendOpenStorageRocketService调用点审校。 原始证据：aliases.md:297: | `item2/jzt-item-cc` | 三方申码保存、标品 / 行业库匹配、开放平台创建、失败重提、库存 / 价格同步生产者 | `jzt-item-cc` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-AC8425C1A874": "961b9b4149b8a29bbf4dc56ef83bdeed72c5e6684c07ac6e960a0c969568f75e"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "961b9b4149b8a29bbf4dc56ef83bdeed72c5e6684c07ac6e960a0c969568f75e"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AC8425C1A874BB8CB28D33473668A86BB49D32B66E68D6140E8319A579A08227",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "CC仓库级申码职责仅提供定位，不是具体库存门禁；待准入入口及ItemApplySendOpenStorageRocketService调用点审校。 原始证据：aliases.md:297: | `item2/jzt-item-cc` | 三方申码保存、标品 / 行业库匹配、开放平台创建、失败重提、库存 / 价格同步生产者 | `jzt-item-cc` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-AC8425C1A874": "961b9b4149b8a29bbf4dc56ef83bdeed72c5e6684c07ac6e960a0c969568f75e"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "961b9b4149b8a29bbf4dc56ef83bdeed72c5e6684c07ac6e960a0c969568f75e"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AC8425C1A874BB8CB28D33473668A86BB49D32B66E68D6140E8319A579A08227",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：CC仓库级申码职责仅提供定位，不是具体库存门禁；待准入入口及ItemApplySendOpenStorageRocketService调用点审校。 原始证据：aliases.md:297: | `item2/jzt-item-cc` | 三方申码保存、标品 / 行业库匹配、开放平台创建、失败重提、库存 / 价格同步生产者 | `jzt-item-cc` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-AC8425C1A874": "961b9b4149b8a29bbf4dc56ef83bdeed72c5e6684c07ac6e960a0c969568f75e"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "961b9b4149b8a29bbf4dc56ef83bdeed72c5e6684c07ac6e960a0c969568f75e"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：CC仓库级申码职责仅提供定位，不是具体库存门禁；待准入入口及ItemApplySendOpenStorageRocketService调用点审校。 原始证据：aliases.md:297: | `item2/jzt-item-cc` | 三方申码保存、标品 / 行业库匹配、开放平台创建、失败重提、库存 / 价格同步生产者 | `jzt-item-cc` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条导航正文与原证据/目标映射仍相符。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-AC8425C1A874": "961b9b4149b8a29bbf4dc56ef83bdeed72c5e6684c07ac6e960a0c969568f75e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "961b9b4149b8a29bbf4dc56ef83bdeed72c5e6684c07ac6e960a0c969568f75e"
+    },
+    "COV-AF97613D514B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AF97613D514BC4436997BA6B025C10ACB410E29C5265B618FB161C4D78B40DDF",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "当前ItemStorageApiImpl仓库通知已核实，默认直接通知块已注释；DataX→Redis完整字段映射及消费仍未逐配置核实，保留缺口。 原始证据：facts.json；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-AF97613D514B": "6cbd6f79e3bebb831241715121f8790c6f200f0c348a9ef7ea249c1d21fd9fa3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "6cbd6f79e3bebb831241715121f8790c6f200f0c348a9ef7ea249c1d21fd9fa3"
+    },
+    "COV-B512C4F0E66B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B512C4F0E66B2EBDB847C6A872F2351FE16F696FDDA5355D353EB97B0DD2B5B2",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：AMS仓库afterCommit是已核实路径，不能替代DataX storageToRedis路径及字段；后者保持待核实。 原始证据：aliases.md:465: | 自营库存到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storageToRedis` | 自营库存到 Redis |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-A4E8A5DE98E3，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-B512C4F0E66B": "36ba71c0699a1f83e953a030ef15755e9d8d57ac12c84f82dad6ff21e0acb64b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "36ba71c0699a1f83e953a030ef15755e9d8d57ac12c84f82dad6ff21e0acb64b"
+    },
+    "COV-CA6CF783DF53": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "CA6CF783DF53534C25F8A110672A39493E27C5476952360B95617F42B35EE38A",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：前台库存展示别名仍写待定位；本轮只确认CC响应组装，不声明完整Web链。 原始证据：aliases.md:419: | 前台库存展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-503790955321，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 已确认 loadItemInfo 的库存加载入口；不再表述为完全没有入口，仍需核验独立库存规则、完整请求链与实际展示值，继续 deferred。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-CA6CF783DF53": "80798dd2136d1fb372a97fee1ab8db006413dd294410bd13ab1c76322bf451fc"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "80798dd2136d1fb372a97fee1ab8db006413dd294410bd13ab1c76322bf451fc"
+    },
+    "COV-CEA7D20BC935": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "CEA7D20BC935CF182217DF441ACDE04AC2FB56FA442FFA097EAD70A6058B7FA1",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SaleInventoryReasonRule无匹配时不clear，需验证对象复用及缓存加载时效，源码风险仍在。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-CEA7D20BC935": "dd9a1ba31aee9da3789c0852767a6c2ac1162078566931783396bf2fec451fb1"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "dd9a1ba31aee9da3789c0852767a6c2ac1162078566931783396bf2fec451fb1"
+    },
+    "COV-D7CF90ED9A88": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D7CF90ED9A884181341C8942239F1FE5A45A19EA757C0A4D3425B858738F92DC",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "StockStatusEnum当前60落入4已确认；业务预期尚无口径，不擅改实现，保留风险。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D7CF90ED9A88": "901b1225495693e4afa94131bab6c31c5e0d12355f80533cf85b60af8221c961"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "901b1225495693e4afa94131bab6c31c5e0d12355f80533cf85b60af8221c961"
+    },
+    "COV-EC726498A0AC": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "EC726498A0ACCE265A5B9ED8FA837C138A874752EA81B96B60CA62244EB4DFAD",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：Tab过滤包含库存预警、缺货等多状态，StockRule只组装数量，未验证前台筛选查询条件。 原始证据：aliases.md:630: 3. **Tab 视角**：包含已上架、待上架、库存预警、未动销、首营审核中、临期、缺货等动态过滤。；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-EC78B337BBB6，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-EC726498A0AC": "cfba8736ef8eb5a7a4f52b722d0842e586688331d97573ac1efac2a317a52f5f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "cfba8736ef8eb5a7a4f52b722d0842e586688331d97573ac1efac2a317a52f5f"
+    },
+    "COV-FBA0EA18F40E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "FBA0EA18F40EDCB5789D7633E82EBF0A0C5CE85A58E677A4465C04880A40F3C3",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX ERP storageGrade与Java StockStatusEnum边界不同层次；落库和ES投影仍待核实。 原始证据：aliases.md:496: | 库存等级同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/storageGrade` | 库存等级落库 / ES |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-D2DD5D0E7608，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-FBA0EA18F40E": "c41dc3a2794718237d5781f383208b151d8657d45abcb285a79861ab12711301"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "c41dc3a2794718237d5781f383208b151d8657d45abcb285a79861ab12711301"
+    },
+    "COV-FCF004F9C816": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "FCF004F9C816DBD53F689FF79F87545C1B5DFFC39FD3A2FB7F9DEADA055F49B2",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：ERP库存批号及仓库查询词为广域候选，待按具体YAML逐映射核实。 原始证据：aliases.md:529: ERP 库存同步 storage MerchandiseStorageLotno warehouse lotno storageToRedis syncJzzcErp；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：INV 六卡的 AMS 入站、库存响应、预售与预占清理不替代三方创建/申码生产消费链或 DataX 配置写端；对应原缺证条件继续保留。 本条承接旧 COV-4AD463C440AC，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-FCF004F9C816": "dd5ddb308918cb04ef9c9731968f334f7d309359983008a0229f11decc6e7322"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "dd5ddb308918cb04ef9c9731968f334f7d309359983008a0229f11decc6e7322"
+    }
+  },
+  "retired_gaps": {
+    "COV-10EDF77424E6": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "10EDF77424E64660FAD27EFB321CD6A438F9EEDB96D2E140CDA3085AD5B4ADBB",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "10EDF77424E64660FAD27EFB321CD6A438F9EEDB96D2E140CDA3085AD5B4ADBB",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-10EDF77424E6": "f934cd76cad7eb49bb3fb5d96c020ae2e750a017827b14cef522197c05c3109e",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java": "e9a43afb5d5781e218334c55852e2f8f32a3023bdbeaa4fdafa1af6f0c9a2bbf",
+            "rules/INV-STOCK-006.md": "4c3b1e94b9d3847a0dfc678f5869f316f2b758658f7109ab697655e5f95fc9ba"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f934cd76cad7eb49bb3fb5d96c020ae2e750a017827b14cef522197c05c3109e"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 9 的 INV-STOCK-006 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-10EDF77424E6": "f934cd76cad7eb49bb3fb5d96c020ae2e750a017827b14cef522197c05c3109e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java": "e9a43afb5d5781e218334c55852e2f8f32a3023bdbeaa4fdafa1af6f0c9a2bbf",
+        "rules/INV-STOCK-006.md": "4c3b1e94b9d3847a0dfc678f5869f316f2b758658f7109ab697655e5f95fc9ba"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f934cd76cad7eb49bb3fb5d96c020ae2e750a017827b14cef522197c05c3109e"
+    },
+    "COV-1D481BB380E5": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "1D481BB380E5F4596A655B4A41C194F541A408E0A61901CEB52C7EDED4C4307F",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "1D481BB380E5F4596A655B4A41C194F541A408E0A61901CEB52C7EDED4C4307F",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-1D481BB380E5": "c1df12a3beeebd6c4c04e7a96e1e229a1d38a78435d5cef14d95fb7f6531153e",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java": "c41485c3f09d59d75f87991ba43bab79d88953f23f71c072eb65ce78540cb758",
+            "rules/INV-STOCK-001.md": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "c1df12a3beeebd6c4c04e7a96e1e229a1d38a78435d5cef14d95fb7f6531153e"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 9 的 INV-STOCK-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-1D481BB380E5": "c1df12a3beeebd6c4c04e7a96e1e229a1d38a78435d5cef14d95fb7f6531153e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java": "c41485c3f09d59d75f87991ba43bab79d88953f23f71c072eb65ce78540cb758",
+        "rules/INV-STOCK-001.md": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "c1df12a3beeebd6c4c04e7a96e1e229a1d38a78435d5cef14d95fb7f6531153e"
+    },
+    "COV-22AB82C78823": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "22AB82C788233E770B412A28D4289BB4901F501BC04A09F5ADC391C2C18AFC80",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "此新别名为FQ-DETAIL-001详情聚合导航，已由front-query-operations/rules/FQ-DETAIL-001.md与其源码审校承接，不是库存能力新增规则。库存独立AMS/展示边界维持；关闭的是重复跨能力导航，不表示运行验证。责任待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+        "coverage.json#COV-22AB82C78823": "4e95744e5d1386391ee50d026d1fbb7f59db76a6a5ea7d2a89c8c4ce573ce0dd"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "4e95744e5d1386391ee50d026d1fbb7f59db76a6a5ea7d2a89c8c4ce573ce0dd"
+    },
+    "COV-417B064A6039": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "417B064A6039A804B2EF220F7DC3BBAE6654EBD4B2C7448A5D2FD210E5D661F8",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "417B064A6039A804B2EF220F7DC3BBAE6654EBD4B2C7448A5D2FD210E5D661F8",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "syncJzzcErp批号同步与AMS默认/仓库库存路径不同；批号字段及回写未本轮审校。 原始证据：aliases.md:466: | JZZC ERP 库存批号同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/syncJzzcErp` | 回写 / 同步 JZZC ERP 库存批号 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-417B064A6039": "a72293e95fecac4b7a1c9ca3188b57b872176b90be049f5ebd28efab61d88092"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a72293e95fecac4b7a1c9ca3188b57b872176b90be049f5ebd28efab61d88092"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "417B064A6039A804B2EF220F7DC3BBAE6654EBD4B2C7448A5D2FD210E5D661F8",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "syncJzzcErp批号同步与AMS默认/仓库库存路径不同；批号字段及回写未本轮审校。 原始证据：aliases.md:466: | JZZC ERP 库存批号同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/syncJzzcErp` | 回写 / 同步 JZZC ERP 库存批号 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-417B064A6039": "a72293e95fecac4b7a1c9ca3188b57b872176b90be049f5ebd28efab61d88092"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a72293e95fecac4b7a1c9ca3188b57b872176b90be049f5ebd28efab61d88092"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：syncJzzcErp批号同步与AMS默认/仓库库存路径不同；批号字段及回写未本轮审校。 原始证据：aliases.md:466: | JZZC ERP 库存批号同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/syncJzzcErp` | 回写 / 同步 JZZC ERP 库存批号 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-417B064A6039": "a72293e95fecac4b7a1c9ca3188b57b872176b90be049f5ebd28efab61d88092"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a72293e95fecac4b7a1c9ca3188b57b872176b90be049f5ebd28efab61d88092"
+    },
+    "COV-4AD463C440AC": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "4AD463C440AC2EAFFA2A458223F3EF4233A839C1D6A184327BDEEB09FB5F48A7",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4AD463C440AC2EAFFA2A458223F3EF4233A839C1D6A184327BDEEB09FB5F48A7",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "ERP库存批号及仓库查询词为广域候选，待按具体YAML逐映射核实。 原始证据：aliases.md:529: ERP 库存同步 storage MerchandiseStorageLotno warehouse lotno storageToRedis syncJzzcErp；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-4AD463C440AC": "66772b28423bfde3d93d1a173939f964250fa60739242696d8f0017bc0b55eb6"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "66772b28423bfde3d93d1a173939f964250fa60739242696d8f0017bc0b55eb6"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4AD463C440AC2EAFFA2A458223F3EF4233A839C1D6A184327BDEEB09FB5F48A7",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "ERP库存批号及仓库查询词为广域候选，待按具体YAML逐映射核实。 原始证据：aliases.md:529: ERP 库存同步 storage MerchandiseStorageLotno warehouse lotno storageToRedis syncJzzcErp；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-4AD463C440AC": "66772b28423bfde3d93d1a173939f964250fa60739242696d8f0017bc0b55eb6"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "66772b28423bfde3d93d1a173939f964250fa60739242696d8f0017bc0b55eb6"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：ERP库存批号及仓库查询词为广域候选，待按具体YAML逐映射核实。 原始证据：aliases.md:529: ERP 库存同步 storage MerchandiseStorageLotno warehouse lotno storageToRedis syncJzzcErp；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-4AD463C440AC": "66772b28423bfde3d93d1a173939f964250fa60739242696d8f0017bc0b55eb6"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "66772b28423bfde3d93d1a173939f964250fa60739242696d8f0017bc0b55eb6"
+    },
+    "COV-4EC3573D8B7A": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "4EC3573D8B7A0F580F3287557CA3C0B40156DCDA3D694B2616980535AD327241",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4EC3573D8B7A0F580F3287557CA3C0B40156DCDA3D694B2616980535AD327241",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "通配DataX ERP storage含多环境/多仓维度，不能由AMS两个Java分支证明全部映射。 原始证据：aliases.md:495: | ERP 库存同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/storage` | ERP 库存、仓库库存、批号库存、仓库分仓 schema |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-4EC3573D8B7A": "f351328ee6c1f91f7221bd2e85da9bdfb4f5c6b443f28228187ee020e925f92c"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f351328ee6c1f91f7221bd2e85da9bdfb4f5c6b443f28228187ee020e925f92c"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4EC3573D8B7A0F580F3287557CA3C0B40156DCDA3D694B2616980535AD327241",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "通配DataX ERP storage含多环境/多仓维度，不能由AMS两个Java分支证明全部映射。 原始证据：aliases.md:495: | ERP 库存同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/storage` | ERP 库存、仓库库存、批号库存、仓库分仓 schema |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-4EC3573D8B7A": "f351328ee6c1f91f7221bd2e85da9bdfb4f5c6b443f28228187ee020e925f92c"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f351328ee6c1f91f7221bd2e85da9bdfb4f5c6b443f28228187ee020e925f92c"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：通配DataX ERP storage含多环境/多仓维度，不能由AMS两个Java分支证明全部映射。 原始证据：aliases.md:495: | ERP 库存同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/storage` | ERP 库存、仓库库存、批号库存、仓库分仓 schema |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-4EC3573D8B7A": "f351328ee6c1f91f7221bd2e85da9bdfb4f5c6b443f28228187ee020e925f92c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f351328ee6c1f91f7221bd2e85da9bdfb4f5c6b443f28228187ee020e925f92c"
+    },
+    "COV-503790955321": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5037909553215A1A722C9AC6FE49823F1A63514EC4DBFEE191FE1D3B38A900BE",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "5037909553215A1A722C9AC6FE49823F1A63514EC4DBFEE191FE1D3B38A900BE",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "前台库存展示别名仍写待定位；本轮只确认CC响应组装，不声明完整Web链。 原始证据：aliases.md:419: | 前台库存展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-503790955321": "e4c2291d3ef5ed358f24de092dd4ca009d6a2974078edcfef65edaff2af6f9f5"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "e4c2291d3ef5ed358f24de092dd4ca009d6a2974078edcfef65edaff2af6f9f5"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "5037909553215A1A722C9AC6FE49823F1A63514EC4DBFEE191FE1D3B38A900BE",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "前台库存展示别名仍写待定位；本轮只确认CC响应组装，不声明完整Web链。 原始证据：aliases.md:419: | 前台库存展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-503790955321": "e4c2291d3ef5ed358f24de092dd4ca009d6a2974078edcfef65edaff2af6f9f5"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "e4c2291d3ef5ed358f24de092dd4ca009d6a2974078edcfef65edaff2af6f9f5"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：前台库存展示别名仍写待定位；本轮只确认CC响应组装，不声明完整Web链。 原始证据：aliases.md:419: | 前台库存展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-503790955321": "e4c2291d3ef5ed358f24de092dd4ca009d6a2974078edcfef65edaff2af6f9f5"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e4c2291d3ef5ed358f24de092dd4ca009d6a2974078edcfef65edaff2af6f9f5"
+    },
+    "COV-524FE04EA18E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "524FE04EA18E584213206159E76E916A954256F24956234DAC5AAEECB2F44B1C",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "524FE04EA18E584213206159E76E916A954256F24956234DAC5AAEECB2F44B1C",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "thirdStorage/presell/saleclassify混合导航只有预售API被核实，DataX同步层仍未覆盖。 原始证据：aliases.md:521: 三方库存同步 thirdStorage presell saleclassify；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-524FE04EA18E": "58d526c921caf93e7897dc1bcf35b198e50c5f7a4e01201ffaa9c1d6a7d5b7b7"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "58d526c921caf93e7897dc1bcf35b198e50c5f7a4e01201ffaa9c1d6a7d5b7b7"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "524FE04EA18E584213206159E76E916A954256F24956234DAC5AAEECB2F44B1C",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "thirdStorage/presell/saleclassify混合导航只有预售API被核实，DataX同步层仍未覆盖。 原始证据：aliases.md:521: 三方库存同步 thirdStorage presell saleclassify；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-524FE04EA18E": "58d526c921caf93e7897dc1bcf35b198e50c5f7a4e01201ffaa9c1d6a7d5b7b7"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "58d526c921caf93e7897dc1bcf35b198e50c5f7a4e01201ffaa9c1d6a7d5b7b7"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：thirdStorage/presell/saleclassify混合导航只有预售API被核实，DataX同步层仍未覆盖。 原始证据：aliases.md:521: 三方库存同步 thirdStorage presell saleclassify；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-524FE04EA18E": "58d526c921caf93e7897dc1bcf35b198e50c5f7a4e01201ffaa9c1d6a7d5b7b7"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "58d526c921caf93e7897dc1bcf35b198e50c5f7a4e01201ffaa9c1d6a7d5b7b7"
+    },
+    "COV-599519B7F95E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "599519B7F95E76F9EF65F2A006FCFE000D0D770771443B375E200453CB5CD45A",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "实体字段不等于数据库物理结构；item_jzzcerp_storage_price完整写入链未在六卡范围，保留源码取证任务，不连数据库。 原始证据：facts.json；责任人：待指定。仅源码/文档治理，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-599519B7F95E": "211c29281f58f051eb1a366634ac0383c6422f87cb8ec02dc69871c2ac02b2c5"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "211c29281f58f051eb1a366634ac0383c6422f87cb8ec02dc69871c2ac02b2c5"
+    },
+    "COV-67A984AE4060": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "67A984AE4060431DE061C84D26A678C723E3F731FD94C34B6371FA5DF3DB2237",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "67A984AE4060431DE061C84D26A678C723E3F731FD94C34B6371FA5DF3DB2237",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX ERP syncJzzcErp批号入口须区分initdata和realtime，不从别名推导相同规则。 原始证据：aliases.md:498: | JZZC ERP 库存批号同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/syncJzzcErp` | JZZC ERP 库存批号同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-67A984AE4060": "d9cf8e74bbd4e96bfe0e3313e56184958d881c915a0f99ee6f495acc518a892b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "d9cf8e74bbd4e96bfe0e3313e56184958d881c915a0f99ee6f495acc518a892b"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "67A984AE4060431DE061C84D26A678C723E3F731FD94C34B6371FA5DF3DB2237",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX ERP syncJzzcErp批号入口须区分initdata和realtime，不从别名推导相同规则。 原始证据：aliases.md:498: | JZZC ERP 库存批号同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/syncJzzcErp` | JZZC ERP 库存批号同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-67A984AE4060": "d9cf8e74bbd4e96bfe0e3313e56184958d881c915a0f99ee6f495acc518a892b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "d9cf8e74bbd4e96bfe0e3313e56184958d881c915a0f99ee6f495acc518a892b"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX ERP syncJzzcErp批号入口须区分initdata和realtime，不从别名推导相同规则。 原始证据：aliases.md:498: | JZZC ERP 库存批号同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/syncJzzcErp` | JZZC ERP 库存批号同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-67A984AE4060": "d9cf8e74bbd4e96bfe0e3313e56184958d881c915a0f99ee6f495acc518a892b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d9cf8e74bbd4e96bfe0e3313e56184958d881c915a0f99ee6f495acc518a892b"
+    },
+    "COV-704219C3E28A": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "704219C3E28ADEDCC2DAA8555D20DBC8523ED3A1CF67892679FBC899068846D4",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "704219C3E28ADEDCC2DAA8555D20DBC8523ED3A1CF67892679FBC899068846D4",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "混合价格与库存查询词没有单一可提升门禁，需分别进入price及DataX明确入口。 原始证据：aliases.md:517: 价格库存同步 custLevelPrice merchandiseLevelPrice priceStrategyToES storageGrade storageToRedis；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-704219C3E28A": "a112359c68479542158b5a2c7fa99f0e7c6ef81cb6ca2c8ab7a5c105103de1bf"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a112359c68479542158b5a2c7fa99f0e7c6ef81cb6ca2c8ab7a5c105103de1bf"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "704219C3E28ADEDCC2DAA8555D20DBC8523ED3A1CF67892679FBC899068846D4",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "混合价格与库存查询词没有单一可提升门禁，需分别进入price及DataX明确入口。 原始证据：aliases.md:517: 价格库存同步 custLevelPrice merchandiseLevelPrice priceStrategyToES storageGrade storageToRedis；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-704219C3E28A": "a112359c68479542158b5a2c7fa99f0e7c6ef81cb6ca2c8ab7a5c105103de1bf"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a112359c68479542158b5a2c7fa99f0e7c6ef81cb6ca2c8ab7a5c105103de1bf"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：混合价格与库存查询词没有单一可提升门禁，需分别进入price及DataX明确入口。 原始证据：aliases.md:517: 价格库存同步 custLevelPrice merchandiseLevelPrice priceStrategyToES storageGrade storageToRedis；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-704219C3E28A": "a112359c68479542158b5a2c7fa99f0e7c6ef81cb6ca2c8ab7a5c105103de1bf"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a112359c68479542158b5a2c7fa99f0e7c6ef81cb6ca2c8ab7a5c105103de1bf"
+    },
+    "COV-7F27253B3E8D": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7F27253B3E8D95723BDC0D9DD3C691C58060FEBC90F182AB21A3C4A4C264FF56",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "7F27253B3E8D95723BDC0D9DD3C691C58060FEBC90F182AB21A3C4A4C264FF56",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-7F27253B3E8D": "f26fdf4264fd6bc47d1303595edd5612e3d32bd300ccf44420e9701cb20a21bd",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml": "1d300bd7f5fc2bc4e8636823c5d0b0994d3818bc950d5a8557cfd0144e915110",
+            "rules/INV-STOCK-004.md": "1c3dc1eb6ad2c7759393180788d28402f13acd4599ba702675414da755369d5b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f26fdf4264fd6bc47d1303595edd5612e3d32bd300ccf44420e9701cb20a21bd"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 9 的 INV-STOCK-004 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-7F27253B3E8D": "f26fdf4264fd6bc47d1303595edd5612e3d32bd300ccf44420e9701cb20a21bd",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml": "1d300bd7f5fc2bc4e8636823c5d0b0994d3818bc950d5a8557cfd0144e915110",
+        "rules/INV-STOCK-004.md": "1c3dc1eb6ad2c7759393180788d28402f13acd4599ba702675414da755369d5b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f26fdf4264fd6bc47d1303595edd5612e3d32bd300ccf44420e9701cb20a21bd"
+    },
+    "COV-A4E8A5DE98E3": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A4E8A5DE98E3CD94320DD36ACA1673DBD47BF44EDE9A76CA35995E1CB8367E02",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "A4E8A5DE98E3CD94320DD36ACA1673DBD47BF44EDE9A76CA35995E1CB8367E02",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "AMS仓库afterCommit是已核实路径，不能替代DataX storageToRedis路径及字段；后者保持待核实。 原始证据：aliases.md:465: | 自营库存到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storageToRedis` | 自营库存到 Redis |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-A4E8A5DE98E3": "7eb5ef89830a7626f592c76d52de8625ecc27654b0a8c4e6fedd72c07cb0832b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "7eb5ef89830a7626f592c76d52de8625ecc27654b0a8c4e6fedd72c07cb0832b"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "A4E8A5DE98E3CD94320DD36ACA1673DBD47BF44EDE9A76CA35995E1CB8367E02",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "AMS仓库afterCommit是已核实路径，不能替代DataX storageToRedis路径及字段；后者保持待核实。 原始证据：aliases.md:465: | 自营库存到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storageToRedis` | 自营库存到 Redis |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-A4E8A5DE98E3": "7eb5ef89830a7626f592c76d52de8625ecc27654b0a8c4e6fedd72c07cb0832b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "7eb5ef89830a7626f592c76d52de8625ecc27654b0a8c4e6fedd72c07cb0832b"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：AMS仓库afterCommit是已核实路径，不能替代DataX storageToRedis路径及字段；后者保持待核实。 原始证据：aliases.md:465: | 自营库存到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storageToRedis` | 自营库存到 Redis |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-A4E8A5DE98E3": "7eb5ef89830a7626f592c76d52de8625ecc27654b0a8c4e6fedd72c07cb0832b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "7eb5ef89830a7626f592c76d52de8625ecc27654b0a8c4e6fedd72c07cb0832b"
+    },
+    "COV-AA2C1D13C4F0": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AA2C1D13C4F0C5EF2EA9AD5DD285915E04152CB0C6FE12915EF967C2CDD81746",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "前台查询两个仓库尚未由INV002组装类证明完整调用链，待读取前台入口与加载器。 原始证据：aliases.md:29: | 前台商品查询、前台价格库存展示、前台限销规则 | 前台查询与商品运营 | 待确认导航 | `item-front-server`、`item-front-web` |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+        "coverage.json#COV-AA2C1D13C4F0": "350985cc429cde12fdde4f9cc30302a9a2ad9e2a567649dcc364e8e2fb64d293"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "350985cc429cde12fdde4f9cc30302a9a2ad9e2a567649dcc364e8e2fb64d293"
+    },
+    "COV-AAE455C8BE65": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AAE455C8BE6521D0983E33FE150CEEB3D14EF9F1075D760C8CE0422AB8FB2CEF",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AAE455C8BE6521D0983E33FE150CEEB3D14EF9F1075D760C8CE0422AB8FB2CEF",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX yjj realtime storage配置未纳入INV001 KafkaAMS路径；需真实YAML与目标写入确认。 原始证据：aliases.md:463: | 库存同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storage` | 库存等级、保有量等库存同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-AAE455C8BE65": "2aed7260e0efa4e581efefec89448bfb6819256b0464f984232c2b836c382a45"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "2aed7260e0efa4e581efefec89448bfb6819256b0464f984232c2b836c382a45"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AAE455C8BE6521D0983E33FE150CEEB3D14EF9F1075D760C8CE0422AB8FB2CEF",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX yjj realtime storage配置未纳入INV001 KafkaAMS路径；需真实YAML与目标写入确认。 原始证据：aliases.md:463: | 库存同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storage` | 库存等级、保有量等库存同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-AAE455C8BE65": "2aed7260e0efa4e581efefec89448bfb6819256b0464f984232c2b836c382a45"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "2aed7260e0efa4e581efefec89448bfb6819256b0464f984232c2b836c382a45"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX yjj realtime storage配置未纳入INV001 KafkaAMS路径；需真实YAML与目标写入确认。 原始证据：aliases.md:463: | 库存同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storage` | 库存等级、保有量等库存同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-AAE455C8BE65": "2aed7260e0efa4e581efefec89448bfb6819256b0464f984232c2b836c382a45"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2aed7260e0efa4e581efefec89448bfb6819256b0464f984232c2b836c382a45"
+    },
+    "COV-AB20584538F6": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AB20584538F6F2A6C50ADC21C7A6C326C678A4DE8ECBE1C1A3D0973C81A8E87B",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AB20584538F6F2A6C50ADC21C7A6C326C678A4DE8ECBE1C1A3D0973C81A8E87B",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-AB20584538F6": "d4b10104970a0a14cafe163e924ed6880246a2e2a4c0b9c309f8a62ed320bd19",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java": "e30dc5c2f7ebdaf8823bb9554636623666c2267884ec886530d9e47fac9fca7d",
+            "rules/INV-STOCK-004.md": "1c3dc1eb6ad2c7759393180788d28402f13acd4599ba702675414da755369d5b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "d4b10104970a0a14cafe163e924ed6880246a2e2a4c0b9c309f8a62ed320bd19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 9 的 INV-STOCK-004 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-AB20584538F6": "d4b10104970a0a14cafe163e924ed6880246a2e2a4c0b9c309f8a62ed320bd19",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java": "e30dc5c2f7ebdaf8823bb9554636623666c2267884ec886530d9e47fac9fca7d",
+        "rules/INV-STOCK-004.md": "1c3dc1eb6ad2c7759393180788d28402f13acd4599ba702675414da755369d5b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d4b10104970a0a14cafe163e924ed6880246a2e2a4c0b9c309f8a62ed320bd19"
+    },
+    "COV-AC0699C284EA": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AC0699C284EA38BA1BD8ED96CF0C45B9A686CFC4DFB3210A52A0A227E4F9CD1A",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AC0699C284EA38BA1BD8ED96CF0C45B9A686CFC4DFB3210A52A0A227E4F9CD1A",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "药九九价格库存是目录标题，非规则；需选择具体storage/storageGrade/storageToRedis配置并沿Service链审校。 原始证据：aliases.md:456: ### 药九九价格库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-AC0699C284EA": "d49be0ecb65daac334b0199a0e45060411dc52649c1329289073d412d02dd0b4"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "d49be0ecb65daac334b0199a0e45060411dc52649c1329289073d412d02dd0b4"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AC0699C284EA38BA1BD8ED96CF0C45B9A686CFC4DFB3210A52A0A227E4F9CD1A",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "药九九价格库存是目录标题，非规则；需选择具体storage/storageGrade/storageToRedis配置并沿Service链审校。 原始证据：aliases.md:456: ### 药九九价格库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-AC0699C284EA": "d49be0ecb65daac334b0199a0e45060411dc52649c1329289073d412d02dd0b4"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "d49be0ecb65daac334b0199a0e45060411dc52649c1329289073d412d02dd0b4"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：药九九价格库存是目录标题，非规则；需选择具体storage/storageGrade/storageToRedis配置并沿Service链审校。 原始证据：aliases.md:456: ### 药九九价格库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-AC0699C284EA": "d49be0ecb65daac334b0199a0e45060411dc52649c1329289073d412d02dd0b4"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d49be0ecb65daac334b0199a0e45060411dc52649c1329289073d412d02dd0b4"
+    },
+    "COV-BE6DB5B86B67": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "BE6DB5B86B6757D89F466B7835917928C200A763BE1237FDB335320FD924C0FC",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "BE6DB5B86B6757D89F466B7835917928C200A763BE1237FDB335320FD924C0FC",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "ERP价格库存目录标题仅定位；需按initdata/realtime与分公司具体配置核实。 原始证据：aliases.md:487: ### ERP 价格库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-BE6DB5B86B67": "367fb0ee88fde8080f950b2333a58a77418f11fb5b7334bf18019785c16c6574"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "367fb0ee88fde8080f950b2333a58a77418f11fb5b7334bf18019785c16c6574"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "BE6DB5B86B6757D89F466B7835917928C200A763BE1237FDB335320FD924C0FC",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "ERP价格库存目录标题仅定位；需按initdata/realtime与分公司具体配置核实。 原始证据：aliases.md:487: ### ERP 价格库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-BE6DB5B86B67": "367fb0ee88fde8080f950b2333a58a77418f11fb5b7334bf18019785c16c6574"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "367fb0ee88fde8080f950b2333a58a77418f11fb5b7334bf18019785c16c6574"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：ERP价格库存目录标题仅定位；需按initdata/realtime与分公司具体配置核实。 原始证据：aliases.md:487: ### ERP 价格库存同步；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-BE6DB5B86B67": "367fb0ee88fde8080f950b2333a58a77418f11fb5b7334bf18019785c16c6574"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "367fb0ee88fde8080f950b2333a58a77418f11fb5b7334bf18019785c16c6574"
+    },
+    "COV-C238BD3887EF": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C238BD3887EF17785469611122325881EE9799238581AFF7B496B88C011C48F6",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C238BD3887EF17785469611122325881EE9799238581AFF7B496B88C011C48F6",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX thirdStorage配置不等于reset预占接口；需Service/Repo/Schema映射和Java消费链。 原始证据：aliases.md:467: | 三方库存同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/thirdStorage` | 第三方库存同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-C238BD3887EF": "e23f7ca5291fcdfbbb27301860070bb51e40009a76c8b68878942edfa334f560"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "e23f7ca5291fcdfbbb27301860070bb51e40009a76c8b68878942edfa334f560"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C238BD3887EF17785469611122325881EE9799238581AFF7B496B88C011C48F6",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX thirdStorage配置不等于reset预占接口；需Service/Repo/Schema映射和Java消费链。 原始证据：aliases.md:467: | 三方库存同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/thirdStorage` | 第三方库存同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-C238BD3887EF": "e23f7ca5291fcdfbbb27301860070bb51e40009a76c8b68878942edfa334f560"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "e23f7ca5291fcdfbbb27301860070bb51e40009a76c8b68878942edfa334f560"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX thirdStorage配置不等于reset预占接口；需Service/Repo/Schema映射和Java消费链。 原始证据：aliases.md:467: | 三方库存同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/thirdStorage` | 第三方库存同步 |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-C238BD3887EF": "e23f7ca5291fcdfbbb27301860070bb51e40009a76c8b68878942edfa334f560"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e23f7ca5291fcdfbbb27301860070bb51e40009a76c8b68878942edfa334f560"
+    },
+    "COV-D0E55C62860C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D0E55C62860C8CD13EBE49CA773F7AFD13AF00BCD8779CE36F68751BE025A609",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D0E55C62860C8CD13EBE49CA773F7AFD13AF00BCD8779CE36F68751BE025A609",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "StockStatusEnum是Java查询分类，不证明DataX storageGrade落库/ES链；该候选仍待映射取证。 原始证据：aliases.md:464: | 库存等级同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storageGrade` | 库存等级落库与 ES |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-D0E55C62860C": "8789b52209b83d2a4701dfdeabf693fb519494dcaee0a9addf62efa52cee2f89"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "8789b52209b83d2a4701dfdeabf693fb519494dcaee0a9addf62efa52cee2f89"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D0E55C62860C8CD13EBE49CA773F7AFD13AF00BCD8779CE36F68751BE025A609",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "StockStatusEnum是Java查询分类，不证明DataX storageGrade落库/ES链；该候选仍待映射取证。 原始证据：aliases.md:464: | 库存等级同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storageGrade` | 库存等级落库与 ES |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-D0E55C62860C": "8789b52209b83d2a4701dfdeabf693fb519494dcaee0a9addf62efa52cee2f89"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "8789b52209b83d2a4701dfdeabf693fb519494dcaee0a9addf62efa52cee2f89"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：StockStatusEnum是Java查询分类，不证明DataX storageGrade落库/ES链；该候选仍待映射取证。 原始证据：aliases.md:464: | 库存等级同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/storageGrade` | 库存等级落库与 ES |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-D0E55C62860C": "8789b52209b83d2a4701dfdeabf693fb519494dcaee0a9addf62efa52cee2f89"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8789b52209b83d2a4701dfdeabf693fb519494dcaee0a9addf62efa52cee2f89"
+    },
+    "COV-D2DD5D0E7608": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D2DD5D0E7608F37A5C5056F9E577B068E64FC3DA5F6D8738004AF9CF0FB37047",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D2DD5D0E7608F37A5C5056F9E577B068E64FC3DA5F6D8738004AF9CF0FB37047",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX ERP storageGrade与Java StockStatusEnum边界不同层次；落库和ES投影仍待核实。 原始证据：aliases.md:496: | 库存等级同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/storageGrade` | 库存等级落库 / ES |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-D2DD5D0E7608": "5bfe2bc4a0c852fdef60af93aaf7259c27c28fb05f3fb45ee0dbe224b86441f1"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "5bfe2bc4a0c852fdef60af93aaf7259c27c28fb05f3fb45ee0dbe224b86441f1"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D2DD5D0E7608F37A5C5056F9E577B068E64FC3DA5F6D8738004AF9CF0FB37047",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX ERP storageGrade与Java StockStatusEnum边界不同层次；落库和ES投影仍待核实。 原始证据：aliases.md:496: | 库存等级同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/storageGrade` | 库存等级落库 / ES |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-D2DD5D0E7608": "5bfe2bc4a0c852fdef60af93aaf7259c27c28fb05f3fb45ee0dbe224b86441f1"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "5bfe2bc4a0c852fdef60af93aaf7259c27c28fb05f3fb45ee0dbe224b86441f1"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX ERP storageGrade与Java StockStatusEnum边界不同层次；落库和ES投影仍待核实。 原始证据：aliases.md:496: | 库存等级同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/storageGrade` | 库存等级落库 / ES |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-D2DD5D0E7608": "5bfe2bc4a0c852fdef60af93aaf7259c27c28fb05f3fb45ee0dbe224b86441f1"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5bfe2bc4a0c852fdef60af93aaf7259c27c28fb05f3fb45ee0dbe224b86441f1"
+    },
+    "COV-E0CBBF8DC61B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E0CBBF8DC61B1E858FBD39D36A737419D5D00D1F8617195527A96D0AF95752F0",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "E0CBBF8DC61B1E858FBD39D36A737419D5D00D1F8617195527A96D0AF95752F0",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX ERP storageToRedis涉及成本与库存映射；本轮库存API未替代配置核验。 原始证据：aliases.md:497: | 自营库存到 Redis | `datax-item-erp/product/jzzc-prod-ali/*/item*/storageToRedis` | 自营库存 / 成本价到 Redis |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-E0CBBF8DC61B": "9ae40aef3fbd3a6e7f2e6bcdcfd2c6dda126d4fdd9390889ce66809a0a422696"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "9ae40aef3fbd3a6e7f2e6bcdcfd2c6dda126d4fdd9390889ce66809a0a422696"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "E0CBBF8DC61B1E858FBD39D36A737419D5D00D1F8617195527A96D0AF95752F0",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "DataX ERP storageToRedis涉及成本与库存映射；本轮库存API未替代配置核验。 原始证据：aliases.md:497: | 自营库存到 Redis | `datax-item-erp/product/jzzc-prod-ali/*/item*/storageToRedis` | 自营库存 / 成本价到 Redis |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-E0CBBF8DC61B": "9ae40aef3fbd3a6e7f2e6bcdcfd2c6dda126d4fdd9390889ce66809a0a422696"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "9ae40aef3fbd3a6e7f2e6bcdcfd2c6dda126d4fdd9390889ce66809a0a422696"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：DataX ERP storageToRedis涉及成本与库存映射；本轮库存API未替代配置核验。 原始证据：aliases.md:497: | 自营库存到 Redis | `datax-item-erp/product/jzzc-prod-ali/*/item*/storageToRedis` | 自营库存 / 成本价到 Redis |；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-E0CBBF8DC61B": "9ae40aef3fbd3a6e7f2e6bcdcfd2c6dda126d4fdd9390889ce66809a0a422696"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "9ae40aef3fbd3a6e7f2e6bcdcfd2c6dda126d4fdd9390889ce66809a0a422696"
+    },
+    "COV-E3FD25E1DD47": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E3FD25E1DD47755FC463F943AA9C74BBA5AC6F9F39AA21324F8E611B4453BEDE",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "E3FD25E1DD47755FC463F943AA9C74BBA5AC6F9F39AA21324F8E611B4453BEDE",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "无库存自动上下架属于shelf-status生命周期，INV001只是同步入口；需单独调度和状态写入证据。 原始证据：aliases.md:583: - 90日无库存自动上下架、缺货自动上架；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-E3FD25E1DD47": "ca2fa4882b03a7a961802d651fa637fac990578a452da66f70aa581229f3fe3f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "ca2fa4882b03a7a961802d651fa637fac990578a452da66f70aa581229f3fe3f"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "E3FD25E1DD47755FC463F943AA9C74BBA5AC6F9F39AA21324F8E611B4453BEDE",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "无库存自动上下架属于shelf-status生命周期，INV001只是同步入口；需单独调度和状态写入证据。 原始证据：aliases.md:583: - 90日无库存自动上下架、缺货自动上架；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-E3FD25E1DD47": "ca2fa4882b03a7a961802d651fa637fac990578a452da66f70aa581229f3fe3f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "ca2fa4882b03a7a961802d651fa637fac990578a452da66f70aa581229f3fe3f"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：无库存自动上下架属于shelf-status生命周期，INV001只是同步入口；需单独调度和状态写入证据。 原始证据：aliases.md:583: - 90日无库存自动上下架、缺货自动上架；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-E3FD25E1DD47": "ca2fa4882b03a7a961802d651fa637fac990578a452da66f70aa581229f3fe3f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ca2fa4882b03a7a961802d651fa637fac990578a452da66f70aa581229f3fe3f"
+    },
+    "COV-EC78B337BBB6": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "EC78B337BBB6F89DB13061C6CA1E2B0C0062E73E9DCD1D68192476591DC22439",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "EC78B337BBB6F89DB13061C6CA1E2B0C0062E73E9DCD1D68192476591DC22439",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "Tab过滤包含库存预警、缺货等多状态，StockRule只组装数量，未验证前台筛选查询条件。 原始证据：aliases.md:630: 3. **Tab 视角**：包含已上架、待上架、库存预警、未动销、首营审核中、临期、缺货等动态过滤。；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-EC78B337BBB6": "5852547eab2b17e7f77fceea8e3b6a2eb071bb6f04ff332ee38997a58e405826"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "5852547eab2b17e7f77fceea8e3b6a2eb071bb6f04ff332ee38997a58e405826"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "EC78B337BBB6F89DB13061C6CA1E2B0C0062E73E9DCD1D68192476591DC22439",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "Tab过滤包含库存预警、缺货等多状态，StockRule只组装数量，未验证前台筛选查询条件。 原始证据：aliases.md:630: 3. **Tab 视角**：包含已上架、待上架、库存预警、未动销、首营审核中、临期、缺货等动态过滤。；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-EC78B337BBB6": "5852547eab2b17e7f77fceea8e3b6a2eb071bb6f04ff332ee38997a58e405826"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "5852547eab2b17e7f77fceea8e3b6a2eb071bb6f04ff332ee38997a58e405826"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：Tab过滤包含库存预警、缺货等多状态，StockRule只组装数量，未验证前台筛选查询条件。 原始证据：aliases.md:630: 3. **Tab 视角**：包含已上架、待上架、库存预警、未动销、首营审核中、临期、缺货等动态过滤。；责任人：待指定。仅源码/文档治理，运行未验证。 2026-09-19复核当前aliases/卡片后：导航范围不改变上述分类。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核本条原始导航行及aliases差异：此次价格/商品详情短词与商品池权限措辞未改变本条AMS、三方、DataX各自范围；既有deferred不提升，已核验INV六卡的promoted也不扩展为全链路。\n2026-09-20 别名局部复核：既有 AMS 入站、库存响应、预售与预占清理的具名规则范围维持；本轮前台详情/价格短词和下架词未补足三方申码、DataX 写端、其他前台调用链的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-EC78B337BBB6": "5852547eab2b17e7f77fceea8e3b6a2eb071bb6f04ff332ee38997a58e405826"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5852547eab2b17e7f77fceea8e3b6a2eb071bb6f04ff332ee38997a58e405826"
+    }
+  },
+  "schema_version": 2,
+  "updated_at": "2026-09-20"
+}

@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "capability": "product-change-audit",
+  "baseline": "../../governance/v3.7.0/baseline.json",
+  "original_gap_count": 8,
+  "reviewed_at": "2026-09-19",
+  "scope": "逐项对照原始Gap、当前源码审校和正式处置；消失不等于关闭，resolved仅表示对应文档或已完成审查缺口关闭。",
+  "entries": [
+    {
+      "id": "COV-0F55529BDCB4",
+      "original_id": "COV-0F55529BDCB4",
+      "original_gap": {
+        "description": "经营范围重叠检查已从 SQL（`addJudgeCount` + FIND_IN_SET）迁移到 Java 层（`getSame` + split 比较），原 SQL 调用已注释掉。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "0F55529BDCB47CE23B1F960F85100A647AB15A213F793A7482F584EB506C02FE",
+        "id": "COV-0F55529BDCB4",
+        "legacy_id": "COV-006",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "resolved",
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "旧“SQL整体迁移到Java且已注释”表述错误：新增仍经addJudgeCount/FIND_IN_SET，修改经getSame/split。本轮按当前Web及CC改正，剩余查写竞争另记风险。",
+      "evidence": [
+        "rules/PCA-AUDIT-003.md",
+        "risk-review.json",
+        "verification/PCA-AUDIT-003-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-14CD71110CFA",
+      "original_id": "COV-14CD71110CFA",
+      "original_gap": {
+        "description": "**PCA-TODO-004** `open` P2 — 核验 `ItemChangeAuditCfgApi` 审核配置的 FIND_IN_SET 经营范围重叠检测完整实现。**下一步**：读取 `ItemChangeAuditCfgApiImpl.add` 和 `modify` 方法中的经营范围校验逻辑。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "14CD71110CFA4DA47F4D944862F5A2553C85A4F3FF613588CF28556737E1A4F7",
+        "id": "COV-14CD71110CFA",
+        "legacy_id": "COV-005",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "resolved",
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已逐段读取新增addJudgeCount和修改getSame路径，分清Web检查与CC直接写入；原待审方法已审并落PCA-AUDIT-003，未宣称数据库并发唯一性。",
+      "evidence": [
+        "rules/PCA-AUDIT-003.md",
+        "lifecycle/change-audit-flow.md",
+        "verification/PCA-AUDIT-003-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-358398ADAC4B",
+      "original_id": "COV-358398ADAC4B",
+      "original_gap": {
+        "candidate_id": "CAND-F96C26B58A27",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:商品变更与审核"
+        ],
+        "gap_key": "358398ADAC4B7999EA23509A01036821B665E4A348D3F8C43B747F882940BB65",
+        "id": "COV-358398ADAC4B",
+        "legacy_id": "COV-001",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已审通用审核/配置/日志；88文件还含待审标品、注销及监测，下一步逐子域追踪，当前5卡不代表这些业务全部覆盖。",
+      "evidence": [
+        "rules/PCA-AUDIT-002.md",
+        "rules/PCA-AUDIT-003.md",
+        "rules/PCA-AUDIT-005.md",
+        "candidate-review.json",
+        "verification/PCA-AUDIT-002-semantic-review-2026-09-19.json",
+        "verification/PCA-AUDIT-003-semantic-review-2026-09-19.json",
+        "verification/PCA-AUDIT-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-F96C26B58A27",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-9011E4C68018",
+      "original_id": "COV-9011E4C68018",
+      "original_gap": {
+        "description": "**PCA-TODO-003** `open` P2 — 核验 audit 方法中 `priceChange()` 和 `controlSalesChange()` 完整实现。**下一步**：读取 `ItemChangeAuditApiImpl.priceChange`（价格审核通过后的具体更新操作）和 `controlSalesChange`（限销审核通过后的具体更新操作）。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "9011E4C6801804F24C464762F72371BC018033F3DF05279A954F596D7EAF6FD2",
+        "id": "COV-9011E4C68018",
+        "legacy_id": "COV-004",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "resolved",
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已读取priceChange使用审核afterInfo转价格DTO调用examinePrice；controlSalesChange使用请求afterInfo调用addItemRestrict，实际为加购限购而非限销。后置返回未检查风险保留。",
+      "evidence": [
+        "rules/PCA-AUDIT-002.md",
+        "risk-review.json",
+        "verification/PCA-AUDIT-002-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-94814EDE2DA6",
+      "original_id": "COV-94814EDE2DA6",
+      "original_gap": {
+        "description": "规则 PCA-AUDIT-003 未被生命周期文档引用。",
+        "evidence": [
+          "rules/PCA-AUDIT-003.md"
+        ],
+        "gap_key": "94814EDE2DA6B0C0C1CB66905EBBEC44A3D7678EE055C1F4FC6D7D2D8B0A3BA0",
+        "id": "COV-94814EDE2DA6",
+        "legacy_id": "COV-007",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "补充生命周期文档的 ## 关联规则，或确认该规则是否应独立存在。",
+        "type": "rule_without_lifecycle"
+      },
+      "status": "resolved",
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "PCA-AUDIT-003已进入change-audit-flow关联规则；配置维护作为独立入口描述，不伪造每次审核必须调用。",
+      "evidence": [
+        "rules/PCA-AUDIT-003.md",
+        "lifecycle/change-audit-flow.md",
+        "verification/PCA-AUDIT-003-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-AF7F52054A6B",
+      "original_id": "COV-AF7F52054A6B",
+      "original_gap": {
+        "candidate_id": "CAND-3B43A21B4F4E",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:43: | 商品变更审核、变更状态锁定、审核后置操作、经营范围审核配置、敏感词驳回、变更日志过滤 | 商品变更与审核 | 已确认导航，词组源自规则卡 | `jzt-item-cc`、`jzt-item-web` |"
+        ],
+        "gap_key": "AF7F52054A6BA6B844B668BD4B5D6D44234EF5F0B3B15974D08DBE06F26B77E7",
+        "id": "COV-AF7F52054A6B",
+        "legacy_id": "COV-003",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。变更审核别名归并已审5条规则的导航；敏感词和状态锁定的准确边界按更新卡片。",
+      "evidence": [
+        "rules/PCA-AUDIT-001.md",
+        "rules/PCA-AUDIT-002.md",
+        "rules/PCA-AUDIT-003.md",
+        "rules/PCA-AUDIT-004.md",
+        "rules/PCA-AUDIT-005.md",
+        "candidate-review.json",
+        "verification/PCA-AUDIT-001-semantic-review-2026-09-19.json",
+        "verification/PCA-AUDIT-002-semantic-review-2026-09-19.json",
+        "verification/PCA-AUDIT-003-semantic-review-2026-09-19.json",
+        "verification/PCA-AUDIT-004-semantic-review-2026-09-19.json",
+        "verification/PCA-AUDIT-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-3B43A21B4F4E",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-C9CDD5B6077D",
+      "original_id": "COV-C9CDD5B6077D",
+      "original_gap": {
+        "candidate_id": "CAND-75C221D8B236",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:商品变更与审核"
+        ],
+        "gap_key": "C9CDD5B6077D56E814E631D5A0E131B88BE876F1C02BC0F29BD0FCEC0DFB648E",
+        "id": "COV-C9CDD5B6077D",
+        "legacy_id": "COV-002",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已读价格/限购提交、配置Web和图片处理；候选还含三方审核、批准文号注销及监测，下一步单独核验剩余跨仓入口，不凭同名认定汇聚。",
+      "evidence": [
+        "rules/PCA-AUDIT-001.md",
+        "rules/PCA-AUDIT-003.md",
+        "rules/PCA-AUDIT-004.md",
+        "candidate-review.json",
+        "verification/PCA-AUDIT-001-semantic-review-2026-09-19.json",
+        "verification/PCA-AUDIT-003-semantic-review-2026-09-19.json",
+        "verification/PCA-AUDIT-004-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-75C221D8B236",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-D7A5AD5644CB",
+      "original_id": "COV-D7A5AD5644CB",
+      "original_gap": {
+        "description": "规则 PCA-AUDIT-005 未被生命周期文档引用。",
+        "evidence": [
+          "rules/PCA-AUDIT-005.md"
+        ],
+        "gap_key": "D7A5AD5644CBE4E063A94B2932C5EDB20A9065C13B9C96450E3B866C85A87192",
+        "id": "COV-D7A5AD5644CB",
+        "legacy_id": "COV-008",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "补充生命周期文档的 ## 关联规则，或确认该规则是否应独立存在。",
+        "type": "rule_without_lifecycle"
+      },
+      "status": "resolved",
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "PCA-AUDIT-005已进入change-audit-flow关联规则，日志查询与审核写入边界分开。",
+      "evidence": [
+        "rules/PCA-AUDIT-005.md",
+        "lifecycle/change-audit-flow.md",
+        "verification/PCA-AUDIT-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    }
+  ]
+}

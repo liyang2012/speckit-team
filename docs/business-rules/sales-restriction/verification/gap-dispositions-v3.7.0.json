@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-09-19",
+  "reviewer": "Codex",
+  "original_count": 16,
+  "original_gaps": {
+    "COV-03D733FC9142": {
+      "status": "deferred",
+      "reason": "该聚合候选包含禁退/出库多个业务，六张限销规则不能完整覆盖。集团内码和客户类型部分已核对SR004/006；剩余需追出库/禁退入口及投影。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-608922FB7AD0",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:限销与销售控制 / 禁销、回限与出库限制"
+        ],
+        "gap_key": "03D733FC9142FE1CC19EB05CA84B41A200B61EA69C9F5D801CC525AF70207D83",
+        "id": "COV-03D733FC9142",
+        "legacy_id": "COV-006",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-0CA6B6C526CE": {
+      "status": "deferred",
+      "reason": "两份限购步长实现属于purchase-restriction相邻能力；原深扫记录不足以证明当前差异，交该能力逐方法核验，不能从重复实现推断缺陷。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "description": "**P2** ItemRestrictApiImpl.findStepInfoV3 存在两份代码（jzt-item-cc 2100 行 / jzt-item-consumer 480 行），步长逻辑重复且可能有差异。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "0CA6B6C526CE77472AE4D2EAE0291C14C19CD9B8495CCD7E3108CC2C081EC543",
+        "id": "COV-0CA6B6C526CE",
+        "legacy_id": "COV-015",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      }
+    },
+    "COV-0CCADA158512": {
+      "status": "deferred",
+      "reason": "禁退是相邻独立入口；仅无Dubbo注解不足以证明全局无外部调用。保留ItemBackLimitApiImpl线索，需完整调用关系及当前实现后确认。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "description": "**P2** ItemBackLimitApiImpl 仅在 jzt-item-consumer 实现，无 Dubbo 服务注册，仅被内部调用。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "0CCADA1585123AA84C879C39F6B0AF7617C938F4AB3BA9626B3DA5044CCAC855",
+        "id": "COV-0CCADA158512",
+        "legacy_id": "COV-014",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      }
+    },
+    "COV-1248722AF2E6": {
+      "status": "promoted",
+      "reason": "Consumer普通限销候选已由SR-LIMIT-002/003/005覆盖，当前读取ItemLimitSaleListener的有效期、五维token、渠道、字段聚合和catch/Kafka发送边界。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-E154F4D37A74",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:限销与销售控制 / 限销规则"
+        ],
+        "gap_key": "1248722AF2E6240677A2E0909A0DD71C6D56D6AA117462725BDAB20CEB06D37E",
+        "id": "COV-1248722AF2E6",
+        "legacy_id": "COV-012",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-12AECC4E6A56": {
+      "status": "deferred",
+      "reason": "Web抽象Handler.run只是声明，不能证明持久化或独立事务；已补CC真实batchSave作为SR002证据，仍需逐Web路由和各具体Handler核验候选全范围。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-1CFAD7C6B15A",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:限销与销售控制 / 限销规则"
+        ],
+        "gap_key": "12AECC4E6A568375F714F0A1369F6D5E5FA0EAFF0BC35109DFA672D66674950A",
+        "id": "COV-12AECC4E6A56",
+        "legacy_id": "COV-008",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-2924624075CB": {
+      "status": "deferred",
+      "reason": "当前已读ItemLimitSaleEsHandler#checkItemAreaTo的DTO区域门禁，但区域配置写入和全部同步入口尚未纳入独立规则；保持候选待核验，不能当作无关关闭。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-F61F37010AFB",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:限销与销售控制 / 销售区域控制"
+        ],
+        "gap_key": "2924624075CB7C037E45E12CFA2A0CE8560FF16702D920FE7922C5A7CC996710",
+        "id": "COV-2924624075CB",
+        "legacy_id": "COV-007",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-31664DC432D6": {
+      "status": "deferred",
+      "reason": "主题级候选范围大于已维护六条规则；已核对普通限销、渠道、集团内码和活动品客户类型，未覆盖的好药师/回限/出库仍需独立入口证据。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-33320B69D79F",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:限销与销售控制"
+        ],
+        "gap_key": "31664DC432D65E83578D9CC47D5F8BDEAECEA24CEE010553E45C41E2FB1CB4A5",
+        "id": "COV-31664DC432D6",
+        "legacy_id": "COV-009",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-5754D6BF7B07": {
+      "status": "deferred",
+      "reason": "主题级候选范围大于已维护六条规则；已核对普通限销、渠道、集团内码和活动品客户类型，未覆盖的好药师/回限/出库仍需独立入口证据。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-B843B89781B9",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:限销与销售控制"
+        ],
+        "gap_key": "5754D6BF7B077E30785535E7158BFFBC9CDFEC4AC16D4D8610E6A6E04B8E4FEF",
+        "id": "COV-5754D6BF7B07",
+        "legacy_id": "COV-001",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-5A2D73C5FDEF": {
+      "status": "deferred",
+      "reason": "Web抽象Handler.run只是声明，不能证明持久化或独立事务；已补CC真实batchSave作为SR002证据，仍需逐Web路由和各具体Handler核验候选全范围。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-190DC637FBEE",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:限销与销售控制"
+        ],
+        "gap_key": "5A2D73C5FDEF55107DD81F0544304A54B4F44FB31342EBECD786A09F23D480A6",
+        "id": "COV-5A2D73C5FDEF",
+        "legacy_id": "COV-005",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-659C655CADF9": {
+      "status": "resolved",
+      "reason": "SR-LIMIT-006已补入limit-sale-config-sync生命周期，核验ItemActiveLimitApiImpl的客户类型展开/写入/投影，生命周期与矩阵同步。",
+      "original": {
+        "description": "规则 SR-LIMIT-006 未被生命周期文档引用。",
+        "evidence": [
+          "rules/SR-LIMIT-006.md"
+        ],
+        "gap_key": "659C655CADF9D138AEC695359D48494CA28271B9FF60EBA60858DAB19E6D202E",
+        "id": "COV-659C655CADF9",
+        "legacy_id": "COV-016",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "补充生命周期文档的 ## 关联规则，或确认该规则是否应独立存在。",
+        "type": "rule_without_lifecycle"
+      }
+    },
+    "COV-7D4B8A7A9ED8": {
+      "status": "deferred",
+      "reason": "该聚合候选包含禁退/出库多个业务，六张限销规则不能完整覆盖。集团内码和客户类型部分已核对SR004/006；剩余需追出库/禁退入口及投影。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-8D2DFEF09511",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:限销与销售控制 / 禁销、回限与出库限制"
+        ],
+        "gap_key": "7D4B8A7A9ED825309547E9F41A3A0FC37046B6CFCAEB9FF19A5D8D8FDEBE8544",
+        "id": "COV-7D4B8A7A9ED8",
+        "legacy_id": "COV-010",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-8EB114B44E90": {
+      "status": "deferred",
+      "reason": "原历史报告指向ItemOutBoundLimitApiImpl手动事务与外部投影，留给risk-control出库规则核验；本次普通限销六卡不能替代该实现，未作为已修复。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "description": "**P1** ItemOutBoundLimitApiImpl.batchSave 手动事务管理（非注解）与 MQ 发送不一致：@Transactional 被注释，手动 commit 后发送 MQ，但一品多码同步在事务外，如果 MQ 成功但多码同步失败会产生不一致。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "8EB114B44E905DE5DCD1B68227431DFA8AA7A3B278C57CB722D3D07C6F733E76",
+        "id": "COV-8EB114B44E90",
+        "legacy_id": "COV-013",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      }
+    },
+    "COV-A3C77585F3F8": {
+      "status": "promoted",
+      "reason": "CC普通限销候选由SR-LIMIT-001/002/003覆盖，已读checkLimitSale/checkIsLimitSale/fillData及batchSave入口；确认局部白名单优先级，不升级成订单全门禁保证。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-BBD1CB6CAB84",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:限销与销售控制 / 限销规则"
+        ],
+        "gap_key": "A3C77585F3F8BC4AC607DDD6ADA9A4B76FCCE546F81D28BB7E7B00F4201A424E",
+        "id": "COV-A3C77585F3F8",
+        "legacy_id": "COV-004",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-A695DC7D9B37": {
+      "status": "deferred",
+      "reason": "当前已读ItemLimitSaleEsHandler#checkItemAreaTo的DTO区域门禁，但区域配置写入和全部同步入口尚未纳入独立规则；保持候选待核验，不能当作无关关闭。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-CC911312EDDA",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:限销与销售控制 / 销售区域控制"
+        ],
+        "gap_key": "A695DC7D9B37843B85508573B03037E0D8E74F4C33A6E758FDB840A9C56C2EED",
+        "id": "COV-A695DC7D9B37",
+        "legacy_id": "COV-011",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-B01F78FD95B0": {
+      "status": "deferred",
+      "reason": "当前已读ItemLimitSaleEsHandler#checkItemAreaTo的DTO区域门禁，但区域配置写入和全部同步入口尚未纳入独立规则；保持候选待核验，不能当作无关关闭。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-D0A81977E8C8",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:限销与销售控制 / 销售区域控制"
+        ],
+        "gap_key": "B01F78FD95B06CEB144EC0530A7FA2DDE13DE5F5BCAC892FDBCF4393E1787240",
+        "id": "COV-B01F78FD95B0",
+        "legacy_id": "COV-003",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    },
+    "COV-C165BF0414E9": {
+      "status": "deferred",
+      "reason": "该聚合候选包含禁退/出库多个业务，六张限销规则不能完整覆盖。集团内码和客户类型部分已核对SR004/006；剩余需追出库/禁退入口及投影。 责任人待指定；运行验证未执行，不计作运行闭环。",
+      "original": {
+        "candidate_id": "CAND-73C03AD410C6",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:限销与销售控制 / 禁销、回限与出库限制"
+        ],
+        "gap_key": "C165BF0414E9DBA35E7FD23A2F15A4C0EA57ACFEF1189B2870B08D0ED444F688",
+        "id": "COV-C165BF0414E9",
+        "legacy_id": "COV-002",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      }
+    }
+  },
+  "current": {
+    "COV-659C655CADF9": {
+      "status": "resolved",
+      "reason": "SR-LIMIT-006已补入limit-sale-config-sync生命周期，核验ItemActiveLimitApiImpl的客户类型展开/写入/投影，生命周期与矩阵同步。"
+    },
+    "COV-0CA6B6C526CE": {
+      "status": "deferred",
+      "reason": "两份限购步长实现属于purchase-restriction相邻能力；原深扫记录不足以证明当前差异，交该能力逐方法核验，不能从重复实现推断缺陷。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-0CCADA158512": {
+      "status": "deferred",
+      "reason": "禁退是相邻独立入口；仅无Dubbo注解不足以证明全局无外部调用。保留ItemBackLimitApiImpl线索，需完整调用关系及当前实现后确认。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-8EB114B44E90": {
+      "status": "deferred",
+      "reason": "原历史报告指向ItemOutBoundLimitApiImpl手动事务与外部投影，留给risk-control出库规则核验；本次普通限销六卡不能替代该实现，未作为已修复。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-1248722AF2E6": {
+      "status": "promoted",
+      "reason": "Consumer普通限销候选已由SR-LIMIT-002/003/005覆盖，当前读取ItemLimitSaleListener的有效期、五维token、渠道、字段聚合和catch/Kafka发送边界。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-A3C77585F3F8": {
+      "status": "promoted",
+      "reason": "CC普通限销候选由SR-LIMIT-001/002/003覆盖，已读checkLimitSale/checkIsLimitSale/fillData及batchSave入口；确认局部白名单优先级，不升级成订单全门禁保证。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-03D733FC9142": {
+      "status": "deferred",
+      "reason": "该聚合候选包含禁退/出库多个业务，六张限销规则不能完整覆盖。集团内码和客户类型部分已核对SR004/006；剩余需追出库/禁退入口及投影。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-12AECC4E6A56": {
+      "status": "deferred",
+      "reason": "Web抽象Handler.run只是声明，不能证明持久化或独立事务；已补CC真实batchSave作为SR002证据，仍需逐Web路由和各具体Handler核验候选全范围。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-2924624075CB": {
+      "status": "deferred",
+      "reason": "当前已读ItemLimitSaleEsHandler#checkItemAreaTo的DTO区域门禁，但区域配置写入和全部同步入口尚未纳入独立规则；保持候选待核验，不能当作无关关闭。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-31664DC432D6": {
+      "status": "deferred",
+      "reason": "主题级候选范围大于已维护六条规则；已核对普通限销、渠道、集团内码和活动品客户类型，未覆盖的好药师/回限/出库仍需独立入口证据。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-5754D6BF7B07": {
+      "status": "deferred",
+      "reason": "主题级候选范围大于已维护六条规则；已核对普通限销、渠道、集团内码和活动品客户类型，未覆盖的好药师/回限/出库仍需独立入口证据。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-5A2D73C5FDEF": {
+      "status": "deferred",
+      "reason": "Web抽象Handler.run只是声明，不能证明持久化或独立事务；已补CC真实batchSave作为SR002证据，仍需逐Web路由和各具体Handler核验候选全范围。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-7D4B8A7A9ED8": {
+      "status": "deferred",
+      "reason": "该聚合候选包含禁退/出库多个业务，六张限销规则不能完整覆盖。集团内码和客户类型部分已核对SR004/006；剩余需追出库/禁退入口及投影。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-A695DC7D9B37": {
+      "status": "deferred",
+      "reason": "当前已读ItemLimitSaleEsHandler#checkItemAreaTo的DTO区域门禁，但区域配置写入和全部同步入口尚未纳入独立规则；保持候选待核验，不能当作无关关闭。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-B01F78FD95B0": {
+      "status": "deferred",
+      "reason": "当前已读ItemLimitSaleEsHandler#checkItemAreaTo的DTO区域门禁，但区域配置写入和全部同步入口尚未纳入独立规则；保持候选待核验，不能当作无关关闭。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-C165BF0414E9": {
+      "status": "deferred",
+      "reason": "该聚合候选包含禁退/出库多个业务，六张限销规则不能完整覆盖。集团内码和客户类型部分已核对SR004/006；剩余需追出库/禁退入口及投影。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-20B58E9A739E": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-216B437B7930": {
+      "status": "deferred",
+      "reason": "本轮已核对规则卡所列静态行为，该项涉及配置/投影/页面实际结果。需目标商品、实际配置、消费日志、DB/ES与请求证据；本任务不连接中间件，保持未验证。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-2186A3A165D7": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-299BBF5FD8B5": {
+      "status": "deferred",
+      "reason": "本轮已核对规则卡所列静态行为，该项涉及配置/投影/页面实际结果。需目标商品、实际配置、消费日志、DB/ES与请求证据；本任务不连接中间件，保持未验证。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-2E6C584B4AD0": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-3703B1A9D62B": {
+      "status": "deferred",
+      "reason": "本轮已核对规则卡所列静态行为，该项涉及配置/投影/页面实际结果。需目标商品、实际配置、消费日志、DB/ES与请求证据；本任务不连接中间件，保持未验证。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-3754BA57AF73": {
+      "status": "deferred",
+      "reason": "本轮已核对规则卡所列静态行为，该项涉及配置/投影/页面实际结果。需目标商品、实际配置、消费日志、DB/ES与请求证据；本任务不连接中间件，保持未验证。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-5256A364547B": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-678B6BAF7C34": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-744703D228F9": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-7DEC7C54B729": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-8280DE5A73BC": {
+      "status": "confirmed",
+      "reason": "已从当前源码确认边界，见rules/SR-LIMIT-001.md及其四维审校；证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java。未修改业务实现，是否影响实际请求需用专用场景核验。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-9179461664C6": {
+      "status": "confirmed",
+      "reason": "已从当前源码确认边界，见rules/SR-LIMIT-006.md及其四维审校；证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java。未修改业务实现，是否影响实际请求需用专用场景核验。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-91C13D12ED0B": {
+      "status": "confirmed",
+      "reason": "已从当前源码确认边界，见rules/SR-LIMIT-003.md及其四维审校；证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java。未修改业务实现，是否影响实际请求需用专用场景核验。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-BBBA4404BA77": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-BFE42CD33F69": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-CDC4D6CF4C48": {
+      "status": "deferred",
+      "reason": "本轮已核对规则卡所列静态行为，该项涉及配置/投影/页面实际结果。需目标商品、实际配置、消费日志、DB/ES与请求证据；本任务不连接中间件，保持未验证。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-D47F15C54162": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-F15188B88591": {
+      "status": "confirmed",
+      "reason": "已从当前源码确认边界，见rules/SR-LIMIT-002.md及其四维审校；证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java。未修改业务实现，是否影响实际请求需用专用场景核验。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    },
+    "COV-FFEF16F5777C": {
+      "status": "deferred",
+      "reason": "本轮补回必要证据且已真实prepare/mark；等待正式release预检和快照后复验映射，不直接snapshot清告警。 责任人待指定；运行验证未执行，不计作运行闭环。"
+    }
+  }
+}

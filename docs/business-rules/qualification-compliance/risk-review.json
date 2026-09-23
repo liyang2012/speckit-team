@@ -1,0 +1,89 @@
+{
+  "capability": {
+    "slug": "qualification-compliance",
+    "wiki_revision": 15
+  },
+  "pending_gaps": {},
+  "risks": {
+    "RISK-LICENSE-FAILURE-MAPPED-TO-MISSING": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "电子首营包装器把非200响应转换为false，调用方按缺证处理；外部失败与真实缺证未在该返回合同中区分。实际误禁售是否发生未验证。 源码确认；待业务所有者处置，不代表已接受或已修复。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0F8D9CE5EF89": "f8ac600057543c4f4d8cc1ec36ea50087f814b3bbb93921f20213e9280260a59",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "license-failure-mapped-to-missing",
+      "severity": "medium",
+      "source_gap_fingerprint": "f8ac600057543c4f4d8cc1ec36ea50087f814b3bbb93921f20213e9280260a59",
+      "source_gap_id": "COV-0F8D9CE5EF89",
+      "status": "identified",
+      "title": "电子首营包装器把非200响应转换为false，调用方按缺证处理；外部失败与真实缺证未在该返回合同中区分。实际误禁售是否发生未验证。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-MEDICAL-IMPORT-PARTIAL-WRITE-LOCK-FAIL-OPEN": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "覆盖导入先删后插且没有整体事务，异常被捕获后返回失败；Redis锁异常默认放行。存在部分完成和并发放行边界，实际受影响数据未验证。 源码确认；待业务所有者处置，不代表已接受或已修复。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0E33DB797A72": "adea30f7343855daa5f3027702e36cb0c74a7f8342f46e86f074af5d8100ad96",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "medical-import-partial-write-lock-fail-open",
+      "severity": "medium",
+      "source_gap_fingerprint": "adea30f7343855daa5f3027702e36cb0c74a7f8342f46e86f074af5d8100ad96",
+      "source_gap_id": "COV-0E33DB797A72",
+      "status": "identified",
+      "title": "覆盖导入先删后插且没有整体事务，异常被捕获后返回失败；Redis锁异常默认放行。存在部分完成和并发放行边界，实际受影响数据未验证。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-TRACKING-SHELF-FAILURE-NOT-PROPAGATED": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "takeDownItems 捕获异常且不检查 updateShelfStatus 的业务返回，后续通知可继续；未有运行证据时不能把调用或日志认作已下架。 源码确认；待业务所有者处置，不代表已接受或已修复。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-416BFA2A3806": "ce54fbe484d0212a3f6527c457a58279b27f5a8254bd715a676dc3decfe81116",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java": "3a7f9d691471c0f0b1485083aa2ff9ac098977161093a6fe7d278c0ce28dac84"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "tracking-shelf-failure-not-propagated",
+      "severity": "medium",
+      "source_gap_fingerprint": "ce54fbe484d0212a3f6527c457a58279b27f5a8254bd715a676dc3decfe81116",
+      "source_gap_id": "COV-416BFA2A3806",
+      "status": "identified",
+      "title": "takeDownItems 捕获异常且不检查 updateShelfStatus 的业务返回，后续通知可继续；未有运行证据时不能把调用或日志认作已下架。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

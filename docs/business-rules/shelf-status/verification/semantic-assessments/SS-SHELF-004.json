@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "SS-SHELF-004",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "补齐真正Consumer、CC Redis读取和V2/V3评估证据；producer按商品顺序键发送，consumer扩展活动品增删原因。真实枚举无NO_LICENSE等虚构项。 Codex源码审校，未进行业务运行验收。",
+  "source_hashes": {
+    "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java": "35019628832d45938dcfe5453d19227cfaabc1076afb0b2526c4f41d1ad91f1c",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java": "b3afbf6393c8e10057bf9e6a8ffef2d994dd791b7b5be5ecb365a894f466b902",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java": "0a533016a3435188413ffd0ff6d63d3c3f42f857b20e2878daead64c9ed6404e",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java": "8d14f7ac2b5d597f6ed47d7eb8c90fe63a78eb38231175515d5a485c2d26d008",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "补齐真正Consumer、CC Redis读取和V2/V3评估证据；producer按商品顺序键发送，consumer扩展活动品增删原因。真实枚举无NO_LICENSE等虚构项。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "consumer先DB变更再Redis set/del且无整体事务；CC读取无DB回源。删除原因不保证其他门禁全过。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "200条批量增删后查询全部剩余原因刷新；V2按显式码和模式例外，V3 B2B跳过12改实时校验，不是一切入口有任意码即阻断。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "空必要事件字段返回；重试次数恰等16记录结束，其余异常抛出。DB/Redis不同步及字符串序列化兼容保留运行风险，无自动修复证明。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+      ]
+    }
+  ]
+}

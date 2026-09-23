@@ -1,0 +1,17 @@
+
+.gitnexus/
+.DS_Store
+__pycache__/
+*.py[cod]
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+.gradle/
+build/
+target/
+*.class
+*.jar
+*.log
+.env*

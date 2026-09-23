@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "MED-007",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "前台医保价按店铺、平台、国家依次选择；逐段源码复核并更正规则及运行证据边界。",
+  "source_hashes": {
+    "rules/MED-007.md": "a5c092979468d7b5cdf829a1aa068173df6c19279aea37e5b526f26f1bb0c082",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "3→2→1首个匹配、地区精确contains；展示type压成1/2；黑名单只跳过2/1。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "只读缓存与DTO赋值，无DB事务。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "按pipeline顺序匹配，已有命中跳过低优先级，后批量填DTO。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "未命中不reset；整段catch日志，可部分赋值，无DBfallback。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "ES-THREADPOOL-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "线程池样例参数、上下文包装与拒绝边界；保留全部原代码证据并逐项复核，修正样例外推。",
+  "source_hashes": {
+    "rules/ES-THREADPOOL-001.md": "60a3c5211b30dbafa3549814306cb2dfa3dbb862e5764614fdd1b8d9191f5e7b",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java": "8f566f5c88de2a55f53e27bab8211aab6e2b0444fb6144ee738661944b48a20e",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java": "fb476056f1fe6a16ef3769f67d8be5395004ada716bdec2987d06ae44dbe9b30",
+    "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java": "d08e7b4574ba5a1996c36cfe64bc4e56b7e95dd3eb8a2420fe74e4588d553183",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java": "8bd3de1feccc89baa79516f0e9fed5eeff9dbb44fb5405bfb015a4ac9395aad4",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java": "5e73722c7602d34aa3ffd1835b1e4cb4f35ee112a9b5984bcb1798f5337501c2"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "Consumer ThreadPoolInitialize 定义 thirdItemThreadPool（5/10/30，60秒，未显式设置拒绝器）与 asyncExecutorPool（10/20/200，60秒，CallerRunsPolicy，关闭等待60秒）；它不是三个池都在同一文件。CC ExecutorPoolConfig 定义 logExecutor（10/20/200，60秒，CallerRunsPolicy，关闭等待60秒）。\n\nWeb 与 CC ThreadPoolUtil 静态池都是10/30/500、180秒、DiscardPolicy，Web 额外用 TtlExecutors 包装，CC 没有该包装。两者的懒初始化没有同步保护。front-server AsyncUtil 是10/30/500、180秒、DiscardPolicy，并在 submit 前用 RunnableWrapper 包装。\n\n不能由这些样例宣称五仓统一三池职责、所有 @Async 指定池、所有 Future 异常都捕获，或 CallerRunsPolicy 保证任何状态下不丢任务。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "上述工程集成/锁/线程池/配置不构成跨系统事务保证；本轮未将依赖、锁或正常返回当作运行一致性证据。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "Consumer/CC 配置先设置属性再 initialize；静态工具先建池再提交，Web在创建时加TTL包装，front AsyncUtil在提交时包Runnable。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "DiscardPolicy 是显式拒绝策略；任务拒绝不能当成成功执行。未观察调用 Future 的全链路，不能保证异步异常一定被处理。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java"
+      ]
+    }
+  ]
+}

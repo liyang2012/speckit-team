@@ -1,0 +1,717 @@
+{
+  "asset_type": "journey",
+  "journeys": {
+    "journey-order-pre-validation": {
+      "edges": {
+        "JOURNEY-03-E01": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "转换结果及 saleType 有效；证照、上下架、出入库机构和售卖时间处理后 effectiveStatus 仍为 1；先 checkItemAreaTo；仅自营且状态仍为 1 才依次 checkLimitBloc、checkLimitHys。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "initItemInfo 是DTO状态装配，不包含订单写入或扣减；依赖缓存查询是否触发加载属于独立实现，不能宣称所有外部访问只读。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 base 到 area 的次序和条件：先 checkItemAreaTo；仅自营且状态仍为 1 才依次 checkLimitBloc、checkLimitHys。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "转换返回空或前序状态变化会提前返回；当前方法无异常放行的总catch。 DTO状态装配无业务写补偿；外部加载或调用失败由各自入口核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "sales-restriction/SR-LIMIT-001": {
+                "document": "3fc1ed80af8cfc857bba2f8962a31a633759db2fbf8a0682cfd29a7618514109",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java": "4712529001e79f8359117d910b01c8b4b8acbdca7d7a429eb6cb1943226f696f",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "55eb395f71b2a2fa17297d2433afa96cee33fe8e9e61cdfcf26b7bbd0267c53c"
+                },
+                "review": "1c739331b23d0fb08d48644cdc026bcb5d304aae8a966051b970d989a285eb9b"
+              },
+              "sales-restriction/SR-LIMIT-004": {
+                "document": "7e83ebb85f14ccf367a89372601a8619b604e619a6c05df694aa3ff3edf9c4f3",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimSellTypeEnum.java": "e888c95119732395ab9004bf17f7e54441d11babcf6a984b40bb697e71753665",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemBlocLimitSaleDO.java": "221d23c4ca8e562e63e7060e9909c57ddf53bf22f33ee4123f8214616f4d50af",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "5b1f609d880d762cdf97598d46eb94fc51e2835262539cefe9b90a9f3d087d45",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java": "a58869a9f3954edc246e0018e3275b6ae84ad8299091d053676a2250c574a837",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlocLimitSaleListener.java": "67798f14538e188a0ecaf883821123f435d73f097dd385cafeb7f92f0c4a0589",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/limitSale/Enum/LimSellTypeEnum.java": "1af89344c675101066123760bf8d864e1a3787970d4b65b9c41f74d5b6e444ce"
+                },
+                "review": "06f2f5af06d9f6802030d9fce31edeedd7b8e24044e5e59d06877479f7c6929f"
+              }
+            },
+            "edge_id": "JOURNEY-03-E01",
+            "journey_id": "JOURNEY-03",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-03-E01",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+              "rules/JOURNEY-03-E01.md": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        "JOURNEY-03-E02": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "前序检查后 effectiveStatus 仍为 1；调用 checkLimitSale；前序已被阻断的商品不会因普通白名单而进入或解除前序限制。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitSale"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "调用checkLimitSale改变DTO字段，不证明订单服务事务或ES投影完成。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitSale"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 area 到 ordinary 的次序和条件：调用 checkLimitSale；前序已被阻断的商品不会因普通白名单而进入或解除前序限制。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitSale"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "状态非1不进入普通限销；异常不在此统一转允许购买。 普通白名单不能恢复此前被阻断状态；本连接不声明补偿操作。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitSale"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "sales-restriction/SR-LIMIT-001": {
+                "document": "3fc1ed80af8cfc857bba2f8962a31a633759db2fbf8a0682cfd29a7618514109",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java": "4712529001e79f8359117d910b01c8b4b8acbdca7d7a429eb6cb1943226f696f",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "55eb395f71b2a2fa17297d2433afa96cee33fe8e9e61cdfcf26b7bbd0267c53c"
+                },
+                "review": "1c739331b23d0fb08d48644cdc026bcb5d304aae8a966051b970d989a285eb9b"
+              }
+            },
+            "edge_id": "JOURNEY-03-E02",
+            "journey_id": "JOURNEY-03",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-03-E02",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+              "rules/JOURNEY-03-E02.md": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        "JOURNEY-03-E03": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "进入 checkLimitSale；客户信息空直接返回，否则按 saleType 选择对应渠道字段；客户非空时先匹配普通白名单，未命中再检查禁销，仍未命中才检查专销；完成或无客户返回后继续外层方法。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitSale"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "checkLimitSale读取已装配客户和商品字段，按条件更新DTO；本方法不发ES请求或写订单。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitSale"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 ordinary 到 white 的次序和条件：客户非空时先匹配普通白名单，未命中再检查禁销，仍未命中才检查专销；完成或无客户返回后继续外层方法。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitSale"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "客户信息空直接返回；白名单/禁销命中控制后续分支，渠道配置需单独确认。 仅修改装配对象，本连接无订单写入或自动补偿。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitSale"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "sales-restriction/SR-LIMIT-001": {
+                "document": "3fc1ed80af8cfc857bba2f8962a31a633759db2fbf8a0682cfd29a7618514109",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java": "4712529001e79f8359117d910b01c8b4b8acbdca7d7a429eb6cb1943226f696f",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "55eb395f71b2a2fa17297d2433afa96cee33fe8e9e61cdfcf26b7bbd0267c53c"
+                },
+                "review": "1c739331b23d0fb08d48644cdc026bcb5d304aae8a966051b970d989a285eb9b"
+              },
+              "sales-restriction/SR-LIMIT-005": {
+                "document": "4116e0c44ede83bfb8eee0b2bc06e0c08600f67718e63f036febd71a5cf06cfa",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java": "1fe7187d5c94d2644e8ea5d6aff7f1fd66dd4dd9eb5a4948b0c26c0458c33648",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "4152bae04bd2887eceb55e44a16588284f03e459c3f0d47bd8028548ccae9b76",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java": "62ad1dff1c8f543ee5c878b76015e73082bc65830b843a2385314088bdb782be",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/SaleChannelEnum.java": "e0f914cfd7bb4ae70e0dd91493f1b703e36bc9a700dcbc94816fa85c11ba12fe"
+                },
+                "review": "29c91c6133661dcba9721bd9f4b0375d1cf9356ed5665059534ebbeb30bd3d6e"
+              }
+            },
+            "edge_id": "JOURNEY-03-E03",
+            "journey_id": "JOURNEY-03",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-03-E03",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+              "rules/JOURNEY-03-E03.md": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        "JOURNEY-03-E04": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "普通限销返回后继续 initItemInfo；仅 effectiveStatus 仍为 1 且为活动品才 checkLimitMarket，随后返回 DTO；不在该方法执行订单库存扣减。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitMarket"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "checkLimitMarket读取已装配活动限制字段；本连接无库存扣减/订单提交/超时释放事务。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitMarket"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 white 到 return 的次序和条件：仅 effectiveStatus 仍为 1 且为活动品才 checkLimitMarket，随后返回 DTO；不在该方法执行订单库存扣减。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitMarket"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "状态已变或不是活动品跳过活动限制；返回DTO不证明订单侧提交或预占。 无库存扣减、超时释放或订单补偿入口声明。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#initItemInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java#ItemLimitSaleEsHandler#checkLimitMarket"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "sales-restriction/SR-LIMIT-006": {
+                "document": "545a4c2176a72c9de0a267dd38c36e573d7e8804740089afa670e778ea3b2e67",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java": "ad5f7e89e4da81970998484d7e2688f7692e3058f1583d6a25d27c29186b8aad",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java": "0f56dd29694f64638a968eda60aa5a8ba0c0d7b4ef3c6ad378715034bfeba21c",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java": "43158814a85e87e6c497d54ab4636b7c6cf1fb3d06807f6eddca476da012b73d",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java": "a58869a9f3954edc246e0018e3275b6ae84ad8299091d053676a2250c574a837",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java": "e2eed1146194438f267ba2b82ae68719ad46d7da34b421f2ecf575bc37487907"
+                },
+                "review": "aff84d612169bb3f884324b4cafa020a5a4166061087708d991da6b2fbfd6230"
+              }
+            },
+            "edge_id": "JOURNEY-03-E04",
+            "journey_id": "JOURNEY-03",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-03-E04",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+              "rules/JOURNEY-03-E04.md": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        }
+      }
+    },
+    "journey-price-inventory-sync": {
+      "edges": {
+        "JOURNEY-02-E01": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "进入 amsChangeItemDetailStorage；先调用 amsStorage；该调用正常返回后，外层继续检查默认仓配置。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsStorage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "外层声明@Transactional；amsStorage内部catch可吞掉写入或注册回调异常，且锁finally释放。事务代理生效与提交后事件运行结果未验证。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsStorage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 ams 到 warehouse 的次序和条件：先调用 amsStorage；该调用正常返回后，外层继续检查默认仓配置。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsStorage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "多仓内部catch记录并返回，调用返回不证明多仓写成功；外层事务代理实际生效未验证。 本连接不承诺回滚全部多仓或自动重试，需根据日志和实际仓数据复核。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsStorage"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "inventory/INV-STOCK-001": {
+                "document": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "7a972c0e7bb3f9808c601e7ffc0560e65e52cc692abaf9ed517e222f224adfc5",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java": "9d2a511d2fa9c1a2ebf18c7874dd8f69702a084288f51c4de724103bebd4a62a",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "b8f8bc1fec3328c46e9a71c8a6282690cbc65cb48d6af5bc05e96235b0b6bfe5"
+                },
+                "review": "2ada650cbe44d52f0a386dc82d071dd34b24ac18d32e75180043916322739c91"
+              }
+            },
+            "edge_id": "JOURNEY-02-E01",
+            "journey_id": "JOURNEY-02",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-02-E01",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "1fff50e8bded43c0b5ca44cf1cbd01cc866f3c166af1ec13a24413a8a2467025",
+              "rules/JOURNEY-02-E01.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        "JOURNEY-02-E02": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "已配置默认仓且消息仓等于默认仓、商品存在、tryLock 成功；旧版本不大于传入版本；调用 itemStorageAmsMapper.insertOrUpdate；仅两个旧库同步开关都为真才调用 itemStorageMapper.insertOrUpdate。相等版本并不被此条件跳过。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "默认仓写入声明在外层事务方法内，但try内部catch后仍返回成功；释放锁早于外层代理提交，旧表写入与开关依赖明确。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 warehouse 到 default 的次序和条件：调用 itemStorageAmsMapper.insertOrUpdate；仅两个旧库同步开关都为真才调用 itemStorageMapper.insertOrUpdate。相等版本并不被此条件跳过。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "锁、配置、商品、版本可导致提前返回；try内异常记录后可返回成功；MQ块当前注释。 没有此入口失败后必然重试的证据；恢复需指定仓、版本、开关与运行日志重新判断。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "inventory/INV-STOCK-001": {
+                "document": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "7a972c0e7bb3f9808c601e7ffc0560e65e52cc692abaf9ed517e222f224adfc5",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java": "9d2a511d2fa9c1a2ebf18c7874dd8f69702a084288f51c4de724103bebd4a62a",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "b8f8bc1fec3328c46e9a71c8a6282690cbc65cb48d6af5bc05e96235b0b6bfe5"
+                },
+                "review": "2ada650cbe44d52f0a386dc82d071dd34b24ac18d32e75180043916322739c91"
+              }
+            },
+            "edge_id": "JOURNEY-02-E02",
+            "journey_id": "JOURNEY-02",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-02-E02",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "1fff50e8bded43c0b5ca44cf1cbd01cc866f3c166af1ec13a24413a8a2467025",
+              "rules/JOURNEY-02-E02.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        "JOURNEY-02-E03": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "getCompareCostAccountAndSalePriceMap 返回非空 dtoMap；以命中的商品 ID 调用 updateItemShelfStatus；请求限定 btwob/B2B、TAKE_DOWN 和成本倒挂原因。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#updateItemShelfStatus"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "消费者没有把比较、下架和通知包在一个事务；updateShelfStatus返回未检查，调用返回不能证明持久化和投影。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#updateItemShelfStatus"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 cost 到 shelf 的次序和条件：以命中的商品 ID 调用 updateItemShelfStatus；请求限定 btwob/B2B、TAKE_DOWN 和成本倒挂原因。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#updateItemShelfStatus"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "比较或下架调用抛异常进入消费catch；不检查下架Response便可能继续后续通知。 消费者异常重试边界以PRICE-011为准；下架返回不能证明ES/Redis等投影完成。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#updateItemShelfStatus"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "price/PRICE-011": {
+                "document": "dfbdc5b6c636e87bec786b7c0673161be665226e09c2ccb33a89b636227376b8",
+                "evidence": {
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "11415a0e3c544a0a891cabb5add3c2b8184718ac0a88456b4fafcdb414fc888e",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "cc585f44016758ede40054c418608524ba689a0ec534759c21677773b40345a5"
+                },
+                "review": "61916b9062752ea56befb3b0195b8e8414e41249bac52ea4455e848e5888eec2"
+              }
+            },
+            "edge_id": "JOURNEY-02-E03",
+            "journey_id": "JOURNEY-02",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-02-E03",
+            "schema_version": 1,
+            "source_hashes": {
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "cc48389e26b3abd0eeab98bb7fda4fa7d668c8c7f9eadb2e636e56b291804aef",
+              "rules/JOURNEY-02-E03.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        "JOURNEY-02-E04": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "updateItemShelfStatus 正常返回且 dtoMap 非空；继续调用 sendMessage；实际通知仅在采购人员及 HR 映射等条件满足时发起，方法调用不证明通知已送达。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#sendMessage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "通知与下架无共同事务；消息客户端调用结果不能证明实际收件，重试可能重复之前已发生副作用。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#sendMessage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 shelf 到 notice 的次序和条件：继续调用 sendMessage；实际通知仅在采购人员及 HR 映射等条件满足时发起，方法调用不证明通知已送达。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#sendMessage"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "人员条件不足跳过；通知异常进入消费者异常处理，实际收件与去重未验证。 本连接没有通知与下架共同事务；重试可能重复此前侧效应，不承诺自动回滚。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#sendMessage"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "price/PRICE-011": {
+                "document": "dfbdc5b6c636e87bec786b7c0673161be665226e09c2ccb33a89b636227376b8",
+                "evidence": {
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "11415a0e3c544a0a891cabb5add3c2b8184718ac0a88456b4fafcdb414fc888e",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "cc585f44016758ede40054c418608524ba689a0ec534759c21677773b40345a5"
+                },
+                "review": "61916b9062752ea56befb3b0195b8e8414e41249bac52ea4455e848e5888eec2"
+              }
+            },
+            "edge_id": "JOURNEY-02-E04",
+            "journey_id": "JOURNEY-02",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-02-E04",
+            "schema_version": 1,
+            "source_hashes": {
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "cc48389e26b3abd0eeab98bb7fda4fa7d668c8c7f9eadb2e636e56b291804aef",
+              "rules/JOURNEY-02-E04.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        }
+      }
+    },
+    "journey-product-admission": {
+      "edges": {
+        "JOURNEY-01-E01": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "每批最多 50 条；matchingIndustryLibraries 正常返回后；thirdItemCreateQOListProcessor 处理同批返回结果，完成后加入返回列表。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#fillThirdItemCreateInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "fillThirdItemCreateInfo 未声明本地事务，只分批调用匹配和处理器、累加返回QO；不把后续保存申码写入算作本连接完成。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#fillThirdItemCreateInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 match 到 process 的次序和条件：thirdItemCreateQOListProcessor 处理同批返回结果，完成后加入返回列表。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#fillThirdItemCreateInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "行业库或处理器异常向外传播；已处理的输入对象可能已变更，不证明整批落库。 本连接无本地恢复入口；外部调用失败原因及重试须单独核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#fillThirdItemCreateInfo",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "product-admission/PA-APPLY-005": {
+                "document": "aa2af97c915113cd2e0bebd6ed8e092ed34aaa72b078a7d2414b3b78a6a1523c",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "9a5fc37233b8b243361b7381781e03877bb48d3f544189058a97f86947c20888"
+                },
+                "review": "a5368db9ca731805e49b4649c7847c32d3dc5fd7c1faa4e79640f40620eea263"
+              }
+            },
+            "edge_id": "JOURNEY-01-E01",
+            "journey_id": "JOURNEY-01",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-01-E01",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "5476dadc59454222701b5da613a8ebafd251d662c19f41a6e8f6aa0ac7d2e785",
+              "rules/JOURNEY-01-E01.md": "42775a1d2c3338bd17b1acc87adca22d287770d654b900c9893693bb8b81d0ea"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        "JOURNEY-01-E02": {
+          "assessment": {
+            "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "checkIsSpecialControlByApply 返回 true；将当前 QO 设为 SUBMIT_FALSE，记录特药失败原因与异常条目，continue 跳过后续正常匹配结果处理；不在此边声称 DB 已写入。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "当前分支修改输入QO和异常条目集合后continue；未在此分支证明数据库状态或跨系统原子提交。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "当前源码在 process 到 reject 的次序和条件：将当前 QO 设为 SUBMIT_FALSE，记录特药失败原因与异常条目，continue 跳过后续正常匹配结果处理；不在此边声称 DB 已写入。；关联规则确认不能替代本连接核验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "特药分支写失败状态并continue；只修改当前QO，不等于数据库已回写。 正常匹配结果被跳过；本连接未定义自动补偿或人工放行接口。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "dependency_hashes": {
+              "product-admission/PA-APPLY-007": {
+                "document": "6bdecddd8a03164b6a665719e86b6ebc587e017b38ee84bbb569e23f605cc965",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "1b36f12ef75ccbb880e9356849078ae8bdfc4990df84f28ee9353d8665c37c68"
+                },
+                "review": "05d728c5106284e3118edaff69f750bae7bb7d262d5701a92929b0f24c1c978d"
+              }
+            },
+            "edge_id": "JOURNEY-01-E02",
+            "journey_id": "JOURNEY-01",
+            "reviewed_at": "2026-09-19",
+            "rule_id": "JOURNEY-01-E02",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "5476dadc59454222701b5da613a8ebafd251d662c19f41a6e8f6aa0ac7d2e785",
+              "rules/JOURNEY-01-E02.md": "42775a1d2c3338bd17b1acc87adca22d287770d654b900c9893693bb8b81d0ea"
+            }
+          },
+          "basis": "code",
+          "history": [],
+          "notes": "已读取完整声明方法及相邻分支；运行边界未验证。",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        }
+      }
+    }
+  },
+  "schema_version": 1
+}

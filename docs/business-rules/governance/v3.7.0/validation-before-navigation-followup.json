@@ -1,0 +1,93 @@
+{
+  "capability_count": 18,
+  "journey_count": 3,
+  "passed": true,
+  "capabilities": [
+    {
+      "slug": "category-brand-tag",
+      "errors": []
+    },
+    {
+      "slug": "engineering-support",
+      "errors": []
+    },
+    {
+      "slug": "front-query-operations",
+      "errors": []
+    },
+    {
+      "slug": "integration-consistency",
+      "errors": []
+    },
+    {
+      "slug": "inventory",
+      "errors": []
+    },
+    {
+      "slug": "medical-insurance",
+      "errors": []
+    },
+    {
+      "slug": "multiple-code",
+      "errors": []
+    },
+    {
+      "slug": "price",
+      "errors": []
+    },
+    {
+      "slug": "product-admission",
+      "errors": []
+    },
+    {
+      "slug": "product-change-audit",
+      "errors": []
+    },
+    {
+      "slug": "product-master-data",
+      "errors": []
+    },
+    {
+      "slug": "product-pool",
+      "errors": []
+    },
+    {
+      "slug": "purchase-restriction",
+      "errors": []
+    },
+    {
+      "slug": "qualification-compliance",
+      "errors": []
+    },
+    {
+      "slug": "risk-control",
+      "errors": []
+    },
+    {
+      "slug": "sales-restriction",
+      "errors": []
+    },
+    {
+      "slug": "shelf-status",
+      "errors": []
+    },
+    {
+      "slug": "supply-procurement",
+      "errors": []
+    }
+  ],
+  "journeys": [
+    {
+      "slug": "journey-order-pre-validation",
+      "errors": []
+    },
+    {
+      "slug": "journey-price-inventory-sync",
+      "errors": []
+    },
+    {
+      "slug": "journey-product-admission",
+      "errors": []
+    }
+  ]
+}

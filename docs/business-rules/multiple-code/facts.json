@@ -1,0 +1,3391 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "multiple-code",
+    "snapshot_generated_at": "2026-09-22",
+    "title": "一品多码业务规则",
+    "verified_at": "2026-09-11",
+    "wiki_revision": 41
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 0,
+      "processed": 15,
+      "total": 15
+    },
+    "closed_gap_count": 17,
+    "gap_counts": {
+      "candidate_not_promoted": 15,
+      "open_item": 3
+    },
+    "gap_review_summary": {
+      "closed": 17,
+      "needs_recheck": 0,
+      "open": 1,
+      "reviewed": 18
+    },
+    "open_gap_count": 1,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 16,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 18,
+    "risk_review_summary": {
+      "identified": 1,
+      "needs_recheck": 0,
+      "resolved": 2,
+      "total": 3
+    }
+  },
+  "impact_summary": {
+    "entrypoint_count": 7,
+    "external_rule_count": 2,
+    "path_count": 83,
+    "symbol_count": 187,
+    "table_count": 73,
+    "topic_count": 65,
+    "unmapped_signal_count": 0
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "DB: `item_store_info` | 活动品门店商品主表（克隆原品，`isDuplicate=1`） | `ItemStoreInfoHandler.create` -> `createDBStoreInfo`",
+        "DB: `item_store_info_active` | 原品-活动品关系记录 | `ItemStoreInfoActiveHandler.create` -> `createDBItemStoreInfoActive`",
+        "DB: 15 张关联表 | 按 Handler 链逐表复制或同步 | 事务链 + 非事务链各 Handler",
+        "Redis: 正向/反向关系 | 原品->活动品 Set + 活动品->原品 String | `RedisItemStoreInfoActiveRelationHandler`（嵌在事务链中）",
+        "Redis: 业务缓存 | 禁售/限购/价格/库存/医保缓存刷新 | `RedisItemStoreInfoActiveCreateHandler`",
+        "ES: 搜索/分类/销售 | 4 个 ES 投影 Handler 执行 | ES 链 4 个 Handler",
+        "MQ: 营销结果 | `item_store_info_active_create` | `sendResultMQ`",
+        "MQ: 订单结果（仅新增） | `item_store_info_active_create_to_order` | `sendResultMQToOrder`"
+      ],
+      "entrypoints": [
+        "营销发送包含 `ITEM_CHANGE` 的活动消息。自营进入 `ACTIVE_CREATE`（Topic: `self-activity-item-info-update`），三方进入 `THIRD_ACTIVE_CREATE`（Topic: `third-activity-item-info-update`），两个 Listener 均转交各自的 `createItemStoreInfo`。消费模式为 `ORDERLY`（顺序消费），线程数 4。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/activity-create.md",
+      "related_rules": [
+        "MC-ACT-001",
+        "MC-ACT-002",
+        "MC-CONS-001",
+        "MC-LIMIT-001",
+        "MC-RESTRICT-001",
+        "MC-SELF-001",
+        "MC-SHELF-001",
+        "MC-SYNC-002",
+        "MC-THIRD-001"
+      ],
+      "title": "活动创建"
+    },
+    {
+      "completion_conditions": [
+        "`item_store_info_active` | `is_delete=1`, `active_state=2` | 物理删除记录",
+        "`item_store_info_active_del` | 不操作 | 从主表归档到此表（审计）",
+        "`item_store_info` | `is_delete=1` | 物理删除",
+        "15 张关联表 | 部分 Handler 有 delete 逻辑 | 全部 `physicalDel`",
+        "Redis 正向关系 | 尝试 SREM；必须实查成员是否移除 | SET `ITEM_ACTIVE_DEL` 标记；不代表清理所有关系 Key",
+        "Redis 业务缓存 | 5 个维度刷新 | 价格 Key、库存 Key、医保 Key 按活动品 ID 清理；限购及禁售/可售共享 Hash 不处理",
+        "ES 搜索索引 | 更新删除标记 | 先备份再物理删除"
+      ],
+      "entrypoints": [
+        "`DELETE_ACTIVITY(64)`：逻辑删除整个活动。来自营销 MQ 或 `autoDeleteActiveJobHandler` 定时任务。",
+        "`PHYSICAL_DELETE_ACTIVITY(128)`：物理清理已删除活动品数据。来自营销 MQ 或 `autoPhysicalDeleteActiveJobHandler` 定时任务。"
+      ],
+      "evidence_paths": [],
+      "evidence_refs": [],
+      "file": "lifecycle/activity-delete.md",
+      "related_rules": [
+        "MC-CONS-001",
+        "MC-DEL-001",
+        "MC-DEL-002"
+      ],
+      "title": "活动删除"
+    },
+    {
+      "completion_conditions": [],
+      "entrypoints": [
+        "营销消息携带 `MAIN_INFO`、`LIMIT_SALE`、`SALE_AREA`、`ITEM_CHANGE` 或独立的 `PRICE_ONLY`。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/activity-update.md",
+      "related_rules": [
+        "MC-ACT-001",
+        "MC-CONS-001",
+        "MC-LIMIT-001",
+        "MC-SYNC-002"
+      ],
+      "title": "活动更新"
+    },
+    {
+      "completion_conditions": [
+        "`fixSyncActiveInfo` | 声明的每种投影在目标活动品上已一致",
+        "`refreshRedisActiveRelation` | 指定原品集合的 Redis 与 DB 关系一致",
+        "`autoDeleteActive` | 过期活动进入删除态，无仍有效的投影",
+        "`autoPhysicalDeleteActive` | 备份表和物理清理完成，ES 不再暴露",
+        "`initMultipleCode` | `storeId`、`activeId`、`isDuplicate` 补齐"
+      ],
+      "entrypoints": [
+        "正常消费重试耗尽、非事务链局部失败、Redis 关系异常、历史扩展数据缺失或活动过期清理时进入补偿链。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/compensation.md",
+      "related_rules": [
+        "MC-COMP-001",
+        "MC-COMP-002",
+        "MC-CONS-001",
+        "MC-ENTRY-001"
+      ],
+      "title": "补偿与最终一致"
+    },
+    {
+      "completion_conditions": [],
+      "entrypoints": [
+        "原品主数据、扩展、库存、价格、限购、限销、商圈、文件、禁退、不可售等维度变化后，上游调用 `MultipleCodeSyncApiImpl.syncXxx`。通常由 `jzt-item-cc` 的 Dubbo 实现对外接收，`jzt-item-consumer` 同名实现承担本地组装或补偿执行。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/original-sync.md",
+      "related_rules": [
+        "MC-COMP-001",
+        "MC-CONS-001",
+        "MC-ENTRY-001",
+        "MC-RESTRICT-001",
+        "MC-SYNC-001"
+      ],
+      "title": "原品变更投影"
+    },
+    {
+      "completion_conditions": [
+        "需要继承限购的活动品必须同时满足：",
+        "`item_restrict` 与原品当前规则一致。",
+        "`item_restrict_cust` 与原品当前客户关系一致。",
+        "`item_restrict_record` 与原品当前有效明细一致，失效/新增 ID 已驱动前台 runtime 收敛。",
+        "ES 额度、范围和步长字段一致。",
+        "`hasRestricted` 与当前额度状态一致。",
+        "订单 Redis 日周月限制一致。",
+        "三方不继承限购的活动品需要确认没有错误新增或残留的限购投影。"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+          "symbol": null
+        }
+      ],
+      "external_rules": [
+        {
+          "capability": "purchase-restriction",
+          "id": "PR-QUOTA-001",
+          "path": "docs/business-rules/purchase-restriction/rules/PR-QUOTA-001.md"
+        },
+        {
+          "capability": "purchase-restriction",
+          "id": "PR-STEP-001",
+          "path": "docs/business-rules/purchase-restriction/rules/PR-STEP-001.md"
+        }
+      ],
+      "file": "lifecycle/restriction-projection.md",
+      "related_rules": [
+        "MC-CONS-001",
+        "MC-RESTRICT-001",
+        "MC-SYNC-001"
+      ],
+      "title": "限购活动品投影"
+    },
+    {
+      "completion_conditions": [],
+      "entrypoints": [
+        "营销消息包含 `SOLD_OUT(16)` 或 `RECOVER_FROM_SOLD_OUT(32)`，经自营或三方商品维度分支进入 `handleSoldOutOrRecover`。"
+      ],
+      "evidence_paths": [],
+      "evidence_refs": [],
+      "file": "lifecycle/sold-out-recovery.md",
+      "related_rules": [
+        "MC-CONS-001",
+        "MC-SOLD-001",
+        "MC-SYNC-002"
+      ],
+      "title": "售罄与恢复"
+    }
+  ],
+  "open_items": [
+    "需求文档：未发现冲突。",
+    "冲突：空 DB 是否应删除 Redis 残留属于待业务确认的潜在风险，不在本轮擅自修改。",
+    "业务人员口径纠错：历史口径（2026-07-29）曾记录“软删后保留正向关系”，与实际代码行为冲突。按“代码行为 > 业务人员口径”原则，以实际执行 SREM 移除正向成员为准。",
+    "~~冲突：CONF-001 曾认为 SREM 序列化层级不匹配~~——已驳回。`stringRedisTemplate` 被 `RedisConfigure` 覆盖为 `GenericFastJsonRedisSerializer`，创建路径经过 serializer 后同样是双层序列化。",
+    "冲突：`1/2` 业务名称暂不下结论；其余未发现明确来源冲突。",
+    "冲突：未发现明确来源冲突；三个已知风险属于待确认和待治理项。",
+    "需求文档：未发现与状态过滤冲突的当前文档。"
+  ],
+  "rules": [
+    {
+      "confidence": "confirmed_by_human",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSpecialSelfCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSpecialThirdCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStorePriceOnlyHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStorePriceOnlyHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSpecialSelfCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSpecialThirdCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-ACT-001",
+      "last_verified": "2026-09-22",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-22",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-22"
+      },
+      "risks": [],
+      "scope": [
+        "自营和三方营销活动消息。原品变更聚合消息不适用。"
+      ],
+      "search_terms": [
+        "003-mq-type-optimize-price-only",
+        "ActivityMQType",
+        "ActivityMQType.java",
+        "BigDecimal",
+        "Broker",
+        "BusinessModelEnum.SELF_OPERATED",
+        "BusinessModelEnum.THIRD_PARTY",
+        "Codex",
+        "EsItemStorePriceOnlyHandler.java",
+        "EsItemStorePriceOnlyHandler.update",
+        "Future",
+        "Given",
+        "ITEM_CHANGE",
+        "Integer",
+        "ItemStoreInfoActiveMapper.xml",
+        "ItemStoreInfoActiveMarketV2DTO.java",
+        "ItemStoreInfoActiveMinApiImpl.java",
+        "ItemStoreInfoActiveSelfCreateMQListener.java",
+        "ItemStoreInfoActiveSpecialSelfCreateMQListener.java",
+        "ItemStoreInfoActiveSpecialThirdCreateMQListener.java",
+        "ItemStoreInfoActiveThirdCreateMQListener.java",
+        "ItemStoreSelfCreateApiImpl.java",
+        "ItemStoreThirdCreateApiImpl.java",
+        "JSON.toJSONString",
+        "JSON.toJSONString(map)",
+        "JZZC_ITEM_THIRDINFO",
+        "Java",
+        "Kafka",
+        "KafkaTopic.java",
+        "Listener",
+        "Logstash",
+        "Long",
+        "MAIN_INFO",
+        "MC-DEL-002",
+        "MC-SYNC-002",
+        "MultipleCodeHandleService.esPrice",
+        "MultipleCodeHandleService.java",
+        "PRICE_ONLY",
+        "PRICE_ONLY(256)",
+        "Redis",
+        "SYNC",
+        "Spec",
+        "String",
+        "Then",
+        "Topic",
+        "When",
+        "activityLabelItemId",
+        "createItemStoreInfo",
+        "es.itemStoreSearch",
+        "es.itemStoreSearch.index",
+        "esPrice",
+        "es_action",
+        "es_action=update",
+        "es_id",
+        "es_index",
+        "getListWithDeleteByOriginalItemStoreIds",
+        "handPriceOnly",
+        "handleDeleteActivity",
+        "handlePriceOnly",
+        "insertItemStoreId",
+        "insertItemStoreId[].itemStoreId",
+        "isHideStore",
+        "is_hide_store",
+        "itemStoreId",
+        "jzzc-item-base",
+        "jzzc-item-thirdinfo",
+        "maxActivityPrice",
+        "max_activity_price",
+        "minActivityPrice",
+        "min_activity_price",
+        "mqType",
+        "return",
+        "send",
+        "serialization.md",
+        "storeMap[groupId].insertItemStoreId[]",
+        "updateESItemStorePriceOnly"
+      ],
+      "state_transitions": null,
+      "status": "业务口径有效，2026-06-11 已确认",
+      "summary": "消息必须先按 `ActivityMQType` 校验 `mqType`。删除维度优先处理并返回，`PRICE_ONLY` 独立处理并返回，其余消息分别执行活动维度和商品维度；未知位、空值和非正数不进入业务处理。",
+      "title": "MC-ACT-001 营销活动消息分流与活动商品仅调价字段合同",
+      "verification_case_ids": [
+        "MC-V-001",
+        "MC-V-002",
+        "MC-V-003",
+        "MC-V-004",
+        "MC-V-010",
+        "MC-V-046"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-ACT-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus导航+当前源码逐方法核验；没有中间件/业务测试验收。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [],
+      "scope": [
+        "自营和三方商品新增、更新、售罄恢复。活动整体删除不发送这两类结果消息。"
+      ],
+      "search_terms": [
+        "CONS",
+        "DELETE",
+        "Given",
+        "ItemStoreSelfCreateApiImpl.java",
+        "ItemStoreThirdCreateApiImpl.java",
+        "MC-CONS-001",
+        "MC-SYNC-002",
+        "PHYSICAL_DEL",
+        "Redis",
+        "SYNC",
+        "Then",
+        "When",
+        "activeItemStoreId",
+        "false",
+        "handActive",
+        "handleItemChange",
+        "jzt-item-consumer",
+        "sendResultMQ",
+        "sendResultMQToOrder",
+        "true"
+      ],
+      "state_transitions": null,
+      "status": "有效，但必须与 `MC-CONS-001` 联合判断完成状态",
+      "summary": "新增或更新活动品时，`handActive` 返回 `true` 后尝试发送营销结果消息；新增活动品还尝试发送订单结果消息。两个发送方法都会检查 `activeItemStoreId` 非空，缺失时仅记录日志并返回。",
+      "title": "MC-ACT-002 handActive返回后按场景尝试发送结果消息",
+      "verification_case_ids": [
+        "MC-V-001",
+        "MC-V-002",
+        "MC-V-011",
+        "MC-V-038",
+        "MC-V-042"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "需求文档：未发现冲突。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-COMP-001",
+      "last_verified": "2026-09-21",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "增量范围及未验证边界见 semantic-review-2026-09-21.md；未执行运行验收。",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-21",
+        "reviewer": "Codex（增量源码审校）",
+        "semantic_verified_at": "2026-09-21"
+      },
+      "risks": [],
+      "scope": [
+        "原品变更聚合投影的 DB、Redis、ES 或 Kafka 局部修复。"
+      ],
+      "search_terms": [
+        "AggMultiPleCodeRocketService.java",
+        "COMP",
+        "CONS",
+        "Dubbo",
+        "ENTRY",
+        "Given",
+        "ItemStoreCreateApiImpl.java",
+        "Kafka",
+        "MC-CONS-001",
+        "MC-ENTRY-001",
+        "MC-SYNC-001",
+        "MultipleCodeSyncApiImpl.java",
+        "Redis",
+        "SYNC",
+        "Then",
+        "When",
+        "XxlJobHandler.java",
+        "aggMultiPleCodeHandle",
+        "fixSyncActiveInfo",
+        "fixSyncActiveInfoJobHandler",
+        "methodNameList",
+        "send"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`fixSyncActiveInfo` 必须按输入的原品 ID 列表逐个发送聚合消息，并原样使用输入的 `methodNameList` 作为投影类型；补偿不能隐式扩大到未声明维度。",
+      "title": "MC-COMP-001 指定投影能力可按原品重放",
+      "verification_case_ids": [
+        "MC-V-005",
+        "MC-V-014",
+        "MC-V-019"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：空 DB 是否应删除 Redis 残留属于待业务确认的潜在风险，不在本轮擅自修改。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-COMP-002",
+      "last_verified": "2026-09-21",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前diff为渠道初始化与扩展null QO补建，两项联合12项隔离测试通过；未修改其他投影方法，未执行真实运行验收。",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-21",
+        "reviewer": "Codex（两项修复增量复核）",
+        "semantic_verified_at": "2026-09-21"
+      },
+      "risks": [],
+      "scope": [
+        "原品到活动品 Redis 集合修复。其他业务缓存和活动品到原品反向关系不应默认由该方法修复。"
+      ],
+      "search_terms": [
+        "COMP",
+        "CONS",
+        "Given",
+        "ITEM_ORIGINAL_ACTIVE_RELATION",
+        "ItemStoreInfoActiveMinApiImpl.java",
+        "MC-CONS-001",
+        "Redis",
+        "Then",
+        "When",
+        "XxlJobHandler.java",
+        "refreshRedisActiveRelation",
+        "refreshRedisActiveRelationJobHandler"
+      ],
+      "state_transitions": null,
+      "status": "有效，但能力范围有限",
+      "summary": "Redis 原品到活动品关系异常时，服务按非空原品列表查询活动关系，对查询返回的每个原品删除 `ITEM_ORIGINAL_ACTIVE_RELATION + originalItemStoreId` 后重建集合；查询未显式排除逻辑删除关系。直接调用服务且列表为空时不加原品条件，会查询全部关系。XXL-Job适配入口只在参数解析为非空列表时调用服务，空参数/空列表不调用但报告成功。",
+      "title": "MC-COMP-002 Redis 原品活动品关系可显式重建",
+      "verification_case_ids": [
+        "MC-V-013",
+        "MC-V-017",
+        "MC-V-019",
+        "MC-V-033",
+        "MC-V-034",
+        "MC-V-052"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_human",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDeleteProjectionService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ProductFissionCreateService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ProductFissionCreateService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDeleteProjectionService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-CONS-001",
+      "last_verified": "2026-09-22",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "仅将既有完成判据移入标题改善自然问题召回；全部代码证据未变，沿用本轮逐项源码复核，未执行运行验收。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-22",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-22"
+      },
+      "risks": [],
+      "scope": [
+        "活动创建、更新、原品同步、售罄恢复、逻辑删除、物理删除和补偿。"
+      ],
+      "search_terms": [
+        "CONS",
+        "Given",
+        "Handler",
+        "ItemStoreCreateApiImpl.java",
+        "ItemStoreSelfCreateApiImpl.java",
+        "ItemStoreThirdCreateApiImpl.java",
+        "Kafka",
+        "Listener",
+        "MySQL",
+        "ProductFissionCreateService.java",
+        "ProductFissionDeleteProjectionService.java",
+        "README.md",
+        "Redis",
+        "RocketMQ",
+        "SREM",
+        "Then",
+        "When",
+        "XxlJobHandler.java",
+        "cases.md",
+        "fixSyncActiveInfo",
+        "handActive",
+        "sendResultMQ",
+        "sendResultMQToOrder",
+        "true",
+        "types"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "一品多码处理完成必须以当前规则声明的必要投影全部一致为准。方法返回、Listener 无异常、XXL-Job 成功或结果消息已发送，都不能单独证明生命周期完成。",
+      "title": "MC-CONS-001 消息发送成功不代表处理完成，须核验DB、Redis、ES等必要投影一致",
+      "verification_case_ids": [
+        "MC-V-003",
+        "MC-V-004",
+        "MC-V-008",
+        "MC-V-009",
+        "MC-V-010",
+        "MC-V-012",
+        "MC-V-013",
+        "MC-V-014",
+        "MC-V-015",
+        "MC-V-016",
+        "MC-V-018",
+        "MC-V-019",
+        "MC-V-023",
+        "MC-V-028",
+        "MC-V-029",
+        "MC-V-034",
+        "MC-V-038",
+        "MC-V-039",
+        "MC-V-063",
+        "MC-V-065",
+        "MC-V-066"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "业务人员口径纠错：历史口径（2026-07-29）曾记录“软删后保留正向关系”，与实际代码行为冲突。按“代码行为 > 业务人员口径”原则，以实际执行 SREM 移除正向成员为准。",
+        "需求文档：未发现冲突。",
+        "~~冲突：CONF-001 曾认为 SREM 序列化层级不匹配~~——已驳回。`stringRedisTemplate` 被 `RedisConfigure` 覆盖为 `GenericFastJsonRedisSerializer`，创建路径经过 serializer 后同样是双层序列化。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDeleteProjectionService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionRuleEsSyncService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDeleteProjectionService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionRuleEsSyncService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-DEL-001",
+      "last_verified": "2026-09-22",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-22",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-22"
+      },
+      "risks": [],
+      "scope": [
+        "自营和三方 `DELETE_ACTIVITY(64)`。"
+      ],
+      "search_terms": [
+        "64",
+        "CONF",
+        "CONS",
+        "ConcreteHandlerConfig.java",
+        "DELETE_ACTIVITY",
+        "DELETE_ACTIVITY(64)",
+        "GenericFastJsonRedisSerializer",
+        "Given",
+        "Handler",
+        "ITEM_ACTIVE_ORIGINAL_RELATION",
+        "ITEM_ORIGINAL_ACTIVE_RELATION",
+        "ItemStoreInfoActiveMapper.java",
+        "ItemStoreInfoActiveMapper.xml",
+        "ItemStoreInfoActiveMinApiImpl.java",
+        "ItemStoreSelfCreateApiImpl.java",
+        "ItemStoreThirdCreateApiImpl.java",
+        "JSON",
+        "JSON.toJSONString",
+        "Kafka",
+        "L147",
+        "MC-CONS-001",
+        "MC-DEL-002",
+        "MultipleCodeHandleService.java",
+        "ProductFissionDeleteProjectionService#sync",
+        "ProductFissionDeleteProjectionService.java",
+        "ProductFissionDeleteTest",
+        "ProductFissionDubboServiceImpl#deleteProductFission",
+        "ProductFissionDubboServiceImpl.java",
+        "ProductFissionDubboServiceTest",
+        "ProductFissionRuleEsSyncService.java",
+        "README.md",
+        "Redis",
+        "RedisConfigure",
+        "RedisConfigure.java",
+        "RedisItemStoreInfoActiveRelationHandler.java",
+        "SREM",
+        "Then",
+        "When",
+        "activeState=2",
+        "connection.del",
+        "connection.sRem",
+        "countActiveInfosNoDeleted",
+        "deleteAllActiveByActiveId",
+        "deleteRedisActiveRelation",
+        "false",
+        "getActiveInfosNoDeleted",
+        "handActive",
+        "isDelete=1",
+        "refreshRedisActiveRelation",
+        "stringRedisTemplate",
+        "stringRedisTemplate.opsForSet",
+        "stringRedisTemplate.opsForSet().add",
+        "tran"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "活动整体逻辑删除时，系统按活动 ID 和类型查询全部未删除活动关系，每批最多 500 条，为每条设置 `isDelete = 1`、`activeState = 2`，并进入正常 `handActive` 删除链。循环上限取开始时count/500+1，按info_active_id推进；单条返回false不重试，不保证并发新增或失败项已全部处理。",
+      "title": "MC-DEL-001 逻辑删除按游标分批尝试处理未删除活动品",
+      "verification_case_ids": [
+        "MC-V-008",
+        "MC-V-018",
+        "MC-V-030",
+        "MC-V-058"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStoreSearchHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveCreateHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStorePriceActiveRuleHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/mapper/ItemStorePriceActiveRuleMapper.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStorePriceActiveRuleHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/mapper/ItemStorePriceActiveRuleMapper.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveCreateHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStoreSearchHandler.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-DEL-002",
+      "last_verified": "2026-09-22",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-22",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-22"
+      },
+      "risks": [],
+      "scope": [
+        "自营和三方活动整体删除及过期数据清理。"
+      ],
+      "search_terms": [
+        "ActiveCreateTypeEnum.DELETE",
+        "ActiveCreateTypeEnum.PHYSICAL_DEL",
+        "ActivityMQType",
+        "ActivityMQType.java",
+        "ConcreteHandlerConfig.java",
+        "DELETE_ACTIVITY",
+        "DELETE_ACTIVITY(64)",
+        "EsItemStoreSearchHandler.java",
+        "GenericFastJsonRedisSerializer",
+        "Given",
+        "Handler",
+        "Hash",
+        "ITEM_ACTIVE_DEL",
+        "ItemException",
+        "ItemStoreInfoActiveMinApiImpl.java",
+        "ItemStorePriceActiveRuleHandler.java",
+        "ItemStorePriceActiveRuleMapper.java",
+        "ItemStoreSelfCreateApiImpl.java",
+        "ItemStoreThirdCreateApiImpl.java",
+        "ItemStoreUtils.redisKey",
+        "ItemStoreUtils.redisKey(activeItemStoreId)",
+        "JzzcErpStorageTypeRedisKeyPrefixJZZC",
+        "JzzcErpStorageTypeRedisKeyPrefixJZZC:<activeItemStoreId>",
+        "MC-ACT-001",
+        "MC-DEL-001",
+        "MEDICAL_INSURANCE_SETTING_CACHE",
+        "MultipleCodeHandleService.java",
+        "PHYSICAL_DEL",
+        "PHYSICAL_DELETE_ACTIVITY",
+        "PHYSICAL_DELETE_ACTIVITY(128)",
+        "PLATFORM_STORE",
+        "README.md",
+        "Redis",
+        "RedisConfigure.java",
+        "RedisItemStoreInfoActiveCreateHandler#physicalDel",
+        "RedisItemStoreInfoActiveCreateHandler.java",
+        "RedisItemStoreInfoActiveRelationHandler.java",
+        "SREM",
+        "Spec",
+        "Then",
+        "When",
+        "XxlJobHandler.java",
+        "activeItemStoreId",
+        "batchSize=1..500",
+        "branchId",
+        "cleanupPhysicalDeletedActiveCache",
+        "cleanupPhysicalDeletedActiveCacheHistory",
+        "cleanupPhysicalDeletedActiveCacheJobHandler",
+        "erpNo",
+        "handleDeleteActivity",
+        "handlePhysicalDeleted",
+        "info_active_del_id",
+        "ioId",
+        "item_store_info_active_del",
+        "item_store_price_active_rule",
+        "jobAutoPhysicalDeleteActive",
+        "originalItemStoreId",
+        "physicalDel",
+        "{}"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "逻辑删除使用 `DELETE_ACTIVITY(64)` 和 `ActiveCreateTypeEnum.DELETE`；物理删除使用 `PHYSICAL_DELETE_ACTIVITY(128)` 和 `ActiveCreateTypeEnum.PHYSICAL_DEL`。物理删除通过消息中的店铺分组和原品列表定位包含已删除数据的活动关系。",
+      "title": "MC-DEL-002 物理删除必须与逻辑删除分离",
+      "verification_case_ids": [
+        "MC-V-009",
+        "MC-V-030",
+        "MC-V-037",
+        "MC-V-053",
+        "MC-V-062"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "需求文档：未发现冲突。"
+      ],
+      "decision_table": {
+        "headers": [
+          "条件",
+          "列表行为",
+          "创建行为"
+        ],
+        "rows": [
+          {
+            "列表行为": "按钮false，跳过准入查询",
+            "创建行为": "功能关闭仍拒绝创建；Tab不属于创建参数",
+            "条件": "非上架Tab、功能关闭或空列表"
+          },
+          {
+            "列表行为": "false",
+            "创建行为": "拒绝",
+            "条件": "ES未返回未删且B2B已上架原品，或店铺/经营模式不符"
+          },
+          {
+            "列表行为": "false",
+            "创建行为": "拒绝",
+            "条件": "DB原品缺失、跨店、非自营、非type0、已删除或非上架3"
+          },
+          {
+            "列表行为": "false",
+            "创建行为": "拒绝",
+            "条件": "存在status=1且isDelete=0规则，或规则状态未知"
+          },
+          {
+            "列表行为": "false",
+            "创建行为": "拒绝",
+            "条件": "本级可售库存为空、零或负数"
+          },
+          {
+            "列表行为": "false",
+            "创建行为": "拒绝",
+            "条件": "存在有效新维护价"
+          },
+          {
+            "列表行为": "true",
+            "创建行为": "创建准入通过，后续按原流程发送MQ",
+            "条件": "准入事实完整且均通过"
+          },
+          {
+            "列表行为": "该批false、记录日志、其他批继续，列表正常返回",
+            "创建行为": "查询失败不得发送创建消息",
+            "条件": "任一批查询失败"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/fission/dto/ProductFissionCreationContextDTO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboService.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemStoreListCO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ErpNewPriceMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreationQueryService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ErpNewPriceApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/fission/controller/ProductFissionController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCopyButtonService.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/fission/remote/ProductFissionDubboApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#findItemStoreList"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCopyButtonService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/fission/dto/ProductFissionCreationContextDTO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemStoreListCO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreationQueryService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ErpNewPriceApiImpl.java",
+          "symbol": "ErpNewPriceApiImpl#getEnabledErpNewPriceItemStoreIdListV2"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ErpNewPriceMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/fission/controller/ProductFissionController.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/fission/remote/ProductFissionDubboApiClient.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+          "symbol": "Topics"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+          "symbol": null
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-ENTRY-001",
+      "last_verified": "2026-09-22",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-22",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-22"
+      },
+      "risks": [],
+      "scope": [
+        "### 自营商品裂变 Web 鉴权边界（2026-09-21）",
+        "按用户确认，商品裂变四个 Web 接口的登录及用户店铺权限由网关统一拦截，业务服务不重复鉴权。`ProductFissionService#create/update/delete` 直接从 `AuthTokenContext` 取操作人用于审计，`query` 不读取操作人上下文且仅接收 `activeItemStoreId`，CC 从裂变品记录取得店铺 ID 并核验规则及原品归属一致；不再保留 `ProductFissionOperatorContext` 或员工店铺与请求店铺相等校验。商品实际归属、类型、状态和规则参数等业务校验继续由原业务链执行。此边界只适用于本次自营商品裂变接口，不外推其他入口；网关实际配置与运行拦截未在本地单测中验证。",
+        "源码：`item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java`；本地测试：同仓 `ProductFissionServiceTest`。",
+        "一品多码入口定位、调用链分析、故障补偿、影响面分析和代码修改。",
+        "术语导航：本能力的“活动品”也称“裂变品”“复制品”，均指活动门店商品投影（`activeItemStoreId`）。营销创建结果消息中的 `newItemStoreId` 承载该活动品 ID。别名仅限一品多码语境；源码映射见 [活动品业务别名](../../aliases.md#一品多码活动品)，术语定义见 [能力 README](../README.md#术语与对象)。"
+      ],
+      "search_terms": [
+        "@DubboService",
+        "ACTIVE_CREATE",
+        "AuthTokenContext",
+        "COMP",
+        "CONS",
+        "Deprecated",
+        "Dubbo",
+        "DubboService",
+        "ENTRY",
+        "ErpNewPriceApiImpl.java#ErpNewPriceApiImpl",
+        "ErpNewPriceMapper.xml",
+        "Given",
+        "HTTP",
+        "ITEM_ACTIVE_ORIGINAL_RELATION",
+        "ITEM_AGG_MULTIPLE_CODE_TOPIC",
+        "ItemStoreCreateApiImpl",
+        "ItemStoreCreateApiImpl.aggMultiPleCodeHandle",
+        "ItemStoreCreateApiImpl.java",
+        "ItemStoreInfoActiveCommonApi",
+        "ItemStoreInfoActiveCommonApi#batchGetOriginalItemStoreIdDB",
+        "ItemStoreInfoActiveCommonApi.getOriginalItemStoreId",
+        "ItemStoreInfoActiveCommonApiImpl.java",
+        "ItemStoreInfoActiveCommonService",
+        "ItemStoreInfoActiveCommonService.batchGetOriginalItemStoreId",
+        "ItemStoreInfoActiveCommonService.java",
+        "ItemStoreInfoActiveCommonServiceImpl.java",
+        "ItemStoreInfoActiveMapper.xml",
+        "ItemStoreInfoActiveMinApi",
+        "ItemStoreInfoActiveMinApiImpl.java",
+        "ItemStoreInfoController#findItemStoreList",
+        "ItemStoreInfoController.java#ItemStoreInfoController",
+        "ItemStoreInfoMapper.xml",
+        "ItemStoreListCO",
+        "ItemStoreListCO.java",
+        "MC-COMP-001",
+        "MC-CONS-001",
+        "MC-SYNC-001",
+        "MultiPleCodeSyncApi.syncXxx",
+        "MultipleCodeSyncApiImpl.java",
+        "ProductFissionController.java",
+        "ProductFissionCopyButtonService",
+        "ProductFissionCopyButtonService.java",
+        "ProductFissionCreateMQListener",
+        "ProductFissionCreateMQListener.java",
+        "ProductFissionCreateRocketService.java",
+        "ProductFissionCreateService#create",
+        "ProductFissionCreationContextDTO.java",
+        "ProductFissionCreationQueryService",
+        "ProductFissionCreationQueryService.java",
+        "ProductFissionDubboApiClient",
+        "ProductFissionDubboApiClient.java",
+        "ProductFissionDubboService",
+        "ProductFissionDubboService.java",
+        "ProductFissionDubboServiceImpl#batchQueryCreationContext",
+        "ProductFissionDubboServiceImpl.java",
+        "ProductFissionOperatorContext",
+        "ProductFissionService#create",
+        "ProductFissionService.java",
+        "ProductFissionServiceTest",
+        "README",
+        "README.md",
+        "Redis",
+        "SYNC",
+        "Self.handActive",
+        "THIRD_ACTIVE_CREATE",
+        "Then",
+        "Topic",
+        "Topics.java#Topics",
+        "When",
+        "XxlJobHandler.java",
+        "act_begin_time",
+        "act_end_time",
+        "activeItemStoreId",
+        "activeType",
+        "active_state",
+        "aggMultiPleCodeHandle",
+        "aliases.md",
+        "batchQueryCreationContext",
+        "button.md",
+        "core_item"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "一品多码不是单一 MQ 消费链。入口必须按职责区分：",
+      "title": "MC-ENTRY-001 写入、查询和补偿入口按仓库职责分层",
+      "verification_case_ids": [
+        "MC-V-031",
+        "MC-V-033",
+        "MC-V-061",
+        "MC-V-070"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：`1/2` 业务名称暂不下结论；其余未发现明确来源冲突。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemLimitSaleRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemActiveLimitHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/item/store/ItemActiveLimitMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemActiveLimitHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/item/store/ItemActiveLimitMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemLimitSaleRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-LIMIT-001",
+      "last_verified": "2026-09-21",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前diff为渠道初始化与扩展null QO补建，两项联合12项隔离测试通过；未修改其他投影方法，未执行真实运行验收。",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-21",
+        "reviewer": "Codex（两项修复增量复核）",
+        "semantic_verified_at": "2026-09-21"
+      },
+      "risks": [],
+      "scope": [
+        "自营 `ACTIVE_CREATE` 的 `LIMIT_SALE` 和 `ITEM_CHANGE`。",
+        "三方 `THIRD_ACTIVE_CREATE` 的 `LIMIT_SALE` 和 `ITEM_CHANGE`。",
+        "活动客户限制表 `item_active_limit`。",
+        "活动品 ES 的专销、禁销、客户限制和营销扩展字段。",
+        "限购不适用本规则；限购的字段和生命周期见独立[限购业务规则](../../purchase-restriction/README.md)。"
+      ],
+      "search_terms": [
+        "ACTIVE_CREATE",
+        "ActivityMQType.java",
+        "CONS",
+        "Given",
+        "ITEM_CHANGE",
+        "ItemActiveLimitHandler",
+        "ItemActiveLimitHandler.java",
+        "ItemActiveLimitMapper.xml",
+        "ItemLimitSaleListener",
+        "ItemLimitSaleListener.java",
+        "ItemLimitSaleRocketService.java",
+        "ItemStoreInfoActiveMinApiImpl.java",
+        "ItemStoreSelfCreateApiImpl.java",
+        "ItemStoreThirdCreateApiImpl.java",
+        "JZZC_ITEM_ACTIVE_LIMIT",
+        "Kafka",
+        "LIMIT",
+        "LIMIT_SALE",
+        "LIMIT_SALE(2)",
+        "LIMIT_SALE_TO_ES",
+        "MC-ACT-001",
+        "MC-CONS-001",
+        "MC-SYNC-002",
+        "MySQL",
+        "README.md",
+        "RocketMQ",
+        "SYNC",
+        "THIRD_ACTIVE_CREATE",
+        "Then",
+        "When",
+        "addItemActiveLimit",
+        "handleActivityStoreMapEntry",
+        "handleLimitAndSale",
+        "insert",
+        "item_active_limit",
+        "item_store_info_active.limit_sale_sign",
+        "limitSaleSign",
+        "limit_type",
+        "only_market",
+        "reject_market",
+        "reject_yjj_to",
+        "updateBatchLimitEs",
+        "updateESItemStoreLimitSale",
+        "updateLimitEs"
+      ],
+      "state_transitions": null,
+      "status": "有效，但非零标记互转和重复写入存在风险",
+      "summary": "本规则只描述一品多码消费营销 `LIMIT_SALE` 后如何维护活动品限销投影，不是限销业务的事实入口。该消息维护活动关系的 `limitSaleSign`、活动限销 ES 字段以及必要时的 `item_active_limit`。限购是独立业务，不属于本规则。",
+      "title": "MC-LIMIT-001 一品多码按营销 LIMIT_SALE 维护活动品限销投影",
+      "verification_case_ids": [
+        "MC-V-025",
+        "MC-V-026",
+        "MC-V-027",
+        "MC-V-028",
+        "MC-V-029",
+        "MC-V-030",
+        "MC-V-040"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：未发现明确来源冲突；三个已知风险属于待确认和待治理项。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/rocketmq/consumer/ItemRestrictRecordRuntimeIncrementRefreshListener.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRecordRuntimeBuilder.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemRestrictRecordRuntimeRefreshRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemRestrictRecordMapper.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemRestrictRecordMapper.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemRestrictRecordRuntimeRefreshRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/rocketmq/consumer/ItemRestrictRecordRuntimeIncrementRefreshListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRecordRuntimeBuilder.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-RESTRICT-001",
+      "last_verified": "2026-09-21",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前diff为渠道初始化与扩展null QO补建，两项联合12项隔离测试通过；未修改其他投影方法，未执行真实运行验收。",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-21",
+        "reviewer": "Codex（两项修复增量复核）",
+        "semantic_verified_at": "2026-09-21"
+      },
+      "risks": [],
+      "scope": [
+        "自营、合营活动品的限购创建和原品变更投影。",
+        "三方活动品的限购隔离和历史数据兼容处理。",
+        "限购新增、批量修改、删除和 `minUnit/startNum` 变化触发的活动品投影。",
+        "本规则不定义限购维护入口、审核、客户匹配或购买步长计算。"
+      ],
+      "search_terms": [
+        "CONS",
+        "CURRENT_DATE",
+        "Given",
+        "HAS_RESTRICTED_SEND",
+        "Handler",
+        "HasRestrictedListener",
+        "HasRestrictedListener.java",
+        "ITEM_AGG_MULTIPLE_CODE_TOPIC",
+        "ITEM_CHANGE",
+        "ITEM_RESTRICT_RECORD_RUNTIME_INCREMENT_REFRESH",
+        "ItemRatioApiImpl.java",
+        "ItemRestrictApi#syncRestrictOrder",
+        "ItemRestrictApiImpl.java",
+        "ItemRestrictHandler",
+        "ItemRestrictHandler#delete",
+        "ItemRestrictHandler#update",
+        "ItemRestrictHandler.java",
+        "ItemRestrictRecordMapper.java",
+        "ItemRestrictRecordMapper.xml",
+        "ItemRestrictRecordRuntimeIncrementRefreshListener.java",
+        "ItemRestrictRecordRuntimeRefreshRocketService.java",
+        "ItemStoreActiveCommonQO",
+        "ItemStoreInfoActiveMinApiImpl.java",
+        "Kafka",
+        "MC-CONS-001",
+        "MC-SYNC-001",
+        "MC-SYNC-002",
+        "MultipleCodeSyncApiImpl.java",
+        "MySQL",
+        "NULL",
+        "PR-QUOTA-001",
+        "PR-STEP-001",
+        "QUOTA",
+        "README.md",
+        "RESTRICT",
+        "Redis",
+        "RestrictRecordRuntimeBuilder.java",
+        "RocketMQ",
+        "STEP",
+        "SYNC",
+        "SYNC_RESTRICT_TO_ES_TOPIC",
+        "SyncRestrictToEsListener",
+        "SyncRestrictToEsListener.java",
+        "Then",
+        "Topic",
+        "UPDATE_DB_ITEM_RESTRICT",
+        "UPDATE_DB_ITEM_RESTRICT_RECORD",
+        "UPDATE_ES_ITEM_RESTRICT",
+        "UPDATE_REDIS_ITEM_RESTRICT",
+        "When",
+        "commonCacheApi.getIsThirdStore",
+        "createDBItemRestrict",
+        "createDBItemRestrictRecord",
+        "end_date",
+        "fixSyncActiveInfo",
+        "getActiveItemStoreIds",
+        "hasRestricted",
+        "isThirdOriginalItem",
+        "is_delete",
+        "is_delete=1",
+        "item-front-server",
+        "itemRestrictRecordRuntimeIncrementRefreshByItemStoreIdsJobHandler",
+        "itemStoreId",
+        "item_restrict",
+        "item_restrict_cust",
+        "item_restrict_record",
+        "item_store_info.business_model",
+        "physicalDelDBItemRestrict",
+        "physicalDelDBItemRestrictRecord",
+        "restrictSign",
+        "restrictSign=3",
+        "restrict_record_id",
+        "selectActiveByItemStoreId",
+        "storeId",
+        "syncActiveRestictInfo",
+        "syncRestrictOrder",
+        "timeRangeCountList",
+        "time_range_count",
+        "updateDBItemRestrict",
+        "updateDBItemRestrict(ItemStoreActiveCommonQO)"
+      ],
+      "state_transitions": null,
+      "status": "有效，但存在三方历史数据兼容风险，以及活动关系未持久化 `restrictSign=3` 导致原品变更链无法精确排除“复制不同步”活动品的风险",
+      "summary": "本规则只定义独立限购业务向活动品的复制和投影。限购字段、客户适用范围、购买步长、审核和删除语义统一以[限购业务规则](../../purchase-restriction/README.md)为准。",
+      "title": "MC-RESTRICT-001 限购按经营类型投影到活动品",
+      "verification_case_ids": [
+        "MC-V-020",
+        "MC-V-021",
+        "MC-V-022",
+        "MC-V-023",
+        "MC-V-024",
+        "MC-V-041",
+        "MC-V-054"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-SELF-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus导航+当前源码逐方法核验；没有中间件/业务测试验收。",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [],
+      "scope": [
+        "自营一品多码营销活动消息。"
+      ],
+      "search_terms": [
+        "ACTIVE_CREATE",
+        "ConsumerGroup",
+        "Given",
+        "Handler",
+        "ItemStoreInfoActiveSelfCreateMQListener.java",
+        "ItemStoreSelfCreateApiImpl",
+        "ItemStoreSelfCreateApiImpl.java",
+        "LIMIT",
+        "MC-LIMIT-001",
+        "MC-RESTRICT-001",
+        "MC-THIRD-001",
+        "RESTRICT",
+        "SELF",
+        "THIRD",
+        "Then",
+        "Topic",
+        "When",
+        "handleActivityDimension",
+        "handleItemDimension",
+        "limitSaleSign",
+        "restrictSign",
+        "storeDto.restrictSign"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "自营活动消息消费 `ACTIVE_CREATE`，由 `ItemStoreSelfCreateApiImpl` 处理；活动维度和商品维度处理前将店铺消息的 `restrictSign` 固定为 `1`。",
+      "title": "MC-SELF-001 自营活动使用独立入口并固定 restrictSign",
+      "verification_case_ids": [
+        "MC-V-001",
+        "MC-V-020",
+        "MC-V-025",
+        "MC-V-044"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "经营模式",
+          "活动类型",
+          "校验入口/结果",
+          "本地动作",
+          "返回与后续"
+        ],
+        "rows": [
+          {
+            "本地动作": "活动品请求PUT_ON=3/B2B",
+            "校验入口/结果": "thirdPutOnCheckV2，validIds非空",
+            "活动类型": "任意",
+            "经营模式": "3",
+            "返回与后续": "不核验更新结果；后续阶段可继续"
+          },
+          {
+            "本地动作": "请求TAKE_DOWN=2/原因51/前态1",
+            "校验入口/结果": "thirdPutOnCheckV2，validIds为空",
+            "活动类型": "任意",
+            "经营模式": "3",
+            "返回与后续": "不核验更新结果；后续阶段可继续"
+          },
+          {
+            "本地动作": "请求PUT_ON=3/B2B",
+            "校验入口/结果": "putOnCheckV2，validIds非空",
+            "活动类型": "10",
+            "经营模式": "非3（含1自营、2合营）",
+            "返回与后续": "不核验更新结果；后续阶段可继续"
+          },
+          {
+            "本地动作": "请求TAKE_DOWN=2/原因51/前态1",
+            "校验入口/结果": "putOnCheckV2，validIds为空",
+            "活动类型": "10",
+            "经营模式": "非3（含1自营、2合营）",
+            "返回与后续": "合营核心缺证豁免，不能套自营全部门禁"
+          },
+          {
+            "本地动作": "沿用创建复制结果",
+            "校验入口/结果": "不进入autoOnShelf门禁分支",
+            "活动类型": "非10",
+            "经营模式": "非3",
+            "返回与后续": "不发本方法的上下架更新"
+          },
+          {
+            "本地动作": "可能未发请求或局部执行",
+            "校验入口/结果": "校验响应/数据为空，或查询/更新抛异常",
+            "活动类型": "任意",
+            "经营模式": "3或活动类型10",
+            "返回与后续": "Handler捕获，不回滚事务，不保证已上/下架"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java",
+          "symbol": "ItemOnOffShelfInfoHandler#create"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java",
+          "symbol": "ItemAutoOnShelftHandler#create"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+          "symbol": "ConcreteHandlerConfig#initHandlers"
+        }
+      ],
+      "id": "MC-SHELF-001",
+      "last_verified": "2026-09-21",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前diff为渠道初始化与扩展null QO补建，两项联合12项隔离测试通过；未修改其他投影方法，未执行真实运行验收。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-21",
+        "reviewer": "Codex（两项修复增量复核）",
+        "semantic_verified_at": "2026-09-21"
+      },
+      "risks": [],
+      "scope": [
+        "包含：Consumer 三方活动品（`businessModel == 3`）及特价活动品（`activeType == 10`，含自营特价）创建时对原品执行上架门禁校验与上下架更新。",
+        "排除：其他普通自营活动品创建（直接复制原品上下架信息）、历史在架活动品扫描、活动关系及其他投影规则变更。"
+      ],
+      "search_terms": [
+        "BTWOB",
+        "CONF",
+        "CONS",
+        "ConcreteHandlerConfig.java#ConcreteHandlerConfig",
+        "Consumer",
+        "DELETE",
+        "DataX",
+        "GitNexus",
+        "Given",
+        "Handler",
+        "ItemAutoOnShelftHandler#create",
+        "ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler",
+        "ItemCheckThirdStoreInfoApiImpl.java",
+        "ItemOnOffShelfInfoHandler#create",
+        "ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler",
+        "ItemOperationThirdStoreInfoApiImpl.java",
+        "ItemOperationThirdStoreInfoApiImpl.updateShelfStatus",
+        "ItemPutOnCheckPO",
+        "ItemSaleStoreValidateResultDTO",
+        "ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "ItemStoreInfoActiveMinApiImpl.java",
+        "ItemStoreInfoApi.java",
+        "ItemStoreInfoApiImpl.java",
+        "ItemStoreInfoApiImpl.updateShelfStatus",
+        "Kafka",
+        "MANUAL_OTHER_STOP",
+        "MC-CONS-001",
+        "MC-SELF-001",
+        "MC-SYNC-002",
+        "MC-THIRD-001",
+        "MC-V-067",
+        "NEW",
+        "NON_NEW_ARRIVALS_CHANGE",
+        "PHYSICAL_DEL",
+        "PUT_ON",
+        "RECOVER",
+        "Redis",
+        "SELF",
+        "SHELF",
+        "SS-SHELF-007",
+        "SYNC",
+        "SaleApiClient.java",
+        "ShelfStatusEnum.java",
+        "StoreOpenAndCoreLicenseValidator.java",
+        "TAKE_DOWN",
+        "THIRD",
+        "Then",
+        "UPDATE",
+        "WAIT_PUT_ON",
+        "When",
+        "activeType=10",
+        "autoOnShelf",
+        "btwob",
+        "channel_shelf_status",
+        "createDBItemOnOffShelfInfo",
+        "createDBItemStoreChannelStatusAndStopSaleLog",
+        "createDBStoreInfo",
+        "createESItemStoreSearch",
+        "distribution_channel",
+        "ea02efece",
+        "ioids",
+        "isDuplicate",
+        "itemCheckThirdStoreInfoApi.thirdPutOnCheckV2",
+        "itemCheckThirdStoreInfoApi.thirdPutOnCheckV2(qry)",
+        "itemOperationThirdStoreInfoApi.updateShelfStatus",
+        "itemStoreInfoApi.putOnCheckV2",
+        "itemStoreInfoApi.putOnCheckV2(qry)",
+        "itemStoreInfoApi.updateShelfStatus",
+        "optionEsItemStoreSearch",
+        "putOnCheckV2",
+        "shelf_status",
+        "stopReason",
+        "stopReason=0",
+        "stopReasonText=\"\"",
+        "stop_reason",
+        "storeCompanyName",
+        "storeId",
+        "thirdPutOnCheckV2",
+        "updateShelfStatus",
+        "validIds"
+      ],
+      "state_transitions": null,
+      "status": "有效，2026-09-11 定向复核创建阶段、调用入口和异常边界",
+      "summary": "以下普通活动品门禁适用于 `isDuplicate != 2`；type2 在 `autoOnShelf` 开头优先返回，初始投影差异见文末。",
+      "title": "MC-SHELF-001 三方及特价活动品继承原品上架校验结果",
+      "verification_case_ids": [
+        "MC-V-043",
+        "MC-V-044",
+        "MC-V-045",
+        "MC-V-047",
+        "MC-V-051",
+        "MC-V-056",
+        "MC-V-060",
+        "MC-V-065",
+        "MC-V-067"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "需求文档：未发现与状态过滤冲突的当前文档。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-SOLD-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus导航+当前源码逐方法核验；没有中间件/业务测试验收。",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [],
+      "scope": [
+        "自营和三方 `SOLD_OUT`、`RECOVER_FROM_SOLD_OUT` 商品维度消息。"
+      ],
+      "search_terms": [
+        "ActivityMQType.java",
+        "CONS",
+        "Given",
+        "ItemStoreSelfCreateApiImpl.java",
+        "ItemStoreThirdCreateApiImpl.java",
+        "MC-CONS-001",
+        "MC-SYNC-002",
+        "RECOVER_FROM_SOLD_OUT",
+        "SOLD",
+        "SOLD_OUT",
+        "SYNC",
+        "Then",
+        "When",
+        "activeState",
+        "handActive",
+        "handleSoldOutOrRecover",
+        "jzt-item-consumer"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "售罄将活动品 `activeState` 设为 `1`，恢复设为 `0`。`activeState == 2` 或 `isDelete == 1` 的活动关系必须被舍弃，不能通过恢复消息重新激活。",
+      "title": "MC-SOLD-001 售罄和恢复只处理有效未删除活动品",
+      "verification_case_ids": [
+        "MC-V-006",
+        "MC-V-007"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "场景",
+          "身份与机构来源",
+          "结果及边界"
+        ],
+        "rows": [
+          {
+            "场景": "已有目标扩展",
+            "结果及边界": "更新原品属性，保留目标身份",
+            "身份与机构来源": "已有扩展的isDuplicate/activeId/ioId/ioName"
+          },
+          {
+            "场景": "缺失扩展、创建QO非空",
+            "结果及边界": "创建路径兼容type1/type2",
+            "身份与机构来源": "创建QO；null创建类型归一1"
+          },
+          {
+            "场景": "缺失扩展、创建QO为空",
+            "结果及边界": "补建正确身份，不解引用空QO；成功后可继续余下types",
+            "身份与机构来源": "每个目标商品主表"
+          },
+          {
+            "场景": "缺失扩展且目标主表缺失",
+            "结果及边界": "抛ItemException，进入既有异常/重试路径；可能此前已部分写入",
+            "身份与机构来源": "不伪造身份"
+          },
+          {
+            "场景": "原品无扩展",
+            "结果及边界": "不补建，沿用返回true",
+            "身份与机构来源": "无"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": "ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfo"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": "ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfoNoDelete"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": "ItemStoreInfoActiveMinApiImpl#createOrUpdateDbItemStoreInfoExt"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+          "symbol": "ItemRegistrationUnqualifiedAuditApiImpl#forbidRedis"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+          "symbol": "ItemStoreForbidApiImpl#syncForbidToRedisByItemStoreIds"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": "ItemStoreInfoActiveMinApiImpl#updateDBItemStoreForbidRecord"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": "ItemStoreInfoActiveMinApiImpl#updateREDISItemStoreForbidRecord"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": "ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+          "symbol": "AggMultiPleCodeRocketService#send"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java",
+          "symbol": "ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-SYNC-001",
+      "last_verified": "2026-09-21",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前diff为渠道初始化与扩展null QO补建，两项联合12项隔离测试通过；未修改其他投影方法，未执行真实运行验收。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-21",
+        "reviewer": "Codex（两项修复增量复核）",
+        "semantic_verified_at": "2026-09-21"
+      },
+      "risks": [],
+      "scope": [
+        "原品主数据、扩展、库存、价格、限购、限销、商圈、文件、禁退、不可售等 `MultipleCodeSyncApiImpl.syncXxx` 入口。"
+      ],
+      "search_terms": [
+        "ActiveHandleTypeEnum.java",
+        "AggMultiPleCodeEvent.types",
+        "AggMultiPleCodeListener.java",
+        "AggMultiPleCodeRocketService.java",
+        "AggMultiPleCodeRocketService.java#AggMultiPleCodeRocketService",
+        "AggMultiPleCodeRocketService.send",
+        "COMP",
+        "CONS",
+        "Consumer",
+        "Dubbo",
+        "ENTRY",
+        "Given",
+        "ITEM_AGG_MULTIPLE_CODE_TOPIC",
+        "ItemRegistrationUnqualifiedAuditApiImpl#forbidRedis",
+        "ItemRegistrationUnqualifiedAuditApiImpl.java#ItemRegistrationUnqualifiedAuditApiImpl",
+        "ItemStorageToRedisEvent",
+        "ItemStoreCreateApiImpl#aggMultiPleCodeHandle",
+        "ItemStoreCreateApiImpl.java",
+        "ItemStoreForbidApi#syncForbidToRedisByItemStoreIds",
+        "ItemStoreForbidApiImpl.java#ItemStoreForbidApiImpl",
+        "ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfo",
+        "ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl",
+        "Kafka",
+        "MC-COMP-001",
+        "MC-CONS-001",
+        "MC-ENTRY-001",
+        "MC-V-048",
+        "MC-V-050",
+        "MultipleCodeSyncApiImpl.java",
+        "MultipleCodeSyncApiImpl.syncXxx",
+        "Redis",
+        "SYNC",
+        "Spec",
+        "Then",
+        "Topic",
+        "UPDATE_DB_ITEM_ITEM_STORE_FORBID_RECORD",
+        "UPDATE_REDIS_ITEM_ITEM_STORE_FORBID_RECORD",
+        "When",
+        "afterCommit",
+        "aggMultiPleCodeHandle",
+        "auditSuccess",
+        "autoAuditLicense",
+        "getActiveItemStoreIds",
+        "getMethodName",
+        "non_sale_type",
+        "null",
+        "onMessage",
+        "opType=3",
+        "registrationAuditSuccess",
+        "send",
+        "syncActiveItemStoreForbidRecord",
+        "syncXxx",
+        "types",
+        "updateDBItemStoreInfoNoDelete"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "原品变化时，上游只声明变化维度，不直接散写活动品数据。系统通过 `AggMultiPleCodeEvent.types` 指定投影方法，并由统一消费者依次执行。",
+      "title": "MC-SYNC-001 原品变更按声明的投影类型同步活动品",
+      "verification_case_ids": [
+        "MC-V-005",
+        "MC-V-015",
+        "MC-V-022",
+        "MC-V-031",
+        "MC-V-032",
+        "MC-V-048",
+        "MC-V-049",
+        "MC-V-050",
+        "MC-V-059",
+        "MC-V-066",
+        "MC-V-068"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ItemStoreActiveCreateQO.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/Handler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStorePriceActiveRuleHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ProductFissionCreateService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/mapper/ItemStorePriceActiveRuleMapper.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ProductFissionCreateService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStorePriceActiveRuleHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ItemStoreActiveCreateQO.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/mapper/ItemStorePriceActiveRuleMapper.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/Handler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java",
+          "symbol": "ItemAutoOnShelftHandler#create"
+        }
+      ],
+      "id": "MC-SYNC-002",
+      "last_verified": "2026-09-22",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-22",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-22"
+      },
+      "risks": [],
+      "scope": [
+        "自营和三方 `handActive`。`PRICE_ONLY` 不适用，它只执行 `esPrice`。非 `DELETE/PHYSICAL_DEL` 操作还会先查询原品主表；查不到时直接返回 `true`，四阶段均不执行。该查询在事务段的 `try/catch` 之外，查询本身抛异常时会向调用方传播。"
+      ],
+      "search_terms": [
+        "\"0\"",
+        "@DependsOn(\"concreteHandlerConfig\")",
+        "Asia",
+        "Bean",
+        "CONS",
+        "ConcreteHandlerConfig",
+        "ConcreteHandlerConfig#initHandlers",
+        "ConcreteHandlerConfig.java",
+        "DELETE",
+        "DependsOn",
+        "Given",
+        "Handler",
+        "Handler.java",
+        "Handler.process",
+        "ItemAutoOnShelftHandler",
+        "ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler",
+        "ItemStoreActiveCreateQO.java",
+        "ItemStorePriceActiveRuleHandler",
+        "ItemStorePriceActiveRuleHandler.java",
+        "ItemStorePriceActiveRuleMapper.java",
+        "ItemStoreSelfCreateApiImpl.java",
+        "ItemStoreThirdCreateApiImpl.java",
+        "Long",
+        "MC-ACT-002",
+        "MC-CONS-001",
+        "MC-SHELF-001",
+        "Mapper",
+        "MultipleCodeHandleService",
+        "MultipleCodeHandleService.java",
+        "MultipleCodeHandleServiceInitializationTest",
+        "PHYSICAL_DEL",
+        "PRICE_ONLY",
+        "ProductFissionCreateMQListener",
+        "ProductFissionCreateMQListener.java",
+        "ProductFissionCreateMQListenerTest",
+        "ProductFissionCreatePipelineTest",
+        "ProductFissionCreateRocketService.java",
+        "ProductFissionCreateService",
+        "ProductFissionCreateService#create",
+        "ProductFissionCreateService.java",
+        "ProductFissionRuleHandlerTest",
+        "ProductFissionService.java",
+        "README.md",
+        "Redis",
+        "RocketMQ",
+        "SHELF",
+        "SYNC",
+        "Self.handActive",
+        "Shanghai",
+        "Spec",
+        "Spring",
+        "Then",
+        "When",
+        "activeId",
+        "activeTimestamp",
+        "activityLabelItemId",
+        "autoOnShelf",
+        "es",
+        "esPrice",
+        "false",
+        "findEffectiveByOriginal",
+        "handActive",
+        "initHandlers",
+        "isDuplicate",
+        "next=null",
+        "noTran",
+        "normalizeCreateType",
+        "redis",
+        "tran",
+        "true"
+      ],
+      "state_transitions": null,
+      "status": "有效，2026-07-12 已修正阶段异常边界描述",
+      "summary": "普通活动品创建、更新、售罄恢复和删除必须按 `tran -> noTran -> redis -> es` 顺序处理。事务段有独立 `try/catch`，失败立即返回 `false`。`noTran`、`redis`、`es` 三段共用另一个外层 `try/catch`：多数具体 Handler 会自行捕获异常并继续，但异常一旦逃出当前 Handler/阶段，就会跳过当前责任链余项以及尚未调用的后续阶段；外层记录日志后 `handActive` 仍返回 `true`。",
+      "title": "MC-SYNC-002 活动品处理必须保持四阶段顺序",
+      "verification_case_ids": [
+        "MC-V-001",
+        "MC-V-002",
+        "MC-V-006",
+        "MC-V-011",
+        "MC-V-012",
+        "MC-V-013",
+        "MC-V-014",
+        "MC-V-034",
+        "MC-V-035",
+        "MC-V-036",
+        "MC-V-038",
+        "MC-V-045",
+        "MC-V-055",
+        "MC-V-057",
+        "MC-V-063",
+        "MC-V-064",
+        "MC-V-069"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "MC-THIRD-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus导航+当前源码逐方法核验；没有中间件/业务测试验收。",
+        "override_summary": "",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [],
+      "scope": [
+        "三方一品多码营销活动消息。"
+      ],
+      "search_terms": [
+        "ConsumerGroup",
+        "Given",
+        "Handler",
+        "ItemStoreCreateApiImpl.java",
+        "ItemStoreInfoActiveThirdCreateMQListener.java",
+        "ItemStoreThirdCreateApiImpl",
+        "ItemStoreThirdCreateApiImpl.java",
+        "LIMIT",
+        "MC-LIMIT-001",
+        "MC-RESTRICT-001",
+        "MC-SELF-001",
+        "MC-SYNC-001",
+        "RESTRICT",
+        "SELF",
+        "SYNC",
+        "THIRD",
+        "THIRD_ACTIVE_CREATE",
+        "Then",
+        "Topic",
+        "When",
+        "handleActivityDimension",
+        "handleItemDimension",
+        "limitSaleSign",
+        "restrictSign",
+        "storeDto.restrictSign"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "三方活动消息消费 `THIRD_ACTIVE_CREATE`，由 `ItemStoreThirdCreateApiImpl` 处理；活动维度和商品维度处理前将店铺消息的 `restrictSign` 固定为 `0`。",
+      "title": "MC-THIRD-001 三方活动使用独立入口并固定 restrictSign",
+      "verification_case_ids": [
+        "MC-V-002",
+        "MC-V-021",
+        "MC-V-026",
+        "MC-V-042"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "1d2568f5143a996b85caf7bb6f882e303047d38fd13d310d051feaf9a7841496",
+    "lifecycle/activity-create.md": "25e9e0a8e5a290ebd447b3ecc04a0ae3f542cda6c8a1a568db38157f080f10d6",
+    "lifecycle/activity-delete.md": "fc946e1b614d4e6b0def11913629e361758c388a72b4016dc2b56d160d23d3f7",
+    "lifecycle/activity-update.md": "8666de2dbac0fda1efc6e37b0ab1907eeb198f3a884038264449f84f50d066df",
+    "lifecycle/compensation.md": "c32aebedf8abbe9121e392b98e7c5c100a50ab76e462760e5698ae6f7508d4bb",
+    "lifecycle/original-sync.md": "6af3c7d57c42e500879c8262b71aac7045945a3ae47087f0ce2e0b8374c1fb5d",
+    "lifecycle/restriction-projection.md": "0f280a8960dd8ec0d56aca82ba7a2f550c33d458173a56b8ddd2d134c34b60e1",
+    "lifecycle/sold-out-recovery.md": "7ef53a54c868b2ca0cad11d0f2fd625d463110f69c24eddbd190b06581eb0500",
+    "rules/MC-ACT-001.md": "39480ba5a8ad9f9c8c63e113a9bc72d0863c1ecf1f21196cfb7b978d4debf5bf",
+    "rules/MC-ACT-002.md": "a181d3033005e450eb49b8904dc5f4ca5d865dee50dd8e7bad9b2a5e0dca353e",
+    "rules/MC-COMP-001.md": "1aee6f89fa5ebaca3da2b2e9237fbe88b40e608184dace1987f3cfa9802df3b0",
+    "rules/MC-COMP-002.md": "ac44c2883e1ec920ab85abab74eda8858c815916b77cbad50c6a598d330a20b8",
+    "rules/MC-CONS-001.md": "6219b33cdd45dd6a3fc53499a4df4a32f426519cec0abc2e12ad9b01dd2e0369",
+    "rules/MC-DEL-001.md": "a38b1dd27a9feba652bb997ad6c0e881e656fb234fcf0db04b6fa9cb008f339d",
+    "rules/MC-DEL-002.md": "5eea7d6d885664d323e87faf16d8303aefc21edc8160198298d7d271de0da0fa",
+    "rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+    "rules/MC-LIMIT-001.md": "e8c9194c6c074b9131712c1c7e0815cc8a143aef1864a8e609f3501a63f638d3",
+    "rules/MC-RESTRICT-001.md": "f14c2e50097e74fd60319e49c6d226de41e141648c62f8353b505085bad77699",
+    "rules/MC-SELF-001.md": "1e7e01faff3629cbc766a7b49d78f34e93029f3dee32189ff7dda0e7dbe72107",
+    "rules/MC-SHELF-001.md": "d887c5519d94fa22b7f4a1b67fdafa5709eeed3f1ece5b47f570c94ea70ff1e3",
+    "rules/MC-SOLD-001.md": "59621f6424ba20c88b785d7c05138bc518aca8d36a961234d35dbf882e64dfc6",
+    "rules/MC-SYNC-001.md": "ac67ca78d6770a5522d20c838fae06e21e66c11d7e74126d7d3c0e81f16754f1",
+    "rules/MC-SYNC-002.md": "9c30086bb00f1c113e3979339746ad83683f21e79384ff01b6dd745b88ebe5f1",
+    "rules/MC-THIRD-001.md": "566b22f8ece51a5741ffc2150cd17185f13060aa7962a9768328a92f391168b1",
+    "verification/lifecycle-cases.md": "9e07232755143086086c419b92dc4a6e8243e917e66dd0bd03db2f3f130b94cf"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "创建活动品，`restrictSign=1`，必要投影一致，两个结果消息均包含原品和新活动品 ID",
+      "id": "MC-V-001",
+      "observation": "活动关系、活动品主表、`restrictSign`、Redis、ES、营销和订单结果消息",
+      "rule_ids": [
+        "MC-ACT-001",
+        "MC-ACT-002",
+        "MC-SELF-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "自营活动品新增"
+    },
+    {
+      "expected_result": "创建活动品，`restrictSign=0`，三方必要投影一致",
+      "id": "MC-V-002",
+      "observation": "与 MC-V-001 相同，并检查三方相关投影",
+      "rule_ids": [
+        "MC-ACT-001",
+        "MC-ACT-002",
+        "MC-SYNC-002",
+        "MC-THIRD-001"
+      ],
+      "scenario": "三方活动品新增"
+    },
+    {
+      "expected_result": "同一活动 ID 和类型的关系主信息更新，未声明商品维度不被主动处理",
+      "id": "MC-V-003",
+      "observation": "活动名、起止日期、时间戳；商品数据是否被无关改写",
+      "rule_ids": [
+        "MC-ACT-001",
+        "MC-CONS-001"
+      ],
+      "scenario": "主活动信息更新"
+    },
+    {
+      "expected_result": "`es_id` 使用映射后的活动品 ID；自营到 `jzzc-item-base`、三方到 `jzzc-item-thirdinfo`；三个业务字段透传且供应商隐藏不代表上下架；不进入本服务 DB 和 Redis 写链；关系查询不额外过滤删除态；发送返回不等于搜索生效",
+      "id": "MC-V-004",
+      "observation": "原品到活动品映射、Kafka Topic/`es_id`、`min_activity_price`、`max_activity_price`、`is_hide_store`、本服务 DB/Redis 调用链",
+      "rule_ids": [
+        "MC-ACT-001",
+        "MC-CONS-001"
+      ],
+      "scenario": "PRICE_ONLY"
+    },
+    {
+      "expected_result": "两个活动品都执行声明投影，不执行未声明维度",
+      "id": "MC-V-005",
+      "observation": "聚合消息 `types`、两个活动品的目标投影",
+      "rule_ids": [
+        "MC-COMP-001",
+        "MC-SYNC-001"
+      ],
+      "scenario": "原品同步多个活动品"
+    },
+    {
+      "expected_result": "有效活动品变为 `1`，相关投影反映售罄",
+      "id": "MC-V-006",
+      "observation": "DB 状态、缓存、ES、营销结果",
+      "rule_ids": [
+        "MC-SOLD-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "售罄"
+    },
+    {
+      "expected_result": "仅有效活动品恢复为 `0`，删除态活动品保持不变",
+      "id": "MC-V-007",
+      "observation": "两条活动关系是否都进入 Handler",
+      "rule_ids": [
+        "MC-SOLD-001"
+      ],
+      "scenario": "恢复且包含删除态关系"
+    },
+    {
+      "expected_result": "按500条游标批次尝试所查未删关系；正常处理核对正向 SREM 实际移除数与DB/ES，反向Key保留；不因序列化层数预判残留，单条失败或并发变化单独记录；未执行运行验收",
+      "id": "MC-V-008",
+      "observation": "分页扫描、DB 删除态、Redis Set 实际成员、ES",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-DEL-001"
+      ],
+      "scenario": "整体逻辑删除超过一批"
+    },
+    {
+      "expected_result": "`PHYSICAL_DEL` 不退回普通逻辑删除，保留删除标记；仅按活动品 ID 在当前线程按价格、库存、医保顺序清理三类 Redis 投影，不处理限购或禁售/可售共享 Hash。历史记录全量有界分页，空 Key / 重复执行成功；单维度失败继续后续维度和记录，Job 成功摘要列出失败活动品和维度。",
+      "id": "MC-V-009",
+      "observation": "关系和各派生表、`ITEM_ACTIVE_DEL`、ES 备份与删除、目标活动品价格/库存/医保三类 Redis 投影、历史键集游标、Job 汇总和失败日志",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-DEL-002"
+      ],
+      "scenario": "物理删除与历史缓存补偿"
+    },
+    {
+      "expected_result": "走已有关系更新路径，不生成重复活动品；外围消息按当前代码行为记录并核验",
+      "id": "MC-V-010",
+      "observation": "是否查询已有活动关系、是否生成第二个活动品",
+      "rule_ids": [
+        "MC-ACT-001",
+        "MC-CONS-001"
+      ],
+      "scenario": "重复消息"
+    },
+    {
+      "expected_result": "`handActive=false`，后三段和结果消息不执行",
+      "id": "MC-V-011",
+      "observation": "事务回滚、后三段、结果消息",
+      "rule_ids": [
+        "MC-ACT-002",
+        "MC-SYNC-002"
+      ],
+      "scenario": "事务段失败"
+    },
+    {
+      "expected_result": "共享外层 catch 记录失败，Redis 与 ES 阶段被跳过；`handActive` 仍可能返回 true 并发送结果消息，任务必须标记待补偿",
+      "id": "MC-V-012",
+      "observation": "非事务链余项、Redis、ES、结果消息",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "非事务段失败"
+    },
+    {
+      "expected_result": "修复后仅确认指定原品的正向集合与 DB 一致；反向映射不由该修复方法维护，必须单独核验",
+      "id": "MC-V-013",
+      "observation": "DB 关系、正向集合、反向映射",
+      "rule_ids": [
+        "MC-COMP-002",
+        "MC-CONS-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "Redis 失败"
+    },
+    {
+      "expected_result": "ES 恢复，未声明 DB/Redis 维度不被补偿流程主动扩大",
+      "id": "MC-V-014",
+      "observation": "ES 文档和未声明投影",
+      "rule_ids": [
+        "MC-COMP-001",
+        "MC-CONS-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "ES 失败"
+    },
+    {
+      "expected_result": "未达最大次数时抛异常触发重试；成功后核验必要投影",
+      "id": "MC-V-015",
+      "observation": "`reconsumeTimes`、最终投影",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-SYNC-001"
+      ],
+      "scenario": "RocketMQ 自动重试"
+    },
+    {
+      "expected_result": "仅记录日志不能视为完成，必须创建人工或 Job 补偿记录",
+      "id": "MC-V-016",
+      "observation": "最大重试日志、业务投影",
+      "rule_ids": [
+        "MC-CONS-001"
+      ],
+      "scenario": "最大重试耗尽"
+    },
+    {
+      "expected_result": "当前代码直接返回且不会清 Key；将该场景标记为潜在冲突并提请确认",
+      "id": "MC-V-017",
+      "observation": "Redis Key",
+      "rule_ids": [
+        "MC-COMP-002"
+      ],
+      "scenario": "Redis 关系 DB 为空"
+    },
+    {
+      "expected_result": "每个活动 ID+类型只发送一次对应入口消息，消费后投影进入删除态",
+      "id": "MC-V-018",
+      "observation": "去重键、64 消息、自营/三方 Topic",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-DEL-001"
+      ],
+      "scenario": "过期活动逻辑清理"
+    },
+    {
+      "expected_result": "原失败点恢复，全部必要投影一致，才关闭任务",
+      "id": "MC-V-019",
+      "observation": "原始失败点和全部必要投影",
+      "rule_ids": [
+        "MC-COMP-001",
+        "MC-COMP-002",
+        "MC-CONS-001"
+      ],
+      "scenario": "补偿后最终一致"
+    },
+    {
+      "expected_result": "DB 复制原品规则、客户关系和新限购明细；runtime MQ 包含新增 `restrict_record_id`；其他必要投影分别核验，不以 DB 成功替代",
+      "id": "MC-V-020",
+      "observation": "活动品 `item_restrict`、`item_restrict_cust`、`item_restrict_record`、ES、订单 Redis、`hasRestricted`、runtime 增量 MQ",
+      "rule_ids": [
+        "MC-RESTRICT-001",
+        "MC-SELF-001"
+      ],
+      "scenario": "自营活动品复制限购"
+    },
+    {
+      "expected_result": "`restrictSign=0`，活动品不新增 `item_restrict`、`item_restrict_cust` 或 `item_restrict_record`，不发送新明细 runtime 增量 MQ",
+      "id": "MC-V-021",
+      "observation": "活动品限购旧表、新 `item_restrict_record`、runtime MQ",
+      "rule_ids": [
+        "MC-RESTRICT-001",
+        "MC-THIRD-001"
+      ],
+      "scenario": "三方活动品隔离限购"
+    },
+    {
+      "expected_result": "`UPDATE_DB_ITEM_RESTRICT`、`UPDATE_DB_ITEM_RESTRICT_RECORD`、`UPDATE_ES_ITEM_RESTRICT`、`UPDATE_REDIS_ITEM_RESTRICT` 四种投影类型全部执行；两个活动品与原品新规则一致，runtime MQ 包含旧失效 ID 和新 ID",
+      "id": "MC-V-022",
+      "observation": "聚合 `types`、活动品 DB、ES、订单 Redis、`hasRestricted`、`item_restrict_record`、runtime MQ",
+      "rule_ids": [
+        "MC-RESTRICT-001",
+        "MC-SYNC-001"
+      ],
+      "scenario": "原品限购变更"
+    },
+    {
+      "expected_result": "旧限购 DB 投影删除活动品 `item_restrict` 和客户关系；新明细失效活动品旧 `item_restrict_record` 并广播旧 ID；ES 旧限购字段和订单 Redis 需分别核验，不能只按 DB 删除成功判定完成",
+      "id": "MC-V-023",
+      "observation": "活动品 DB、ES、订单 Redis、`item_restrict_record`、runtime MQ",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-RESTRICT-001"
+      ],
+      "scenario": "原品限购删除"
+    },
+    {
+      "expected_result": "当前代码删除客户关系后返回，主记录可能保留；新明细不对三方原品重建；记录为历史兼容风险并提请确认",
+      "id": "MC-V-024",
+      "observation": "活动品主记录、客户关系、新限购明细",
+      "rule_ids": [
+        "MC-RESTRICT-001"
+      ],
+      "scenario": "三方历史限购清理"
+    },
+    {
+      "expected_result": "写入 `limit_type=1`，客户小类和大类映射正确，ES 与表一致",
+      "id": "MC-V-025",
+      "observation": "`item_active_limit.limit_type`、客户范围、Kafka ES 消息",
+      "rule_ids": [
+        "MC-LIMIT-001",
+        "MC-SELF-001"
+      ],
+      "scenario": "自营活动客户限制"
+    },
+    {
+      "expected_result": "使用三方映射并写入 `limit_type=2`，不能复用自营映射结果",
+      "id": "MC-V-026",
+      "observation": "三方客户类型映射、`limit_type`、ES",
+      "rule_ids": [
+        "MC-LIMIT-001",
+        "MC-THIRD-001"
+      ],
+      "scenario": "三方活动客户限制"
+    },
+    {
+      "expected_result": "更新标记，清理旧活动客户限制，全部活动品限销 ES 更新",
+      "id": "MC-V-027",
+      "observation": "活动关系、活动扩展、`item_active_limit`、`LIMIT_SALE_TO_ES`",
+      "rule_ids": [
+        "MC-LIMIT-001"
+      ],
+      "scenario": "活动限销从 0 切换到 1 或 2"
+    },
+    {
+      "expected_result": "当前代码可能不删除旧 `item_active_limit`；发现残留时标记未完成并补偿",
+      "id": "MC-V-028",
+      "observation": "边界判断、旧表记录、ES",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-LIMIT-001"
+      ],
+      "scenario": "活动限销从 3 切换到 1 或 2"
+    },
+    {
+      "expected_result": "不应出现重复有效记录；当前代码无明确幂等证据，必须以 DB 实查结果判定",
+      "id": "MC-V-029",
+      "observation": "`item_active_limit` 记录数和 ES",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-LIMIT-001"
+      ],
+      "scenario": "重复 limitSaleSign=3"
+    },
+    {
+      "expected_result": "表记录被删除，ES 不再保留已删除活动品的客户限制",
+      "id": "MC-V-030",
+      "observation": "`item_active_limit`、ES 限销字段",
+      "rule_ids": [
+        "MC-DEL-001",
+        "MC-DEL-002",
+        "MC-LIMIT-001"
+      ],
+      "scenario": "活动品删除清理活动客户限制"
+    },
+    {
+      "expected_result": "不以 cc 已废弃空实现为终点，实际由 consumer 反射调度声明投影",
+      "id": "MC-V-031",
+      "observation": "cc `ItemStoreCreateApiImpl`、consumer `ItemStoreCreateApiImpl`",
+      "rule_ids": [
+        "MC-ENTRY-001",
+        "MC-SYNC-001"
+      ],
+      "scenario": "聚合入口真实执行归属"
+    },
+    {
+      "expected_result": "两组均返回成功且不发聚合消息；DB 有关系时应识别缓存缺失，不能判定没有投影目标",
+      "id": "MC-V-032",
+      "observation": "缓存、DB、聚合 Topic",
+      "rule_ids": [
+        "MC-SYNC-001"
+      ],
+      "scenario": "Redis 无活动品关系"
+    },
+    {
+      "expected_result": "两侧均从 `ITEM_ACTIVE_ORIGINAL_RELATION` 返回原品映射，不触发写入或补偿；前台批量超过 5000 条时返回空结果并告警",
+      "id": "MC-V-033",
+      "observation": "返回映射、Redis Key、写入链和补偿链",
+      "rule_ids": [
+        "MC-COMP-002",
+        "MC-ENTRY-001"
+      ],
+      "scenario": "活动品到原品关系查询"
+    },
+    {
+      "expected_result": "Redis不随DB回滚。`refreshRedisActiveRelation`只对查询有结果的原品重建正向集合；DB无对应关系时不会清旧Key，反向映射也不维护。此类残留须保留证据并单独处置，不能记作该修复入口已恢复",
+      "id": "MC-V-034",
+      "observation": "Redis `ITEM_ORIGINAL_ACTIVE_RELATION` 和 `ITEM_ACTIVE_ORIGINAL_RELATION`、关系查询结果",
+      "rule_ids": [
+        "MC-COMP-002",
+        "MC-CONS-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "事务链中 Redis 不回滚"
+    },
+    {
+      "expected_result": "三方品执行库存和价格 Handler；自营和合营品跳过",
+      "id": "MC-V-035",
+      "observation": "Handler 是否执行（`businessModel=3`）",
+      "rule_ids": [
+        "MC-SYNC-002"
+      ],
+      "scenario": "三方品库存/价格 Handler 执行"
+    },
+    {
+      "expected_result": "自营品跳过库存和价格 Handler；不写入 `item_storage` 和 `item_store_price`",
+      "id": "MC-V-036",
+      "observation": "Handler 是否执行（`businessModel=1`）",
+      "rule_ids": [
+        "MC-SYNC-002"
+      ],
+      "scenario": "自营品库存/价格 Handler 跳过"
+    },
+    {
+      "expected_result": "先写入备份表（含 `delTime`），再物理删除主表记录；ES 文档先备份再删除",
+      "id": "MC-V-037",
+      "observation": "`item_store_info_active_del` 备份表 + `item_store_info_active` 主表",
+      "rule_ids": [
+        "MC-DEL-002"
+      ],
+      "scenario": "物理删除审计备份"
+    },
+    {
+      "expected_result": "直接返回 true 且四阶段不执行；新增 ID 为空不发结果，更新/恢复有 ID 时仍可能发营销结果，不代表处理完成",
+      "id": "MC-V-038",
+      "observation": "四阶段执行、返回值、结果消息",
+      "rule_ids": [
+        "MC-ACT-002",
+        "MC-CONS-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "原品不存在静默跳过"
+    },
+    {
+      "expected_result": "本地仅记日志并返回；不能假定 DB/Redis/ES 无变化；创建/删除应重放对应营销消息，已存在活动品的指定维度可用 fixSyncActiveInfo 补偿",
+      "id": "MC-V-039",
+      "observation": "日志、残缺投影、Broker 配置",
+      "rule_ids": [
+        "MC-CONS-001"
+      ],
+      "scenario": "Listener 重试耗尽"
+    },
+    {
+      "expected_result": "`limitSaleSign=1` 或 `2` 的活动品复制 btwob 禁销；额外从 `item_active_limit` 追加活动品自身客户限销",
+      "id": "MC-V-040",
+      "observation": "ES 中 btwob 禁销字段",
+      "rule_ids": [
+        "MC-LIMIT-001"
+      ],
+      "scenario": "活动品限销 btwob 特殊过滤"
+    },
+    {
+      "expected_result": "不在 ES 存储客户 ID 列表，改为 `isCustRef=true`，运行时查 DB",
+      "id": "MC-V-041",
+      "observation": "ES 中 `custIds` 和 `isCustRef` 字段",
+      "rule_ids": [
+        "MC-RESTRICT-001"
+      ],
+      "scenario": "限购客户阈值切换"
+    },
+    {
+      "expected_result": "当前均为三方前缀；缺 ID 记录 warn 并返回，发送异常记录 error；历史自营前缀问题已修复",
+      "id": "MC-V-042",
+      "observation": "日志前缀、级别、是否发送",
+      "rule_ids": [
+        "MC-ACT-002",
+        "MC-THIRD-001"
+      ],
+      "scenario": "三方结果日志前缀回归"
+    },
+    {
+      "expected_result": "正常时按既有条件上架；异常时活动品保持下架/待上架，但活动关系及其他必要投影继续，不写动态不可上架原因",
+      "id": "MC-V-043",
+      "observation": "原品 `thirdPutOnCheckV2`、活动品渠道状态、活动关系及 DB/Redis/ES/MQ 投影",
+      "rule_ids": [
+        "MC-SHELF-001",
+        "SS-SHELF-007"
+      ],
+      "scenario": "三方活动品继承原品核心证照门禁"
+    },
+    {
+      "expected_result": "渠道初始置空且为待上架；门禁通过则更新为已上架（`PUT_ON`，B2B渠道）；门禁未通过则更新为下架（`TAKE_DOWN`，`MANUAL_OTHER_STOP`）；活动关系与其余必要投影正常完成",
+      "id": "MC-V-044",
+      "observation": "`createDBStoreInfo` 渠道状态、事务内上下架记录复制、非事务链末尾 `ItemAutoOnShelftHandler#create → autoOnShelf` 调用 `putOnCheckV2` 原品门禁校验、`updateShelfStatus` 上下架、活动关系及必要投影",
+      "rule_ids": [
+        "MC-SELF-001",
+        "MC-SHELF-001"
+      ],
+      "scenario": "特价活动品独立上架门禁与上下架"
+    },
+    {
+      "expected_result": "Handler 捕获异常，已完成的创建事务不回滚；后续阶段仍可执行，不能据此判定已上架或已执行下架；按必要投影定位补偿",
+      "id": "MC-V-045",
+      "observation": "error 日志、活动关系和主表、Redis/ES 后续阶段、实际上下架状态",
+      "rule_ids": [
+        "MC-SHELF-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "自动上架异常不回滚创建事务"
+    },
+    {
+      "expected_result": "告警只退出当前分组校验；不得断言整条消息被拒绝，应检查后续业务是否进入",
+      "id": "MC-V-046",
+      "observation": "告警、lambda 返回与后续入口",
+      "rule_ids": [
+        "MC-ACT-001"
+      ],
+      "scenario": "Listener 标签校验局部返回"
+    },
+    {
+      "expected_result": "当前调用方不检查响应，仍可返回 true；必须回查实际状态，不能由返回值确认已上架",
+      "id": "MC-V-047",
+      "observation": "更新响应、实际渠道状态、后续阶段",
+      "rule_ids": [
+        "MC-SHELF-001"
+      ],
+      "scenario": "自动上架更新响应未检查"
+    },
+    {
+      "expected_result": "提交前不发送；提交后每个目标原品各一份可售消息和聚合消息，types 先 DB 后 Redis；实际活动品状态与原品剩余不可售一致",
+      "id": "MC-V-048",
+      "observation": "原品 storage MQ、活动品聚合 MQ 的原品 ID 和 types、活动品 DB/Redis",
+      "rule_ids": [
+        "MC-SYNC-001"
+      ],
+      "scenario": "审核单品/批量解除不可售"
+    },
+    {
+      "expected_result": "不通知活动品解除，不发送本次可售刷新消息",
+      "id": "MC-V-049",
+      "observation": "事务同步回调、两类消息",
+      "rule_ids": [
+        "MC-SYNC-001"
+      ],
+      "scenario": "审核事务回滚/未解除"
+    },
+    {
+      "expected_result": "先按原品有效记录重建活动品，不保留旧注册证记录；平台不可售继续生效，缓存不能强制可售",
+      "id": "MC-V-050",
+      "observation": "活动品 item_store_forbid_record 与 is_enable_sale",
+      "rule_ids": [
+        "MC-SYNC-001"
+      ],
+      "scenario": "原品解除注册证后仍有平台不可售"
+    },
+    {
+      "expected_result": "请求与最终状态分开，测试未执行",
+      "id": "MC-V-051",
+      "observation": "putOnCheckV2、更新请求、实际渠道状态",
+      "rule_ids": [
+        "MC-SHELF-001"
+      ],
+      "scenario": "合营特价门禁及响应未检查"
+    },
+    {
+      "expected_result": "service空列表无in；Job空参无调用；测试未执行",
+      "id": "MC-V-052",
+      "observation": "SQL范围、未返回原品旧key、反向key",
+      "rule_ids": [
+        "MC-COMP-002"
+      ],
+      "scenario": "关系重建空列表与部分缺失"
+    },
+    {
+      "expected_result": "不是一致快照证明，测试未执行",
+      "id": "MC-V-053",
+      "observation": "游标、页数、遗漏/新增记录",
+      "rule_ids": [
+        "MC-DEL-002"
+      ],
+      "scenario": "历史清理并发边界"
+    },
+    {
+      "expected_result": "按DB CURRENT_DATE筛选复制；订单写入需外部证据，测试未执行",
+      "id": "MC-V-054",
+      "observation": "活动明细、八字段、timeRangeCountList",
+      "rule_ids": [
+        "MC-RESTRICT-001"
+      ],
+      "scenario": "区间限购复制与订单合同"
+    },
+    {
+      "expected_result": "DB/MQ待验",
+      "id": "MC-V-055",
+      "observation": "ProductFissionCreatePipelineTest / CreateMQListenerTest",
+      "rule_ids": [
+        "MC-SYNC-002"
+      ],
+      "scenario": "顺序创建、有效规则防重、原ID重试/碰撞"
+    },
+    {
+      "expected_result": "实际投影待验",
+      "id": "MC-V-056",
+      "observation": "历史测试记录不能作为当前通过证据；源码差异见MC-V-065",
+      "rule_ids": [
+        "MC-SHELF-001"
+      ],
+      "scenario": "type2初始待上架及原因清理预期（渠道已修复置1并清渠道原因，主表原因与ES异步结果待验）"
+    },
+    {
+      "expected_result": "Kafka/Logstash顺序及无upsert待验",
+      "id": "MC-V-057",
+      "observation": "ProductFissionRuleEsSyncServiceTest",
+      "rule_ids": [
+        "MC-SYNC-002"
+      ],
+      "scenario": "规则提交后读最新值、持锁等待Kafka确认"
+    },
+    {
+      "expected_result": "真事务/Redis/ES待验",
+      "id": "MC-V-058",
+      "observation": "ProductFissionDubboServiceTest / DeleteTest",
+      "rule_ids": [
+        "MC-DEL-001"
+      ],
+      "scenario": "专属删除状态竞争及精确关系清理"
+    },
+    {
+      "expected_result": "实际事件投影待验",
+      "id": "MC-V-059",
+      "observation": "两仓ProductFissionPropagationTest",
+      "rule_ids": [
+        "MC-SYNC-001"
+      ],
+      "scenario": "原品扩散保留type2身份，聚合入口原样传递；两条主表方法无有效规则过滤，缺失扩展补建见MC-V-066"
+    },
+    {
+      "expected_result": "协作验收待提供，不计为当前本地覆盖",
+      "id": "MC-V-060",
+      "observation": "本人范围外：相关服务及专项测试已撤回",
+      "rule_ids": [
+        "MC-SHELF-001"
+      ],
+      "scenario": "风险下架、成本独立判断、禁止跟随上架"
+    },
+    {
+      "expected_result": "合法列表去重且不修改原入参；越界返回空；按类型查询但不排除删除态，不能作为有效关系判定",
+      "id": "MC-V-061",
+      "observation": "源码与目标投影",
+      "rule_ids": [
+        "MC-ENTRY-001"
+      ],
+      "scenario": "按活动类型 DB 反查"
+    },
+    {
+      "expected_result": "按活动品 ID 清理，零行不报错；SQL异常使事务失败且后三阶段不执行，真实回滚及投影待验",
+      "id": "MC-V-062",
+      "observation": "源码与目标投影",
+      "rule_ids": [
+        "MC-DEL-002"
+      ],
+      "scenario": "物理删除价格规则"
+    },
+    {
+      "expected_result": "首次记录残缺投影；重投在查询有效规则后返回，不重跑后置阶段，不发送营销/订单结果",
+      "id": "MC-V-063",
+      "observation": "源码与目标投影",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-SYNC-002"
+      ],
+      "scenario": "type2 后置失败后重投"
+    },
+    {
+      "expected_result": "null归一1，合法2保留；非法类型进入Handler前抛异常；type1不写价格规则",
+      "id": "MC-V-064",
+      "observation": "源码与目标投影",
+      "rule_ids": [
+        "MC-SYNC-002"
+      ],
+      "scenario": "type2 与旧类型归一"
+    },
+    {
+      "expected_result": "主表初始待上架但保留原因；type2复制渠道已改待上架并清渠道原因，创建ES请求仍移除状态字段；后续DataX/Kafka结果待联验，局部单测见MC-V-067",
+      "id": "MC-V-065",
+      "observation": "源码与目标投影",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-SHELF-001"
+      ],
+      "scenario": "type2 初始投影差异"
+    },
+    {
+      "expected_result": "空QO缺陷已修复：补建身份及机构取各目标主表，成功后继续余下types；目标主表缺失或DB异常仍外抛且可能先有部分写入，专项用例见MC-V-068",
+      "id": "MC-V-066",
+      "observation": "源码与目标投影",
+      "rule_ids": [
+        "MC-CONS-001",
+        "MC-SYNC-001"
+      ],
+      "scenario": "聚合补建扩展空 QO"
+    },
+    {
+      "expected_result": "type2两渠道均待上架/原因0/空说明，type1及原品不变；缺省旧类型、无渠道、空目标与插入失败边界保持；执行结果见[修复记录](fission-channel-waiting-2026-09-21.md)",
+      "id": "MC-V-067",
+      "observation": "batchInsert入参、原品对象、返回及异常",
+      "rule_ids": [
+        "MC-SHELF-001"
+      ],
+      "scenario": "仅裂变品重置全部复制渠道"
+    },
+    {
+      "expected_result": "按目标主表补齐类型/活动ID/机构，保留已有扩展身份，后续投影可继续；创建归一不变，目标主表缺失明确失败；6项专项单测通过，见[记录](fission-extension-null-qo-2026-09-21.md)",
+      "id": "MC-V-068",
+      "observation": "扩展insert/update字段、执行顺序与异常",
+      "rule_ids": [
+        "MC-SYNC-001"
+      ],
+      "scenario": "空QO扩展补建及创建兼容"
+    },
+    {
+      "expected_result": "四条链按9/16/2/4完整执行；组装异常时不执行任何业务操作；见[验证记录](../../../../specs/021-product-fission-zy/verification/handler-startup-order-2026-09-22.md)，不代表真实MQ/事务/投影验收",
+      "id": "MC-V-069",
+      "observation": "全部 Handler 调用顺序、初始化异常、消费执行次数",
+      "rule_ids": [
+        "MC-SYNC-002"
+      ],
+      "scenario": "启动即消费与组装失败"
+    },
+    {
+      "expected_result": "同一事实得到一致结果；上架Tab才显示；按店铺/200分批，失败批次false；CC按机构配置查询本级库存；见[实施记录](../../../../specs/021-product-fission-zy/verification/copy-button.md)，真实中间件与时延待验",
+      "id": "MC-V-070",
+      "observation": "showCopyButton、创建拒绝、分页、调用次数和机构库存组织",
+      "rule_ids": [
+        "MC-ENTRY-001",
+        "POOL-TAB-001"
+      ],
+      "scenario": "列表按钮与创建准入一致"
+    }
+  ]
+}

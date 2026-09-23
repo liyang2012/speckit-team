@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "rule_id": "PRICE-012",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核对实际评估器isExaminePriceChangeJoin，删除固定20%和豁免白名单；合营审核由高于近30日均价比例或毛利率比例任一严格超限触发，空双阈值为true；恢复评估器证据。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PRICE-012.md": "f2098fd5c24e4523b32a7dcb386219fbec2403f7d967991570cfed1c4b037638",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java": "e501aef23b8276a0087c317673fd19631d789c60645d4d8d6486dd91ce8c76d2",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java": "350e60abe4be6c2ce935e2bf9779cc1b97865ecafb5f8b8d745b00cb8ee55bac",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java": "5480670d53710ba7946fe69a1e183d3fef70ca244d0a96fd8813b781b2848049"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核对实际评估器isExaminePriceChangeJoin，删除固定20%和豁免白名单；合营审核由高于近30日均价比例或毛利率比例任一严格超限触发，空双阈值为true；恢复评估器证据。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "单条batchReplace与examinePrice声明rollbackFor Exception事务，afterCommit发送部分同步；合营批量batchJoinList没有整体事务，不承诺审核与执行批次原子。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "入口按变更类型/经营模式取最新需审核配置；自营受审核开关，合营另算双阈值；单条调用使用传入averageSellingPrice，findInfoJoin查询到的值不必然回填该入参，保留来源风险。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "新价null/非正评估器false，等于阈值不触发；展示辅助公式gross=100可能除0；Web校验与内部接口边界不同，未验证实际配置、审批或下游投影。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java"
+      ]
+    }
+  ]
+}

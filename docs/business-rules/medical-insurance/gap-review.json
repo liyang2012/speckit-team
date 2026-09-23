@@ -1,0 +1,1679 @@
+{
+  "capability": {
+    "slug": "medical-insurance",
+    "wiki_revision": 11
+  },
+  "gaps": {
+    "COV-0513CCFA9D85": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "0513CCFA9D85CC145DF473D8FEF00046118DA49184F736D94330E48417F2FB38",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对对应候选 CAND-4790696CFB9A 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。Web22文件还含导出、批量删除Excel和全部服务转发；本轮只确认列明导入/页面核心门禁，下一步独立审导出和批量删除，不能把模块概述提升为全链事实。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0513CCFA9D85": "8c024ca919843d4d4f861ffb3ed361b0a53463f6e318b25f753d835ead7f3117"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8c024ca919843d4d4f861ffb3ed361b0a53463f6e318b25f753d835ead7f3117"
+    },
+    "COV-161E88A24BA6": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "161E88A24BA67ADE064DC73B65E5CF44074160150C4ED241C722C3F5F07640C9",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-F45B146AECF7 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-70EBE8308B53；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-161E88A24BA6": "2f1e214955f954748e9eeb205da355cc25ea5b68e663cf781079df6ef8c85d36"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2f1e214955f954748e9eeb205da355cc25ea5b68e663cf781079df6ef8c85d36"
+    },
+    "COV-1FD3F49FC127": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "1FD3F49FC12739739F6ADA644330BB9444B8D8958CE30E1C899579C055528ACF",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对对应候选 CAND-515CE7705AC8 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。前台10文件含独立医保查询Mapper与合同；本轮已审展示和黑名单加载，剩余查询接口及合同需单独审，列表为空惰性加载的旧说法已纠正。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-1FD3F49FC127": "ba594bc72fe488c2de6ed72403648afe02aa34ec5241cad617250498292159ae"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ba594bc72fe488c2de6ed72403648afe02aa34ec5241cad617250498292159ae"
+    },
+    "COV-23B90EDDEDBA": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "23B90EDDEDBAA2EFEBEB7925D3E623AAC8690BD9AC812DFDC8903CE73279E750",
+      "gap_type": "open_item",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "23B90EDDEDBAA2EFEBEB7925D3E623AAC8690BD9AC812DFDC8903CE73279E750",
+          "gap_type": "open_item",
+          "needs_recheck": false,
+          "notes": "已核对相关静态规则，仍需调用方/外部环境验证或剩余范围审查：**[open]** **[P2]** 核验 `delMedicalInsurance` 入参为 null 时的 NPE 风险（Controller 未做非空校验，Service 中 `delItemMedicalInsuranceQO.getMedicalInsuranceType()` 在 if 块外直接调用）。 不以文档修改声称业务修复。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-23B90EDDEDBA": "cc966af2dd138d9a371d6042427a25eba2ae1894dc5defd168c7e3766c6e429c"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "cc966af2dd138d9a371d6042427a25eba2ae1894dc5defd168c7e3766c6e429c"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已确认CC delMedicalInsurance在if外对null请求取type；异常位于写入前，需独立参数错误处理。未执行运行请求或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-23B90EDDEDBA": "cc966af2dd138d9a371d6042427a25eba2ae1894dc5defd168c7e3766c6e429c"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "cc966af2dd138d9a371d6042427a25eba2ae1894dc5defd168c7e3766c6e429c"
+    },
+    "COV-3136F1102BD3": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3136F1102BD36E4FC7B70C48B17DD38E66C2FDBF7AF6F945753E4C64CC815715",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对相关静态规则，仍需调用方/外部环境验证或剩余范围审查：未命中/缓存异常不会清空旧展示字段；需要调用方保证DTO初值并结合实际请求核验，不能把未命中推断为false。 不以文档修改声称业务修复。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3136F1102BD3": "860d9ea53ff08f51ec2988a6d0c05e1da5432d0e8b3868608baee2ad578b6547"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "860d9ea53ff08f51ec2988a6d0c05e1da5432d0e8b3868608baee2ad578b6547"
+    },
+    "COV-316DBFB0B2B5": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "316DBFB0B2B5E9B201C48B4658F0F9C5D33AF76E170639527A52B7B2BE0FDF85",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "页面与导入校验不一致，5秒锁异常放行且不构成完整写入唯一性保证；需按真实入口评估不合规输入和重复写入，不能从导入测试推断页面校验。 已确认静态实现边界，未验证线上发生或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-316DBFB0B2B5": "5a5c0d6f427b121db5d6fc3c6e84b7929b878a8ec8b45c6496e11a9391dbb065"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "5a5c0d6f427b121db5d6fc3c6e84b7929b878a8ec8b45c6496e11a9391dbb065"
+    },
+    "COV-386E950A997C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "386E950A997C3DD2D12DF6330E1BC4BFEC23059409AD13DA0A2131E74686C241",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对相关静态规则，仍需调用方/外部环境验证或剩余范围审查：活动品重建及缓存沿用原品当前状态，原品缓存不完整可传播；本轮未对聚合消费者全流程或失败后的最终一致性作运行验证。 不以文档修改声称业务修复。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-386E950A997C": "510a155d6a57de2f97469b2e4fd2682c1aaa790bdd5018e69991c84dd450bf8a"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "510a155d6a57de2f97469b2e4fd2682c1aaa790bdd5018e69991c84dd450bf8a"
+    },
+    "COV-42698BDCCDD7": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "42698BDCCDD7D3CA2ACFD7695FD8FA1FB5E54B1491EB2F5DD9B21A37BCE0B282",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-1CDA5125B66B 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-9D02CACB1755；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-42698BDCCDD7": "79de74be7f09565c13c9c26bc999f569a7eefeceb798e10f5279608ff5af7537"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "79de74be7f09565c13c9c26bc999f569a7eefeceb798e10f5279608ff5af7537"
+    },
+    "COV-4A3059641C17": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "4A3059641C17200880A0CD46D7D325FDF6681E6BD1178CFC9E6A46DF6E8112E7",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "该行是已更正文档差异说明，不是未解业务冲突；运行边界在各规则和其他Gap保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-4A3059641C17": "3fb59fb795e4645edb3dfd7157072d52e349ccd2ee5a57c48e7c7ee79d880f16"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "3fb59fb795e4645edb3dfd7157072d52e349ccd2ee5a57c48e7c7ee79d880f16"
+    },
+    "COV-52AA589FF484": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "52AA589FF4848AE672BD10E1EF23C63608A27367F1541517136C47F880A6A1DD",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "init可吞内部失败并让Job成功；时间参数错误不拒绝且可能扩大范围，分页/混合类型会触发MED-005/006的缓存覆盖问题。运行补偿必须先核对范围和完整组。 已确认静态实现边界，未验证线上发生或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-52AA589FF484": "eea8d73bc5053eaf4ec3b343e7d555c2a5968b61e15c69a3a0c57c9f3f3791a6"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "eea8d73bc5053eaf4ec3b343e7d555c2a5968b61e15c69a3a0c57c9f3f3791a6"
+    },
+    "COV-535AB379D53E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "535AB379D53EF62A2B655CD19ABDFB9EB06690917D957C05A01D36F10CD2B2D9",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对相关静态规则，仍需调用方/外部环境验证或剩余范围审查：**[open]** **[P1]** 核验 `ItemMedicalStoreBlackSettingToLocalHandler` 的 `autoStartup=\"false\"` 实际启动配置（应用启动类或配置文件中是否通过其他方式注册该 listener），确认黑名单广播在生产是否真正生效。 不以文档修改声称业务修复。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-535AB379D53E": "1fc1c30b7dfa1bc597f631e603027aec7d1f4b8307eb7aa17887b50d44fde6eb"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "1fc1c30b7dfa1bc597f631e603027aec7d1f4b8307eb7aa17887b50d44fde6eb"
+    },
+    "COV-5950C6486916": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5950C64869167EFB552AF065028351ECEDDE01000C91061B36247473E2C8AB11",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-97BFC2810CBE 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-FB7764FAA504；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-5950C6486916": "a9bc2b63aa9a8c41f13217bd0c77af2918ef34981419c2ca644fee8a40f4bf5c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a9bc2b63aa9a8c41f13217bd0c77af2918ef34981419c2ca644fee8a40f4bf5c"
+    },
+    "COV-59A3B7DF9676": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "59A3B7DF96766D09C2F57B41E8B772DAC4F50F69F71839E1024CEAA2C68BCC37",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对对应候选 CAND-A9B7AD39775E 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。CC32文件还含所有分页/导出/统计查询；本轮审维护与投影/任务，其他查询范围保留待审，不把导航模块全量提升。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-59A3B7DF9676": "23fa6027cd4961caaa486162325c171eaaa7780a1ce5a8438608de36298a76a8"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "23fa6027cd4961caaa486162325c171eaaa7780a1ce5a8438608de36298a76a8"
+    },
+    "COV-5AF439CEC536": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5AF439CEC5363BCDA2D63F73DCF5CEFB311A1D19A385C411896D78C4B51F8D9D",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-8C8409775421 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-F0C60CC5E318；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-5AF439CEC536": "8688d717e640e93caae97165ec832e71ca756fa24683da80e97beda7c25cbacf"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8688d717e640e93caae97165ec832e71ca756fa24683da80e97beda7c25cbacf"
+    },
+    "COV-61EFC382E544": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "61EFC382E54475DFE485E1DE3A42223E784CFAEFC9661D04F4FE8D3B167439BF",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对相关静态规则，仍需调用方/外部环境验证或剩余范围审查：**[open]** **[P2]** 核验 `ItemMedicalRedisAndEsListener#handle` 中 `sendMq` 被重复调用两轮（先逐条循环、分组时再次循环）导致 `medical_area_to_es` 消息重复发送的线上影响（两轮共2N次；真实Kafka/ES顺序与重复投递影响仍需运行证据）。 不以文档修改声称业务修复。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-61EFC382E544": "9673e36ee7bd5fb324a3a9628ca72656f0b4279a2965e3887a7b51700846cc62"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "9673e36ee7bd5fb324a3a9628ca72656f0b4279a2965e3887a7b51700846cc62"
+    },
+    "COV-6760DDEB790F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6760DDEB790F3EE0139D1DB2C0B9B280F4328C41E7F6761688CB41FEBA8C4802",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-43CFBD44626E 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-857807EBDAF0；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-6760DDEB790F": "563816bcd0ffc19f29581505c410b4809bd26571bdf32e1d8afbd4116890dfdc"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "563816bcd0ffc19f29581505c410b4809bd26571bdf32e1d8afbd4116890dfdc"
+    },
+    "COV-6B02517D438E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6B02517D438EC068FE4F71AB5C14AF34564DB2AEC849076EB5416438DE15FE83",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "差量多次写库与后续通知没有整体原子性；页面防重锁也不能替代事务，失败时必须按已执行阶段核对DB与投影。 已确认静态实现边界，未验证线上发生或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6B02517D438E": "6670217a617eb42b1c6b4e884a53527c7b4dcc427507f3895d6381d9084e2253"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "6670217a617eb42b1c6b4e884a53527c7b4dcc427507f3895d6381d9084e2253"
+    },
+    "COV-713100C083AD": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "713100C083ADB5AF13116C73F45DA3CCEC3830B4E80CCF79E0EA95D44030722D",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-308808989FA1 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-1B60AAADFBF8；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-713100C083AD": "12df058a311f5edb428b60209485eaf7b76ce0d8d65487144c822423e3c63b39"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "12df058a311f5edb428b60209485eaf7b76ce0d8d65487144c822423e3c63b39"
+    },
+    "COV-760431510A5A": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "760431510A5AD97F908DD0D931FB5CBBF4519AE65BDCF6333B0B562F775812E8",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对相关静态规则，仍需调用方/外部环境验证或剩余范围审查：**[open]** **[P1]** 核验 `setMedicalInsuranceCaches` 空实现的影响面：是否存在外部调用方依赖该方法重建缓存；若无人调用，确认是否可废弃该入口。 不以文档修改声称业务修复。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-760431510A5A": "6d2891de5d274b3a352b017c430a3138cb90669070e0c4b3c350a7f68b3839fb"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "6d2891de5d274b3a352b017c430a3138cb90669070e0c4b3c350a7f68b3839fb"
+    },
+    "COV-7859FF44F585": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7859FF44F585A3E9FF1C3F88F549D24F01DC0479E87EABEDFC103438CF7D8D2E",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-4EAD2F58C041 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-B9A9A1DE2A98；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-7859FF44F585": "39cb8c87a3f4dc86dc2dd8da6c345cb6084a7882c4537313a645372a5872e604"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "39cb8c87a3f4dc86dc2dd8da6c345cb6084a7882c4537313a645372a5872e604"
+    },
+    "COV-88DF4AC2483E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "88DF4AC2483E5071CEABEBBC66E95E26294769EB422FB3A72789273A978B98AA",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "页面类型只判非空，未限定1/2/3，异常类型可落入非3通用分支；真实数据库约束与现存异常数据本轮未查验。 已确认静态实现边界，未验证线上发生或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-88DF4AC2483E": "2b1e9e25592f56576d8612fb14c5a749db45c66b5f17adce637c69ca66a8710c"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "2b1e9e25592f56576d8612fb14c5a749db45c66b5f17adce637c69ca66a8710c"
+    },
+    "COV-9777B9EFE12C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "9777B9EFE12CC49E0B8230817CC0A94ACCBCE571141AB7F50EFC34158CFF73F5",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-077C21D00BFB 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-22D3E6C2E3F6；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-9777B9EFE12C": "e7f8ac61818a16062f8dd8863436b6d9a47d00ac41110e34bb1d8adfd570510f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e7f8ac61818a16062f8dd8863436b6d9a47d00ac41110e34bb1d8adfd570510f"
+    },
+    "COV-9E77E7B5CBA2": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "9E77E7B5CBA2537BD381F259EC42F03EDFAA11F35CE43FC3F1341A712A86B9C0",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "时间筛选或500行分页可把同一身份的记录分开，消费者用局部组覆盖完整缓存；普通输入列表也须核对是否完整。重发相同部分批次不会补回缺失记录。 已确认静态实现边界，未验证线上发生或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-9E77E7B5CBA2": "f3b667aac761e0ed5159d38ea8ca374bd0680fc1951d827ba0cb109db43b66c0"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "f3b667aac761e0ed5159d38ea8ca374bd0680fc1951d827ba0cb109db43b66c0"
+    },
+    "COV-9FA76BF2DBFC": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "9FA76BF2DBFCADA6D9BD7CB3B6E28655A5FDE9A908527F5E4FABBA67C6F90760",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-F4FEFBEE5CFC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-CAE0F3C216EC；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-9FA76BF2DBFC": "a8cec309cb330c12257c29cda9977fa59a25ccbabcbb9e4a820edb719267d2b6"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a8cec309cb330c12257c29cda9977fa59a25ccbabcbb9e4a820edb719267d2b6"
+    },
+    "COV-A44BA51EEC2D": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A44BA51EEC2DE9F2F91D06A9458B715587778955C09E51C86A2CC2494D07FEAF",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "缓存消费者未校验非空数组和全批类型一致：[]直接异常，混合类型会用首条type错误组织后续记录和区域事件；重复区域发送增加重复投递。 已确认静态实现边界，未验证线上发生或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-A44BA51EEC2D": "cbfb5a4392d7fe708fb6d847d4f6b4076b52240e0452270a88a8fec89de43c24"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "cbfb5a4392d7fe708fb6d847d4f6b4076b52240e0452270a88a8fec89de43c24"
+    },
+    "COV-B6BBBA775846": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B6BBBA7758467A5C4F4D7ACEE0E408859BC633CAA2E19E103C19BB146D8A365E",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "数据库提交后广播可失败且消费刷新异常不抛；源码监听器默认不自动启动，运行启动状态未知。内存为空列表也没有所声称的惰性重载兜底。 已确认静态实现边界，未验证线上发生或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-B6BBBA775846": "e60ddcd5f750d9fc1bf29f6f529cd03b0053dc47e1df7ecdf25383135e6c35ec"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "e60ddcd5f750d9fc1bf29f6f529cd03b0053dc47e1df7ecdf25383135e6c35ec"
+    },
+    "COV-BE2CB5D7F668": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "BE2CB5D7F66873B754DD9AE2CDCD2773E65C13BE208323DAB9019CE44F3C4CEE",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-8A08EAF850BC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-8E53E981D08D；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-BE2CB5D7F668": "85cde06e8dfb3a88abbf8a0e671f27c305664ecc0698a6a2d9a9e48383674aea"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "85cde06e8dfb3a88abbf8a0e671f27c305664ecc0698a6a2d9a9e48383674aea"
+    },
+    "COV-D5A5D067DAAA": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D5A5D067DAAA43A01B8D8D8A68C66CD866B2BDC2D5B749D103F009132638A0CB",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "覆盖导入先物理删除后插入，没有该入口整体事务；插入或消息阶段失败可留下已删除/已写入的部分结果，需要基于实际数据恢复。 已确认静态实现边界，未验证线上发生或修复。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D5A5D067DAAA": "6b044bed62f3aa4c954c6a08040690e0f97c0137c74c35d777746dce0b03c0b7"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "6b044bed62f3aa4c954c6a08040690e0f97c0137c74c35d777746dce0b03c0b7"
+    },
+    "COV-D845C4F4558C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D845C4F4558C783FCAFC4D6AC726E851437F584708198393F2A7CFDF3D6AEE99",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-AD98147FF2B3 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-123A9D668BAF；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 任务声明拆开后，只将已定位的消息入口视为已有规则的重复导航；不会关闭任务启用、分组遗漏或最终补偿的运行验证缺口。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-D845C4F4558C": "0539725e2a889367e06998af1d776b1918cf5e707874362a62d49b1106d42432"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0539725e2a889367e06998af1d776b1918cf5e707874362a62d49b1106d42432"
+    },
+    "COV-D9850D716FEE": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "D9850D716FEE8379DF59C56FECE77B1289445445FDDD8769DB6B3DF3F0D2EA19",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已核对对应候选 CAND-448C36F425BD 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前页5文件含生成bin映射；本轮已读实际src的区域聚合SQL及活动品删除，类型4查询1/2不能套用CC删除2/3。其他Mapper列表接口未完整审，保留下一步逐接口核验。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D9850D716FEE": "2a3763ebc36b1d713b67dcc8b1d56ba1c813fc33cf07b2ccdd381d42cdd9864a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2a3763ebc36b1d713b67dcc8b1d56ba1c813fc33cf07b2ccdd381d42cdd9864a"
+    },
+    "COV-DA29C744AC7E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "DA29C744AC7E6E3DFDC856A03695639EB068E50FBD77E798D881C8AF374AC2CE",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-7B56352D5E99 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-BBC45B8AA3F5；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-DA29C744AC7E": "d677bc6c81419f53ea6f974607570cc4c59da802967dd4a1522e801039b14807"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d677bc6c81419f53ea6f974607570cc4c59da802967dd4a1522e801039b14807"
+    },
+    "COV-E5FE8BF28FA1": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E5FE8BF28FA13184DEB0A0DDA371E682C33B205650A18E93E1A9BFF10A6A56EA",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-8D3E7CB268CC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 COV-9CAF323147D0；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原dismissed处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-E5FE8BF28FA1": "30e5bd958a0f3f470f4053fbcabe5d8533e090f09e1477bcf59e6cfc67260de9"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "30e5bd958a0f3f470f4053fbcabe5d8533e090f09e1477bcf59e6cfc67260de9"
+    }
+  },
+  "retired_gaps": {
+    "COV-0BDC49CA3C16": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "0BDC49CA3C168726B0E230F677BFE957A4C48FB214067376256ED89F3A0900A6",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "0BDC49CA3C168726B0E230F677BFE957A4C48FB214067376256ED89F3A0900A6",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-0BDC49CA3C16": "12a4b1bf91b3608f385c3d33d07c8cfc5f019e1cde46b356d5f16d490c92857a",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "12a4b1bf91b3608f385c3d33d07c8cfc5f019e1cde46b356d5f16d490c92857a"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-009 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0BDC49CA3C16": "12a4b1bf91b3608f385c3d33d07c8cfc5f019e1cde46b356d5f16d490c92857a",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+        "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "12a4b1bf91b3608f385c3d33d07c8cfc5f019e1cde46b356d5f16d490c92857a"
+    },
+    "COV-0F6F64DD1160": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "0F6F64DD11604D2255932F8D23E96B631774830E6716AB213DDA459FA08AECCC",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "0F6F64DD11604D2255932F8D23E96B631774830E6716AB213DDA459FA08AECCC",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-0F6F64DD1160": "d896b8e59e50adf0d15554b0e98cc077206c882aca1e49c9b50e119c5f552578",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+            "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "d896b8e59e50adf0d15554b0e98cc077206c882aca1e49c9b50e119c5f552578"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-010 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0F6F64DD1160": "d896b8e59e50adf0d15554b0e98cc077206c882aca1e49c9b50e119c5f552578",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+        "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d896b8e59e50adf0d15554b0e98cc077206c882aca1e49c9b50e119c5f552578"
+    },
+    "COV-123A9D668BAF": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "123A9D668BAF41244FE8B0F2AADF4E4420962084369062BDE816E473372148FC",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "123A9D668BAF41244FE8B0F2AADF4E4420962084369062BDE816E473372148FC",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-AD98147FF2B3 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-123A9D668BAF": "115041ea39377803570b81af38a2aecb74beaff355246ef0c63cbde1b0a7e57e"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "115041ea39377803570b81af38a2aecb74beaff355246ef0c63cbde1b0a7e57e"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-AD98147FF2B3 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-123A9D668BAF": "115041ea39377803570b81af38a2aecb74beaff355246ef0c63cbde1b0a7e57e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "115041ea39377803570b81af38a2aecb74beaff355246ef0c63cbde1b0a7e57e"
+    },
+    "COV-1B60AAADFBF8": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "1B60AAADFBF8BBDA382A57A4982736C969433A9432A82BCBC254700A15BA1491",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "1B60AAADFBF8BBDA382A57A4982736C969433A9432A82BCBC254700A15BA1491",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-308808989FA1 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-1B60AAADFBF8": "860d1d80eef63eab0255acfa3d12ab756615042106070e542962ca286512559c"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "860d1d80eef63eab0255acfa3d12ab756615042106070e542962ca286512559c"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-308808989FA1 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-1B60AAADFBF8": "860d1d80eef63eab0255acfa3d12ab756615042106070e542962ca286512559c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "860d1d80eef63eab0255acfa3d12ab756615042106070e542962ca286512559c"
+    },
+    "COV-22D3E6C2E3F6": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "22D3E6C2E3F6706C5D8719C6FF89722F1FC648DF7DC5DCD697A60CA25A88AB87",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "22D3E6C2E3F6706C5D8719C6FF89722F1FC648DF7DC5DCD697A60CA25A88AB87",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-077C21D00BFB 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-22D3E6C2E3F6": "1647aa5ec10832337ed57f77f59e90841ef0322be1063faf4cb6fe248d227e2e"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "1647aa5ec10832337ed57f77f59e90841ef0322be1063faf4cb6fe248d227e2e"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-077C21D00BFB 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-22D3E6C2E3F6": "1647aa5ec10832337ed57f77f59e90841ef0322be1063faf4cb6fe248d227e2e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "1647aa5ec10832337ed57f77f59e90841ef0322be1063faf4cb6fe248d227e2e"
+    },
+    "COV-248C0FCE9CE5": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "248C0FCE9CE5D3BD71147B72B136A0EEA89739D0DDE8038B5243FF3DDD141FFE",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "248C0FCE9CE5D3BD71147B72B136A0EEA89739D0DDE8038B5243FF3DDD141FFE",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-248C0FCE9CE5": "5e87aa700a175fdd4f7e442a2cd494b26fbaee6b5262b51a1db5fbd8dbdc98b8",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "5e87aa700a175fdd4f7e442a2cd494b26fbaee6b5262b51a1db5fbd8dbdc98b8"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-001 evidence已包含 item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-248C0FCE9CE5": "5e87aa700a175fdd4f7e442a2cd494b26fbaee6b5262b51a1db5fbd8dbdc98b8",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5e87aa700a175fdd4f7e442a2cd494b26fbaee6b5262b51a1db5fbd8dbdc98b8"
+    },
+    "COV-2777458D2004": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "2777458D2004A0330B06ACA290C497CA6CED0AD320A734BE4C20855CCCFD21B9",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "2777458D2004A0330B06ACA290C497CA6CED0AD320A734BE4C20855CCCFD21B9",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-2777458D2004": "e5f3d2cc830aae1803397d20e0adb010d6e91abbd5780e936b53f6d2368d8ca7",
+            "item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java": "e4648e7e21f0528db6d58f5f09ab60e636b250c71f0c3bd2e8143aff9d1ff30b",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "e5f3d2cc830aae1803397d20e0adb010d6e91abbd5780e936b53f6d2368d8ca7"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-008 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-2777458D2004": "e5f3d2cc830aae1803397d20e0adb010d6e91abbd5780e936b53f6d2368d8ca7",
+        "item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java": "e4648e7e21f0528db6d58f5f09ab60e636b250c71f0c3bd2e8143aff9d1ff30b",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e5f3d2cc830aae1803397d20e0adb010d6e91abbd5780e936b53f6d2368d8ca7"
+    },
+    "COV-28E40E1B8CE0": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "28E40E1B8CE0756D24A9A898FA4C045F1C82D93096C336A95DA0B2F492987D26",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "28E40E1B8CE0756D24A9A898FA4C045F1C82D93096C336A95DA0B2F492987D26",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-28E40E1B8CE0": "8ca05f481b1a2c983b0bb19dfa88fb78336d567fd4109c0a5b8e9973d2318057",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java": "84047dff0dabd69821e595edfa3a84efea077e8a123ad6bbd8193994d2395498",
+            "rules/MED-004.md": "607c224b6ff80044ad21fa733d793e7045d6dccca665eb72a806a51d7167195a"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "8ca05f481b1a2c983b0bb19dfa88fb78336d567fd4109c0a5b8e9973d2318057"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-004 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-28E40E1B8CE0": "8ca05f481b1a2c983b0bb19dfa88fb78336d567fd4109c0a5b8e9973d2318057",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java": "84047dff0dabd69821e595edfa3a84efea077e8a123ad6bbd8193994d2395498",
+        "rules/MED-004.md": "607c224b6ff80044ad21fa733d793e7045d6dccca665eb72a806a51d7167195a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8ca05f481b1a2c983b0bb19dfa88fb78336d567fd4109c0a5b8e9973d2318057"
+    },
+    "COV-2CB7341771D8": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "2CB7341771D8E3F97D590C47B544A73CE306D94F3CEA16B811643C8AD79B8C60",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "2CB7341771D8E3F97D590C47B544A73CE306D94F3CEA16B811643C8AD79B8C60",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-2CB7341771D8": "60401cf1318df4c17bcfcd51e1f53d84bd0dfe6e08481ee67e7dfd1190287339",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java": "75d61991e004208b43148d1995b89d9195b60cd1c015452deebf5e95d53526c0",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "60401cf1318df4c17bcfcd51e1f53d84bd0dfe6e08481ee67e7dfd1190287339"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-002 evidence已包含 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-2CB7341771D8": "60401cf1318df4c17bcfcd51e1f53d84bd0dfe6e08481ee67e7dfd1190287339",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java": "75d61991e004208b43148d1995b89d9195b60cd1c015452deebf5e95d53526c0",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "60401cf1318df4c17bcfcd51e1f53d84bd0dfe6e08481ee67e7dfd1190287339"
+    },
+    "COV-3FABF6A1D55F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3FABF6A1D55F2B0577F38946E24AD4680E34DAC500A9350B33AA4421CECE7A42",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3FABF6A1D55F2B0577F38946E24AD4680E34DAC500A9350B33AA4421CECE7A42",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-3FABF6A1D55F": "8564bba92dad5838ea8929ebc95d7f06650cccaf025fd1d34280153a998974ce",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+            "rules/MED-007.md": "a5c092979468d7b5cdf829a1aa068173df6c19279aea37e5b526f26f1bb0c082"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "8564bba92dad5838ea8929ebc95d7f06650cccaf025fd1d34280153a998974ce"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-007 evidence已包含 item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3FABF6A1D55F": "8564bba92dad5838ea8929ebc95d7f06650cccaf025fd1d34280153a998974ce",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+        "rules/MED-007.md": "a5c092979468d7b5cdf829a1aa068173df6c19279aea37e5b526f26f1bb0c082"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8564bba92dad5838ea8929ebc95d7f06650cccaf025fd1d34280153a998974ce"
+    },
+    "COV-46BEDC02F120": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "46BEDC02F12088F7AF1545B64BC143C0F238B55FCC6F3692B516C75DF1A03E96",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "46BEDC02F12088F7AF1545B64BC143C0F238B55FCC6F3692B516C75DF1A03E96",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-46BEDC02F120": "e8e9325991ae42b8b4816ed791544fe99833ddb17d9e513eb12009604dcee215",
+            "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+            "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "e8e9325991ae42b8b4816ed791544fe99833ddb17d9e513eb12009604dcee215"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-009 evidence已包含 jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-46BEDC02F120": "e8e9325991ae42b8b4816ed791544fe99833ddb17d9e513eb12009604dcee215",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+        "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e8e9325991ae42b8b4816ed791544fe99833ddb17d9e513eb12009604dcee215"
+    },
+    "COV-4C0BED56ECAE": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "4C0BED56ECAEA62DF9BB58048F729E0DA3525337469F6D3B907D90E3342A865F",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4C0BED56ECAEA62DF9BB58048F729E0DA3525337469F6D3B907D90E3342A865F",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-4C0BED56ECAE": "6573abb6596a02cadd2edb8deda7efe237933d9999455c0f0715a34ed5a06e2e",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+            "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "6573abb6596a02cadd2edb8deda7efe237933d9999455c0f0715a34ed5a06e2e"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-009 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-4C0BED56ECAE": "6573abb6596a02cadd2edb8deda7efe237933d9999455c0f0715a34ed5a06e2e",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+        "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "6573abb6596a02cadd2edb8deda7efe237933d9999455c0f0715a34ed5a06e2e"
+    },
+    "COV-551C2BE51859": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "551C2BE51859EC12D22C434D6264A0F02B4FA8F387085D70502C07E89012AC4E",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "551C2BE51859EC12D22C434D6264A0F02B4FA8F387085D70502C07E89012AC4E",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-551C2BE51859": "7744948d111c43997fea98e5a7413931985feeb3325cbbc0faf5a687ec7cefc6",
+            "item2/jzt-item-cc/jzt-item-infra/build.gradle": "48b88d135786e368c758119f587503838fc6fe05a66e7cf57db523b91dfc323f",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "7744948d111c43997fea98e5a7413931985feeb3325cbbc0faf5a687ec7cefc6"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-008 evidence已包含 item2/jzt-item-cc/jzt-item-infra/build.gradle；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-551C2BE51859": "7744948d111c43997fea98e5a7413931985feeb3325cbbc0faf5a687ec7cefc6",
+        "item2/jzt-item-cc/jzt-item-infra/build.gradle": "48b88d135786e368c758119f587503838fc6fe05a66e7cf57db523b91dfc323f",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "7744948d111c43997fea98e5a7413931985feeb3325cbbc0faf5a687ec7cefc6"
+    },
+    "COV-6A1E0CCE6B7A": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6A1E0CCE6B7A25AD8B2C53F12BAEE0E491D97C7275D90B962DFDD0DFDE4D0C72",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "6A1E0CCE6B7A25AD8B2C53F12BAEE0E491D97C7275D90B962DFDD0DFDE4D0C72",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-6A1E0CCE6B7A": "0c662095884284e590a647468b5a26980ae9f5d83594b38a2a8d9f777bb54354",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java": "88b9b426dc762be2e6e46d7e4180c7ca8e1a1eb7f7ee3083b9857ded52a3b39e",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "0c662095884284e590a647468b5a26980ae9f5d83594b38a2a8d9f777bb54354"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-002 evidence已包含 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6A1E0CCE6B7A": "0c662095884284e590a647468b5a26980ae9f5d83594b38a2a8d9f777bb54354",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java": "88b9b426dc762be2e6e46d7e4180c7ca8e1a1eb7f7ee3083b9857ded52a3b39e",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0c662095884284e590a647468b5a26980ae9f5d83594b38a2a8d9f777bb54354"
+    },
+    "COV-70EBE8308B53": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "70EBE8308B5302F0619938D17399D6FB092F7D9C715A0C210FAD7795D40B6A42",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "70EBE8308B5302F0619938D17399D6FB092F7D9C715A0C210FAD7795D40B6A42",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-F45B146AECF7 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-70EBE8308B53": "df6724364923c49895719041ad0dec8070a9505e39112c17f5c4e8b584231022"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "df6724364923c49895719041ad0dec8070a9505e39112c17f5c4e8b584231022"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-F45B146AECF7 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-70EBE8308B53": "df6724364923c49895719041ad0dec8070a9505e39112c17f5c4e8b584231022"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "df6724364923c49895719041ad0dec8070a9505e39112c17f5c4e8b584231022"
+    },
+    "COV-770849C8BC3F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "770849C8BC3F50F9D134E06FA3B7DE8426A12927406930404629648931345447",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "770849C8BC3F50F9D134E06FA3B7DE8426A12927406930404629648931345447",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-770849C8BC3F": "2e104295373198fd462a80829bf26e6c1437f22fd26c796ea48450b407778468",
+            "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "2e104295373198fd462a80829bf26e6c1437f22fd26c796ea48450b407778468"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-006 evidence已包含 jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-770849C8BC3F": "2e104295373198fd462a80829bf26e6c1437f22fd26c796ea48450b407778468",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+        "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2e104295373198fd462a80829bf26e6c1437f22fd26c796ea48450b407778468"
+    },
+    "COV-787CA6938370": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "787CA69383700EB366510ED723F319E1107C160D69D042E54AAD922F72ED5029",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "787CA69383700EB366510ED723F319E1107C160D69D042E54AAD922F72ED5029",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-787CA6938370": "a9be062a44394757e7cee585cbd2780fe0b357788a776c61f88ca161bbf005a7",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java": "88b9b426dc762be2e6e46d7e4180c7ca8e1a1eb7f7ee3083b9857ded52a3b39e",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "a9be062a44394757e7cee585cbd2780fe0b357788a776c61f88ca161bbf005a7"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-001 evidence已包含 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-787CA6938370": "a9be062a44394757e7cee585cbd2780fe0b357788a776c61f88ca161bbf005a7",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java": "88b9b426dc762be2e6e46d7e4180c7ca8e1a1eb7f7ee3083b9857ded52a3b39e",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a9be062a44394757e7cee585cbd2780fe0b357788a776c61f88ca161bbf005a7"
+    },
+    "COV-857807EBDAF0": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "857807EBDAF0E765FCB7B31134CB7BE4F371FECC677A97860A894999CF7B76D8",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "857807EBDAF0E765FCB7B31134CB7BE4F371FECC677A97860A894999CF7B76D8",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-43CFBD44626E 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-857807EBDAF0": "e66f6dae5a44263d05744a2e1edf4153442e4e730ebbdd1e0a01fa47cb3db9d8"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "e66f6dae5a44263d05744a2e1edf4153442e4e730ebbdd1e0a01fa47cb3db9d8"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-43CFBD44626E 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-857807EBDAF0": "e66f6dae5a44263d05744a2e1edf4153442e4e730ebbdd1e0a01fa47cb3db9d8"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e66f6dae5a44263d05744a2e1edf4153442e4e730ebbdd1e0a01fa47cb3db9d8"
+    },
+    "COV-88F049765ABD": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "88F049765ABD8E0F1328BA5AB9321F1345BDC3366E5FEAA25FFBE9C323E14747",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "88F049765ABD8E0F1328BA5AB9321F1345BDC3366E5FEAA25FFBE9C323E14747",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-88F049765ABD": "0092bfab48682e56c5d996df48a24be35aba449562bf5c84f60f33964732b8b1",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "0092bfab48682e56c5d996df48a24be35aba449562bf5c84f60f33964732b8b1"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-88F049765ABD": "0092bfab48682e56c5d996df48a24be35aba449562bf5c84f60f33964732b8b1",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0092bfab48682e56c5d996df48a24be35aba449562bf5c84f60f33964732b8b1"
+    },
+    "COV-8E53E981D08D": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "8E53E981D08DDFED92FAF85B3EA4975471044283AC47B50296A34995897C6937",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "8E53E981D08DDFED92FAF85B3EA4975471044283AC47B50296A34995897C6937",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-8A08EAF850BC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-8E53E981D08D": "1ea004fa9beb975167f85300e956b88b69e8fa75b2818e2c0c6e95b39f40f635"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "1ea004fa9beb975167f85300e956b88b69e8fa75b2818e2c0c6e95b39f40f635"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-8A08EAF850BC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-8E53E981D08D": "1ea004fa9beb975167f85300e956b88b69e8fa75b2818e2c0c6e95b39f40f635"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "1ea004fa9beb975167f85300e956b88b69e8fa75b2818e2c0c6e95b39f40f635"
+    },
+    "COV-9CAF323147D0": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "9CAF323147D0A70AB1D2DA89FD781FA8BEDB97DCA82BC5E047CEC1528C61FE66",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "9CAF323147D0A70AB1D2DA89FD781FA8BEDB97DCA82BC5E047CEC1528C61FE66",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-8D3E7CB268CC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-9CAF323147D0": "9359c24ed131f878fef66e3266719cd4405ff7fc91af5fe3838fb88733b2134b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "9359c24ed131f878fef66e3266719cd4405ff7fc91af5fe3838fb88733b2134b"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-8D3E7CB268CC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-9CAF323147D0": "9359c24ed131f878fef66e3266719cd4405ff7fc91af5fe3838fb88733b2134b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "9359c24ed131f878fef66e3266719cd4405ff7fc91af5fe3838fb88733b2134b"
+    },
+    "COV-9D02CACB1755": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "9D02CACB17553C65D6570C1B9013B1DA23DD419A1EE4C490080ECBD7C2C067A8",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "9D02CACB17553C65D6570C1B9013B1DA23DD419A1EE4C490080ECBD7C2C067A8",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-1CDA5125B66B 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-9D02CACB1755": "b39a0f3adcf838ac3d2f594866f6a30cb78c510302e302e652902ca6d3804bd6"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b39a0f3adcf838ac3d2f594866f6a30cb78c510302e302e652902ca6d3804bd6"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-1CDA5125B66B 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-9D02CACB1755": "b39a0f3adcf838ac3d2f594866f6a30cb78c510302e302e652902ca6d3804bd6"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "b39a0f3adcf838ac3d2f594866f6a30cb78c510302e302e652902ca6d3804bd6"
+    },
+    "COV-A35385174929": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A35385174929AE55BF767504BFA8E4FA058DC1649FB1CB99252ACACF37827222",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "A35385174929AE55BF767504BFA8E4FA058DC1649FB1CB99252ACACF37827222",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-A35385174929": "68e731856a543708886b86b3514dc4d782335d63ae711f29af0a79b4bcb2f5c9",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java": "1f1a9bdbdd5a5af808c372f2a1def285c3a8318b7a30b0e2c98c09b027ac54e1",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "68e731856a543708886b86b3514dc4d782335d63ae711f29af0a79b4bcb2f5c9"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-008 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-A35385174929": "68e731856a543708886b86b3514dc4d782335d63ae711f29af0a79b4bcb2f5c9",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java": "1f1a9bdbdd5a5af808c372f2a1def285c3a8318b7a30b0e2c98c09b027ac54e1",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "68e731856a543708886b86b3514dc4d782335d63ae711f29af0a79b4bcb2f5c9"
+    },
+    "COV-A3589EEF85D4": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A3589EEF85D411714C82AE71C28B086960AF37EDC500A2B194E346596F43224E",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "A3589EEF85D411714C82AE71C28B086960AF37EDC500A2B194E346596F43224E",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-A3589EEF85D4": "b6e4e2b044417235827c7490a50bdabfe6dc7af11b61c2394c59964c4d891a43",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java": "75d61991e004208b43148d1995b89d9195b60cd1c015452deebf5e95d53526c0",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "b6e4e2b044417235827c7490a50bdabfe6dc7af11b61c2394c59964c4d891a43"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-001 evidence已包含 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-A3589EEF85D4": "b6e4e2b044417235827c7490a50bdabfe6dc7af11b61c2394c59964c4d891a43",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java": "75d61991e004208b43148d1995b89d9195b60cd1c015452deebf5e95d53526c0",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "b6e4e2b044417235827c7490a50bdabfe6dc7af11b61c2394c59964c4d891a43"
+    },
+    "COV-AE75EF9DD7D5": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AE75EF9DD7D5E69D05F985F4EE1E8187E1378FF6DBBEC738CED34FDF3154D9ED",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AE75EF9DD7D5E69D05F985F4EE1E8187E1378FF6DBBEC738CED34FDF3154D9ED",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-AE75EF9DD7D5": "3b3d26939a0dfa3bac1c2da1e7c6da5640f63e246ad79ab9b248bf18c6f31cd2",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "3b3d26939a0dfa3bac1c2da1e7c6da5640f63e246ad79ab9b248bf18c6f31cd2"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-006 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-AE75EF9DD7D5": "3b3d26939a0dfa3bac1c2da1e7c6da5640f63e246ad79ab9b248bf18c6f31cd2",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+        "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "3b3d26939a0dfa3bac1c2da1e7c6da5640f63e246ad79ab9b248bf18c6f31cd2"
+    },
+    "COV-B9A9A1DE2A98": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "B9A9A1DE2A983F8333613D886F27000F1526E1556C0CC38FA91AC5CC2FA6567A",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "B9A9A1DE2A983F8333613D886F27000F1526E1556C0CC38FA91AC5CC2FA6567A",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-4EAD2F58C041 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-B9A9A1DE2A98": "6842c87eee1d1b5fa7aa1a386c6c86db48d3f39d82fef6e967ec8557b3e0f381"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "6842c87eee1d1b5fa7aa1a386c6c86db48d3f39d82fef6e967ec8557b3e0f381"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-4EAD2F58C041 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-B9A9A1DE2A98": "6842c87eee1d1b5fa7aa1a386c6c86db48d3f39d82fef6e967ec8557b3e0f381"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "6842c87eee1d1b5fa7aa1a386c6c86db48d3f39d82fef6e967ec8557b3e0f381"
+    },
+    "COV-BBC45B8AA3F5": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "BBC45B8AA3F5832627A6EA2645D4B795A656E7F76C9DF528600CD57225B1D434",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "BBC45B8AA3F5832627A6EA2645D4B795A656E7F76C9DF528600CD57225B1D434",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-7B56352D5E99 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-BBC45B8AA3F5": "3168a702318419c2c0274c1455782d7925c7f179d522a9e8f2083fb21f47c2cb"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "3168a702318419c2c0274c1455782d7925c7f179d522a9e8f2083fb21f47c2cb"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-7B56352D5E99 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-BBC45B8AA3F5": "3168a702318419c2c0274c1455782d7925c7f179d522a9e8f2083fb21f47c2cb"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "3168a702318419c2c0274c1455782d7925c7f179d522a9e8f2083fb21f47c2cb"
+    },
+    "COV-BD2E0ED7B557": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "BD2E0ED7B557163E0CB81C32EA9ECC722D266E0044CE584F33B7EAD2C84DC89B",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "BD2E0ED7B557163E0CB81C32EA9ECC722D266E0044CE584F33B7EAD2C84DC89B",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-BD2E0ED7B557": "41ef56d21fd60684d08b3575b072e86afbf92df2c7889e33aa6257f350151447",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+            "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "41ef56d21fd60684d08b3575b072e86afbf92df2c7889e33aa6257f350151447"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-010 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-BD2E0ED7B557": "41ef56d21fd60684d08b3575b072e86afbf92df2c7889e33aa6257f350151447",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+        "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "41ef56d21fd60684d08b3575b072e86afbf92df2c7889e33aa6257f350151447"
+    },
+    "COV-CAE0F3C216EC": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "CAE0F3C216ECCA8E36C19DE5C41A175F14AF183052AFA6EEBD9984F5EFB7273A",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "CAE0F3C216ECCA8E36C19DE5C41A175F14AF183052AFA6EEBD9984F5EFB7273A",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-F4FEFBEE5CFC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-CAE0F3C216EC": "7a3bb15ac76caa62488f57b7c74e3638979ac7e20e279f0be81b611812b9fbe4"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "7a3bb15ac76caa62488f57b7c74e3638979ac7e20e279f0be81b611812b9fbe4"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-F4FEFBEE5CFC 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-CAE0F3C216EC": "7a3bb15ac76caa62488f57b7c74e3638979ac7e20e279f0be81b611812b9fbe4"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "7a3bb15ac76caa62488f57b7c74e3638979ac7e20e279f0be81b611812b9fbe4"
+    },
+    "COV-EEF939B64F12": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "EEF939B64F12848DAA641906611C3FC2C63F1E8B53D44AAF658949BEABDA4872",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "EEF939B64F12848DAA641906611C3FC2C63F1E8B53D44AAF658949BEABDA4872",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-EEF939B64F12": "11a1d9ee37bee0f8bac1eff022822cd4c9c5a183b49f542400c3cbf42e647c2d",
+            "item2/jzt-item-cc/gradle.properties": "392fd55ec9d191445a57c8a30795ba813224d56fd7b163caf34b6478008446f5",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "11a1d9ee37bee0f8bac1eff022822cd4c9c5a183b49f542400c3cbf42e647c2d"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "新增证据已逐段读取并进入四项审校报告；等待主线程统一snapshot建立映射，子任务不发布。 正式release后复查：revision 6 的 MED-008 evidence已包含 item2/jzt-item-cc/gradle.properties；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-EEF939B64F12": "11a1d9ee37bee0f8bac1eff022822cd4c9c5a183b49f542400c3cbf42e647c2d",
+        "item2/jzt-item-cc/gradle.properties": "392fd55ec9d191445a57c8a30795ba813224d56fd7b163caf34b6478008446f5",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "11a1d9ee37bee0f8bac1eff022822cd4c9c5a183b49f542400c3cbf42e647c2d"
+    },
+    "COV-F0C60CC5E318": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "F0C60CC5E3180FB6FAED86F910A69D69320F4ACD450F3DD53EC52F36B162E78E",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "F0C60CC5E3180FB6FAED86F910A69D69320F4ACD450F3DD53EC52F36B162E78E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-8C8409775421 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-F0C60CC5E318": "79c3f119ed985f93862484f985119c6bb56ed705381875bb72e75ee2f96be723"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "79c3f119ed985f93862484f985119c6bb56ed705381875bb72e75ee2f96be723"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-8C8409775421 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-F0C60CC5E318": "79c3f119ed985f93862484f985119c6bb56ed705381875bb72e75ee2f96be723"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "79c3f119ed985f93862484f985119c6bb56ed705381875bb72e75ee2f96be723"
+    },
+    "COV-FB7764FAA504": {
+      "basis": "mixed",
+      "drift_sources": [],
+      "gap_key": "FB7764FAA504BA1D3EEB1ADC0E9F22917E20961F1630DAA32BF759BF438A5E99",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "mixed",
+          "drift_sources": [],
+          "gap_key": "FB7764FAA504BA1D3EEB1ADC0E9F22917E20961F1630DAA32BF759BF438A5E99",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核对对应候选 CAND-97BFC2810CBE 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-FB7764FAA504": "939120203f24fc11c4720eb99c9e33871fde038b5805f2947140fe28f997da4c"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "939120203f24fc11c4720eb99c9e33871fde038b5805f2947140fe28f997da4c"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核对对应候选 CAND-97BFC2810CBE 的本轮逐项审校、源码证据及范围，正式同步Gap处置。已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。 维护责任待确认；源码/文档审校不代表运行验证，剩余按所列入口或外部证据补齐后复核。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 dismissed。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "dismissed",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-FB7764FAA504": "939120203f24fc11c4720eb99c9e33871fde038b5805f2947140fe28f997da4c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "939120203f24fc11c4720eb99c9e33871fde038b5805f2947140fe28f997da4c"
+    }
+  },
+  "schema_version": 2,
+  "updated_at": "2026-09-20"
+}

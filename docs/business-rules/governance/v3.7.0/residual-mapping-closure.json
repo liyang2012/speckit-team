@@ -1,0 +1,68 @@
+{
+  "resolved": [
+    {
+      "capability": "price",
+      "gap_id": "COV-0E9D5EBC177F",
+      "rule": "PRICE-014",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+      "verified_revision": 24,
+      "status": "resolved",
+      "date": "2026-09-20"
+    },
+    {
+      "capability": "price",
+      "gap_id": "COV-1F5D5F4DA8C3",
+      "rule": "PRICE-014",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+      "verified_revision": 24,
+      "status": "resolved",
+      "date": "2026-09-20"
+    },
+    {
+      "capability": "price",
+      "gap_id": "COV-70EEF25EAEE4",
+      "rule": "PRICE-014",
+      "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/CustPriceStrategyMapper.xml",
+      "verified_revision": 24,
+      "status": "resolved",
+      "date": "2026-09-20"
+    },
+    {
+      "capability": "price",
+      "gap_id": "COV-716FA0C6D4DB",
+      "rule": "PRICE-014",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+      "verified_revision": 24,
+      "status": "resolved",
+      "date": "2026-09-20"
+    },
+    {
+      "capability": "price",
+      "gap_id": "COV-CA539B8533C7",
+      "rule": "PRICE-014",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonCacheApiImpl.java",
+      "verified_revision": 24,
+      "status": "resolved",
+      "date": "2026-09-20"
+    },
+    {
+      "capability": "price",
+      "gap_id": "COV-CA9F55471D58",
+      "rule": "PRICE-014",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+      "verified_revision": 24,
+      "status": "resolved",
+      "date": "2026-09-20"
+    },
+    {
+      "capability": "price",
+      "gap_id": "COV-F61F72C46AB6",
+      "rule": "PRICE-014",
+      "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+      "verified_revision": 24,
+      "status": "resolved",
+      "date": "2026-09-20"
+    }
+  ],
+  "release_revision": 25
+}

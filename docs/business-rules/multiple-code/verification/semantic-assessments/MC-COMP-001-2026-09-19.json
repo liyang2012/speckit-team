@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-COMP-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "当前源码逐项复核并修正已发现边界；既有证据保留。",
+  "source_hashes": {
+    "rules/MC-COMP-001.md": "25cd5a3e24fcb2143a16519f637bd031d142356b8f532d5527dc5926539550eb",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java": "025d4f27ea6241157fb3586b070b5e5754427164f68956987fe46089d42c652b",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java": "c5ba0368980871235631bef645bfd75cee27faeb957edd7dbaf6796194b3ed7b",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java": "f5d0a98ade88185101e4a3f2373cfd710fb2e3dde792955f85fb0bcbd6b8f076",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java": "c0d805b5fd99bae7fcaa28a0dbef4e4e54541eeda09aed9f440a1315efa7b2c2"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "CC与Consumer fixSyncActiveInfo按每个originalId原样设置methodNameList发事件；不增加枚举维度。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "异步发送与投影执行无共同事务；Job成功不证明消费。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "生产者先查Redis正向集合，空则成功返回但不发送；反射按列表顺序执行，主表/扩展可能追加三方基础消息。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "空Job参数可成功无操作；反射异常会阻断剩余方法，具体方法吞错不触发重试；补偿仍需回查。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "capability": {
+    "slug": "inventory",
+    "wiki_revision": 14
+  },
+  "pending_gaps": {},
+  "risks": {
+    "RISK-INV-STOCK-001-3DA696A90927": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前源码审校已确认：5 秒锁租约、相同版本重复处理及失败后成功返回均是当前源码边界。应通过失败日志、指标、两类 AMS 表和实际投影对账验证；本轮不修改该实现，运行与并发风险待专项验证。 关联INV-STOCK-001，原文档误写已纠正，业务源码未修改；配置与投影实际运行未验证，维护Owner/Reviewer待指定。具体复核触发：代码/配置/调用方变化或获得异常运行输入时，按关联规则矩阵逐项验证，不以消息发送或静态文档关闭风险。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3DA696A90927": "e22500bb63975382fcfa8fc2fab246c7ad18d20505b9ccdc20923a35aceacc5a",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "74d46156d0ec28b1cdc3c0b26e098b0ce9e4a6d774ea06af3940d5b69eada980",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java": "c41485c3f09d59d75f87991ba43bab79d88953f23f71c072eb65ce78540cb758",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "1fff50e8bded43c0b5ca44cf1cbd01cc866f3c166af1ec13a24413a8a2467025"
+      },
+      "reviewer": "Codex",
+      "risk_key": "inv-stock-001-3da696a90927",
+      "severity": "medium",
+      "source_gap_fingerprint": "e22500bb63975382fcfa8fc2fab246c7ad18d20505b9ccdc20923a35aceacc5a",
+      "source_gap_id": "COV-3DA696A90927",
+      "status": "identified",
+      "title": "5 秒锁租约、相同版本重复处理及失败后成功返回均是当前源码边界。应通过失败日志、指标、两类 AMS 表和实际投影对账验证；本轮不修改该实现，运行与并发风险待专项验证。",
+      "verification_evidence": [],
+      "work_item_ref": "docs/business-rules/inventory/verification/source-risk-register-2026-09-19.md#risk-inv-stock-001-3da696a90927",
+      "work_item_url": null
+    },
+    "RISK-INV-STOCK-002-837A7849FDA1": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/StockRule.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前源码审校已确认：当前 `o.setSupupsItemStoreId(o.getSupupsItemStoreId())` 是自赋值，不能据此证明上上级商品 ID 已由预取结果补齐；本轮记录源码风险，不修改业务实现。 关联INV-STOCK-002，原文档误写已纠正，业务源码未修改；配置与投影实际运行未验证，维护Owner/Reviewer待指定。具体复核触发：代码/配置/调用方变化或获得异常运行输入时，按关联规则矩阵逐项验证，不以消息发送或静态文档关闭风险。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-837A7849FDA1": "c590087393971845466a9b2a859a903192d3f0dcf3efcc9518ab34d89e466db8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/StockRule.java": "298d8ceefa6a404c299da625d8dd4ed773f46e330101c16ddd2dcbb6ffe7ecef"
+      },
+      "reviewer": "Codex",
+      "risk_key": "inv-stock-002-837a7849fda1",
+      "severity": "medium",
+      "source_gap_fingerprint": "c590087393971845466a9b2a859a903192d3f0dcf3efcc9518ab34d89e466db8",
+      "source_gap_id": "COV-837A7849FDA1",
+      "status": "identified",
+      "title": "当前 `o.setSupupsItemStoreId(o.getSupupsItemStoreId())` 是自赋值，不能据此证明上上级商品 ID 已由预取结果补齐；本轮记录源码风险，不修改业务实现。",
+      "verification_evidence": [],
+      "work_item_ref": "docs/business-rules/inventory/verification/source-risk-register-2026-09-19.md#risk-inv-stock-002-837a7849fda1",
+      "work_item_url": null
+    },
+    "RISK-INV-STOCK-003-CEA7D20BC935": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前源码审校已确认：无命中分支时源码没有显式清除旧 saleInventoryReason；是否存在对象复用需结合调用场景验证。配置、缓存时效和运行效果本轮未验证。 关联INV-STOCK-003，原文档误写已纠正，业务源码未修改；配置与投影实际运行未验证，维护Owner/Reviewer待指定。具体复核触发：代码/配置/调用方变化或获得异常运行输入时，按关联规则矩阵逐项验证，不以消息发送或静态文档关闭风险。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-CEA7D20BC935": "6cc046e3cedf1a79e087f53c5d919220fee9274c24768ad915338ef09d844293",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java": "bd80378516bef9011eee83b243beb08b7234066aa7ab113e4a2197d53ef292d9",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java": "fefceec3dac10b33ab2250fddf2d054910aeabc3b97a83d3d5794656afa6b2ef"
+      },
+      "reviewer": "Codex",
+      "risk_key": "inv-stock-003-cea7d20bc935",
+      "severity": "medium",
+      "source_gap_fingerprint": "6cc046e3cedf1a79e087f53c5d919220fee9274c24768ad915338ef09d844293",
+      "source_gap_id": "COV-CEA7D20BC935",
+      "status": "identified",
+      "title": "无命中分支时源码没有显式清除旧 saleInventoryReason；是否存在对象复用需结合调用场景验证。配置、缓存时效和运行效果本轮未验证。",
+      "verification_evidence": [],
+      "work_item_ref": "docs/business-rules/inventory/verification/source-risk-register-2026-09-19.md#risk-inv-stock-003-cea7d20bc935",
+      "work_item_url": null
+    },
+    "RISK-INV-STOCK-004-8F41B49FA541": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/thirdstorage/api/ItemThirdStorageInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前源码审校已确认：MQ | 提交后尝试发送库存变更；消费结果未验证 关联INV-STOCK-004，原文档误写已纠正，业务源码未修改；配置与投影实际运行未验证，维护Owner/Reviewer待指定。具体复核触发：代码/配置/调用方变化或获得异常运行输入时，按关联规则矩阵逐项验证，不以消息发送或静态文档关闭风险。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-8F41B49FA541": "9359dcdf3bb9cf799f127cb0a388ebdba3fd1fba3149002382433cf45c2ce31e",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/thirdstorage/api/ItemThirdStorageInfoApi.java": "cf192301cf980782047ccdf80667cf4fe147826ee82e1db834893671e5fdb907",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml": "1d300bd7f5fc2bc4e8636823c5d0b0994d3818bc950d5a8557cfd0144e915110",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java": "e30dc5c2f7ebdaf8823bb9554636623666c2267884ec886530d9e47fac9fca7d"
+      },
+      "reviewer": "Codex",
+      "risk_key": "inv-stock-004-8f41b49fa541",
+      "severity": "medium",
+      "source_gap_fingerprint": "9359dcdf3bb9cf799f127cb0a388ebdba3fd1fba3149002382433cf45c2ce31e",
+      "source_gap_id": "COV-8F41B49FA541",
+      "status": "identified",
+      "title": "MQ | 提交后尝试发送库存变更；消费结果未验证",
+      "verification_evidence": [],
+      "work_item_ref": "docs/business-rules/inventory/verification/source-risk-register-2026-09-19.md#risk-inv-stock-004-8f41b49fa541",
+      "work_item_url": null
+    },
+    "RISK-INV-STOCK-004-9F1060F53DB0": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/thirdstorage/api/ItemThirdStorageInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前源码审校已确认：清零接口信任调用方提供的 ID 范围；无汇总行时跳过库存更新。Redis 初始化的计数条件包含 reservation_storage>0，而分页 SQL 未含该条件，扫描覆盖效果需专项验证。 关联INV-STOCK-004，原文档误写已纠正，业务源码未修改；配置与投影实际运行未验证，维护Owner/Reviewer待指定。具体复核触发：代码/配置/调用方变化或获得异常运行输入时，按关联规则矩阵逐项验证，不以消息发送或静态文档关闭风险。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-9F1060F53DB0": "fb89ab7d8a1e97760359e6e7d2bdcb4ade3e18923084b194b6220e62ecf0ed1a",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/thirdstorage/api/ItemThirdStorageInfoApi.java": "cf192301cf980782047ccdf80667cf4fe147826ee82e1db834893671e5fdb907",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml": "1d300bd7f5fc2bc4e8636823c5d0b0994d3818bc950d5a8557cfd0144e915110",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java": "e30dc5c2f7ebdaf8823bb9554636623666c2267884ec886530d9e47fac9fca7d"
+      },
+      "reviewer": "Codex",
+      "risk_key": "inv-stock-004-9f1060f53db0",
+      "severity": "medium",
+      "source_gap_fingerprint": "fb89ab7d8a1e97760359e6e7d2bdcb4ade3e18923084b194b6220e62ecf0ed1a",
+      "source_gap_id": "COV-9F1060F53DB0",
+      "status": "identified",
+      "title": "清零接口信任调用方提供的 ID 范围；无汇总行时跳过库存更新。Redis 初始化的计数条件包含 reservation_storage>0，而分页 SQL 未含该条件，扫描覆盖效果需专项验证。",
+      "verification_evidence": [],
+      "work_item_ref": "docs/business-rules/inventory/verification/source-risk-register-2026-09-19.md#risk-inv-stock-004-9f1060f53db0",
+      "work_item_url": null
+    },
+    "RISK-INV-STOCK-005-D7CF90ED9A88": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前源码审校已确认：60 天落入缺货分支是当前代码边界。是否符合业务预期需另行确认；本次仅准确记录，不自动修复枚举或把风险标为解决。 关联INV-STOCK-005，原文档误写已纠正，业务源码未修改；配置与投影实际运行未验证，维护Owner/Reviewer待指定。具体复核触发：代码/配置/调用方变化或获得异常运行输入时，按关联规则矩阵逐项验证，不以消息发送或静态文档关闭风险。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D7CF90ED9A88": "879f51222a8315a4ab36f789401867a2c43e8798022fea52f5662ac288059ea8",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java": "9e05bdea5b144ea99061e18e7dbb26696ead1990e549e5765c7c9dac27f44793"
+      },
+      "reviewer": "Codex",
+      "risk_key": "inv-stock-005-d7cf90ed9a88",
+      "severity": "medium",
+      "source_gap_fingerprint": "879f51222a8315a4ab36f789401867a2c43e8798022fea52f5662ac288059ea8",
+      "source_gap_id": "COV-D7CF90ED9A88",
+      "status": "identified",
+      "title": "60 天落入缺货分支是当前代码边界。是否符合业务预期需另行确认；本次仅准确记录，不自动修复枚举或把风险标为解决。",
+      "verification_evidence": [],
+      "work_item_ref": "docs/business-rules/inventory/verification/source-risk-register-2026-09-19.md#risk-inv-stock-005-d7cf90ed9a88",
+      "work_item_url": null
+    },
+    "RISK-INV-STOCK-006-1E2A82107144": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/presell/api/ItemPreSellApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/presell/entity/ItemPresellStorageLogDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前源码审校已确认：扣减/回退锁不同且仅有5秒租约；主流程逐条读改写，不能据锁存在证明异类操作并发安全。realStorageSync 未实现。源码风险保留开放，本轮未连接中间件。 关联INV-STOCK-006，原文档误写已纠正，业务源码未修改；配置与投影实际运行未验证，维护Owner/Reviewer待指定。具体复核触发：代码/配置/调用方变化或获得异常运行输入时，按关联规则矩阵逐项验证，不以消息发送或静态文档关闭风险。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-1E2A82107144": "9f1400069611074fe406b52b68022099ca560781154696a86c498376b8aef778",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "74d46156d0ec28b1cdc3c0b26e098b0ce9e4a6d774ea06af3940d5b69eada980",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/presell/api/ItemPreSellApi.java": "0b6a88ee9f0c869fbf2ff850a986cb3b8fd1c9b66531aa2f5dc5dda12ef9ea22",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/presell/entity/ItemPresellStorageLogDO.java": "5a081865a4eccd6e1c781d4f8f0422a93931a38d6e060a8e6826205b908f0c1e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java": "e9a43afb5d5781e218334c55852e2f8f32a3023bdbeaa4fdafa1af6f0c9a2bbf",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java": "03efef7baa621cf248d52e7343a2d75c6129d354ce8b5f6f18fc39a280aa8e61"
+      },
+      "reviewer": "Codex",
+      "risk_key": "inv-stock-006-1e2a82107144",
+      "severity": "medium",
+      "source_gap_fingerprint": "9f1400069611074fe406b52b68022099ca560781154696a86c498376b8aef778",
+      "source_gap_id": "COV-1E2A82107144",
+      "status": "identified",
+      "title": "扣减/回退锁不同且仅有5秒租约；主流程逐条读改写，不能据锁存在证明异类操作并发安全。realStorageSync 未实现。源码风险保留开放，本轮未连接中间件。",
+      "verification_evidence": [],
+      "work_item_ref": "docs/business-rules/inventory/verification/source-risk-register-2026-09-19.md#risk-inv-stock-006-1e2a82107144",
+      "work_item_url": null
+    },
+    "RISK-INV-STOCK-006-7B8157FEF872": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/presell/api/ItemPreSellApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/presell/entity/ItemPresellStorageLogDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前源码审校已确认：锁 | 同类操作使用固定锁；异类并发和租约超时效果未验证 关联INV-STOCK-006，原文档误写已纠正，业务源码未修改；配置与投影实际运行未验证，维护Owner/Reviewer待指定。具体复核触发：代码/配置/调用方变化或获得异常运行输入时，按关联规则矩阵逐项验证，不以消息发送或静态文档关闭风险。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-7B8157FEF872": "98e0c0e02dee48a45714adbab991d1677fc2d74081f00c99849e928570b2477a",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "74d46156d0ec28b1cdc3c0b26e098b0ce9e4a6d774ea06af3940d5b69eada980",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/presell/api/ItemPreSellApi.java": "0b6a88ee9f0c869fbf2ff850a986cb3b8fd1c9b66531aa2f5dc5dda12ef9ea22",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/presell/entity/ItemPresellStorageLogDO.java": "5a081865a4eccd6e1c781d4f8f0422a93931a38d6e060a8e6826205b908f0c1e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java": "e9a43afb5d5781e218334c55852e2f8f32a3023bdbeaa4fdafa1af6f0c9a2bbf",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java": "03efef7baa621cf248d52e7343a2d75c6129d354ce8b5f6f18fc39a280aa8e61"
+      },
+      "reviewer": "Codex",
+      "risk_key": "inv-stock-006-7b8157fef872",
+      "severity": "medium",
+      "source_gap_fingerprint": "98e0c0e02dee48a45714adbab991d1677fc2d74081f00c99849e928570b2477a",
+      "source_gap_id": "COV-7B8157FEF872",
+      "status": "identified",
+      "title": "锁 | 同类操作使用固定锁；异类并发和租约超时效果未验证",
+      "verification_evidence": [],
+      "work_item_ref": "docs/business-rules/inventory/verification/source-risk-register-2026-09-19.md#risk-inv-stock-006-7b8157fef872",
+      "work_item_url": null
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

@@ -1,0 +1,986 @@
+{
+  "schema_version": 1,
+  "capability": "medical-insurance",
+  "baseline": "../../governance/v3.7.0/baseline.json",
+  "original_gap_count": 30,
+  "reviewed_at": "2026-09-19",
+  "scope": "逐项对照原始Gap、当前源码审校和正式处置；消失不等于关闭，resolved仅表示对应文档或已完成审查缺口关闭。",
+  "entries": [
+    {
+      "id": "COV-0513CCFA9D85",
+      "original_id": "COV-0513CCFA9D85",
+      "original_gap": {
+        "candidate_id": "CAND-4790696CFB9A",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:资质证照与合规 / 医保配置"
+        ],
+        "gap_key": "0513CCFA9D85CC145DF473D8FEF00046118DA49184F736D94330E48417F2FB38",
+        "id": "COV-0513CCFA9D85",
+        "legacy_id": "COV-003",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。Web22文件还含导出、批量删除Excel和全部服务转发；本轮只确认列明导入/页面核心门禁，下一步独立审导出和批量删除，不能把模块概述提升为全链事实。",
+      "evidence": [
+        "rules/MED-001.md",
+        "rules/MED-002.md",
+        "rules/MED-003.md",
+        "rules/MED-004.md",
+        "candidate-review.json",
+        "verification/MED-001-semantic-review-2026-09-19.json",
+        "verification/MED-002-semantic-review-2026-09-19.json",
+        "verification/MED-003-semantic-review-2026-09-19.json",
+        "verification/MED-004-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-4790696CFB9A",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-09BD29309D6F",
+      "original_id": "COV-09BD29309D6F",
+      "original_gap": {
+        "description": "`dulpLock` 在 Redis 异常时返回 true，防重失效但不阻塞业务。`saveOrupdateMedicalInsurance` 的 Controller 对 `itemList` 为 null 时 `for` 循环会 NPE（无空判断）。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "09BD29309D6FBEE1B969A6AC182DC635397EB56BAC76461A0524631945953271",
+        "id": "COV-09BD29309D6F",
+        "legacy_id": "COV-024",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "dulpLock在Redis异常返回true、子项列表null未判空均仍存在；页面独立门禁已写明，未修业务实现。",
+      "evidence": [
+        "rules/MED-002.md",
+        "risk-review.json",
+        "verification/MED-002-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-123A9D668BAF",
+      "original_id": "COV-123A9D668BAF",
+      "original_gap": {
+        "candidate_id": "CAND-AD98147FF2B3",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:570: 医保配置 医保价 甲类 乙类 医保区域 item_medical_insurance_setting 医保黑名单 item_medical_store_black_setting"
+        ],
+        "gap_key": "123A9D668BAF41244FE8B0F2AADF4E4420962084369062BDE816E473372148FC",
+        "id": "COV-123A9D668BAF",
+        "legacy_id": "COV-016",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-008.md",
+        "candidate-review.json",
+        "verification/MED-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-AD98147FF2B3",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-1B60AAADFBF8",
+      "original_id": "COV-1B60AAADFBF8",
+      "original_gap": {
+        "candidate_id": "CAND-308808989FA1",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:561: | `item-cc_medical_area_to_es` | RocketMQ topic | 医保区域同步至 ES |"
+        ],
+        "gap_key": "1B60AAADFBF8BBDA382A57A4982736C969433A9432A82BCBC254700A15BA1491",
+        "id": "COV-1B60AAADFBF8",
+        "legacy_id": "COV-014",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-006.md",
+        "candidate-review.json",
+        "verification/MED-006-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-308808989FA1",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-1FD3F49FC127",
+      "original_id": "COV-1FD3F49FC127",
+      "original_gap": {
+        "candidate_id": "CAND-515CE7705AC8",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item-front/item-front-server:资质证照与合规 / 医保配置"
+        ],
+        "gap_key": "1FD3F49FC12739739F6ADA644330BB9444B8D8958CE30E1C899579C055528ACF",
+        "id": "COV-1FD3F49FC127",
+        "legacy_id": "COV-001",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。前台10文件含独立医保查询Mapper与合同；本轮已审展示和黑名单加载，剩余查询接口及合同需单独审，列表为空惰性加载的旧说法已纠正。",
+      "evidence": [
+        "rules/MED-007.md",
+        "rules/MED-008.md",
+        "candidate-review.json",
+        "verification/MED-007-semantic-review-2026-09-19.json",
+        "verification/MED-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-515CE7705AC8",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-23B90EDDEDBA",
+      "original_id": "COV-23B90EDDEDBA",
+      "original_gap": {
+        "description": "**[open]** **[P2]** 核验 `delMedicalInsurance` 入参为 null 时的 NPE 风险（Controller 未做非空校验，Service 中 `delItemMedicalInsuranceQO.getMedicalInsuranceType()` 在 if 块外直接调用）。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "23B90EDDEDBAA2EFEBEB7925D3E623AAC8690BD9AC812DFDC8903CE73279E750",
+        "id": "COV-23B90EDDEDBA",
+        "legacy_id": "COV-020",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "delMedicalInsurance null请求在if块外解引用type仍存在；当前规则保留，未用覆盖消失关闭风险。",
+      "evidence": [
+        "rules/MED-004.md",
+        "risk-review.json",
+        "verification/MED-004-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-4971DC451779",
+      "original_id": "COV-4971DC451779",
+      "original_gap": {
+        "description": "`delMedicalInsurance` 对入参 `delItemMedicalInsuranceQO` 为 null 时在 if 块外调用 `getMedicalInsuranceType()` 会 NPE；差量保存无事务导致部分成功残留。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "4971DC4517796B927741F5E801C42D2F3203681DD3EC4532C0EEC62CCFA2CC9C",
+        "id": "COV-4971DC451779",
+        "legacy_id": "COV-023",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "null删除异常与差量多写非原子仍在；规则明确各阶段副作用，失败不能解释为无数据变更。",
+      "evidence": [
+        "rules/MED-004.md",
+        "risk-review.json",
+        "verification/MED-004-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-535AB379D53E",
+      "original_id": "COV-535AB379D53E",
+      "original_gap": {
+        "description": "**[open]** **[P1]** 核验 `ItemMedicalStoreBlackSettingToLocalHandler` 的 `autoStartup=\"false\"` 实际启动配置（应用启动类或配置文件中是否通过其他方式注册该 listener），确认黑名单广播在生产是否真正生效。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "535AB379D53EF62A2B655CD19ABDFB9EB06690917D957C05A01D36F10CD2B2D9",
+        "id": "COV-535AB379D53E",
+        "legacy_id": "COV-017",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "源码autoStartup=false已确认；本轮未检查运行容器是否另行启动，不宣称实际广播关闭或已生效。",
+      "evidence": [
+        "rules/MED-008.md",
+        "verification/MED-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "读取目标环境监听容器启动配置/状态并核验广播后各实例内存，不触发未授权环境写入。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-59A3B7DF9676",
+      "original_id": "COV-59A3B7DF9676",
+      "original_gap": {
+        "candidate_id": "CAND-A9B7AD39775E",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:资质证照与合规 / 医保配置"
+        ],
+        "gap_key": "59A3B7DF96766D09C2F57B41E8B772DAC4F50F69F71839E1024CEAA2C68BCC37",
+        "id": "COV-59A3B7DF9676",
+        "legacy_id": "COV-002",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。CC32文件还含所有分页/导出/统计查询；本轮审维护与投影/任务，其他查询范围保留待审，不把导航模块全量提升。",
+      "evidence": [
+        "rules/MED-001.md",
+        "rules/MED-003.md",
+        "rules/MED-004.md",
+        "rules/MED-005.md",
+        "rules/MED-008.md",
+        "rules/MED-010.md",
+        "candidate-review.json",
+        "verification/MED-001-semantic-review-2026-09-19.json",
+        "verification/MED-003-semantic-review-2026-09-19.json",
+        "verification/MED-004-semantic-review-2026-09-19.json",
+        "verification/MED-005-semantic-review-2026-09-19.json",
+        "verification/MED-008-semantic-review-2026-09-19.json",
+        "verification/MED-010-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-A9B7AD39775E",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-70EBE8308B53",
+      "original_id": "COV-70EBE8308B53",
+      "original_gap": {
+        "candidate_id": "CAND-F45B146AECF7",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:31: | 医保配置、医保价、医保分类、医保区域、医保店铺黑名单 | 医保 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer`、`item-front-server` |"
+        ],
+        "gap_key": "70EBE8308B5302F0619938D17399D6FB092F7D9C715A0C210FAD7795D40B6A42",
+        "id": "COV-70EBE8308B53",
+        "legacy_id": "COV-005",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-008.md",
+        "candidate-review.json",
+        "verification/MED-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-F45B146AECF7",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-760431510A5A",
+      "original_id": "COV-760431510A5A",
+      "original_gap": {
+        "description": "**[open]** **[P1]** 核验 `setMedicalInsuranceCaches` 空实现的影响面：是否存在外部调用方依赖该方法重建缓存；若无人调用，确认是否可废弃该入口。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "760431510A5AD97F908DD0D931FB5CBBF4519AE65BDCF6333B0B562F775812E8",
+        "id": "COV-760431510A5A",
+        "legacy_id": "COV-018",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "setMedicalInsuranceCaches仍为空实现；本轮确认另外两任务不同作用，但未取得外部调用方清单，不能直接废弃此接口。",
+      "evidence": [
+        "rules/MED-005.md",
+        "rules/MED-010.md",
+        "verification/MED-005-semantic-review-2026-09-19.json",
+        "verification/MED-010-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "查明确切调用方及调用用途，确认替代方案后再评估废弃。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-7E37EBA9F7DB",
+      "original_id": "COV-7E37EBA9F7DB",
+      "original_gap": {
+        "description": "广播消费失败无重试机制，多实例内存数据可能长期不一致；`autoStartup=\"false\"` 若未在配置中开启，广播完全失效，只能靠首次查询的惰性加载兜底。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "7E37EBA9F7DBA0444274E478FD62E741287E726E74F883FFE913CB2E100371EA",
+        "id": "COV-7E37EBA9F7DB",
+        "legacy_id": "COV-028",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "提交后广播和消费异常吞掉边界仍有风险；修正“首次查询惰性加载兜底”为静态DTO已new、内部空列表不触发重载。运行启停待核验，未声称广播实际失效。",
+      "evidence": [
+        "rules/MED-008.md",
+        "risk-review.json",
+        "verification/MED-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-857807EBDAF0",
+      "original_id": "COV-857807EBDAF0",
+      "original_gap": {
+        "candidate_id": "CAND-43CFBD44626E",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:543: - 国家医保、平台地方医保、店铺地方医保"
+        ],
+        "gap_key": "857807EBDAF0E765FCB7B31134CB7BE4F371FECC677A97860A894999CF7B76D8",
+        "id": "COV-857807EBDAF0",
+        "legacy_id": "COV-010",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-001.md",
+        "rules/MED-002.md",
+        "candidate-review.json",
+        "verification/MED-001-semantic-review-2026-09-19.json",
+        "verification/MED-002-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-43CFBD44626E",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-883DBD0914F3",
+      "original_id": "COV-883DBD0914F3",
+      "original_gap": {
+        "description": "缓存重建入口 `setMedicalInsuranceCaches` 为 `@Async` 空方法（原分页重建逻辑被注释），缓存丢失后无自动重建手段，只能靠重新保存或删除重导。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "883DBD0914F30DA737DB3917686923BFA7C3CA3C37C4553169D3A6DB664EA5C1",
+        "id": "COV-883DBD0914F3",
+        "legacy_id": "COV-029",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "resolved",
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "纠正“无任何缓存重建手段”过度结论：空接口属实，但时间补发可触发缓存消费者；其部分记录与混合类型风险另行保留，不宣称完整修复能力。",
+      "evidence": [
+        "rules/MED-005.md",
+        "rules/MED-010.md",
+        "risk-review.json",
+        "verification/MED-005-semantic-review-2026-09-19.json",
+        "verification/MED-010-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-8E53E981D08D",
+      "original_id": "COV-8E53E981D08D",
+      "original_gap": {
+        "candidate_id": "CAND-8A08EAF850BC",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:536: ## 医保配置与黑名单"
+        ],
+        "gap_key": "8E53E981D08DDFED92FAF85B3EA4975471044283AC47B50296A34995897C6937",
+        "id": "COV-8E53E981D08D",
+        "legacy_id": "COV-006",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-008.md",
+        "candidate-review.json",
+        "verification/MED-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-8A08EAF850BC",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-95B795EBB246",
+      "original_id": "COV-95B795EBB246",
+      "original_gap": {
+        "description": "覆盖导入的物理删除与插入不在同一事务内：插入失败时旧记录已被物理删除，形成数据缺口，无自动补偿。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "95B795EBB246754E67D01FAF000765E7BED6E5A5BABB88D18E2CB22864C0B232",
+        "id": "COV-95B795EBB246",
+        "legacy_id": "COV-030",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "覆盖导入物理删→插入没有整体事务，失败可留下缺口；本轮只修文档，无修复或业务风险接受。",
+      "evidence": [
+        "rules/MED-003.md",
+        "risk-review.json",
+        "verification/MED-003-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-9CAF323147D0",
+      "original_id": "COV-9CAF323147D0",
+      "original_gap": {
+        "candidate_id": "CAND-8D3E7CB268CC",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:562: | `KafkaTopic.JZZC_ITEM_YIBAO` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java` | 医保区域字段写入商品搜索 ES 的 Kafka topic |"
+        ],
+        "gap_key": "9CAF323147D0A70AB1D2DA89FD781FA8BEDB97DCA82BC5E047CEC1528C61FE66",
+        "id": "COV-9CAF323147D0",
+        "legacy_id": "COV-015",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-006.md",
+        "candidate-review.json",
+        "verification/MED-006-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-8D3E7CB268CC",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-9D02CACB1755",
+      "original_id": "COV-9D02CACB1755",
+      "original_gap": {
+        "candidate_id": "CAND-1CDA5125B66B",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:544: - 医保店铺黑名单"
+        ],
+        "gap_key": "9D02CACB17553C65D6570C1B9013B1DA23DD419A1EE4C490080ECBD7C2C067A8",
+        "id": "COV-9D02CACB1755",
+        "legacy_id": "COV-011",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-008.md",
+        "candidate-review.json",
+        "verification/MED-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-1CDA5125B66B",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-A7F1544CCBFD",
+      "original_id": "COV-A7F1544CCBFD",
+      "original_gap": {
+        "description": "CC 侧同步事件发送在保存方法尾部、无重试；事件丢失时活动品医保配置与原品不一致且无自动发现手段。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "A7F1544CCBFD479369BD72923D60E7E5A4F3E384DBE48984944B44032B24CADF",
+        "id": "COV-A7F1544CCBFD",
+        "legacy_id": "COV-021",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已确认保存/缓存消费的同步通知可吞异常，删除调用边界不同；没有读完所有聚合消费者/对账入口，不继续笼统断言无自动发现机制。活动品投影完成仍未验证。",
+      "evidence": [
+        "rules/MED-009.md",
+        "verification/MED-009-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "沿一品多码当前聚合消费者和补偿入口独立审校，取得投递及DB/缓存/ES一致证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-AC10E2246DCA",
+      "original_id": "COV-AC10E2246DCA",
+      "original_gap": {
+        "description": "`initMedicalInsuranceCacheJobHandler` 名称为\"初始化医保配置缓存\"但实现只发 ES 消息、不写 Redis，任务语义与名称不符，依赖它恢复 Redis 缓存会失败（缓存重建无有效入口，见 MED-005）。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "AC10E2246DCA5905ABE5C817B3DFB73A37D1EDA463B6C8473CFE763EBFD61A8D",
+        "id": "COV-AC10E2246DCA",
+        "legacy_id": "COV-026",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "init确实只发区域ES、不写Redis，且内部异常可吞；删除原“所有缓存重建均无有效入口”泛化，时间任务另受完整组限制。",
+      "evidence": [
+        "rules/MED-010.md",
+        "rules/MED-005.md",
+        "risk-review.json",
+        "verification/MED-010-semantic-review-2026-09-19.json",
+        "verification/MED-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-B9A9A1DE2A98",
+      "original_id": "COV-B9A9A1DE2A98",
+      "original_gap": {
+        "candidate_id": "CAND-4EAD2F58C041",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:559: | `item_medical_store_black_setting` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalStoreBlackSettingMapper.xml` | 医保店铺黑名单表 |"
+        ],
+        "gap_key": "B9A9A1DE2A983F8333613D886F27000F1526E1556C0CC38FA91AC5CC2FA6567A",
+        "id": "COV-B9A9A1DE2A98",
+        "legacy_id": "COV-012",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-008.md",
+        "candidate-review.json",
+        "verification/MED-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-4EAD2F58C041",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-BBC45B8AA3F5",
+      "original_id": "COV-BBC45B8AA3F5",
+      "original_gap": {
+        "candidate_id": "CAND-7B56352D5E99",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:540: - 医保配置"
+        ],
+        "gap_key": "BBC45B8AA3F5832627A6EA2645D4B795A656E7F76C9DF528600CD57225B1D434",
+        "id": "COV-BBC45B8AA3F5",
+        "legacy_id": "COV-007",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-001.md",
+        "rules/MED-002.md",
+        "candidate-review.json",
+        "verification/MED-001-semantic-review-2026-09-19.json",
+        "verification/MED-002-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-7B56352D5E99",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-CAE0F3C216EC",
+      "original_id": "COV-CAE0F3C216EC",
+      "original_gap": {
+        "candidate_id": "CAND-F4FEFBEE5CFC",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:560: | `item-cc_medical_info_to_redis_and_es` | RocketMQ topic | 医保信息写入缓存和 ES |"
+        ],
+        "gap_key": "CAE0F3C216ECCA8E36C19DE5C41A175F14AF183052AFA6EEBD9984F5EFB7273A",
+        "id": "COV-CAE0F3C216EC",
+        "legacy_id": "COV-013",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-006.md",
+        "candidate-review.json",
+        "verification/MED-006-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-F4FEFBEE5CFC",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-CEC2E0CA2B82",
+      "original_id": "COV-CEC2E0CA2B82",
+      "original_gap": {
+        "description": "`saveOrupdateMedicalInsurance`（页面差量保存）在 Controller 层只校验 type 非空，不校验取值是否在 1/2/3 内。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "CEC2E0CA2B82E5BC0CD59A7AE53C5F250E52A5E8ED88B8A0FB7DC4848CB61894",
+        "id": "COV-CEC2E0CA2B82",
+        "legacy_id": "COV-027",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "页面外层type仍仅判非空，QO无枚举范围注解；非法type可进入非3分支，风险未修复。",
+      "evidence": [
+        "rules/MED-001.md",
+        "risk-review.json",
+        "verification/MED-001-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-D70FAD64457A",
+      "original_id": "COV-D70FAD64457A",
+      "original_gap": {
+        "description": "`fillMedicalInsurancePrice` 中 `medicalInsuranceItemStoreIdList` 每商品追加 1~3 次，与 `resultList` 下标强耦合；若读取逻辑变化导致下标错位，医保价会错配到其他商品（当前代码按顺序一一对应，无越界保护逻辑变更）。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "D70FAD64457ACA4D34E83D2467C81F27AD1785125D2F13443D7FED062B6E6AF5",
+        "id": "COV-D70FAD64457A",
+        "legacy_id": "COV-025",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "本轮读取当前pipeline每次get与平行ID追加是一一对应，旧项只是假设未来改动破坏对应，不是当前已证实错配。保留未命中不清空/异常部分赋值真实边界，不把假设登记为已发生缺陷。",
+      "evidence": [
+        "rules/MED-007.md",
+        "verification/MED-007-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "读取顺序、key数或ID列表维护发生变动时加入对应性回归；出现具体错配请求时重新立项。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-D9850D716FEE",
+      "original_id": "COV-D9850D716FEE",
+      "original_gap": {
+        "candidate_id": "CAND-448C36F425BD",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:资质证照与合规 / 医保配置"
+        ],
+        "gap_key": "D9850D716FEE8379DF59C56FECE77B1289445445FDDD8769DB6B3DF3F0D2EA19",
+        "id": "COV-D9850D716FEE",
+        "legacy_id": "COV-004",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前页5文件含生成bin映射；本轮已读实际src的区域聚合SQL及活动品删除，类型4查询1/2不能套用CC删除2/3。其他Mapper列表接口未完整审，保留下一步逐接口核验。",
+      "evidence": [
+        "rules/MED-006.md",
+        "rules/MED-009.md",
+        "candidate-review.json",
+        "verification/MED-006-semantic-review-2026-09-19.json",
+        "verification/MED-009-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-448C36F425BD",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-EACEBFCA1237",
+      "original_id": "COV-EACEBFCA1237",
+      "original_gap": {
+        "description": "`ItemMedicalRedisAndEsListener#handle` 对同批数据 `sendMq` 循环执行两轮（第 99-105 行与第 108-123 行），`medical_area_to_es` 消息流量翻倍，ES 侧靠 update 幂等但浪费资源；`itemMedicalInsuranceSettingQOS.get(0)` 无空判断，空数组消息会抛 `IndexOutOfBoundsException` 走重试。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "EACEBFCA1237E23716198CADD0843834878ED18F93AE5713CD303051B9093922",
+        "id": "COV-EACEBFCA1237",
+        "legacy_id": "COV-022",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "两轮2N区域发送和[]的get0异常均确认；撤回“ES update足以保证一切幂等”说法，Kafka异步确认与乱序影响未验证。",
+      "evidence": [
+        "rules/MED-006.md",
+        "risk-review.json",
+        "verification/MED-006-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "相关源码或入口发生变化时重审；运行影响另取真实请求和投影证据。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-F0C60CC5E318",
+      "original_id": "COV-F0C60CC5E318",
+      "original_gap": {
+        "candidate_id": "CAND-8C8409775421",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:542: - 医保区域、生效地区"
+        ],
+        "gap_key": "F0C60CC5E3180FB6FAED86F910A69D69320F4ACD450F3DD53EC52F36B162E78E",
+        "id": "COV-F0C60CC5E318",
+        "legacy_id": "COV-009",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-001.md",
+        "rules/MED-002.md",
+        "candidate-review.json",
+        "verification/MED-001-semantic-review-2026-09-19.json",
+        "verification/MED-002-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-8C8409775421",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-F4CBADE6E479",
+      "original_id": "COV-F4CBADE6E479",
+      "original_gap": {
+        "description": "**[open]** **[P2]** 核验 `ItemMedicalRedisAndEsListener#handle` 中 `sendMq` 被重复调用两轮（先逐条循环、分组时再次循环）导致 `medical_area_to_es` 消息重复发送的线上影响（重复消费幂等性由 ES update 保证，但流量翻倍）。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "F4CBADE6E47981218982A08A5AE34EF03D95E191136B22DEE71DC99C8AB89335",
+        "id": "COV-F4CBADE6E479",
+        "legacy_id": "COV-019",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "静态重复2N发送已确认并入MED-006风险；原项要求线上影响，本轮未取流量/消费/ES证据，不将源码确认冒充影响验证。",
+      "evidence": [
+        "rules/MED-006.md",
+        "risk-review.json",
+        "verification/MED-006-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "以目标环境消息量、重复率、ES延迟及顺序证据评估实际影响。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-FB7764FAA504",
+      "original_id": "COV-FB7764FAA504",
+      "original_gap": {
+        "candidate_id": "CAND-97BFC2810CBE",
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:541: - 医保价、医保分类（甲类/乙类）"
+        ],
+        "gap_key": "FB7764FAA504BA1D3EEB1ADC0E9F22917E20961F1630DAA32BF759BF438A5E99",
+        "id": "COV-FB7764FAA504",
+        "legacy_id": "COV-008",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+      "evidence": [
+        "rules/MED-001.md",
+        "rules/MED-002.md",
+        "candidate-review.json",
+        "verification/MED-001-semantic-review-2026-09-19.json",
+        "verification/MED-002-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-97BFC2810CBE",
+      "runtime_verified": false
+    }
+  ]
+}

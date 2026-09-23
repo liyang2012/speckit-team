@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "wiki_revision": 9,
+  "verified_at": null,
+  "snapshot_generated_at": "2026-09-20",
+  "repositories": {
+    "item2/jzt-item-cc": {
+      "commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+      "changes": {}
+    },
+    "item2/jzt-item-web": {
+      "commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+      "changes": {}
+    }
+  },
+  "unversioned_evidence": [],
+  "documents": {
+    "README.md": "5eaf00e5d18d8716ae1b9610477526fd2c48d7bdce47363f652df7169f705049",
+    "coverage-report.md": "35cdb4bc1a3b4927d3083deb851e521574ccc00f6ec03830a918fa1927a23df2",
+    "lifecycle/pool-query-and-export.md": "cf6b5769e50f72bd3738a98e343a4371e4c6ce87bbb5d5e87c4a9c93e63c2b61",
+    "rules/POOL-AGG-001.md": "b7ce6448a4e38a05bbc28070b5d6acfab4cb9a1fbf669cba0bdd6ebbe11f1396",
+    "rules/POOL-AUTH-001.md": "2b42cd61d01caffa7016fcbf801450ea7c4591ad09719158fcab892276e91461",
+    "rules/POOL-COUNT-001.md": "e3fece507e3bd24fd89f30aeada9cfbd60148e7bbdeed5b698c75661e8a2b88c",
+    "rules/POOL-EXPORT-001.md": "e38b8ca0662e067f9ff9b3b824e8f4b42b0f047388300fd31af75827516b3a24",
+    "rules/POOL-TAB-001.md": "8048cf733221ffe6e484c6563ee1407c9e96138f6c27e188b0c4255cc4e4cc6c",
+    "verification/lifecycle-cases.md": "992bd911c8983bf707be1c46fe06313d5a96d9ba31d06bb285dcdc7a33136f80",
+    "facts.json": "c1ce70112376953191017a17a8857c8c37dab883225a37fa36bd26cc0fc21336",
+    "review.json": "6e3442c5489085e356379abfc00f018990e9899da2e4961fa62db54c600c605a",
+    "coverage.json": "429fb59b88bb10fa3cb14fde985aefaf0e08d215457f38134b36957ac4978fd2",
+    "gap-review.json": "e75b127c1e3ccb8f58f91a4cfff26a285a432aa260c99f5a914d669c6daa9d2b",
+    "risk-review.json": "ae3b023852905f1d03ccaa3b594c95b9f42f56a99a0b0ec7544881c0346f0671"
+  },
+  "rules": {
+    "POOL-AGG-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "symbol": "ItemStoreInfoController#findItemStoreList",
+          "anchor_sha256": "629c5dba6c47541788546c14f90927efe0353fe81131740f93ae09e36d4a8da1",
+          "semantic_anchor_sha256": "03729c3f64ff0f09f402499cb651103e4469b41b0287ac13a0b7a14f8ba4826e"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+          "sha256": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+          "symbol": "ItemStoreInfoService#findItemStoreList",
+          "anchor_sha256": "9a272f085534eb1eb46463077120a14ddeed5c6f177debac390d88a42904e594",
+          "semantic_anchor_sha256": "5416a482aa25ef379573501626072c7a5725ba8816568781030a45848aee3f25"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+          "sha256": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+          "symbol": "ItemStoreInfoService#fillActiveInfo",
+          "anchor_sha256": "873c07320115774cea411e4a3a1239fbfec55b8934fe7f08b457e0f55c37cdd9",
+          "semantic_anchor_sha256": "14305206d4ad91628e1d0a69034a8fc40132d476267d9e8dd8bd4cbf33460d4d"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "sha256": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+          "symbol": "ItemStoreInfoV2Controller#findItemStoreList",
+          "anchor_sha256": "1e94d48a59a8f19610e70ef0ef38d321f244b5e755410b3a6538e7bc9a64dae3",
+          "semantic_anchor_sha256": "e77d97046ce407d3585203b842ac9e3007a8c9b78b68ef7c3b04531677b70ce9"
+        }
+      ]
+    },
+    "POOL-AUTH-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "symbol": "ItemStoreInfoController#findItemStoreList",
+          "anchor_sha256": "629c5dba6c47541788546c14f90927efe0353fe81131740f93ae09e36d4a8da1",
+          "semantic_anchor_sha256": "03729c3f64ff0f09f402499cb651103e4469b41b0287ac13a0b7a14f8ba4826e"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "symbol": "ItemStoreInfoController#checkItemStoreListQO",
+          "anchor_sha256": "9fea8cf06c8b9a2254149ffb600982ceb22475782061abf582403364d1a6de80",
+          "semantic_anchor_sha256": "71ea8d527fb7a299659f7c7315ccd0b159a742617ab52c217e74d7d8e397d5b8"
+        }
+      ]
+    },
+    "POOL-COUNT-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "sha256": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+          "symbol": "ItemStoreInfoApiImpl#findItemPoolCount",
+          "anchor_sha256": "c7aab14f09e37e46820fd12a98231e22f0d641e424d482144af33af498cc183f",
+          "semantic_anchor_sha256": "98170f03533e43cd04f497ed672fd0f4ca97d7e39f9f4feb2591a16ddbd3e0ee"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "symbol": "ItemStoreInfoController#findItemPoolCount",
+          "anchor_sha256": "3af76e82e84a318a2fec592e2548aa281f004eda06d0fc363fe43d5432d70deb",
+          "semantic_anchor_sha256": "8a1cd28655477c18375d67e1e105f324b07e7916eff35caee25e92dce4ccd75a"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml",
+          "sha256": "ba6d5d1408c4bf64e3556a096e93f8cef45b794da11601621da872c3dd1a80ee"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "sha256": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4"
+        }
+      ]
+    },
+    "POOL-EXPORT-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "symbol": "ItemStoreInfoController#getHeaders",
+          "anchor_sha256": "c6ab87d72e9103d718a6d57f97d3951e67e0a124442007c6746f7bd085679a11",
+          "semantic_anchor_sha256": "4a7e79da8dee5d6f68c17d32f2baa09b86880ffcd65cd438cb775a61bf8c744d"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "symbol": "ItemStoreInfoController#jzzcDownload",
+          "anchor_sha256": "7a8f874e7756cd70a7a33e051e2b92a056feb0632151576d6e0b5ebcccefe45b",
+          "semantic_anchor_sha256": "add61f2c4991b1b5bf16d2a9ee5140db4603e02be393612ce649cfb97eec8e39"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "symbol": "ItemStoreInfoController#downloadCheck",
+          "anchor_sha256": "5dd440bd19fa3bd33fb66e139310605a91e0ea1ec7bf347129d6022062e0bc32",
+          "semantic_anchor_sha256": "a2235859dad8b82edf3de02561daf63426c23e935322d3b229edfb497ebb6088"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "sha256": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+          "symbol": "ItemStoreInfoV2Controller#downloadExcel",
+          "anchor_sha256": "46ca35337b5540c91368d7416405ceaef2e6e0ff46a836c0d2af071a9dd8d911",
+          "semantic_anchor_sha256": "d31ad0b949d9a1d2800de5078e7e198e9bd094775f5334b6a3196d9bd46a9c1e"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java",
+          "sha256": "6b780f461078c868b5392299aba0331254a246b4ec0e9805b51ae768f0009a4a"
+        }
+      ]
+    },
+    "POOL-TAB-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "symbol": "ItemStoreInfoController#findItemStoreList",
+          "anchor_sha256": "629c5dba6c47541788546c14f90927efe0353fe81131740f93ae09e36d4a8da1",
+          "semantic_anchor_sha256": "03729c3f64ff0f09f402499cb651103e4469b41b0287ac13a0b7a14f8ba4826e"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java",
+          "sha256": "00fb27cb80af600254d423d7fed08293a17ef45ec8bee0902356d41c4ff6114c"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+
+  GitNexus Group Sync (1.6.12)
+Syncing group "item-domain" (7 repos)...
+
+
+Matching:
+  exact:     7916 cross-links (confidence 1.0)
+  manifest:  0 cross-links
+  wildcard:  skipped (--exact-only)
+  unmatched: 4662 contracts
+
+Wrote contracts.json (15567 contracts, 7916 cross-links)

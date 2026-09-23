@@ -1,0 +1,275 @@
+{
+  "reviewed_at": "2026-09-20",
+  "purpose": "评测预期依据审定，导航命中不表示接受问题前提或运行验证通过",
+  "cases": [
+    {
+      "case_id": "thread-pool-convention",
+      "rule_id": "ES-THREADPOOL-001",
+      "decision": "保留原预期；Consumer两个池、CC logExecutor及工具池不能概括成全仓统一三类。规则用于纠正问句前提。",
+      "rule_card": "docs/business-rules/engineering-support/rules/ES-THREADPOOL-001.md",
+      "source_evidence_refs": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "variant-thread-pool",
+      "rule_id": "ES-THREADPOOL-001",
+      "decision": "保留原预期；依仓库、任务用途与调用点解释选池。",
+      "rule_card": "docs/business-rules/engineering-support/rules/ES-THREADPOOL-001.md",
+      "source_evidence_refs": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "tlog-trace",
+      "rule_id": "ES-TLOG-001",
+      "decision": "保留原预期；本地依赖、日志配置、MQ header与消费切面可导航，不能保证所有服务全链路运行。",
+      "rule_card": "docs/business-rules/engineering-support/rules/ES-TLOG-001.md",
+      "source_evidence_refs": [
+        "jzt-item-consumer/build.gradle",
+        "jzt-item-consumer/src/main/resources/logback.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/aop/RocketMQHandlerLogAspect.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/UserDanwNmToCompanyIdService.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "actuator-metrics",
+      "rule_id": "ES-ACTUATOR-001",
+      "decision": "保留原预期；依赖和本地指标配置存在，Consul存在关闭或注释段落，不证明实际暴露/抓取。",
+      "rule_card": "docs/business-rules/engineering-support/rules/ES-ACTUATOR-001.md",
+      "source_evidence_refs": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/application-local.yml",
+        "item-front/item-front-server/item-front-service/src/main/resources/application-local.yml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "dict-dual-cache",
+      "rule_id": "CB-DICT-001",
+      "decision": "保留原预期；税务分类按开关内存/Redis二选一，普通字典另有逻辑，并非全部同时缓存两份。",
+      "rule_card": "docs/business-rules/category-brand-tag/rules/CB-DICT-001.md",
+      "source_evidence_refs": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/DictitemDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/DictitemTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/NonCategoryDictItemEnum.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "front-price-margin",
+      "rule_id": "FQ-PRICE-001",
+      "decision": "保留原预期；StoreServiceImpl实际调用，活动即时价优先，按(retail-effective)/retail计算并格式化。",
+      "rule_card": "docs/business-rules/front-query-operations/rules/FQ-PRICE-001.md",
+      "source_evidence_refs": [
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "xxljob-compensation",
+      "rule_id": "IC-COMPEN-001",
+      "decision": "保留原预期；任务入口、处理枚举和刷新样例相关，但不是全仓穷尽目录。已纠正itemCommonJobHandler/ItemStoreInfoJobReq误写。",
+      "rule_card": "docs/business-rules/integration-consistency/rules/IC-COMPEN-001.md",
+      "source_evidence_refs": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "sp-freight",
+      "rule_id": "SP-FREIGHT-001",
+      "decision": "保留原预期；策略/店铺维度、每笔/每日首笔、包邮AND门禁及阶梯计算在当前源码存在。",
+      "rule_card": "docs/business-rules/supply-procurement/rules/SP-FREIGHT-001.md",
+      "source_evidence_refs": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/freight/entity/ItemStoreFreightStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "identifier-front-detail-cache",
+      "rule_id": "FQ-CACHE-001",
+      "decision": "保留规则及首位预期；getItemDetailFromEs在V1/V2真实存在。规则已补遗漏入口，Redis组合读取+ES兜底不能称全局两级缓存保证。",
+      "rule_card": "docs/business-rules/front-query-operations/rules/FQ-CACHE-001.md",
+      "source_evidence_refs": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "identifier-restrict-quota-table",
+      "rule_id": "PR-QUOTA-001",
+      "decision": "保留规则及首位预期；ItemRestrictRecordAggregator对day/week/month非null取MIN；需解释新明细与旧表兼容模型，订单扣减未验证。",
+      "rule_card": "docs/business-rules/purchase-restriction/rules/PR-QUOTA-001.md",
+      "source_evidence_refs": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictV2ApiService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/RestrictRuleQueryResult.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/ItemRestrictRecordAggregator.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/ItemRestrictRecordMatcher.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/nacos/NacosConfig.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceV2Impl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictRecordRuntimeQueryServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRuleQueryResult.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/config/nacos/NacosConfig.java",
+        "item-front/item-front-server/item-front-service/src/main/resources/mapper/restrict/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "identifier-active-restrict-projection",
+      "rule_id": "MC-RESTRICT-001",
+      "decision": "保留规则及首位预期；MultipleCodeSyncApiImpl的旧DB/新明细/ES/Redis及ActiveMin的runtime增量路径相关，MC-ENTRY不能替代具体规则。",
+      "rule_card": "docs/business-rules/multiple-code/rules/MC-RESTRICT-001.md",
+      "source_evidence_refs": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemRestrictRecordMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemRestrictRecordRuntimeRefreshRocketService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/rocketmq/consumer/ItemRestrictRecordRuntimeIncrementRefreshListener.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRecordRuntimeBuilder.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "pr-audit-lock",
+      "rule_id": "PR-AUDIT-001",
+      "decision": "保留原预期；isUnderReview仅selectCount，updateRestrict依审核配置，addExamine直接写新明细，不能承认先锁配置。",
+      "rule_card": "docs/business-rules/purchase-restriction/rules/PR-AUDIT-001.md",
+      "source_evidence_refs": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdRestrictController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/third/store/service/ItemThirdRestrictService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemRestrictDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdRestrictDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/change/remote/ItemThirdChangeAuditDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictRecordController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordApiImpl.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "pr-third-diff",
+      "rule_id": "PR-THIRD-001",
+      "decision": "保留原预期；三方Controller强制model3、映射周期字段，导入与两条导单系数路径有直接依据。",
+      "rule_card": "docs/business-rules/purchase-restriction/rules/PR-THIRD-001.md",
+      "source_evidence_refs": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdRestrictController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/vo/ItemThirdLimitNumberExcelRes.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/third/store/service/ItemThirdRestrictService.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRatioSyncErpRestrictRecordListener.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "med-linkage",
+      "rule_id": "MED-009",
+      "decision": "保留原预期；CC编排DB/Redis动作，Consumer ActiveMin重建活动记录、改写活动ID缓存并发区域事件。",
+      "rule_card": "docs/business-rules/medical-insurance/rules/MED-009.md",
+      "source_evidence_refs": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "med-cache-projection",
+      "rule_id": "MED-005",
+      "decision": "保留原预期；消费者按消息type分组del/set，MED009活动联动不能替代一般医保缓存。",
+      "rule_card": "docs/business-rules/medical-insurance/rules/MED-005.md",
+      "source_evidence_refs": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "cross-med-vs-normal-shelf",
+      "rule_id": "SS-SHELF-001",
+      "decision": "保留通用上下架导航，删除错误MED006候选。须源码复核；当前已维护事实不足以证明专门医保差异，不将相关入口命中视作比较完成。",
+      "rule_card": "docs/business-rules/shelf-status/rules/SS-SHELF-001.md",
+      "source_evidence_refs": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    },
+    {
+      "case_id": "cross-third-sync",
+      "rule_id": "PRICE-013",
+      "decision": "将预期收紧到有直接三方ERP入站依据的PRICE013；旧IC-DATAX001/PRICE001不证明创建后完整链路，INV001是AMS也不可算正确；库存部分保留未覆盖。",
+      "rule_card": "docs/business-rules/price/rules/PRICE-013.md",
+      "source_evidence_refs": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdPriceSyncListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStorePriceService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/remote/ItemStorePriceDubboApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/impl/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java"
+      ],
+      "source_review": "Codex及并行审校代理打开当前源码核验；仅源码和声明，不含运行验证"
+    }
+  ]
+}

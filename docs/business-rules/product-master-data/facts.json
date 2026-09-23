@@ -1,0 +1,1026 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "product-master-data",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "标品与商品主数据业务规则",
+    "verified_at": "2026-09-10",
+    "wiki_revision": 16
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 9,
+      "processed": 11,
+      "total": 11
+    },
+    "closed_gap_count": 3,
+    "gap_counts": {
+      "candidate_not_promoted": 11,
+      "open_item": 13
+    },
+    "gap_review_summary": {
+      "closed": 3,
+      "needs_recheck": 0,
+      "open": 21,
+      "reviewed": 24
+    },
+    "open_gap_count": 21,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 8,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 24,
+    "risk_review_summary": {
+      "identified": 4,
+      "needs_recheck": 0,
+      "total": 4
+    }
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "应分别观察 item_base_info 同基本码属性、当前 itemId 品牌字段，以及 item_base_brand_ref；不能以单个版本返回成功证明这些表值语义一致。",
+        "本地数据提交与符合条件的事件触发应分开验证；MQ 接收、消费者处理和 ES/外围完成属于运行证据，当前未验证。"
+      ],
+      "entrypoints": [
+        "saveItemBaseInfo：读取标品→保存分类→比较旧图→保存图片品牌与属性→本地提交→按条件顺序通知。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/base-info-edit-cascade.md",
+      "related_rules": [
+        "PMD-BASE-001",
+        "PMD-BASE-002"
+      ],
+      "title": "标品编辑与条件通知"
+    },
+    {
+      "completion_conditions": [
+        "观察自身与直接子级状态。不存在的目标品牌返回成功且不写；brandNo 为空也不执行状态更新。"
+      ],
+      "entrypoints": [
+        "editBrand 新建时初始化状态；updateBrandStatus 查询品牌→禁用自身及直接子级，或检查父状态后启用自身。两入口不是统一业务事务。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/brand-hierarchy.md",
+      "related_rules": [
+        "PMD-BRAND-001"
+      ],
+      "title": "品牌直接层级维护"
+    },
+    {
+      "completion_conditions": [
+        "返回值反映当前顺序匹配或历史兜底；是否保存由调用方决定，不能说调用 fillJpsNo 已写库。",
+        "新增检查自动审核字段；编辑检查原状态保持。列表展示只证明查询过滤，不证明申码全链完成。"
+      ],
+      "entrypoints": [
+        "fillJpsNo 是分类计算/查询入口；thirdAddManufacture 是独立厂家新增编辑入口，二者不声明直接调用顺序。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemThirdManufactureMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoPendingDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/ManufactureDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemThirdManufactureMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoPendingDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/ManufactureDubboApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/common-name-classify.md",
+      "related_rules": [
+        "PMD-CLASSIFY-001",
+        "PMD-MANU-001"
+      ],
+      "title": "经营简码选择与独立厂家维护"
+    },
+    {
+      "completion_conditions": [
+        "分别检查门店原值、当前选中的标品字段与hasYjjBaseInfo；false不等同于无返回资料。"
+      ],
+      "entrypoints": [
+        "ItemOutApi.queryItemStoreYjjBaseInfoByItemStoreIds→queryItemStoreYjjBaseInfoCO：参数校验→去重→门店/旧标品/YJJ分步查→按原始首次顺序组成扁平对象。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/item-store-yjj-base-query.md",
+      "related_rules": [
+        "PMD-SEARCH-002"
+      ],
+      "title": "批量商品的标品字段选择"
+    },
+    {
+      "completion_conditions": [
+        "聚合行数上限与中间候选规模分开；同一请求名在两路分别匹配商品名/通用名。禁销与可上架只代表对应SQL条件，非客户完整可购买校验。"
+      ],
+      "entrypoints": [
+        "ItemOutApi.selectItemBase4Search→ItemStoreInfoV2ApiImpl→本地未绑定商品名查询→YJJ通用名候选→本地关联→字段去重合并→全部baseNo上架判断。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/search-base-aggregation.md",
+      "related_rules": [
+        "PMD-SEARCH-001"
+      ],
+      "title": "搜索中心双路聚合"
+    },
+    {
+      "completion_conditions": [
+        "用返回 map 中是否包含商品及 URL 核对；缺图不自动生成占位，不等同文件不存在于所有表。"
+      ],
+      "entrypoints": [
+        "getMasterImgByItemSotreIds 按来源分组→版本主图与默认主图查询→按默认主图返回行组装，或查商品自有主图。本篇仅确认读取链，批量上传另见变更审核能力。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseFileMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreFileMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreFileApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseFileMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreFileMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreFileApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/store-image-management.md",
+      "related_rules": [
+        "PMD-IMG-001"
+      ],
+      "title": "门店商品主图读取"
+    }
+  ],
+  "open_items": [
+    "**PMD-TODO-001** `open` P1 — 门店商品创建的其他入口与外部回执仍需独立追踪；本轮不再沿用“ERP 回执必然创建门店商品”的旧推断，申码边界见 product-admission 和准入旅程。",
+    "**PMD-TODO-002** `open` P2 — 本轮已核对规则所用的 Mapper 方法；ItemStoreInfoMapper 其余数百个查询与写入未作为全文件业务审计，旧 SQL 数量统计不再代表覆盖率。",
+    "**PMD-TODO-003** `open` P2 — 本轮明确所审查询的默认/非默认条件；其余多版本创建、选择入口保留待审，不由这些查询推断完整版本生命周期。",
+    "空品牌集合保留旧 item_base_brand_ref，而主表品牌被清空；属性又按基本码跨版本写入，需业务评估这些不一致边界。",
+    "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。",
+    "提交后事件顺序调用存在部分发送边界，不能将接口成功或第一条事件发送当作全部投影完成。",
+    "本地数据提交与符合条件的事件触发应分开验证；MQ 接收、消费者处理和 ES/外围完成属于运行证据，当前未验证。",
+    "层级操作不是递归；创建缺父禁用而启用缺父放行，属于当前边界，实际孤立层级数据未验证。",
+    "JpsOneFlag 排除项缺少后续0112分支列出的“地诺前列酮”；普通/进口、H批文且仅该名称时先命中0101。历史兜底也未显式过滤删除标品。应确认业务口径，当前不改代码。",
+    "没有默认版本主图时，对应版本主图可被入口 SQL 遗漏；多个默认主图行按时间降序遍历并覆盖 map，不能认作严格取最新图。",
+    "该入口不查名称重复，查询 UNION ALL 不去重；是否有数据库约束及实际重复数据本轮未查库确认。",
+    "YJJ首查不截断，候选大时IN参数和内存可大于10000；多条查询间无一致快照保证。本轮仅文档核验，未执行EXPLAIN或真实请求。",
+    "已记录为当前查询边界：多次查询间可能读取不同时点；真实请求、索引与发布兼容未验证。"
+  ],
+  "rules": [
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PMD-BASE-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "应分别观察 item_base_info 同基本码属性、当前 itemId 品牌字段，以及 item_base_brand_ref；不能以单个版本返回成功证明这些表值语义一致。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "空品牌集合保留旧 item_base_brand_ref，而主表品牌被清空；属性又按基本码跨版本写入，需业务评估这些不一致边界。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "BASE",
+        "ItemBaseInfoDubboApiImpl.java",
+        "ItemBaseInfoMapper.xml",
+        "Transactional",
+        "WHERE",
+        "base_no",
+        "cases.md",
+        "is_delete",
+        "is_has_brand",
+        "item_base_brand_ref",
+        "item_base_info",
+        "item_id",
+        "saveBaseBrand",
+        "saveItemBaseInfo"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`saveItemBaseInfo` 先按 itemId 查标品，不存在返回失败；在本地事务内保存销售分类、图片和品牌，再执行 updateItemBaseInfo。其 SQL 按 base_no 更新关联词、is_has_brand 和扩展属性，没有默认版本或 is_delete 条件；同基本码所有匹配记录受影响。品牌三个字段在 item_base_info 由 updateItemBaseBrandInfo 按 item_id 更新。",
+      "title": "PMD-BASE-001 标品编辑按基本码更新属性、按标品ID更新品牌",
+      "verification_case_ids": [
+        "PMD-V-001",
+        "PMD-V-002",
+        "PMD-V-003"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PMD-BASE-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "本地数据提交与符合条件的事件触发应分开验证；MQ 接收、消费者处理和 ES/外围完成属于运行证据，当前未验证。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "提交后事件顺序调用存在部分发送边界，不能将接口成功或第一条事件发送当作全部投影完成。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "BASE",
+        "ItemBaseInfoDubboApiImpl.java",
+        "Transactional",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "保存处于 @Transactional，发送逻辑注册 afterCommit。通知有条件，不能固定表述为每次发送 7 条以上：销售分类调用在前；baseNo 非空才查全部 itemIds 发三方与自营合营基础同步；图片同步默认版本按 baseNo、其他按 itemId；品牌变更事件用当前 itemId；通用名经营简码通知执行。",
+      "title": "PMD-BASE-002 标品编辑提交后按条件触发级联通知",
+      "verification_case_ids": [
+        "PMD-V-001",
+        "PMD-V-012"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PMD-BRAND-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "观察自身与直接子级状态。不存在的目标品牌返回成功且不写；brandNo 为空也不执行状态更新。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "层级操作不是递归；创建缺父禁用而启用缺父放行，属于当前边界，实际孤立层级数据未验证。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "BRAND",
+        "BrandApiImpl.java",
+        "Transactional",
+        "cases.md",
+        "parent_brand_no"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "禁用品牌时在同一事务更新自身及 parent_brand_no 等于其 brandNo 的直接子品牌，不递归所有后代。启用子品牌仅在父记录存在且状态为禁用时拒绝；父记录不存在会放行。启用父品牌不启用子品牌。",
+      "title": "PMD-BRAND-001 品牌直接子级状态联动与缺失父级边界",
+      "verification_case_ids": [
+        "PMD-V-004",
+        "PMD-V-005",
+        "PMD-V-014"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoPendingDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoPendingDubboApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PMD-CLASSIFY-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "返回值反映当前顺序匹配或历史兜底；是否保存由调用方决定，不能说调用 fillJpsNo 已写库。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "JpsOneFlag 排除项缺少后续0112分支列出的“地诺前列酮”；普通/进口、H批文且仅该名称时先命中0101。历史兜底也未显式过滤删除标品。应确认业务口径，当前不改代码。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "CLASSIFY",
+        "ItemBaseInfoPendingDubboApiImpl.java",
+        "JpsOneFlag",
+        "cases.md",
+        "is_delete",
+        "item_base_info"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "fillJpsNo 返回分类对象，本方法不写 item_base_info。空分类/批文/通用名按空串处理，按 else-if 首个命中选择：进口或普通药品且批文包含 H、通用名不在 JpsOneFlag 排除项时为0101；符合国药准字S或开头S且非胰岛素为0104；国药准字Z/B/C或开头Z为0105；胰岛素配H为0110、配S/J为0111；指定终止妊娠名称配H及药品类别为0112。",
+      "title": "PMD-CLASSIFY-001 经营简码按顺序条件匹配并以历史批准文号兜底",
+      "verification_case_ids": [
+        "PMD-V-009",
+        "PMD-V-010"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseFileMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreFileMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreFileApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreFileApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseFileMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreFileMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PMD-IMG-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "用返回 map 中是否包含商品及 URL 核对；缺图不自动生成占位，不等同文件不存在于所有表。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "没有默认版本主图时，对应版本主图可被入口 SQL 遗漏；多个默认主图行按时间降序遍历并覆盖 map，不能认作严格取最新图。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "ItemBaseFileMapper.xml",
+        "ItemBaseInfoDubboApiImpl.java",
+        "ItemStoreFileApiImpl.java",
+        "ItemStoreFileMapper.xml",
+        "Mapper",
+        "Sotre",
+        "WHERE",
+        "bf.is_delete",
+        "cases.md",
+        "img_source"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "实际方法名为 getMasterImgByItemSotreIds（源码保留 Sotre 拼写）。img_source=1 先查对应 itemId 的主图，再按默认基本码主图回退；img_source=2 查商品自身未删除主图；其他来源不进入两分支，空商品输入或查无商品返回空 map。",
+      "title": "PMD-IMG-001 门店商品主图来源及标品查询入口限制",
+      "verification_case_ids": [
+        "PMD-V-006",
+        "PMD-V-007",
+        "PMD-V-008",
+        "PMD-V-013"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemThirdManufactureMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/ManufactureDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/ManufactureDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemThirdManufactureMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PMD-MANU-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "新增检查自动审核字段；编辑检查原状态保持。列表展示只证明查询过滤，不证明申码全链完成。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "该入口不查名称重复，查询 UNION ALL 不去重；是否有数据库约束及实际重复数据本轮未查库确认。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "ItemThirdManufactureMapper.xml",
+        "MANU",
+        "ManufactureDubboApiImpl.java",
+        "Mapper",
+        "UNION",
+        "cases.md",
+        "manu_memory_code",
+        "manufacture_nm",
+        "manufacture_status"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "thirdAddManufacture 的请求或厂家名称为空返回失败。无 manufactureId 时新增，manufacture_status=2，备注“系统自动审核（新品审核）”；有 ID 时按主键更新名称、拼音首字母编码及修改人/时间，不重新设置审核状态。manufacture_nm 和 manu_memory_code 均取拼音首字母。",
+      "title": "PMD-MANU-001 三方厂家新增自动通过与按ID编辑",
+      "verification_case_ids": [
+        "PMD-V-011"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PMD-SEARCH-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "聚合行数上限与中间候选规模分开；同一请求名在两路分别匹配商品名/通用名。禁销与可上架只代表对应SQL条件，非客户完整可购买校验。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "YJJ首查不截断，候选大时IN参数和内存可大于10000；多条查询间无一致快照保证。本轮仅文档核验，未执行EXPLAIN或真实请求。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "ItemBaseInfoMapper.xml",
+        "ItemOutApiImpl.java",
+        "ItemStoreInfoMapper.xml",
+        "ItemStoreInfoV2ApiImpl.java",
+        "NULL",
+        "SEARCH",
+        "cases.md",
+        "item_base_info.item_name",
+        "item_base_info_yjj.common_name",
+        "shelf_status",
+        "yjj_info_id"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "selectItemBase4Search 请求或 itemName 空白返回 null，空品牌归空串。本地路匹配 item_base_info.item_name、品牌，要求未删除、默认版本且 yjj_info_id IS NULL，最多10000行。YJJ路先以 item_base_info_yjj.common_name 等于请求 itemName 及品牌查未删除候选，再用 yjj_info_id 批量关联未删除本地标品；绑定查询没有默认版本限制，最多10000条绑定结果。YJJ候选首查本身没有LIMIT，不能把10000说成全部中间读取上限。",
+      "title": "PMD-SEARCH-001 搜索中心本地商品名与YJJ通用名双路聚合",
+      "verification_case_ids": [
+        "PMD-V-015",
+        "PMD-V-016",
+        "PMD-V-017",
+        "PMD-V-018"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PMD-SEARCH-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "分别检查门店原值、当前选中的标品字段与hasYjjBaseInfo；false不等同于无返回资料。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "已记录为当前查询边界：多次查询间可能读取不同时点；真实请求、索引与发布兼容未验证。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "ItemBaseInfoMapper.xml",
+        "ItemOutApi",
+        "ItemOutApiImpl.java",
+        "ItemStoreInfoMapper.xml",
+        "ItemStoreInfoV2ApiImpl.java",
+        "ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO",
+        "ItemStoreYjjBaseInfoCO",
+        "ItemStoreYjjBaseInfoCO.java",
+        "SEARCH",
+        "YjjBaseInfoMapper.xml",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "ItemOutApi 薄转发至 ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO。空列表、超过100个原始ID、null或非正数ID整批失败码-1；先限数量再按首次顺序去重。依次查询有效门店商品、有效本地标品、有效YJJ标品，在Java组合；没有三表单SQL左连接，也不转换活动品、不检查shelf_status。",
+      "title": "PMD-SEARCH-002 门店商品批量查询按YJJ、旧标品、门店逐级取值",
+      "verification_case_ids": [
+        "PMD-V-019",
+        "PMD-V-020",
+        "PMD-V-021",
+        "PMD-V-022"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "1bd8e4fec924c6d673f41a91ccc8f2cce6e4916c01c55e8e5ba9f66042e07e31",
+    "lifecycle/base-info-edit-cascade.md": "5f9da5ad357d2d70bba826601aa8a8b5946882a1102eeac41c9a6dc5fabce51e",
+    "lifecycle/brand-hierarchy.md": "32ba66d5b1ce59e47d4ec8d4ccddfd131b8df9e9f73cb3fa5eacebb1ea4b4029",
+    "lifecycle/common-name-classify.md": "cf96203b61ab37312ea7d1dd35e7c3a26c3344afb294194b667655b36b2ca74e",
+    "lifecycle/item-store-yjj-base-query.md": "083a5a5b50e83e9461edaf7b4ca3e84aa36b41346b14927630540bfabced3dc3",
+    "lifecycle/search-base-aggregation.md": "a0d322c29530c4c9aead5386af591064ff8900b365874cd87e27642abaedb439",
+    "lifecycle/store-image-management.md": "844bc9c8d691f0b787f0ec9b231285fa5c6e299b248a96e72045876c349de159",
+    "rules/PMD-BASE-001.md": "a7fc824f283ca74c83aed1b6dff407e27deed04449f3ff927821be19450f0bc2",
+    "rules/PMD-BASE-002.md": "71781e0e957f38cb099bb831a3b7e7922d2b47f81cfe9f4e95fca4ef37e907d4",
+    "rules/PMD-BRAND-001.md": "c5300d73a200bdb0169fa123b362e8499df388d682968a8817ab3d76a81b6c1f",
+    "rules/PMD-CLASSIFY-001.md": "7642b588b54c2a3bacef874b03b3f23388de18058c87c853da4632686911fb6c",
+    "rules/PMD-IMG-001.md": "ca7be04ed02c3cf20df435c156e252165c8994abf87531fd7c0b7b4e675b596c",
+    "rules/PMD-MANU-001.md": "bcaf7c9046177410f797903fa155dd2823e941cf295a63bcd577ea8b0f93796c",
+    "rules/PMD-SEARCH-001.md": "7dc9c69ab4f079b78a2f152544b70f6159eede7bb49bb97244adcf649057c848",
+    "rules/PMD-SEARCH-002.md": "74930d0f024333848cf1237e7ee645dc8521e6f79e46555ecbb53317459a02b6",
+    "verification/lifecycle-cases.md": "08d6d256ac89226dc362be57ab411124439adde0dc9ebcae81f4e7c38499099e"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "同baseNo属性更新，通知按实际分支条件触发",
+      "id": "PMD-V-001",
+      "observation": "主表与条件事件",
+      "rule_ids": [
+        "PMD-BASE-001",
+        "PMD-BASE-002"
+      ],
+      "scenario": "标品编辑正常保存"
+    },
+    {
+      "expected_result": "两个版本关联词都被更新",
+      "id": "PMD-V-002",
+      "observation": "`item_base_info` 两个版本",
+      "rule_ids": [
+        "PMD-BASE-001"
+      ],
+      "scenario": "标品编辑多版本影响"
+    },
+    {
+      "expected_result": "主表品牌清空，旧关联未删除；登记风险",
+      "id": "PMD-V-003",
+      "observation": "主表与关联表",
+      "rule_ids": [
+        "PMD-BASE-001"
+      ],
+      "scenario": "品牌集合清空"
+    },
+    {
+      "expected_result": "A 和 B 都被禁用",
+      "id": "PMD-V-004",
+      "observation": "`item_brand_classify`",
+      "rule_ids": [
+        "PMD-BRAND-001"
+      ],
+      "scenario": "禁用父品牌级联"
+    },
+    {
+      "expected_result": "阻断，\"请先启用上级品牌\"",
+      "id": "PMD-V-005",
+      "observation": "API 响应",
+      "rule_ids": [
+        "PMD-BRAND-001"
+      ],
+      "scenario": "启用子品牌需父品牌启用"
+    },
+    {
+      "expected_result": "循环内使用版本图",
+      "id": "PMD-V-006",
+      "observation": "返回map",
+      "rule_ids": [
+        "PMD-IMG-001"
+      ],
+      "scenario": "版本主图优先"
+    },
+    {
+      "expected_result": "回退到默认版本图片",
+      "id": "PMD-V-007",
+      "observation": "返回图片",
+      "rule_ids": [
+        "PMD-IMG-001"
+      ],
+      "scenario": "图片来源标品回退"
+    },
+    {
+      "expected_result": "从 item_store_file 返回",
+      "id": "PMD-V-008",
+      "observation": "返回图片",
+      "rule_ids": [
+        "PMD-IMG-001"
+      ],
+      "scenario": "图片来源商品模式"
+    },
+    {
+      "expected_result": "0101；本方法不写库",
+      "id": "PMD-V-009",
+      "observation": "返回CO",
+      "rule_ids": [
+        "PMD-CLASSIFY-001"
+      ],
+      "scenario": "化学药自动分类"
+    },
+    {
+      "expected_result": "0110",
+      "id": "PMD-V-010",
+      "observation": "jsp_classify_no",
+      "rule_ids": [
+        "PMD-CLASSIFY-001"
+      ],
+      "scenario": "胰岛素自动分类"
+    },
+    {
+      "expected_result": "写入，manufacture_status=2",
+      "id": "PMD-V-011",
+      "observation": "`item_third_manufacture`",
+      "rule_ids": [
+        "PMD-MANU-001"
+      ],
+      "scenario": "三方厂家自动审核"
+    },
+    {
+      "expected_result": "DB已提交；后续发送可能未执行；本轮未运行",
+      "id": "PMD-V-012",
+      "observation": "后续事件与DB",
+      "rule_ids": [
+        "PMD-BASE-002"
+      ],
+      "scenario": "通知失败边界"
+    },
+    {
+      "expected_result": "商品未进入组装循环；不能保证返回版本图",
+      "id": "PMD-V-013",
+      "observation": "SQL返回集合和map",
+      "rule_ids": [
+        "PMD-IMG-001"
+      ],
+      "scenario": "缺默认主图但有版本图"
+    },
+    {
+      "expected_result": "新品牌状态继承父品牌（禁用）",
+      "id": "PMD-V-014",
+      "observation": "`item_brand_classify`",
+      "rule_ids": [
+        "PMD-BRAND-001"
+      ],
+      "scenario": "新建品牌状态继承"
+    },
+    {
+      "expected_result": "本地描述和身份返回；isPutOn按btwob前缀上架SQL",
+      "id": "PMD-V-015",
+      "observation": "聚合DTO",
+      "rule_ids": [
+        "PMD-SEARCH-001"
+      ],
+      "scenario": "本地路有效命中"
+    },
+    {
+      "expected_result": "非默认关联也返回；身份来自本地描述来自YJJ",
+      "id": "PMD-V-016",
+      "observation": "聚合DTO",
+      "rule_ids": [
+        "PMD-SEARCH-001"
+      ],
+      "scenario": "YJJ路有效命中"
+    },
+    {
+      "expected_result": "仅商品名命中但通用名不符不进YJJ路；无有效关联不返回",
+      "id": "PMD-V-017",
+      "observation": "分步查询",
+      "rule_ids": [
+        "PMD-SEARCH-001"
+      ],
+      "scenario": "YJJ匹配与删除边界"
+    },
+    {
+      "expected_result": "本地值在前、YJJ 新值在后；全部 baseNo 参与上架判断",
+      "id": "PMD-V-018",
+      "observation": "字段顺序、去重、baseNo 集合",
+      "rule_ids": [
+        "PMD-SEARCH-001"
+      ],
+      "scenario": "搜索查询双路聚合"
+    },
+    {
+      "expected_result": "itemStore字段门店值；manufacturer/specs等取YJJ，hasYjjBaseInfo=true",
+      "id": "PMD-V-019",
+      "observation": "扁平字段",
+      "rule_ids": [
+        "PMD-SEARCH-002"
+      ],
+      "scenario": "批量有效YJJ"
+    },
+    {
+      "expected_result": "有旧标品取旧字段；否则普通厂家规格回退门店；flag=false",
+      "id": "PMD-V-020",
+      "observation": "扁平字段",
+      "rule_ids": [
+        "PMD-SEARCH-002"
+      ],
+      "scenario": "批量无有效YJJ"
+    },
+    {
+      "expected_result": "非法整批返回 -1 且不查库；重复只返回一次，未命中省略，命中项按首次输入顺序",
+      "id": "PMD-V-021",
+      "observation": "错误码、Mapper 调用、结果顺序",
+      "rule_ids": [
+        "PMD-SEARCH-002"
+      ],
+      "scenario": "批量参数、去重与顺序"
+    },
+    {
+      "expected_result": "不按 shelf_status 过滤；不转换原商品，严格按传入 ID 当前 item_id 关联",
+      "id": "PMD-V-022",
+      "observation": "SQL 条件和关联身份",
+      "rule_ids": [
+        "PMD-SEARCH-002"
+      ],
+      "scenario": "上下架与活动品边界"
+    }
+  ]
+}

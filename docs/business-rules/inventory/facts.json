@@ -1,0 +1,888 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "inventory",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "库存业务规则",
+    "verified_at": "2026-09-10",
+    "wiki_revision": 14
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 36,
+      "processed": 39,
+      "total": 39
+    },
+    "closed_gap_count": 3,
+    "gap_counts": {
+      "candidate_not_promoted": 39,
+      "open_item": 11
+    },
+    "gap_review_summary": {
+      "closed": 3,
+      "needs_recheck": 0,
+      "open": 47,
+      "reviewed": 50
+    },
+    "open_gap_count": 47,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 6,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 50,
+    "risk_review_summary": {
+      "identified": 8,
+      "needs_recheck": 0,
+      "total": 8
+    }
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "逐商品响应及库存/操作日志必须相符；批量可能部分成功。增减并发、锁租约、异常响应和追加路径的写入一致性需运行验证，本轮未执行。"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/presell-storage.md",
+      "related_rules": [
+        "INV-STOCK-006"
+      ],
+      "title": "预售库存变更"
+    },
+    {
+      "completion_conditions": [
+        "AMS 表 | 获得锁、通过版本判断且写入未异常时落库",
+        "旧库存表 | 仅双开关开启时兼写",
+        "MQ / Redis | 仓库分支有提交后通知代码；投递、消费、最终值须另取运行证据"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/self-stock-erp-sync.md",
+      "related_rules": [
+        "INV-STOCK-001",
+        "INV-STOCK-002"
+      ],
+      "title": "自营库存 AMS 同步"
+    },
+    {
+      "completion_conditions": [
+        "在已提供的数据集和开关值下，响应数量、展示字符串、原因与等级符合上述源码分支。数据加载、缓存刷新及页面真实行为未运行验证。"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/StockRule.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/StockRule.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/stock-sharing-hierarchy.md",
+      "related_rules": [
+        "INV-STOCK-002",
+        "INV-STOCK-003",
+        "INV-STOCK-005"
+      ],
+      "title": "库存展示与不共享原因"
+    },
+    {
+      "completion_conditions": [
+        "清零入口需核对实际入参 IDs、更新后的 reservation 与 sold_storage；Redis 初始化需核对全量目标键。提交后通知不等于 MQ 已消费或下游已一致。订单创建、取消、手工录入及合营预占是其他入口，本轮没有由此推断其完整运行效果。"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+          "symbol": "initItemThirdStorageReservationHandler"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/third-stock-reservation.md",
+      "related_rules": [
+        "INV-STOCK-004"
+      ],
+      "title": "三方预占清零与 Redis 初始化"
+    }
+  ],
+  "open_items": [
+    "**[open]** **[P1]** 核验电商ERP库存同步（`item_jzzcerp_storage_price`）完整链路。历史已读取Java实体字段，不是物理表结构查验；库存预警查询线索仍需按当前方法和实际DataX YAML逐段取证。本轮未查物理DDL或确认写入全链，下一步追踪此表的Listener/Job/Service及Repo/Schema，不能由未找到JSON推断没有同步。",
+    "**[open]** **[P1]** 核验 DataX 库存数据写入 Redis 的完整字段映射。当前已确认 Redis Hash 字段包括 storage_number、is_forbid_share、is_enable_sale，但未找到 DataX JSON 配置文件。可能通过 Kafka Consumer 或 YAML 配置同步。",
+    "**[open]** **[P2]** 核验库存预警策略完整规则。当前已分析 `StorageWarningStrategyApiImpl`（468行）：支持店铺级和商品级策略，优先级商品级>店铺级；不可售商品过滤（标品/商品不可售）；库存源按经营模式分流（合营+电商ERP→`item_jzzcerp_storage_price`，其他→流通ERP库存-保有量）。",
+    "5 秒锁租约、相同版本重复处理及失败后成功返回均是当前源码边界。应通过失败日志、指标、两类 AMS 表和实际投影对账验证；本轮不修改该实现，运行与并发风险待专项验证。",
+    "当前 `o.setSupupsItemStoreId(o.getSupupsItemStoreId())` 是自赋值，不能据此证明上上级商品 ID 已由预取结果补齐；本轮记录源码风险，不修改业务实现。",
+    "无命中分支时源码没有显式清除旧 saleInventoryReason；是否存在对象复用需结合调用场景验证。配置、缓存时效和运行效果本轮未验证。",
+    "清零接口信任调用方提供的 ID 范围；无汇总行时跳过库存更新。Redis 初始化的计数条件包含 reservation_storage>0，而分页 SQL 未含该条件，扫描覆盖效果需专项验证。",
+    "MQ | 提交后尝试发送库存变更；消费结果未验证",
+    "60 天落入缺货分支是当前代码边界。是否符合业务预期需另行确认；本次仅准确记录，不自动修复枚举或把风险标为解决。",
+    "扣减/回退锁不同且仅有5秒租约；主流程逐条读改写，不能据锁存在证明异类操作并发安全。realStorageSync 未实现。源码风险保留开放，本轮未连接中间件。",
+    "锁 | 同类操作使用固定锁；异类并发和租约超时效果未验证"
+  ],
+  "rules": [
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "与 `getIsOpenAmsStorage(branchId)` 同时为 true",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java",
+              "symbol": null
+            },
+            {
+              "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+              "symbol": null
+            }
+          ],
+          "impact": "兼写旧默认/仓库库存表；不控制 AMS 表自身写入",
+          "key": "cache:ITEM:SYNC_AMSSTORAGE_TODB",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "读取缺失时按 `false"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "场景",
+          "当前源码判定",
+          "结果"
+        ],
+        "rows": [
+          {
+            "场景": "旧版本 > 新版本",
+            "当前源码判定": "在获得对应锁后比较",
+            "结果": "该分支跳过写入"
+          },
+          {
+            "场景": "旧版本 = 新版本",
+            "当前源码判定": "不满足跳过条件",
+            "结果": "继续 upsert，不构成按版本严格幂等"
+          },
+          {
+            "场景": "旧版本缺失或小于新版本",
+            "当前源码判定": "继续构造记录",
+            "结果": "按开关决定是否兼写旧库存表"
+          },
+          {
+            "场景": "tryLock 返回 false",
+            "当前源码判定": "无重试或显式失败分支",
+            "结果": "结束该分支；外层可返回成功"
+          },
+          {
+            "场景": "锁内写入发生异常",
+            "当前源码判定": "catch 记录日志和指标",
+            "结果": "异常被捕获；不能据成功响应认定全部持久化完成"
+          },
+          {
+            "场景": "负数库存",
+            "当前源码判定": "本方法未声明统一负数拦截",
+            "结果": "不得把“必拦截并告警”作为本入口保证"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+          "symbol": null
+        }
+      ],
+      "id": "INV-STOCK-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "AMS 仓库表与默认仓表 | 对应分支获得锁并通过版本比较后 upsert",
+        "旧库存表 | 双开关同时满足时才兼写",
+        "MQ / Redis | 仓库分支 afterCommit 尝试通知；发送、消费与最终 Redis 值仍需运行核验"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；完整四维评估见assessment。业务运行与外部投影未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "5 秒锁租约、相同版本重复处理及失败后成功返回均是当前源码边界。应通过失败日志、指标、两类 AMS 表和实际投影对账验证；本轮不修改该实现，运行与并发风险待专项验证。"
+      ],
+      "scope": [
+        "包含：AMS 库存同步的并发控制、版本控制、多仓库写入、Redis 异步同步",
+        "排除：三方库存手动录入（独立入口，本文未覆盖）、预售库存（属于 INV-STOCK-006）"
+      ],
+      "search_terms": [
+        "CommonCacheApi",
+        "Exception.class",
+        "INV-STOCK-002",
+        "ITEM",
+        "ITEM_LOCK_SYNC_AMSSTORAGE",
+        "ITEM_LOCK_SYNC_AMSSTORAGE:<itemStoreId>",
+        "ITEM_LOCK_SYNC_AMSSTORAGE_WAREHOUSE",
+        "ITEM_LOCK_SYNC_AMSSTORAGE_WAREHOUSE:<itemStoreId>",
+        "ITEM_SYNC_AMSSTORAGE_TODB",
+        "ItemAmsStorageSyncEventHandler.handle",
+        "ItemAmsStorageSyncEventHandler.java",
+        "ItemStorageApiImpl.amsChangeItemDetailStorage",
+        "ItemStorageApiImpl.java",
+        "Kafka",
+        "Nacos",
+        "Redis",
+        "RedisKeyConstants.java",
+        "SECONDS",
+        "STOCK",
+        "SYNC_AMSSTORAGE_TODB",
+        "Transactional",
+        "WAREHOUSE_STORAGE",
+        "amsChangeItemDetailStorage",
+        "amsStorage",
+        "buildItemStorageAmsDO",
+        "cache:ITEM:SYNC_AMSSTORAGE_TODB",
+        "false",
+        "getIsOpenAmsStorage",
+        "getIsOpenAmsStorage(branchId)",
+        "item_storage",
+        "item_storage_ams",
+        "item_warehouse_storage",
+        "item_warehouse_storage_ams",
+        "tryLock"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "Kafka 入口 `ItemAmsStorageSyncEventHandler.handle` 反序列化消息后调用 `amsChangeItemDetailStorage`。该方法先执行 `amsStorage` 处理仓库维度，再识别默认仓；未配置默认仓、消息不属默认仓或没有对应商品时，默认仓分支直接返回成功。",
+      "title": "INV-STOCK-001 AMS 库存同步使用分布式锁和版本控制",
+      "verification_case_ids": [
+        "INV-V-001",
+        "INV-V-007",
+        "INV-V-013",
+        "INV-V-016"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "场景",
+          "输入",
+          "展示结果"
+        ],
+        "rows": [
+          {
+            "场景": "三级均零",
+            "展示结果": "`0`",
+            "输入": "0/0/0"
+          },
+          {
+            "场景": "自营三级有值",
+            "展示结果": "`15/30/50`",
+            "输入": "15/30/50"
+          },
+          {
+            "场景": "自营仅本级",
+            "展示结果": "`15`",
+            "输入": "15/0/0"
+          },
+          {
+            "场景": "自营仅上级",
+            "展示结果": "`0/30/0`",
+            "输入": "0/30/0"
+          },
+          {
+            "场景": "合营或三方",
+            "展示结果": "`10`",
+            "输入": "10/20/30"
+          },
+          {
+            "场景": "STOCK_DATA 为空",
+            "展示结果": "直接返回，不在本规则强制清零全部列表",
+            "输入": "无装配数据"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/StockRule.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/StockRule.java",
+          "symbol": null
+        }
+      ],
+      "id": "INV-STOCK-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "前台查询结果 | 库存展示格式符合优先级规则",
+        "thirdAvailableStorage 字段 | 始终为本级库存值"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；完整四维评估见assessment。业务运行与外部投影未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "当前 `o.setSupupsItemStoreId(o.getSupupsItemStoreId())` 是自赋值，不能据此证明上上级商品 ID 已由预取结果补齐；本轮记录源码风险，不修改业务实现。"
+      ],
+      "scope": [
+        "包含：库存展示的三级格式规则、合营/三方商品特殊处理",
+        "排除：库存共享策略配置（属于 INV-STOCK-003）"
+      ],
+      "search_terms": [
+        "\"0\"",
+        "10",
+        "15",
+        "INV-STOCK-001",
+        "INV-STOCK-003",
+        "STOCK",
+        "STOCK_DATA",
+        "StockRule",
+        "StockRule.java",
+        "assemblyResult",
+        "getRequiredDataKeys",
+        "isLoadStock=true",
+        "o.getSupupsItemStoreId",
+        "o.setSupupsItemStoreId",
+        "o.setSupupsItemStoreId(o.getSupupsItemStoreId())",
+        "shouldReturn",
+        "thirdAvailableStorage"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`StockRule` 只在 `isLoadStock=true` 时参与列表装配。`STOCK_DATA` 为空时直接返回；有数据时为每个商品装配本级、上级、上上级库存，未命中商品的三项值置零，再把 `thirdAvailableStorage` 设为本级值。",
+      "title": "INV-STOCK-002 三级库存展示规则（本级/上级/上上级）",
+      "verification_case_ids": [
+        "INV-V-002",
+        "INV-V-009",
+        "INV-V-010"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "INV-STOCK-003",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "列表响应 | 按上述优先级设置原因及层级后缀；不写 DB/MQ"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；完整四维评估见assessment。业务运行与外部投影未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "无命中分支时源码没有显式清除旧 saleInventoryReason；是否存在对象复用需结合调用场景验证。配置、缓存时效和运行效果本轮未验证。"
+      ],
+      "scope": [
+        "包含：不共享原因的优先级判定、禁止共享名单管理",
+        "排除：库存展示格式（属于 INV-STOCK-002）"
+      ],
+      "search_terms": [
+        "CommonCacheApi",
+        "INV-STOCK-002",
+        "STOCK",
+        "STOCK_LEVEL_DATA",
+        "STOCK_NO_SHARE_DATA",
+        "SaleInventoryReasonRule",
+        "SaleInventoryReasonRule.java",
+        "StockSourceEnum",
+        "StockSourceEnum.java",
+        "isLoadStock=true",
+        "no_share_stock_goods",
+        "suppsFlag",
+        "supps_flag",
+        "supupsFlag"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`SaleInventoryReasonRule` 在 `isLoadStock=true` 时、stage=1、顺序 31 装配不共享原因；从 `STOCK_NO_SHARE_DATA` 与 `STOCK_LEVEL_DATA` 读取预取结果，缺失 Map 视为空。",
+      "title": "INV-STOCK-003 库存不共享原因优先级链",
+      "verification_case_ids": [
+        "INV-V-019"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/thirdstorage/api/ItemThirdStorageInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/thirdstorage/api/ItemThirdStorageInfoApi.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+          "symbol": "initItemThirdStorageReservationHandler"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "INV-STOCK-004",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "预占表 | 指定 ID 的 reservation_storage 置零",
+        "库存表 | 有汇总结果的商品更新 sold_storage",
+        "MQ | 提交后尝试发送库存变更；消费结果未验证"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；完整四维评估见assessment。业务运行与外部投影未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "清零接口信任调用方提供的 ID 范围；无汇总行时跳过库存更新。Redis 初始化的计数条件包含 reservation_storage>0，而分页 SQL 未含该条件，扫描覆盖效果需专项验证。"
+      ],
+      "scope": [
+        "包含：显式 ID 的预占清零、已售重算及 afterCommit 通知；Redis 初始化入口的区别。",
+        "排除：未经核验的月度调度承诺、物理删除记录和订单业务自动到期策略。"
+      ],
+      "search_terms": [
+        "ItemException",
+        "ItemThirdStorageInfoApi.java",
+        "ItemThirdStorageInfoApiImpl.java",
+        "ItemThirdStorageReservationMapper.xml",
+        "Redis",
+        "STOCK",
+        "Transactional",
+        "UPDATE",
+        "XxlJobHandler.initItemThirdStorageReservationHandler",
+        "XxlJobHandler.java#initItemThirdStorageReservationHandler",
+        "initItemThirdStorageReservationHandler",
+        "is_delete",
+        "is_delete=0",
+        "item_third_storage_info.sold_storage",
+        "reservation_storage",
+        "resetReservationStorageById",
+        "sold_storage"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`resetReservationStorageById(ids, itemStoreIds)` 按调用者提供的预占记录 ID 把 `reservation_storage` 更新为 0，**不物理删除记录，也不在本方法按一个月筛选**。随后按商品 ID 汇总 `is_delete=0` 的预占数量并写回 `item_third_storage_info.sold_storage`；汇总结果没有该商品时当前代码直接跳过，不主动写零。成功更新的商品在事务提交后发送库存变更通知。",
+      "title": "INV-STOCK-004 三方预占库存清零与已售重算",
+      "verification_case_ids": [
+        "INV-V-004",
+        "INV-V-015"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "INV-STOCK-005",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "库存等级字段 | 按预计可售天数正确分类"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；完整四维评估见assessment。业务运行与外部投影未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "60 天落入缺货分支是当前代码边界。是否符合业务预期需另行确认；本次仅准确记录，不自动修复枚举或把风险标为解决。"
+      ],
+      "scope": [
+        "包含：库存等级分类逻辑、预计可售天数计算",
+        "排除：库存预警策略的具体触发规则"
+      ],
+      "search_terms": [
+        "999999999999",
+        "Conv",
+        "Conv.NI",
+        "Conv.NI(expectSaleDays)",
+        "STOCK",
+        "StockStatusEnum",
+        "StockStatusEnum.getStockCode",
+        "StockStatusEnum.java"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`StockStatusEnum.getStockCode` 先识别字符串 `999999999999` 返回 -1，再使用 `Conv.NI(expectSaleDays)` 判断：>60 返回1；>=30 且<60 返回2；>=7 且<30 返回3；其他返回4。因此 **60 恰好落入兜底分支，返回4（缺货）**，不是大库存或超大库存。小数、空值及非法字符串的转换行为依赖公共 Conv 实现，本卡不作额外承诺。",
+      "title": "INV-STOCK-005 库存等级按预计可售天数分类",
+      "verification_case_ids": [
+        "INV-V-012"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/presell/api/ItemPreSellApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/presell/entity/ItemPresellStorageLogDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/presell/api/ItemPreSellApi.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/presell/entity/ItemPresellStorageLogDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+          "symbol": null
+        }
+      ],
+      "id": "INV-STOCK-006",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "预售可售量 | 每条通过校验后更新",
+        "扣减/回退日志 | 与该条库存更新在 ItemPresellService 的事务内执行",
+        "锁 | 同类操作使用固定锁；异类并发和租约超时效果未验证",
+        "实际库存同步 | 当前未实现，不声明完成"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；完整四维评估见assessment。业务运行与外部投影未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "扣减/回退锁不同且仅有5秒租约；主流程逐条读改写，不能据锁存在证明异类操作并发安全。realStorageSync 未实现。源码风险保留开放，本轮未连接中间件。"
+      ],
+      "scope": [
+        "包含：预售库存的扣减、回退、追加、实际库存同步、分布式锁",
+        "排除：普通库存管理（属于 INV-STOCK-001）"
+      ],
+      "search_terms": [
+        "ITEM",
+        "ItemPreSellApi",
+        "ItemPreSellApi.java",
+        "ItemPreSellApiImpl",
+        "ItemPreSellApiImpl.java",
+        "ItemPresellService",
+        "ItemPresellService.java",
+        "ItemPresellStorageLogDO.java",
+        "PRESELL_DEC_STORAGE",
+        "PRESELL_INC_STORAGE",
+        "RedisKeyConstants.java",
+        "SECONDS",
+        "STOCK",
+        "Service",
+        "appendPresell",
+        "cache:ITEM:PRESELL_DEC_STORAGE",
+        "cache:ITEM:PRESELL_INC_STORAGE",
+        "item_pre_sell.presell_vendibility_storage",
+        "item_pre_sell_storage_log",
+        "realStorageSync",
+        "tryLock",
+        "tryLock(30,5,SECONDS)",
+        "updateStorageAndAddLog"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "预售扣减和回退操作 `item_pre_sell.presell_vendibility_storage`，由 `ItemPreSellApiImpl` 实现。",
+      "title": "INV-STOCK-006 预售库存独立池扣减与回退",
+      "verification_case_ids": [
+        "INV-V-006",
+        "INV-V-011",
+        "INV-V-014",
+        "INV-V-020"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "9d8615f73026cd53b8ac9a0fa32ff84b8eff6ab99b3a3717aa8f7a70c1f87e17",
+    "lifecycle/presell-storage.md": "60efaf607d8d10cd6151d96ac3a930c4999737952e4bcb4529d56beccb3eff3a",
+    "lifecycle/self-stock-erp-sync.md": "e1b58a85f692e7af97fc9d13dafd31c5ef1c8e55af92e3777f76babd71360d60",
+    "lifecycle/stock-sharing-hierarchy.md": "99622c287d4b8f73fe969b9e9b963f0fc6526ff1aa53394c0ecc8d571bf02fbe",
+    "lifecycle/third-stock-reservation.md": "e78872ca9128fb71c69f4b10cbc5a9ad268d4880770329b7125497e808462b10",
+    "rules/INV-STOCK-001.md": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8",
+    "rules/INV-STOCK-002.md": "88446c562a8713118b572c293ae87c5074c6ce4676924d872ba50cf779f2bc3e",
+    "rules/INV-STOCK-003.md": "00888f344d57e3afb3960e6419fcc307c3f7aaa6a731c61afeca0fc5733c5d00",
+    "rules/INV-STOCK-004.md": "1c3dc1eb6ad2c7759393180788d28402f13acd4599ba702675414da755369d5b",
+    "rules/INV-STOCK-005.md": "7c384831260f1f801b2f505c5f1ee2697804167480c73f3c49554d1a1eaaed58",
+    "rules/INV-STOCK-006.md": "4c3b1e94b9d3847a0dfc678f5869f316f2b758658f7109ab697655e5f95fc9ba",
+    "verification/lifecycle-cases.md": "001b4b48237082b717886a25176b2266eff683d91c9da58cc6f2d2c978ae50b7"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "待运行；仓库 afterCommit 通知、默认直接通知块已注释",
+      "id": "INV-V-001",
+      "observation": "两类 AMS 表、兼写双开关",
+      "rule_ids": [
+        "INV-STOCK-001"
+      ],
+      "scenario": "默认/仓库 AMS 正常"
+    },
+    {
+      "expected_result": "源码为本级/上级/上上级，待运行",
+      "id": "INV-V-002",
+      "observation": "数量与格式",
+      "rule_ids": [
+        "INV-STOCK-002"
+      ],
+      "scenario": "自营三级库存"
+    },
+    {
+      "expected_result": "源码先清零再重算；无汇总则跳过，待运行",
+      "id": "INV-V-004",
+      "observation": "reservation/sold_storage",
+      "rule_ids": [
+        "INV-STOCK-004"
+      ],
+      "scenario": "显式 IDs 清零"
+    },
+    {
+      "expected_result": "每商品 helper 事务，批量可能部分成功；待运行",
+      "id": "INV-V-006",
+      "observation": "库存和订单日志",
+      "rule_ids": [
+        "INV-STOCK-006"
+      ],
+      "scenario": "预售扣减"
+    },
+    {
+      "expected_result": "大于跳过，相等仍执行；待运行",
+      "id": "INV-V-007",
+      "observation": "是否写入",
+      "rule_ids": [
+        "INV-STOCK-001"
+      ],
+      "scenario": "低/相等版本"
+    },
+    {
+      "expected_result": "只显示本级，待运行",
+      "id": "INV-V-009",
+      "observation": "格式",
+      "rule_ids": [
+        "INV-STOCK-002"
+      ],
+      "scenario": "合营/三方与上两级零"
+    },
+    {
+      "expected_result": "全零显示0；数据集缺失直接返回，待运行",
+      "id": "INV-V-010",
+      "observation": "默认字段",
+      "rule_ids": [
+        "INV-STOCK-002"
+      ],
+      "scenario": "全零/数据集缺失"
+    },
+    {
+      "expected_result": "不以正常返回保证成功，待运行",
+      "id": "INV-V-011",
+      "observation": "单条失败、null响应",
+      "rule_ids": [
+        "INV-STOCK-006"
+      ],
+      "scenario": "预售不足或异常"
+    },
+    {
+      "expected_result": "60 返回4；特殊字符串返回-1，待运行",
+      "id": "INV-V-012",
+      "observation": "枚举值",
+      "rule_ids": [
+        "INV-STOCK-005"
+      ],
+      "scenario": "等级边界"
+    },
+    {
+      "expected_result": "失败可被吞掉；并发和回滚待运行",
+      "id": "INV-V-013",
+      "observation": "返回与实际写入",
+      "rule_ids": [
+        "INV-STOCK-001"
+      ],
+      "scenario": "AMS 锁与异常"
+    },
+    {
+      "expected_result": "源码风险保留，待运行",
+      "id": "INV-V-014",
+      "observation": "丢更新/负数/日志",
+      "rule_ids": [
+        "INV-STOCK-006"
+      ],
+      "scenario": "预售增减交错"
+    },
+    {
+      "expected_result": "完整性待运行，非月度清理",
+      "id": "INV-V-015",
+      "observation": "扫描记录/Redis键",
+      "rule_ids": [
+        "INV-STOCK-004"
+      ],
+      "scenario": "Redis 预占初始化"
+    },
+    {
+      "expected_result": "未连接中间件；待运行",
+      "id": "INV-V-016",
+      "observation": "MQ、Redis最终值",
+      "rule_ids": [
+        "INV-STOCK-001"
+      ],
+      "scenario": "AMS 下游投影"
+    },
+    {
+      "expected_result": "逐分支待运行",
+      "id": "INV-V-019",
+      "observation": "第一个原因/旧原因残留",
+      "rule_ids": [
+        "INV-STOCK-003"
+      ],
+      "scenario": "不共享优先链"
+    },
+    {
+      "expected_result": "追加一致性待运行；实物同步未实现",
+      "id": "INV-V-020",
+      "observation": "追加日志/null",
+      "rule_ids": [
+        "INV-STOCK-006"
+      ],
+      "scenario": "预售追加/实物同步"
+    }
+  ]
+}

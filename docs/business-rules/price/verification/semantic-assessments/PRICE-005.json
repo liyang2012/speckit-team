@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "rule_id": "PRICE-005",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐分支核对getMultiBottonPriceMap，保留fallback语义，补成本只判null而非正数；不存在源码证据支持统一默认比例或强制有效价格。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PRICE-005.md": "ba0ab9dd31b46db42548d05d03dfe4067306a38deaad7e6eab66155f8f341639",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "逐分支核对getMultiBottonPriceMap，保留fallback语义，补成本只判null而非正数；不存在源码证据支持统一默认比例或强制有效价格。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "该helper只修改SalePriceCO并读CommonCacheApi店铺比例，无事务或持久化副作用。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先已有正价跳过，再经营模式排除，再成本null/比例空跳过，最后计算两位UP并写DEFAULT标志；顺序不覆盖已有正价。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "缺成本/比例直接continue；外部缓存错误未在此catch，0/负成本可产生非正价。没有在此保证下游拦截或自动补偿，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "rule_id": "FQ-CACHE-001",
+  "reviewed_at": "2026-09-20",
+  "change_summary": "局部修复文档缺失的真实方法名：补 ItemLimitSaleEsHandler#getItemDetailFromEs 及 ItemLimitSaleEsV2Handler#getItemDetailFromEs。实际读取 V1:223 起及 V2:87 起声明、委派与 Redis 管道/ES兜底片段。四份源码与2026-09-19完整审校指纹一致，复用其分支、事务、顺序和异常结论；本次未宣称重新遍历全部文件，也未执行运行验证。",
+  "source_hashes": {
+    "rules/FQ-CACHE-001.md": "f14b9aafb77de117b3e1f8c48ccaddb925ab844accf9b6a3e33fbae28148bd69",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "复用2026-09-19完整审校，涉及源码整文件指纹未变化。本次只补入口方法名，未改变该结论：ItemLimitSaleEsHandler 在 physicalDelProp.isSearchEnabled=true 时委托 V2。V1/V2 的 Redis基础+限销管道读取都受 itemDetailNewVersionFlag 控制；基础键存在即可解析 DTO，限销键不存在也会移除缺失ID，不是要求两个键都命中。转换失败的局部catch不覆盖管道读取和前面的JSON解析。\n\nV2 对剩余ID：无名称/厂家条件使用 Jest MultiGet；有条件使用 size=2000 的_search，按ID和名称/厂家构造过滤。主索引仍缺失的ID先查 ITEM_ACTIVE_DEL 标记，仅有标记者查备份索引。V2名称不等于ES8。回写受同一开关控制，局部catch写失败。\n\nsaveRedis按字段集合拆info/limit：distribution_channel字符串以btwob开头时SET不带过期，否则86400秒。initRestrictEsInfo将DTO中数值为0的月/周/日数量次数、orderCount、minUnit、startNum置null；它处理DTO，不能声称写回的原始Map字段一定已归null。\n\nEsFactory总连接/单route默认均20并传入构造器。ItemStoreInfoEsServerImpl.joinSearchEs的is_delete/is_sale/is_erp_sale过滤属于另一个查询构造器，不能套入V2详情查询。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "复用2026-09-19完整审校，涉及源码整文件指纹未变化。本次只补入口方法名，未改变该结论：本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "复用2026-09-19完整审校，涉及源码整文件指纹未变化。本次只补入口方法名，未改变该结论：可选Redis读、剩余ID主索引、按删除标记备份索引，最后可选回写；基础键成功即可跳过该ID的ES查询。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "复用2026-09-19完整审校，涉及源码整文件指纹未变化。本次只补入口方法名，未改变该结论：Redis读取或ES请求异常没有本方法统一fallback/返回部分结果保证；只有DTO转换及最终Redis回写有局部catch。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+      ]
+    },
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "今日局部读取确认 V1 与 V2 均声明 getItemDetailFromEs(List<Long>, String)；V1在physicalDelProp.isSearchEnabled时委派V2。文档补回两处真实入口名，继续保持受开关控制的Redis基础/限销键读取与ES缺失兜底边界，不新增无条件两级缓存保证。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java"
+      ]
+    }
+  ],
+  "reuse_basis": {
+    "prior_assessment": "docs/business-rules/front-query-operations/verification/semantic-assessments/FQ-CACHE-001-2026-09-19.json",
+    "prior_assessment_sha256": "f207a73533a17985268517f0790d5d8613bffab06592950bfee06eb5af31358d",
+    "source_files_unchanged": 4,
+    "prior_full_reviewed_at": "2026-09-19",
+    "current_review_scope": "entrypoint_method_names_and_dispatch_cache_gate",
+    "runtime_verified": false
+  }
+}

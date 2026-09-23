@@ -1,0 +1,1180 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "qualification-compliance",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "资质证照与合规（qualification-compliance）",
+    "verified_at": "2026-09-10",
+    "wiki_revision": 15
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 0,
+      "processed": 0,
+      "total": 0
+    },
+    "closed_gap_count": 0,
+    "gap_counts": {
+      "open_item": 3
+    },
+    "gap_review_summary": {
+      "closed": 0,
+      "needs_recheck": 0,
+      "open": 3,
+      "reviewed": 3
+    },
+    "open_gap_count": 3,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 6,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 3,
+    "risk_review_summary": {
+      "identified": 3,
+      "needs_recheck": 0,
+      "total": 3
+    }
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "以关联规则逐项声明的 DB、消息及外部回执为观察点。接口返回或发送通知不能证明全部投影完成。"
+      ],
+      "entrypoints": [
+        "ItemLicenseToSYListener 与 UpdateLicenseToDzsyListener 收到各自证照事件。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+          "symbol": "handle"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+          "symbol": "handle"
+        }
+      ],
+      "file": "lifecycle/dzsy-license-sync.md",
+      "related_rules": [
+        "QC-CERT-003"
+      ],
+      "title": "电子首营证照消费与后续通知"
+    },
+    {
+      "completion_conditions": [
+        "以关联规则逐项声明的 DB、消息及外部回执为观察点。接口返回或发送通知不能证明全部投影完成。"
+      ],
+      "entrypoints": [
+        "医保页面保存/导入与追溯码批量维护是独立入口。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/medical-insurance-tracking.md",
+      "related_rules": [
+        "QC-MED-001",
+        "QC-TRACK-001",
+        "QC-VALID-001"
+      ],
+      "title": "医保配置与追溯码维护"
+    },
+    {
+      "completion_conditions": [
+        "以关联规则逐项声明的 DB、消息及外部回执为观察点。接口返回或发送通知不能证明全部投影完成。"
+      ],
+      "entrypoints": [
+        "缺证候选由 registrationCheck 检测；到期候选交 handleAutoForbidSale；上传证照调用 createAuditLicense。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+          "symbol": "registrationCheck"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+          "symbol": "handleAutoForbidSale"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+          "symbol": "autoRemoveItemRegCheck"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+          "symbol": "autoAuditLicense"
+        }
+      ],
+      "file": "lifecycle/registration-cert-compliance.md",
+      "related_rules": [
+        "QC-CERT-001",
+        "QC-CERT-002"
+      ],
+      "title": "注册证缺失检测、缓冲与补证审核"
+    }
+  ],
+  "open_items": [
+    "电子首营包装器把非200响应转换为false，调用方按缺证处理；外部失败与真实缺证未在该返回合同中区分。实际误禁售是否发生未验证。",
+    "覆盖导入先删后插且没有整体事务，异常被捕获后返回失败；Redis锁异常默认放行。存在部分完成和并发放行边界，实际受影响数据未验证。",
+    "takeDownItems 捕获异常且不检查 updateShelfStatus 的业务返回，后续通知可继续；未有运行证据时不能把调用或日志认作已下架。"
+  ],
+  "rules": [
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "场景",
+          "当前动作"
+        ],
+        "rows": [
+          {
+            "场景": "新缺证且未有记录",
+            "当前动作": "新增记录并设置 30 天后日期"
+          },
+          {
+            "场景": "已有缺证记录",
+            "当前动作": "新增前排除，不自动续期"
+          },
+          {
+            "场景": "到期后仍缺证且食品/器械",
+            "当前动作": "调用不可售更新并标记自动禁售"
+          },
+          {
+            "场景": "已有证或经营简码不再适用",
+            "当前动作": "恢复扫描清理相应记录"
+          },
+          {
+            "场景": "证照临期、过期或平台注销",
+            "当前动作": "不由此表推断处置，需另外规则依据"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+          "symbol": "registrationCheck"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+          "symbol": "handleAutoForbidSale"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+          "symbol": "autoRemoveItemRegCheck"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+          "symbol": "verifyLicenseIsExist"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "QC-CERT-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "不合规记录 | 新缺证商品批量 REPLACE，forbid_sale_time=当天+30天；已有记录先排除",
+        "三方标记 | 插入后调用 updateLackRegistration(...,1)；不以调用返回证明 ES 已可见",
+        "到期处理 | 复核仍缺证且类别为食品/器械，调用 batchUpdateItemStoreForbid，再更新 is_auto_banned",
+        "恢复检查 | 已有证或类别不再适用时，删除缺证/对应不可售记录并通知缓存同步"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "电子首营包装器把非200响应转换为false，调用方按缺证处理；外部失败与真实缺证未在该返回合同中区分。实际误禁售是否发生未验证。"
+      ],
+      "scope": [
+        "食品 | `jspClassifyNo` 匹配食品分类 | 1",
+        "医疗器械 | `jspClassifyNo` 匹配器械分类 | 2"
+      ],
+      "search_terms": [
+        "ApplyToSYApiImpl.java#verifyLicenseIsExist",
+        "CERT",
+        "DZSY",
+        "HTTP",
+        "Mapper",
+        "REPLACE",
+        "RegistrationCheckApiImpl",
+        "RegistrationCheckApiImpl.java#autoRemoveItemRegCheck",
+        "RegistrationCheckApiImpl.java#handleAutoForbidSale",
+        "RegistrationUnqualifiedRecordApiImpl",
+        "RegistrationUnqualifiedRecordApiImpl.java#registrationCheck",
+        "RegistrationUnqualifiedRecordMapper.xml",
+        "btwob",
+        "forbid_sale_time",
+        "handleAutoForbidSale",
+        "is_auto_banned",
+        "item_registration_unqualified_record",
+        "jspClassifyNo",
+        "unqualified_type",
+        "updateLackRegistration"
+      ],
+      "state_transitions": null,
+      "status": "已验证",
+      "summary": "注册证缺失检测将电子首营返回“无证”的食品/器械候选写入不合规记录，`forbid_sale_time` 设为记录当天加 30 天。写入前过滤已有缺证记录，不会每次扫描都重置其缓冲日期。到期候选由 Mapper 查询后交给 `handleAutoForbidSale` 重新检查证照：仍无证且仍属食品/器械才调用不可售批量更新并标记自动禁售。",
+      "title": "QC-CERT-001 注册证不合规检测与30天自动禁售",
+      "verification_case_ids": [
+        "QC-V-001",
+        "QC-V-002",
+        "QC-V-003",
+        "QC-V-004",
+        "QC-V-005",
+        "QC-V-006",
+        "QC-V-007"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+          "symbol": "lockCreateAudit"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+          "symbol": "forbidRedis"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+          "symbol": "updateLicenseDetail"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+          "symbol": "getOcr"
+        }
+      ],
+      "id": "QC-CERT-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "OCR 不匹配 | 待人工审核或签章中，不直接标上传失败",
+        "OCR 匹配且 DZSY flag=false | 资质 FAIL 并生成失败审核记录",
+        "OCR 与 DZSY 成功 | 清理符合条件的缺证/不可售；生成或更新审核通过记录",
+        "清理不可售所在事务提交 | forbidRedis 的 afterCommit 通知原品与活动品同步",
+        "证照修改 isAudit=false | 调用免审核签署/推送路径；手签可返回链接，不能统称 MQ"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "发布锚点检查发现同名两重载，重新读取两重载后退到整文件证据，不改业务行为；旧assessment保留历史。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [],
+      "scope": [
+        "本卡覆盖 createAuditLicense/lockCreateAudit/autoAuditLicense 补证分流，以及 updateLicenseDetail 的审核入口边界。",
+        "自营/合营非手签在独立线程手动事务内执行自动审核；手签同步返回签署上下文。",
+        "三方进入人工审核路径，签章中的记录须等待后续签署推进。"
+      ],
+      "search_terms": [
+        "ApplyToSYApiImpl.java#getOcr",
+        "CERT",
+        "DZSY",
+        "FAIL",
+        "HTTP",
+        "ItemException",
+        "ItemRegistrationUnqualifiedAuditApiImpl",
+        "ItemRegistrationUnqualifiedAuditApiImpl.autoAudit",
+        "ItemRegistrationUnqualifiedAuditApiImpl.java",
+        "ItemRegistrationUnqualifiedAuditApiImpl.java#forbidRedis",
+        "ItemRegistrationUnqualifiedAuditApiImpl.java#lockCreateAudit",
+        "ItemRegistrationUnqualifiedAuditApiImpl.java#updateLicenseDetail",
+        "ItemStoreForbidApi#syncForbidToRedisByItemStoreIds",
+        "Redis",
+        "SYNC",
+        "autoAuditLicense",
+        "forbidRedis.afterCommit",
+        "signUrl"
+      ],
+      "state_transitions": null,
+      "status": "已验证",
+      "summary": "自营/合营补证调用 `autoAuditLicense`，对第一组证照图片逐张 OCR；任一识别值与非空 approvalNo 完全相等才进入电子首营提交。OCR 不匹配时生成待人工审核记录；authType=2 时先为签章中(4)，其他签署方式为待审核(0)，不是直接 FAIL(3)。OCR 匹配后电子首营明确返回 flag=false 才生成失败记录；成功分支按返回 baseNo 集合、同店与同批准文号清理缺证和对应不可售，再生成/更新审核记录。",
+      "title": "QC-CERT-002 OCR自动审核与批准文号比对",
+      "verification_case_ids": [
+        "QC-V-003",
+        "QC-V-008",
+        "QC-V-009",
+        "QC-V-010",
+        "QC-V-011",
+        "QC-V-012",
+        "QC-V-013",
+        "QC-V-014",
+        "QC-V-041",
+        "QC-V-042"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+          "symbol": "handle"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+          "symbol": "onMessage"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+          "symbol": "handle"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+          "symbol": "onMessage"
+        }
+      ],
+      "id": "QC-CERT-003",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "自营/合营消费 | 调用更新证照和签章接口；有 signatureCode 才取盖章文件",
+        "item_store_info | finally 回写 item_basic_id 及相应 license_status；不声明审核表 PASS 或保存 signature_license_url",
+        "三方消费 | token 非空才进入；新商品取得 itemBasicId 后补基本码",
+        "三方后续 | 按条件关联商品并发送证照效期同步消息"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [],
+      "scope": [
+        "自营/合营商品审核通过后通过 RocketMQ 异步推送证照至电子首营（DZSY）平台。三方商品使用独立 Topic 但遵循类似流程。"
+      ],
+      "search_terms": [
+        "ApplyToSYWebApi",
+        "CERT",
+        "CHANGE_FALSE",
+        "Consumer",
+        "DZSY",
+        "HTTP",
+        "ItemLicenseToSYListener",
+        "ItemLicenseToSYListener.java#handle",
+        "ItemLicenseToSYListener.java#onMessage",
+        "PASS",
+        "RocketMQ",
+        "TO_FALSE",
+        "Topic",
+        "UpdateLicenseToDzsyListener",
+        "UpdateLicenseToDzsyListener.java#handle",
+        "UpdateLicenseToDzsyListener.java#onMessage",
+        "item_basic_id",
+        "item_store_info",
+        "license_status",
+        "signature_license_url"
+      ],
+      "state_transitions": null,
+      "status": "已验证",
+      "summary": "本卡覆盖两个已收到消息的证照消费流程。`ItemLicenseToSYListener` 按 itemBasicId（有值时）或 primaryCode（仅前者为空时）查询旧资料，更新 DZSY 证照，获取腾讯签章信息，再按 signatureCode 获取文件。存在 itemBasicId 但查询无结果时，不自动回退 primaryCode。其落库目标是 item_store_info 的 item_basic_id/license_status，不是审核表或签章文件表。",
+      "title": "QC-CERT-003 电子首营证照推送四步流程",
+      "verification_case_ids": [
+        "QC-V-015",
+        "QC-V-016",
+        "QC-V-017",
+        "QC-V-018",
+        "QC-V-019",
+        "QC-V-020"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "QC-MED-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "DB `item_medical_insurance_setting` | 按具体入口验收导入去重或页面提交组内去重；覆盖导入先删交叉旧记录再插入，不宣称数据库唯一性",
+        "Redis 缓存 | 普通保存 pipeline 删除并重建，删除操作失效；覆盖导入发送另一路 MQ",
+        "ES | `ItemMedicalAreaEsEvent` 提供区域投影通知，Kafka确认与最终ES字段需独立运行证据",
+        "一品多码 | 店铺类型(3)的普通保存/删除发起活动品同步，不能推广到所有类型与导入入口",
+        "校验项 | 规则",
+        "医保价格 | 导入允许为空；非空须正数、最多 7 位整数与 2 位小数，并在 0.01 至 99999999.99 比较界限内",
+        "医保分类 | 导入允许为空；非空输入须为甲类/乙类，随后转编码1/2",
+        "国家医保重复检查 | 导入 checkData 对 type=1 的列表内或已有 baseNo 重复直接拒绝，不是所有写入口或数据库约束",
+        "Excel 导入行数 | <= 1000 行"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "跨能力事实一致性复核：本轮重新读取当前导入/页面/锁三个分支后更正，非运行测试；保留上一审校历史。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "覆盖导入先删后插且没有整体事务，异常被捕获后返回失败；Redis锁异常默认放行。存在部分完成和并发放行边界，实际受影响数据未验证。"
+      ],
+      "scope": [
+        "国家医保 | 1 | baseNo | 导入 checkData 拒绝列表或已有数据中重复的 baseNo；页面编辑不复用此检查",
+        "平台地方医保 | 2 | baseNo | 区域不重叠",
+        "门店医保 | 3 | itemStoreId | 门店维度独立",
+        "组合删除 | 4 | - | 同时删除 type=2 和 3"
+      ],
+      "search_terms": [
+        "11;12;13;15;14;21;22;23;31;32;33;34;35;36;37;41;42;43;44;45;46;50;51;52;53;54;61;62;63;64;65;71;81;82",
+        "99999999.99",
+        "Controller",
+        "Enum",
+        "Excel",
+        "ItemMedicalAreaEsEvent",
+        "ItemMedicalInsuranceSettingApiImpl",
+        "ItemMedicalInsuranceSettingApiImpl.java",
+        "ItemMedicalInsuranceSettingController.java",
+        "MedicalInsuranceClassEnum.java",
+        "MedicalInsuranceTypeEnum.java",
+        "Redis",
+        "SALE",
+        "dulpLock",
+        "item_medical_insurance_setting",
+        "saveBatchMedicalInsuranceWithOverride",
+        "saveOrupdateMedicalInsurance",
+        "startsWith"
+      ],
+      "state_transitions": null,
+      "status": "已验证",
+      "summary": "医保价格配置按国家医保(type=1)、平台地方医保(type=2)、门店医保(type=3)三级类型维护。国家/平台地方按基本码、门店类型按 itemStoreId 隔离；导入对已有/本批记录查重，页面仅检查每个外层提交组内部的地区重叠；区域匹配使用 `startsWith` 前缀匹配。覆盖导入时先删除已有重叠区域再插入新数据。",
+      "title": "QC-MED-001 医保三级类型与区域交叉去重",
+      "verification_case_ids": [
+        "QC-V-021",
+        "QC-V-022",
+        "QC-V-023",
+        "QC-V-024",
+        "QC-V-025",
+        "QC-V-026",
+        "QC-V-027",
+        "QC-V-028",
+        "QC-V-043",
+        "QC-V-044"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "QC-TRACK-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "追溯码标识 | 自定义标识（`item_store_info_tracking`）优先于 ERP 电子监管码",
+        "三方中西成药商品 | 不允许将追溯码标识改为\"无\"",
+        "自动下架 | 无追溯码的三方中西成药商品自动下架，StopReason: `ITEM_NO_TRACE_CODE_MARK`",
+        "活动品同步 | 追溯码标识传播至所有活动品",
+        "ES 通知 | 自营计算可发 Kafka JZZC_ITEM_EXT；三方计算发送 ItemThirdBasicInfoSyncEvent，不能把通知视为 ES 已可见",
+        "优先级 | 数据源 | 表 | 值含义",
+        "1（最高） | 自定义标识 | `item_store_info_tracking` | trackingCodeFlag: 0=无, 1=有",
+        "2 | ERP 电子监管码 | `item_store_info_ext` | is_electronicmonitoring: 1/13/14=有"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "takeDownItems 捕获异常且不检查 updateShelfStatus 的业务返回，后续通知可继续；未有运行证据时不能把调用或日志认作已下架。"
+      ],
+      "scope": [
+        "三方中西成药追溯码强制校验适用于同时满足以下条件的商品：",
+        "1. 三方门店（`store_type = 4`）",
+        "2. 已上架 B2B 渠道",
+        "3. 中西成药分类（itemClassifyNo=A）"
+      ],
+      "search_terms": [
+        "Dubbo",
+        "ITEM_NO_TRACE_CODE_MARK",
+        "ItemStoreInfoMapper.xml",
+        "ItemStoreInfoTrackingApi.java",
+        "ItemStoreInfoTrackingApiImpl",
+        "ItemStoreInfoTrackingApiImpl.java",
+        "ItemStoreInfoTrackingDO.java",
+        "ItemStoreInfoTrackingMapper.xml",
+        "ItemThirdBasicInfoSyncEvent",
+        "JZZC_ITEM_EXT",
+        "Kafka",
+        "StopReason",
+        "TRACK",
+        "is_electronicmonitoring",
+        "item_store_info_ext",
+        "item_store_info_tracking",
+        "store_type"
+      ],
+      "state_transitions": null,
+      "status": "已验证",
+      "summary": "三方门店已上架的B2B中西成药商品必须具备追溯码标识。系统禁止将此类商品的追溯码标识改为\"无\"。自定义追溯码标识优先于ERP电子监管码；当ERP同步标志为1时，回退到ERP数据源并删除自定义记录。无追溯码的三方中西成药商品自动下架。",
+      "title": "QC-TRACK-001 三方中西成药追溯码强制要求与无码自动下架",
+      "verification_case_ids": [
+        "QC-V-029",
+        "QC-V-030",
+        "QC-V-031",
+        "QC-V-032",
+        "QC-V-033",
+        "QC-V-034"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "场景",
+          "动作"
+        ],
+        "rows": [
+          {
+            "动作": "写仓库和 ext",
+            "场景": "默认仓有效返回"
+          },
+          {
+            "动作": "写仓库，跳过默认 ext",
+            "场景": "非默认仓有效返回"
+          },
+          {
+            "动作": "retryCount 加 1，发送 RabbitMQ",
+            "场景": "首次无响应或空列表"
+          },
+          {
+            "动作": "返回，不写",
+            "场景": "重试后空响应"
+          },
+          {
+            "动作": "清空效期/生产日期",
+            "场景": "重试后空列表"
+          },
+          {
+            "动作": "此方法无库存锁定/自动下架分支",
+            "场景": "日期临期或已过期"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+          "symbol": "updateItemValidityInfo"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+          "symbol": "saveWarehouseStorageInfo"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+          "symbol": "syncItemStorageValidity"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+          "symbol": "syncJzzcerpValidity"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java",
+          "symbol": "send"
+        }
+      ],
+      "id": "QC-VALID-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "有有效 ERP 结果 | 写仓库效期；默认仓另写 ext",
+        "空字符串首次/重试后 | 首次发 RabbitMQ；重试后不写",
+        "空列表首次/重试后 | 首次发 RabbitMQ；重试后对应效期字段写 null",
+        "JZZC 批量入口 | 分批更新 ext，再调用活动品同步",
+        "ES | 源码注释描述 DataX 后续路径；本卡不证明运行投影完成"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [],
+      "scope": [
+        "商品效期数据从 ERP 系统获取，支持多仓库维度存储。默认仓库的效期同步到 `item_store_info_ext` 表，非默认仓库存入 `item_warehouse_storage` 表。"
+      ],
+      "search_terms": [
+        "DataX",
+        "ItemValidityApiImpl",
+        "ItemValidityApiImpl.java#saveWarehouseStorageInfo",
+        "ItemValidityApiImpl.java#syncItemStorageValidity",
+        "ItemValidityApiImpl.java#syncJzzcerpValidity",
+        "ItemValidityApiImpl.java#updateItemValidityInfo",
+        "ItemValidityIncrementRetryService.java#send",
+        "JZZC",
+        "RabbitMQ",
+        "RocketMQ",
+        "VALID",
+        "item_store_info_ext",
+        "item_warehouse_storage",
+        "syncJzzcerpValidity",
+        "updateItemValidityInfo"
+      ],
+      "state_transitions": null,
+      "status": "已验证",
+      "summary": "`updateItemValidityInfo` 查询 ERP 效期，默认仓与非默认仓都写 item_warehouse_storage；默认仓另写 item_store_info_ext。无默认/指定仓或 ERP 地址时直接返回。空响应和解析后的空列表分别处理：首次 retryCount=0 发送一次 RabbitMQ 重试；重试后仍为空字符串不写，空列表则清空对应效期字段。",
+      "title": "QC-VALID-001 效期ERP同步与多仓管理",
+      "verification_case_ids": [
+        "QC-V-035",
+        "QC-V-036",
+        "QC-V-037",
+        "QC-V-038",
+        "QC-V-039",
+        "QC-V-040"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "b4efe031091c87b1cae8673886278af1653ba0bf8c12e4732ff87e3f3d31eedc",
+    "lifecycle/dzsy-license-sync.md": "55ad63736efaa1af4b0ba00f4684b08bf80d012bc483573332a89c84f1c08b98",
+    "lifecycle/medical-insurance-tracking.md": "45094fde610073d2a899a16a4ace779dab853cfb6f7701d166f081403ebc5b84",
+    "lifecycle/registration-cert-compliance.md": "209390d7902b43a6cb4b66f6c1e8093dbd4c693b112cb55265a7162491881508",
+    "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932",
+    "rules/QC-CERT-002.md": "c2015bc92054cd52df02f39b31bece1d0b87d561391c95db561b19a87df0345a",
+    "rules/QC-CERT-003.md": "2da5723b32219cbc7e3399637dc8e5550f14bf1ce0a09b52821fd4de25d7c807",
+    "rules/QC-MED-001.md": "df85ebcd80c37092fc0fb837225ca1dbc2c3457bd70df0461b1f417bfb2881b3",
+    "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f",
+    "rules/QC-VALID-001.md": "1f0307f7a1f9ba8641c5ff8fbc0d138b6554cb9d6a5b0e15b46195e2c6924097",
+    "verification/lifecycle-cases.md": "2a488d9d34d7bc563fd5a48d7c0f9fddc1e007fb823cf3a898d4c94177a6e3ad"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "生成unqualified_type=1的不合规记录",
+      "id": "QC-V-001",
+      "observation": "item_registration_unqualified_record表",
+      "rule_ids": [
+        "QC-CERT-001"
+      ],
+      "scenario": "上架食品类商品无注册证"
+    },
+    {
+      "expected_result": "生成unqualified_type=2的不合规记录",
+      "id": "QC-V-002",
+      "observation": "item_registration_unqualified_record表",
+      "rule_ids": [
+        "QC-CERT-001"
+      ],
+      "scenario": "上架医疗器械类商品无注册证"
+    },
+    {
+      "expected_result": "清理符合条件的缺证记录；仅上传或OCR匹配不证明已清理，事务后投影另验",
+      "id": "QC-V-003",
+      "observation": "目标不合规记录删除状态及审核结果",
+      "rule_ids": [
+        "QC-CERT-001",
+        "QC-CERT-002"
+      ],
+      "scenario": "30天缓冲期内补证审核通过"
+    },
+    {
+      "expected_result": "自动禁售，is_auto_banned=1",
+      "id": "QC-V-004",
+      "observation": "item_store_forbid表和记录标记",
+      "rule_ids": [
+        "QC-CERT-001"
+      ],
+      "scenario": "30天后仍无注册证"
+    },
+    {
+      "expected_result": "下次扫描时自动移除不合规记录",
+      "id": "QC-V-005",
+      "observation": "记录is_delete=1",
+      "rule_ids": [
+        "QC-CERT-001"
+      ],
+      "scenario": "商品分类从食品变更为非食品"
+    },
+    {
+      "expected_result": "先过滤已有记录；并发唯一性和外部副作用仍须实际验证，不由 REPLACE 推断仅处理一次",
+      "id": "QC-V-006",
+      "observation": "记录数量唯一",
+      "rule_ids": [
+        "QC-CERT-001"
+      ],
+      "scenario": "同一商品同时被定时任务和DZSY通知处理"
+    },
+    {
+      "expected_result": "该通知入口需另取当前源码/消费证据；本卡确认的是恢复扫描清理",
+      "id": "QC-V-007",
+      "observation": "记录+Redis+ES",
+      "rule_ids": [
+        "QC-CERT-001"
+      ],
+      "scenario": "DZSY通知证照已上传"
+    },
+    {
+      "expected_result": "按成功分支生成或更新审核通过记录并清理符合条件的缺证/不可售；OCR匹配本身不保证通过，运行结果未验证",
+      "id": "QC-V-008",
+      "observation": "审核记录、缺证/不可售记录及事务后通知",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "自营OCR与DZSY成功分支"
+    },
+    {
+      "expected_result": "非手签待人工审核；手签为签章中，不直接 FAIL",
+      "id": "QC-V-009",
+      "observation": "记录状态",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "自营商品上传注册证OCR不匹配"
+    },
+    {
+      "expected_result": "非手签待审核；手签先签章中；不走该 OCR",
+      "id": "QC-V-010",
+      "observation": "audit_status=0",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "三方商品提交审核"
+    },
+    {
+      "expected_result": "补证 autoAuditLicense 使用首组证照图片；与证照修改流程的类型映射分开",
+      "id": "QC-V-011",
+      "observation": "日志确认OCR调用",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "需要OCR的证照类型"
+    },
+    {
+      "expected_result": "补证流程不能按“其他类型”推断跳过 OCR",
+      "id": "QC-V-012",
+      "observation": "日志确认无OCR调用",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "不需要OCR的证照类型"
+    },
+    {
+      "expected_result": "分别检查两秒锁、手签状态CAS和异步事务；不能仅由锁断言所有并发只成功一条",
+      "id": "QC-V-013",
+      "observation": "只有一个审核记录",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "同一记录并发提交审核"
+    },
+    {
+      "expected_result": "审核状态为FAIL，不合规记录保留",
+      "id": "QC-V-014",
+      "observation": "audit_status和qualification_status",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "OCR通过但DZSY推送失败"
+    },
+    {
+      "expected_result": "核对具名字段和签章分支；此 consumer 不保存 signature_license_url，外部结果另验",
+      "id": "QC-V-015",
+      "observation": "item_store_info.item_basic_id/license_status及签章接口返回",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "scenario": "自营审核通过发送MQ"
+    },
+    {
+      "expected_result": "Consumer创建DZSY商品（如不存在）",
+      "id": "QC-V-016",
+      "observation": "DZSY有对应商品",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "scenario": "三方审核通过发送MQ"
+    },
+    {
+      "expected_result": "获取旧资料仅走按ID分支，空结果不回退primaryCode；后续证照步骤另验",
+      "id": "QC-V-017",
+      "observation": "按ID查询调用和按primaryCode查询未调用",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "scenario": "DZSY商品按itemBasicId查不到"
+    },
+    {
+      "expected_result": "回写CHANGE_FALSE；本链不写stamp_status，抛异常与空流水号分支分别验证",
+      "id": "QC-V-018",
+      "observation": "item_store_info.license_status",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "scenario": "签章流水号为空"
+    },
+    {
+      "expected_result": "外部幂等性未验证，需检查重复消费结果",
+      "id": "QC-V-019",
+      "observation": "DZSY商品唯一",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "scenario": "同一商品同时推送多个MQ"
+    },
+    {
+      "expected_result": "仅抛异常进入重试；计数16后只记日志",
+      "id": "QC-V-020",
+      "observation": "MQ消费日志",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "scenario": "DZSY接口超时"
+    },
+    {
+      "expected_result": "按baseNo存储，Redis缓存更新",
+      "id": "QC-V-021",
+      "observation": "表和Redis key",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "国家医保type=1新增"
+    },
+    {
+      "expected_result": "正常插入",
+      "id": "QC-V-022",
+      "observation": "记录",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "地方医保type=2区域不重叠"
+    },
+    {
+      "expected_result": "双向startsWith检测到重叠；页面只比较各提交组内部",
+      "id": "QC-V-023",
+      "observation": "校验结果",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "导入区域\"42\"与已有\"4201\"重叠"
+    },
+    {
+      "expected_result": "删除\"4201\"后插入\"42\"",
+      "id": "QC-V-024",
+      "observation": "记录变化",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "覆盖导入区域\"42\"已有\"4201\""
+    },
+    {
+      "expected_result": "仅对应 SYS/SALE 页面保存锁明确失败时拒绝；Redis异常可能放行",
+      "id": "QC-V-025",
+      "observation": "返回错误",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "5秒内重复提交"
+    },
+    {
+      "expected_result": "同时删除type=2和type=3",
+      "id": "QC-V-026",
+      "observation": "两种类型记录",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "删除type=4"
+    },
+    {
+      "expected_result": "导入入口不能继承页面保存锁保证，需独立并发验证",
+      "id": "QC-V-027",
+      "observation": "最终数据一致",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "并发导入同一baseNo"
+    },
+    {
+      "expected_result": "需实际 MQ 消费与 ES 查询验证",
+      "id": "QC-V-028",
+      "observation": "ES文档",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "保存后ES查询医保信息"
+    },
+    {
+      "expected_result": "A类中西成药有追溯码仅通过本门禁，不证明满足所有上架条件",
+      "id": "QC-V-029",
+      "observation": "trackingCodeFlag=1",
+      "rule_ids": [
+        "QC-TRACK-001"
+      ],
+      "scenario": "三方中药商品有追溯码"
+    },
+    {
+      "expected_result": "三方关闭ERP同步、A类中西成药B2B已上架、设置无码同时成立才拒绝",
+      "id": "QC-V-030",
+      "observation": "返回错误",
+      "rule_ids": [
+        "QC-TRACK-001"
+      ],
+      "scenario": "三方中药商品设置追溯码为\"无\""
+    },
+    {
+      "expected_result": "A类中西成药符合筛选则调用下架；需检查业务返回与最终状态",
+      "id": "QC-V-031",
+      "observation": "shelf_status和stop_reason",
+      "rule_ids": [
+        "QC-TRACK-001"
+      ],
+      "scenario": "三方中西成药无追溯码且已上架B2B"
+    },
+    {
+      "expected_result": "删除自定义记录，用ERP数据",
+      "id": "QC-V-032",
+      "observation": "tracking记录被删",
+      "rule_ids": [
+        "QC-TRACK-001"
+      ],
+      "scenario": "syncErpTrackingCodeFlag=1"
+    },
+    {
+      "expected_result": "不触发自动下架",
+      "id": "QC-V-033",
+      "observation": "商品仍在上架",
+      "rule_ids": [
+        "QC-TRACK-001"
+      ],
+      "scenario": "自营商品无追溯码"
+    },
+    {
+      "expected_result": "三方基础信息MQ、自营可用Kafka；分别验收ES",
+      "id": "QC-V-034",
+      "observation": "ES文档",
+      "rule_ids": [
+        "QC-TRACK-001"
+      ],
+      "scenario": "追溯码变更后ES查询"
+    },
+    {
+      "expected_result": "item_store_info_ext和warehouse_storage同时更新",
+      "id": "QC-V-035",
+      "observation": "两表数据",
+      "rule_ids": [
+        "QC-VALID-001"
+      ],
+      "scenario": "默认仓库效期更新"
+    },
+    {
+      "expected_result": "仅warehouse_storage更新",
+      "id": "QC-V-036",
+      "observation": "ext表无变化",
+      "rule_ids": [
+        "QC-VALID-001"
+      ],
+      "scenario": "非默认仓库效期更新"
+    },
+    {
+      "expected_result": "发送延迟MQ重试（最多1次）",
+      "id": "QC-V-037",
+      "observation": "MQ消息和重试记录",
+      "rule_ids": [
+        "QC-VALID-001"
+      ],
+      "scenario": "ERP返回空数据"
+    },
+    {
+      "expected_result": "逐条MQ获取效期",
+      "id": "QC-V-038",
+      "observation": "ext表数据",
+      "rule_ids": [
+        "QC-VALID-001"
+      ],
+      "scenario": "批量补全无有效期有库存商品"
+    },
+    {
+      "expected_result": "未声明整体事务/并发顺序；需独立验证",
+      "id": "QC-V-039",
+      "observation": "数据一致",
+      "rule_ids": [
+        "QC-VALID-001"
+      ],
+      "scenario": "同一商品同时触发效期同步"
+    },
+    {
+      "expected_result": "源码仅注释后续DataX路径，运行效果待验证",
+      "id": "QC-V-040",
+      "observation": "ES文档lvalidity/fvalidity",
+      "rule_ids": [
+        "QC-VALID-001"
+      ],
+      "scenario": "DataX同步后ES查询"
+    },
+    {
+      "expected_result": "全部目标原品在提交后通知；活动品按原品剩余不可售记录同步，不强制可售；参见 MC-V-048/050",
+      "id": "QC-V-041",
+      "observation": "原品 MQ、活动品 DB/Redis 聚合类型及消费结果",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "审核解除通知活动品"
+    },
+    {
+      "expected_result": "不产生本次原品/活动品可售刷新；参见 MC-V-049",
+      "id": "QC-V-042",
+      "observation": "两类 MQ 和提交回调",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "scenario": "审核未提交或未解除"
+    },
+    {
+      "expected_result": "空价/分类不因这两字段失败；八位整数即使在比较上限仍因正则拒绝",
+      "id": "QC-V-043",
+      "observation": "校验结果",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "导入可空字段与价格位数"
+    },
+    {
+      "expected_result": "不调用导入校验；只检查已声明的外层字段/默认值/每组地区重复，不视为数据库唯一性",
+      "id": "QC-V-044",
+      "observation": "调用和校验",
+      "rule_ids": [
+        "QC-MED-001"
+      ],
+      "scenario": "页面编辑与导入门禁分离"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-20",
+  "workers": 4,
+  "total_cases": 136,
+  "elapsed_seconds": 233.39,
+  "input_files": 1205,
+  "inputs_changed": [],
+  "input_manifest_sha256": "ab19d972a5307c83ea06a737af2aa05c7ab64ef9622236dfd8c1e483a187616a",
+  "default_thresholds": {
+    "passed": false,
+    "error": "查询评测未达到门槛: complete_rule_groups=0.3333 < 1.0000; capability_coverage=0.6667 < 1.0000"
+  }
+}

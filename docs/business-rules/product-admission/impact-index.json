@@ -1,0 +1,3052 @@
+{
+  "capability": {
+    "slug": "product-admission",
+    "wiki_revision": 34
+  },
+  "reverse_index": {
+    "entrypoints": {
+      "CC 的 `ItemSalesApplyToSfApiImpl.retrySalesApplyFail` 是另一份实现；不能因同名就把该监听器画成直接调用 CC": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "Consumer Group：`AUTO_CROSS_STORE_APPLY`": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "Dubbo 入口：`ItemSalesApplyToThirdApi#createThirdGoods`、`ItemSalesApplyToThirdApi#createThirdGoodsOriginal`": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "HTTP 入口：`POST /item/salesApplyToSf/retrySalesApplyFailInfo`；当前源码仍声明此入口，不据日志文字判断环境迁移进度": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "HTTP 入口：`POST /item/third/salesApply/retrySalesApplyFailInfo`": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "HTTP 入口：`POST /item/third/salesApply/uploadSfExcel`、`POST /item/third/salesApply/matchingSfItemStore`": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "MQ 消费入口：`AutoCrossStoreApplyListener#onMessage`": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "MQ 消费入口：`RetrySalesApplyFailToCommitListener` 监听 `ITEM_THIRD_RETRY_APPLY_INFO_TOPIC`，调用 Consumer 内的 `batch.salesapply.api.ItemSalesApplyToSfApi` 实现": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "Topic：`item-cc_auto-cross-store-apply`": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "saveSalesApply 正式提交 applyType=1 后调用 saleApplyToDZSY。": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/dzsy-push.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/dzsy-push.md"
+        ],
+        "rules": [
+          "PA-APPLY-001"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-016",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "三方店铺商品通过页面导入、开放平台同步或一键匹配进入申码流程。": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "三方申码失败数据可从页面入口再次提交。2026-09-20 局部复核当前 CC 实现和 Consumer 本地实现，修正去重、状态、通知顺序及异常重投描述；未执行实际申码或 MQ 验证，关联规则原审校日期不因此刷新。": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "合营候选查询、matchingItemStore 老码匹配及 saveSalesApply 提交。": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "合营新品申码成功后，系统自动触发跨店申码，将商品复制到其他关联店铺。": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "开放平台入口：`POST /open/sync/createThirdGoods`": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      }
+    },
+    "paths": {
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/hybrid-apply-submit.md",
+          "rules/PA-APPLY-002.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md",
+          "rules/PA-APPLY-001.md",
+          "rules/PA-APPLY-002.md",
+          "rules/PA-APPLY-009.md",
+          "rules/PA-APPLY-010.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md",
+          "rules/PA-APPLY-004.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/hybrid-apply-submit.md",
+          "rules/PA-APPLY-002.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/third-apply-create.md",
+          "rules/PA-APPLY-004.md",
+          "rules/PA-APPLY-005.md",
+          "rules/PA-APPLY-007.md",
+          "rules/PA-APPLY-008.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemSalesApplyController.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "rules/PA-APPLY-002.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-002"
+        ],
+        "verification_cases": [
+          "PA-V-003"
+        ]
+      },
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemSalesApplyToSfController.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdSalesApplyController.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "rules/PA-APPLY-002.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-002"
+        ],
+        "verification_cases": [
+          "PA-V-003"
+        ]
+      },
+      "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyDubboApiClient.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "rules/PA-APPLY-003.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-003"
+        ],
+        "verification_cases": [
+          "PA-V-004",
+          "PA-V-019",
+          "PA-V-020"
+        ]
+      },
+      "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyToSfDubboApiClient.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/AutoCrossStoreApplyListener.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/cross-store-apply.md",
+          "rules/PA-APPLY-006.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/RetrySalesApplyFailToCommitListener.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/hybrid-apply-submit.md",
+          "rules/PA-APPLY-001.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/ItemSalesApplyToSfApiImpl.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/impl/ItemOldSales2ApplyServiceImpl.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "rules/PA-APPLY-001.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-016",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/remote/ItemSalesApplyDubboApiClient.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/cross-store-apply.md",
+          "rules/PA-APPLY-006.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemSalesApplyService.java": {
+        "confidence": "documented",
+        "evidence": [
+          "facts.json",
+          "lifecycle/cross-store-apply.md",
+          "rules/PA-APPLY-006.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      }
+    },
+    "symbols": {
+      "AUTO_CROSS_STORE_APPLY": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "AutoCrossStoreApplyListener#onMessage": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "ITEM_THIRD_RETRY_APPLY_INFO_TOPIC": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "ItemCrossStoreApplyEvent": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "ItemSalesApplyApiImpl.java#saleApplyToDZSY": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "ItemSalesApplyApiImpl.java#saveSalesApply": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "ItemSalesApplyToSfApiImpl#batchSaveSaleApplySfByMq": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "ItemSalesApplyToSfApiImpl.retrySalesApplyFail": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "ItemSalesApplyToThirdApi#createThirdGoods": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "ItemSalesApplyToThirdApi#createThirdGoodsOriginal": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "ItemStoreInfoApiImpl.java#selectSalesApplyItemByPage": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "ItemStoreMatchingCO": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "MatchingIndustryLibrariesEvent": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "OpenThirdBaseEvent.data": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "PROPAGATION_REQUIRES_NEW": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "RetrySalesApplyFailToCommitListener": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "SalesApplyToErpListener.java#handle": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "THIRD_ERP_SYNC": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "ThirdExceptionInfoEnum.ITEM_CREATE_EXISTS": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "TransactionSynchronization#afterCommit": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "TransactionSynchronization#afterCommit()": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "applySendOpen": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "applyStoreId": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "batch.salesapply.api.ItemSalesApplyToSfApi": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "batchSaveSaleApplySf": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "batchSaveSaleApplySfByMq": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "checkHolderAndManufacturerAuthV2": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "checkStoreJspAuthV2": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "createThirdGoods": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "createThirdGoodsOriginal": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "crossStoreSalesApply": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "fillThirdItemQO": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "filterExistErpNo": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java#saleApplyToDZSY": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java#saveSalesApply": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/dzsy-push.md",
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#selectSalesApplyItemByPage": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "itemCleanApplyBuildService": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "itemThirdStoreOriginalInfoMapper.getExistsErpNoList": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_matching_industry_libraries": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_sales_apply": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md",
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md",
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-006",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-011",
+          "PA-V-012",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_store_info": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_third_store_original_info": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java#handle": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/hybrid-apply-submit.md"
+        ],
+        "rules": [
+          "PA-APPLY-001",
+          "PA-APPLY-002",
+          "PA-APPLY-003",
+          "PA-APPLY-009",
+          "PA-APPLY-010"
+        ],
+        "verification_cases": [
+          "PA-V-001",
+          "PA-V-002",
+          "PA-V-003",
+          "PA-V-004",
+          "PA-V-013",
+          "PA-V-014",
+          "PA-V-015",
+          "PA-V-016",
+          "PA-V-019",
+          "PA-V-020",
+          "PA-V-021",
+          "PA-V-022",
+          "PA-V-025"
+        ]
+      },
+      "matchingIndustryLibrariesRocketService": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "onMessage": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "retrySalesApplyFail": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "source": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "thirdItemCreateAfterStorageSyncService": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "updateBatchById": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      }
+    },
+    "tables": {
+      "applySendOpen": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "fillThirdItemQO": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "filterExistErpNo": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_sales_apply": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_store_info": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_third_store_original_info": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "updateBatchById": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      }
+    },
+    "topics": {
+      "ITEM_THIRD_RETRY_APPLY_INFO_TOPIC": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "ItemCrossStoreApplyEvent": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "RetrySalesApplyFailToCommitListener": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "applySendOpen": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md",
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "batch.salesapply.api.ItemSalesApplyToSfApi": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "batchSaveSaleApplySf": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "cc_auto": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "item-cc_auto-cross-store-apply": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/cross-store-apply.md"
+        ],
+        "rules": [
+          "PA-APPLY-006"
+        ],
+        "verification_cases": [
+          "PA-V-011",
+          "PA-V-012"
+        ]
+      },
+      "itemCleanApplyBuildService": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_matching_industry_libraries": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_sales_apply": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "item_store_info": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "matchingIndustryLibrariesRocketService": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "thirdItemCreateAfterStorageSyncService": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-create.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005",
+          "PA-APPLY-007",
+          "PA-APPLY-008"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-009",
+          "PA-V-010",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      },
+      "updateBatchById": {
+        "confidence": "documented",
+        "evidence": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "external_rules": [],
+        "lifecycle_files": [
+          "lifecycle/third-apply-retry.md"
+        ],
+        "rules": [
+          "PA-APPLY-004",
+          "PA-APPLY-005"
+        ],
+        "verification_cases": [
+          "PA-V-005",
+          "PA-V-006",
+          "PA-V-007",
+          "PA-V-008",
+          "PA-V-017",
+          "PA-V-018",
+          "PA-V-023",
+          "PA-V-024",
+          "PA-V-026",
+          "PA-V-027",
+          "PA-V-028",
+          "PA-V-029"
+        ]
+      }
+    }
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "a48d2bbb0cc4642db0ee9fd58125ba4c20e13e6274f8016f4d2da8b79833d278",
+    "facts.json": "1c686691e931c7efc297156df3fe5b67a012c78ec7de5a2c1d60016c583bb2ef",
+    "lifecycle/cross-store-apply.md": "0736d0dbe58d8b4ebf84d9f4227f48fa4b3339ca864db426cd3add4b153fa7e0",
+    "lifecycle/dzsy-push.md": "b0d65dc96a5f222d6920ac994144153cab07a091533fdf1a4cded5cfe3737553",
+    "lifecycle/hybrid-apply-submit.md": "a6e6cf713c466d62a15214c8a222b9fd9794af0f18b193082b93f584821dee73",
+    "lifecycle/third-apply-create.md": "e68226a0f01532bd3956435f87ae5cacb4d67c4c422055aa312209ca289d7791",
+    "lifecycle/third-apply-retry.md": "2814eafb134abfab8aa1dea632b9ce054c10feb462dbf444caedb7d3557e99f9",
+    "rules/PA-APPLY-001.md": "46ccb93153c034a7dd239ef2f6ed8e8ab148b8686a2d81bfbbcc9dc6f9665eed",
+    "rules/PA-APPLY-002.md": "db77c7323e0ea14f460c898a4040c407e1378308de9cb2da49c695f0b97b7d87",
+    "rules/PA-APPLY-003.md": "c740e05284b13b074d961ea6b2220c32d6349717a747208aef8e8572935ec8fd",
+    "rules/PA-APPLY-004.md": "bee7d2509351f428c38db672647eff62eaacf5831c01620f02a44a27103a7e9f",
+    "rules/PA-APPLY-005.md": "aa2af97c915113cd2e0bebd6ed8e092ed34aaa72b078a7d2414b3b78a6a1523c",
+    "rules/PA-APPLY-006.md": "e64313ee0aa6cdb304452117a1eb9ce46e816d7dd0b97113c39a660993930fcc",
+    "rules/PA-APPLY-007.md": "6bdecddd8a03164b6a665719e86b6ebc587e017b38ee84bbb569e23f605cc965",
+    "rules/PA-APPLY-008.md": "2a0613e5feb9d640493e0625b544456a0cf6780c994057e3043e39cb52266f86",
+    "rules/PA-APPLY-009.md": "a7c597f9e1fb4c613f906168a114678ec87c3543fffa00bd9820dfa0487983f4",
+    "rules/PA-APPLY-010.md": "27f893db19f617fe4d7b132fd2acda3e4744e33f3a94e4d2d05ed64a58430248",
+    "verification/lifecycle-cases.md": "78d4f0a417685dff62cc008bc56146072a5aaeac9293e050befd7d5b9f2c8083"
+  },
+  "sources": {
+    "coverage": "coverage.json",
+    "external_rules": [],
+    "facts": "facts.json",
+    "gap_review": "gap-review.json",
+    "lifecycle": [
+      "lifecycle/cross-store-apply.md",
+      "lifecycle/dzsy-push.md",
+      "lifecycle/hybrid-apply-submit.md",
+      "lifecycle/third-apply-create.md",
+      "lifecycle/third-apply-retry.md"
+    ],
+    "readme": "README.md",
+    "rules": [
+      "rules/PA-APPLY-001.md",
+      "rules/PA-APPLY-002.md",
+      "rules/PA-APPLY-003.md",
+      "rules/PA-APPLY-004.md",
+      "rules/PA-APPLY-005.md",
+      "rules/PA-APPLY-006.md",
+      "rules/PA-APPLY-007.md",
+      "rules/PA-APPLY-008.md",
+      "rules/PA-APPLY-009.md",
+      "rules/PA-APPLY-010.md"
+    ],
+    "verification": "verification/lifecycle-cases.md",
+    "wiki_state": ".wiki-state.json"
+  },
+  "unmapped_signals": []
+}

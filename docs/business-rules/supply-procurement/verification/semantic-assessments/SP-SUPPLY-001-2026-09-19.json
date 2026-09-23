@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "SP-SUPPLY-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "审核人匹配与供货计划拆分：纠正旧卡过度顺序/事务/交付结论。",
+  "source_hashes": {
+    "rules/SP-SUPPLY-001.md": "d615b36c005c142b21e1c752b0eecfb0eac87c8ed35049142c4ee9abee991aef",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java": "47be77c28b7fcf1eee08828cf62884031574b3980401b0f41330edaf4e86ea91",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/supplyplanmanage/entity/SupplyAuditorDO.java": "f33ce9fce97bcf84b762e591ff3ac7f0f910b160fb614e2c32451d89ea8a3fe1",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/api/SupplyOrderGenerateApi.java": "0e1d471c11417e249b09395d3893f782caba55d9605b809102943e2d04fb0c4c",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java": "2b15e16baa8dbb114f56902600df046dc15a734d1dd592799593e6289da6b46b",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml": "47702790416b570566d9b14706259171e5e05955abcd7f1181343cda840a2b7c"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "splitCheckUser按auditorType=1查询未删除配置，商品itemStoreId精确匹配优先，再按经营简码10/8/6/4/2位逐级匹配。10位仅在原码长度等于10时参与，其余层级要求长度足够；不是分类、供应商等另外五类维度。查询包含storeId，Java匹配仅比较configType/configCode，跨店混合输入的隔离不能仅靠后续匹配推断。未匹配放入key=1L的“未配置审核人”组，它不是已确认的员工ID。\n\nsaveSupplyPlan使用匹配结果分组生成供货计划审核主明细，再删除购物车；不是此处直接生成最终供货订单。配置组写checkUserId；未配置组仅在addSource=2或店铺自动审核条件下进入noCheckList，否则进checkList并发送通知。返回checkPlanNoListStr/noCheckPlanNoListStr。后续saveSupplyOrder是独立阶段。\n\n### 门禁决策表\n\n| 优先级/条件 | 源码动作 | 边界 |\n|---|---|---|\n| 商品级配置匹配 | 归对应审核人 | SQL按店铺查询，Java匹配未再次比较storeId |\n| 商品级未匹配，简码符合长度 | 依次尝试10/8/6/4/2 | 命中即停止该商品后续匹配 |\n| 所有配置未匹配 | 归key=1L组 | 表示无配置，不宣称员工1 |\n| key=1且addSource=2或storeAutoAudit | 加入noCheckList | 是计划审单分类，不证明后续ERP交付 |\n| 其他组 | 加入checkList并尝试通知 | 通知及跨系统结果另验 |",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/supplyplanmanage/entity/SupplyAuditorDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/api/SupplyOrderGenerateApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "saveSupplyPlan声明@Transactional(rollbackFor=Exception.class)，但主体catch后返回失败，未重新抛出或显式setRollbackOnly；不能从注解推断每次失败均整体回滚。splitCheckUser自身无事务。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/supplyplanmanage/entity/SupplyAuditorDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/api/SupplyOrderGenerateApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先读取购物车/商品并校验，匹配分组后逐组写计划及明细、删除购物车、区分checkList/noCheckList；最终供货订单另建。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/supplyplanmanage/entity/SupplyAuditorDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/api/SupplyOrderGenerateApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "主体吞掉Exception并返回失败，先前写入是否回滚取决于实际事务/下层异常标记；方法前段try外异常另行传播。qry跨组复用，仅配置组setCheckUserId，未配置组没有清空该值，存在继承上组审核人风险；需混合分组测试，运行结果未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/supplyplanmanage/entity/SupplyAuditorDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/api/SupplyOrderGenerateApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml"
+      ]
+    }
+  ]
+}

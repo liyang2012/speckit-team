@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "rule_id": "MED-004",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "差量保存、组合删除与导入消息范围；逐段源码复核并更正规则及运行证据边界。",
+  "source_hashes": {
+    "rules/MED-004.md": "607c224b6ff80044ad21fa733d793e7045d6dccca665eb72a806a51d7167195a",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java": "84047dff0dabd69821e595edfa3a84efea077e8a123ad6bbd8193994d2395498"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "差量按medicalId三态，type4 SQL更新2/3；普通输入消息与V2重查消息分开。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "类及这些方法无整体事务；removeByIds语义依赖@TableLogic。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "插入→更新→删除→区域消息→缓存；组合删先收集商品再SQL。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "空列表null；删除null会NPE；活动品异常未在删除处吞掉，部分写入可能保留。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java"
+      ]
+    }
+  ]
+}

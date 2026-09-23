@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "QC-CERT-002",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "重新核对autoAuditLicense两重载：二参委托三参，业务分支结论保持；将无法唯一解析的方法锚点改为整文件，保留前次审校历史。",
+  "source_hashes": {
+    "rules/QC-CERT-002.md": "c2015bc92054cd52df02f39b31bece1d0b87d561391c95db561b19a87df0345a",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java": "d1c3395b625750afdb81723699259344cc9f73f1b81b7b953e03085d98b3f7c8",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "二参autoAuditLicense委托三参并传null；三参执行首组图片OCR及DZSY，原已审状态分流保持。首组图片任一OCR与非空approvalNo相等才remoteDz；不匹配转0待审核或authType2转4签章中。匹配后明确flag=false才FAIL，三方不走此OCR。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "非手签在线程中显式事务提交/回滚；手签在提交事务内；forbidRedis注册afterCommit，回滚不执行通知。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "OCR后DZSY成功才按同店批准文号与返回基本码清理；随后审核记录，再提交后通知。updateLicenseDetail区分审核和免审，免审也可同步手签。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "OCR非成功响应空值转人工；HTTP/解析异常由事务调用方处理，不概括为FAIL。异步catch回滚日志，主请求成功不证明审核通过。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+      ]
+    }
+  ]
+}

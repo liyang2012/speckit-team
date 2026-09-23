@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "rule_id": "SR-LIMIT-002",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "v3.7.0当前源码逐段核验；纠正门禁、投影及异常过度承诺，具体结论见checks。",
+  "source_hashes": {
+    "rules/SR-LIMIT-002.md": "3efb1cd44953028d5c01a44c0ff6ce176b5ba9aaba20ecf9e862c920d710eaae",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java": "60c9bb98023017bd7aa8fa920a29fa535a112cd450949971ef94032d16c9158c",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java": "c09588e7fbcd40f4c924649b5d354ec5bf609574400980cdb30ebad2200efeb7",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java": "bd683e7d1db0c6026c871361d189d9735c6c895df60da76edef2adb6f4e8ed3a",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java": "7606025f173eeab6d63ed0af6ba9d1d5cf25e8b904ea3de5ce5ab1914e1fd749"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "LimitRuleTypeEnum定义1至5。Consumer按当前时间读取商品/标签规则，type5拼接limit_rule_no与area_type_code，CustTypeEnum生成token；B2B保留isShow、ZYT固定0-，缺关键字段跳过。新增表混入渠道/内码已纠正。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSale",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSaleSendMQ"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "batchSaveItemStoreLimitSale与大批量分流入口的事务注解为注释，不能以抽象Handler签名证明单条独立事务；当前代码无DB+MQ整体原子保证。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSale",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSaleSendMQ"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "小批量可能删旧并发删除事件→500条一组插入→发插入事件；商品>100、客户>500或组合>2000转大批量异步构建消息，成功响应不保证同步落库。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSale",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSaleSendMQ"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "onMessage异常等于16次只记录，其余抛出；joinEsLimitSaleInfo/activeEsLimitSaleInfo对逐商品投影调用catch后继续，Kafka发送不等待结果，外层重试不能覆盖所有投影失败。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSale",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSaleSendMQ"
+      ]
+    }
+  ]
+}

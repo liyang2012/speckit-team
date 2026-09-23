@@ -1,0 +1,18 @@
+{
+  "capability": "purchase-restriction",
+  "added_rules": [],
+  "changed_markdown": [
+    "README.md",
+    "lifecycle/purchase-restriction-audit.md",
+    "lifecycle/purchase-restriction.md",
+    "rules/PR-AUDIT-001.md",
+    "rules/PR-CHANNEL-001.md",
+    "rules/PR-CUST-001.md",
+    "rules/PR-QUOTA-001.md",
+    "rules/PR-STEP-001.md",
+    "rules/PR-SYNC-001.md",
+    "rules/PR-THIRD-001.md",
+    "verification/lifecycle-cases.md"
+  ],
+  "external_rule_drift": []
+}

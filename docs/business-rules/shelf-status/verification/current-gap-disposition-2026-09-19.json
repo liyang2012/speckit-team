@@ -1,0 +1,130 @@
+{
+  "scope": "当前coverage新增或证据漂移处置；原始处置另存gap-disposition-2026-09-19.json",
+  "gaps": [
+    {
+      "id": "COV-057610D65D56",
+      "status": "confirmed",
+      "notes": "SS002独立聚合算法已校正，但全调用覆盖与运行主表/渠道一致性未验。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-07A30D40A643",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-0F57E0B7236E",
+      "status": "confirmed",
+      "notes": "SS006新ZYT使共享QO=1且不恢复，状态来源不同影响消息/日志/时间；待混合批次验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-167C01304662",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-363CEE9508B1",
+      "status": "confirmed",
+      "notes": "SS004已核实原品/活动品扩展及DB后Redis写，生产消费及序列化运行未验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-3975B4C12EF9",
+      "status": "confirmed",
+      "notes": "SS007新品isShelfByChannal失败日志解引用可能为null的DTO；保留NPE与分店调用边界风险。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-44C6534E16BE",
+      "status": "confirmed",
+      "notes": "SS003限额前未去重、无锁且首商品取storeId，均是源码边界，需重复/并发/混店验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-48FAC8EEEAAA",
+      "status": "confirmed",
+      "notes": "SS002聚合与writer分离且无整体事务声明，触发缺失与下游失败可能不一致，需对账。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-64919C9345C4",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-6A4E7C9D1F83",
+      "status": "confirmed",
+      "notes": "SS004 Consumer先DB后Redis、等16次异常停止，写JSON字符串与读逗号转换兼容需真实序列化验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-6F0184B8761B",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-7374E01B42AE",
+      "status": "promoted",
+      "notes": "aliases新增申请上架/上架前校验词对应SS001/007/008；V2/V3差异已写明，原COV-CFEDF78A60E0处置保留原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-80AEC1ACB8FD",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-82574EC742D8",
+      "status": "confirmed",
+      "notes": "SS008已核实V2提示/V3拦截、固定文案解析、Common漏传渠道及null分支不return，源码风险仍在。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-A7EDF3DB73E3",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-B63105DFB8DE",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-BCB4D0C961EF",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-BCD92503AB6E",
+      "status": "confirmed",
+      "notes": "SS001入口迁移未证明完整，V2低成本不移除valid、writer无整体事务、新ZYT副作用保留。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-C270DCEB8DFC",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-C2D6F0079CBA",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-C6BACCBA670B",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-C95783E5DEB5",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-E4CE74A3EF2A",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-F5F09EB99A78",
+      "status": "confirmed",
+      "notes": "SS005未知非空类型无匹配分支与ZYT改变QO均影响日志组装；运行行为待验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    },
+    {
+      "id": "COV-FCA131EF7DFD",
+      "status": "confirmed",
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。"
+    }
+  ]
+}

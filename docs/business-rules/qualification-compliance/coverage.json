@@ -1,0 +1,259 @@
+{
+  "candidate_review_summary": {
+    "needs_recheck": 0,
+    "open": 0,
+    "processed": 0,
+    "total": 0
+  },
+  "candidate_sources": {
+    "aliases": {
+      "available": true,
+      "matches": []
+    },
+    "facts_open_items": [
+      "电子首营包装器把非200响应转换为false，调用方按缺证处理；外部失败与真实缺证未在该返回合同中区分。实际误禁售是否发生未验证。",
+      "覆盖导入先删后插且没有整体事务，异常被捕获后返回失败；Redis锁异常默认放行。存在部分完成和并发放行边界，实际受影响数据未验证。",
+      "takeDownItems 捕获异常且不检查 updateShelfStatus 的业务返回，后续通知可继续；未有运行证据时不能把调用或日志认作已下架。"
+    ],
+    "gitnexus_wiki": {
+      "available": true,
+      "repositories": [
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+          "dirty": false,
+          "from_commit": "80c880c660b8beb5ecfc5f5a2a160f4bb23b8811",
+          "generated_at": "2026-07-11T07:07:19.683Z",
+          "repository": "item2/jzt-item-cc",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+          "dirty": false,
+          "from_commit": "5e05725606f53a7d50ad3a4d7682ed6589c461fd",
+          "generated_at": "2026-06-17T10:43:39.230Z",
+          "repository": "item2/jzt-item-web",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+          "dirty": false,
+          "from_commit": "9b8d0cb4536e37f7d6b94b5f8681a27104389ec2",
+          "generated_at": "2026-07-10T02:44:13.954Z",
+          "repository": "jzt-item-consumer",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        }
+      ],
+      "terms": [
+        "qualification-compliance",
+        "资质证照与合规（qualification-compliance）"
+      ]
+    },
+    "impact_unmapped_signals": []
+  },
+  "capability": {
+    "slug": "qualification-compliance",
+    "wiki_revision": 15
+  },
+  "documented": {
+    "entrypoint_snippets": [
+      "ItemLicenseToSYListener 与 UpdateLicenseToDzsyListener 收到各自证照事件。",
+      "医保页面保存/导入与追溯码批量维护是独立入口。",
+      "缺证候选由 registrationCheck 检测；到期候选交 handleAutoForbidSale；上传证照调用 createAuditLicense。"
+    ],
+    "evidence_paths": [
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java"
+    ],
+    "lifecycle_files": [
+      "lifecycle/dzsy-license-sync.md",
+      "lifecycle/medical-insurance-tracking.md",
+      "lifecycle/registration-cert-compliance.md"
+    ],
+    "rules": [
+      "QC-CERT-001",
+      "QC-CERT-002",
+      "QC-CERT-003",
+      "QC-MED-001",
+      "QC-TRACK-001",
+      "QC-VALID-001"
+    ],
+    "verification_cases": [
+      "QC-V-001",
+      "QC-V-002",
+      "QC-V-003",
+      "QC-V-004",
+      "QC-V-005",
+      "QC-V-006",
+      "QC-V-007",
+      "QC-V-008",
+      "QC-V-009",
+      "QC-V-010",
+      "QC-V-011",
+      "QC-V-012",
+      "QC-V-013",
+      "QC-V-014",
+      "QC-V-015",
+      "QC-V-016",
+      "QC-V-017",
+      "QC-V-018",
+      "QC-V-019",
+      "QC-V-020",
+      "QC-V-021",
+      "QC-V-022",
+      "QC-V-023",
+      "QC-V-024",
+      "QC-V-025",
+      "QC-V-026",
+      "QC-V-027",
+      "QC-V-028",
+      "QC-V-029",
+      "QC-V-030",
+      "QC-V-031",
+      "QC-V-032",
+      "QC-V-033",
+      "QC-V-034",
+      "QC-V-035",
+      "QC-V-036",
+      "QC-V-037",
+      "QC-V-038",
+      "QC-V-039",
+      "QC-V-040",
+      "QC-V-041",
+      "QC-V-042",
+      "QC-V-043",
+      "QC-V-044"
+    ]
+  },
+  "gap_review_summary": {
+    "closed": 0,
+    "needs_recheck": 0,
+    "open": 3,
+    "reviewed": 3
+  },
+  "gaps": [
+    {
+      "description": "覆盖导入先删后插且没有整体事务，异常被捕获后返回失败；Redis锁异常默认放行。存在部分完成和并发放行边界，实际受影响数据未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "0E33DB797A7296529BCB8376D1FD65C6C63405F321B37BA58214582ABB6E1F25",
+      "id": "COV-0E33DB797A72",
+      "legacy_id": "COV-003",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "覆盖导入先删后插且没有整体事务，异常被捕获后返回失败；Redis锁异常默认放行。存在部分完成和并发放行边界，实际受影响数据未验证。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "电子首营包装器把非200响应转换为false，调用方按缺证处理；外部失败与真实缺证未在该返回合同中区分。实际误禁售是否发生未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "0F8D9CE5EF89F7E9C2892FC45930FF44D1F2BE16B95126A0546ADED50182C057",
+      "id": "COV-0F8D9CE5EF89",
+      "legacy_id": "COV-002",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "电子首营包装器把非200响应转换为false，调用方按缺证处理；外部失败与真实缺证未在该返回合同中区分。实际误禁售是否发生未验证。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "takeDownItems 捕获异常且不检查 updateShelfStatus 的业务返回，后续通知可继续；未有运行证据时不能把调用或日志认作已下架。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "416BFA2A3806826F2E264654186148A44840E5504F6A892D6B25CDE91521FEDF",
+      "id": "COV-416BFA2A3806",
+      "legacy_id": "COV-001",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "takeDownItems 捕获异常且不检查 updateShelfStatus 的业务返回，后续通知可继续；未有运行证据时不能把调用或日志认作已下架。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    }
+  ],
+  "review_summary": {
+    "needs_recheck": 0,
+    "reviewed": 6,
+    "unreviewed": 0
+  },
+  "risk_review_summary": {
+    "identified": 3,
+    "needs_recheck": 0,
+    "total": 3
+  },
+  "schema_version": 2,
+  "source_hashes": {
+    "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+    "README.md": "b4efe031091c87b1cae8673886278af1653ba0bf8c12e4732ff87e3f3d31eedc",
+    "candidate-review.json": "70ad4422b583bfa8c780df0bc0b2571c5596664a54f8c655f1eae3e9fbfcfbe3",
+    "facts.json": "9bec28a361ee298932a034ddb1b79725215b3c5deea4e88bc65e285273651398",
+    "gap-review.json": "636b61c9cd9da6cb63d1150ea0c82da4bde7e44e25f25c4cc1be546d4c68a30b",
+    "lifecycle/dzsy-license-sync.md": "55ad63736efaa1af4b0ba00f4684b08bf80d012bc483573332a89c84f1c08b98",
+    "lifecycle/medical-insurance-tracking.md": "45094fde610073d2a899a16a4ace779dab853cfb6f7701d166f081403ebc5b84",
+    "lifecycle/registration-cert-compliance.md": "209390d7902b43a6cb4b66f6c1e8093dbd4c693b112cb55265a7162491881508",
+    "review.json": "b5de62ec81a0a58e87b56d37eeaa4574a1bc336105cec8634a91edd9b4d9bf5e",
+    "risk-review.json": "3580d0ae46fccdcdbdab3b4c156e4251fdfbeb81708bc402bff48922ab4f5b6f",
+    "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932",
+    "rules/QC-CERT-002.md": "c2015bc92054cd52df02f39b31bece1d0b87d561391c95db561b19a87df0345a",
+    "rules/QC-CERT-003.md": "2da5723b32219cbc7e3399637dc8e5550f14bf1ce0a09b52821fd4de25d7c807",
+    "rules/QC-MED-001.md": "df85ebcd80c37092fc0fb837225ca1dbc2c3457bd70df0461b1f417bfb2881b3",
+    "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f",
+    "rules/QC-VALID-001.md": "1f0307f7a1f9ba8641c5ff8fbc0d138b6554cb9d6a5b0e15b46195e2c6924097",
+    "verification/lifecycle-cases.md": "2a488d9d34d7bc563fd5a48d7c0f9fddc1e007fb823cf3a898d4c94177a6e3ad"
+  }
+}

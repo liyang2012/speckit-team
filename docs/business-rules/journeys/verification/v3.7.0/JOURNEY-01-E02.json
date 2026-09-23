@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "journey_id": "JOURNEY-01",
+  "edge_id": "JOURNEY-01-E02",
+  "rule_id": "JOURNEY-01-E02",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+  "source_hashes": {
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "5476dadc59454222701b5da613a8ebafd251d662c19f41a6e8f6aa0ac7d2e785",
+    "rules/JOURNEY-01-E02.md": "42775a1d2c3338bd17b1acc87adca22d287770d654b900c9893693bb8b81d0ea"
+  },
+  "dependency_hashes": {
+    "product-admission/PA-APPLY-007": {
+      "document": "6bdecddd8a03164b6a665719e86b6ebc587e017b38ee84bbb569e23f605cc965",
+      "evidence": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "1b36f12ef75ccbb880e9356849078ae8bdfc4990df84f28ee9353d8665c37c68"
+      },
+      "review": "05d728c5106284e3118edaff69f750bae7bb7d262d5701a92929b0f24c1c978d"
+    }
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "checkIsSpecialControlByApply 返回 true；将当前 QO 设为 SUBMIT_FALSE，记录特药失败原因与异常条目，continue 跳过后续正常匹配结果处理；不在此边声称 DB 已写入。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "当前分支修改输入QO和异常条目集合后continue；未在此分支证明数据库状态或跨系统原子提交。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "当前源码在 process 到 reject 的次序和条件：将当前 QO 设为 SUBMIT_FALSE，记录特药失败原因与异常条目，continue 跳过后续正常匹配结果处理；不在此边声称 DB 已写入。；关联规则确认不能替代本连接核验。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "特药分支写失败状态并continue；只修改当前QO，不等于数据库已回写。 正常匹配结果被跳过；本连接未定义自动补偿或人工放行接口。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java#ItemSalesApplyToThirdApiImpl#thirdItemCreateQOListProcessor"
+      ]
+    }
+  ]
+}

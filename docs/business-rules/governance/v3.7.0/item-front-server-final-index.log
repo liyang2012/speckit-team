@@ -1,0 +1,14 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+[2Kanalyzer runner identity changed (stamped schema 4, this build uses schema 4); forcing a full rebuild so the index provenance matches the analyzer and dependency/native runtime that produced it.
+{"level":40,"time":1789819973052,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":734,"entryPointsUnexplored":0,"walksCutByBudget":25,"tracesDepthCapped":0,"calleesDropped":2308,"processesDropped":0},"msg":"[processes] 480 flows reported, but whole flows are MISSING: 734 of 934 candidate entry point(s) never ranked in, 0 ranked entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 2308 callee(s) skipped at maxBranching, 25 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code path does not exist."}
+[2KRebuilt the graph and FTS while reusing cached parser output for 866 file(s) (parse cache 99+1.6.12). For same-version capture/query development changes, increment SCHEMA_BUMP in src/storage/parse-cache.ts to invalidate parser output.
+{"level":30,"time":1789820147763,"name":"gitnexus","msg":"name-fallback resolution: 1 call site (1 distinct caller-file/name pairs), 0 refused as impossible (guessed/refused by language: java 1/0)"}
+
+  Repository indexed successfully (180.3s)
+
+  44,588 nodes | 93,439 edges | 269 clusters | 480 flows
+  /Users/liyang/dev/ziyws/dev2/item-front/item-front-server
+

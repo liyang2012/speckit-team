@@ -1,0 +1,2297 @@
+{
+  "candidates": {
+    "CAND-000B882BC4C0": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：## 一品多码活动品。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-000B882BC4C0": "000b882bc4c039a04a3d82b2e550dff588df248f749545bd63c8c956876ede33",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "## 一品多码活动品"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：## 一品多码活动品。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。\n2026-09-20 别名局部复核：一品多码段的活动品语境、activeItemStoreId/newItemStoreId 对象映射未变；其他能力短词不扩大该候选为独立业务不变量。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 out_of_scope。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-000B882BC4C0": "000b882bc4c039a04a3d82b2e550dff588df248f749545bd63c8c956876ede33",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "## 一品多码活动品"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：## 一品多码活动品。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。\n2026-09-20 别名局部复核：一品多码段的活动品语境、activeItemStoreId/newItemStoreId 对象映射未变；其他能力短词不扩大该候选为独立业务不变量。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 out_of_scope。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：活动品语境与 activeItemStoreId/newItemStoreId 映射未变；标题、别名和对象导航没有成为新的独立业务不变量。 本条导航正文与原证据/目标映射仍相符。 本次保留 out_of_scope；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+            "coverage.json#CAND-000B882BC4C0": "000b882bc4c039a04a3d82b2e550dff588df248f749545bd63c8c956876ede33",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "## 一品多码活动品"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "标题仍为导航；本轮新增type2专属入口说明由MC-ENTRY-001承接，不把泛称裂变品都解释为type2。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            "../aliases.md": "9dfcee96609a6af7df6d09c47335b310199903157b41ce5d60f840cfe14b006d",
+            "coverage.json#CAND-000B882BC4C0": "000b882bc4c039a04a3d82b2e550dff588df248f749545bd63c8c956876ede33",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "## 一品多码活动品"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "标题仅为能力导航；新增复制按钮准入与PRICE_ONLY合同由既有规则承接，不把所有活动品归为type2。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "out_of_scope",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        "../aliases.md": "bac73b2503869f8bd2897ccd20d64c692146970c33f0fd9a097e7254a5bc242f",
+        "coverage.json#CAND-000B882BC4C0": "000b882bc4c039a04a3d82b2e550dff588df248f749545bd63c8c956876ede33",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "## 一品多码活动品"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    },
+    "CAND-033F753DD34E": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/README.md"
+          ],
+          "needs_recheck": false,
+          "notes": "2026-09-12 已重新读取 consumer GitNexus 一品多码根导航和当前 README；本轮变更仅同步已接受基线及删除规则纠错状态，消息/关系/同步补偿均已在现有能力中，未新增独立能力。保持 duplicate；候选页面仅导航，不据其一致性概括证明运行结果。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-033F753DD34E": "df05fcc4e76102e0c52e7b25986d57c776125fb130925bdc77781343b4b57e0d",
+            "docs/business-rules/multiple-code/README.md": "144b206afb1204fe05eef0fbaa8024ab813f11b00502ccccae50a5870eb0aef3",
+            "jzt-item-consumer/.gitnexus/wiki/multiple-code.md": "03e9d20fc21ba5af2689e8d71a99ca907216e53dd7026b0b06ded9fa3d12b2ad"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置 GitNexus 一品多码根页，对照当前 README 和 16 张已重审卡。入口/关系/同步/补偿属于现有能力；页面把四阶段、MQ 与补偿概括为确保一致性不能提升为事实。handActive 非事务段共用 catch，返回 true 不证明全部投影完成；以 MC-ACT-002/MC-COMP-001 的边界为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code.md": "03e9d20fc21ba5af2689e8d71a99ca907216e53dd7026b0b06ded9fa3d12b2ad",
+            "coverage.json#CAND-033F753DD34E": "df05fcc4e76102e0c52e7b25986d57c776125fb130925bdc77781343b4b57e0d",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "consumer实际创建/反射入口仍由既有规则覆盖；本轮补独立type2创建与九个事务Handler，不能沿用旧页面原子一致性推论。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code.md": "03e9d20fc21ba5af2689e8d71a99ca907216e53dd7026b0b06ded9fa3d12b2ad",
+            "coverage.json#CAND-033F753DD34E": "df05fcc4e76102e0c52e7b25986d57c776125fb130925bdc77781343b4b57e0d",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "files": [],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "consumer模块候选仍映射MC-ENTRY-001；已核对type2服务标签占位0和启动依赖，独立创建与旧营销入口仍分开。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code.md": "03e9d20fc21ba5af2689e8d71a99ca907216e53dd7026b0b06ded9fa3d12b2ad",
+        "coverage.json#CAND-033F753DD34E": "df05fcc4e76102e0c52e7b25986d57c776125fb130925bdc77781343b4b57e0d",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品",
+        "page": "multiple-code.md",
+        "repository": "jzt-item-consumer"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-ENTRY-001"
+      ]
+    },
+    "CAND-0471B2C54B11": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：| 一品多码、活动品、裂变品、复制品 | 一品多码 | 已确认导航，限一品多码语境 | `jzt-item-consumer` |。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-0471B2C54B11": "0471b2c54b110c030907ce22e2a50f45f56c8b79f56f62bfdb66aff92445bc1e",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "| 一品多码、活动品、裂变品、复制品 | 一品多码 | 已确认导航，限一品多码语境 | `jzt-item-consumer` |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：| 一品多码、活动品、裂变品、复制品 | 一品多码 | 已确认导航，限一品多码语境 | `jzt-item-consumer` |。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。\n2026-09-20 别名局部复核：一品多码段的活动品语境、activeItemStoreId/newItemStoreId 对象映射未变；其他能力短词不扩大该候选为独立业务不变量。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 out_of_scope。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-0471B2C54B11": "0471b2c54b110c030907ce22e2a50f45f56c8b79f56f62bfdb66aff92445bc1e",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| 一品多码、活动品、裂变品、复制品 | 一品多码 | 已确认导航，限一品多码语境 | `jzt-item-consumer` |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：| 一品多码、活动品、裂变品、复制品 | 一品多码 | 已确认导航，限一品多码语境 | `jzt-item-consumer` |。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。\n2026-09-20 别名局部复核：一品多码段的活动品语境、activeItemStoreId/newItemStoreId 对象映射未变；其他能力短词不扩大该候选为独立业务不变量。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 out_of_scope。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：活动品语境与 activeItemStoreId/newItemStoreId 映射未变；标题、别名和对象导航没有成为新的独立业务不变量。 本条导航正文与原证据/目标映射仍相符。 本次保留 out_of_scope；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+            "coverage.json#CAND-0471B2C54B11": "0471b2c54b110c030907ce22e2a50f45f56c8b79f56f62bfdb66aff92445bc1e",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| 一品多码、活动品、裂变品、复制品 | 一品多码 | 已确认导航，限一品多码语境 | `jzt-item-consumer` |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "别名表仍限一品多码语境；新type2不调用旧Self.handActive，具体入口由MC-ENTRY-001区分，表格不另建规则。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            "../aliases.md": "9dfcee96609a6af7df6d09c47335b310199903157b41ce5d60f840cfe14b006d",
+            "coverage.json#CAND-0471B2C54B11": "0471b2c54b110c030907ce22e2a50f45f56c8b79f56f62bfdb66aff92445bc1e",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "| 一品多码、活动品、裂变品、复制品 | 一品多码 | 已确认导航，限一品多码语境 | `jzt-item-consumer` |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "旧四词别名表仍限定一品多码语境；新仅调价别名有独立精确范围，MC-ENTRY-001继续区分营销与type2入口。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "out_of_scope",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        "../aliases.md": "bac73b2503869f8bd2897ccd20d64c692146970c33f0fd9a097e7254a5bc242f",
+        "coverage.json#CAND-0471B2C54B11": "0471b2c54b110c030907ce22e2a50f45f56c8b79f56f62bfdb66aff92445bc1e",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| 一品多码、活动品、裂变品、复制品 | 一品多码 | 已确认导航，限一品多码语境 | `jzt-item-consumer` |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    },
+    "CAND-195539B50ECB": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-SYNC-001.md",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "CC 投影同步与补偿导航内容已由 MC-ENTRY-001、MC-SYNC-001 和 MC-COMP-001 覆盖，没有发现独立业务不变量。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-12",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-195539B50ECB": "04525b114627d77046c1c7f89193b01b5985f189a8c2e30b6cf313260c88fa1a",
+            "item2/jzt-item-cc/.gitnexus/wiki/multiple-code-projection-compensation.md": "7e7aaf9967d34c5c491c08a73548c1f8fbc04dcd3e63fc3325c1a6527ca79c9b",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/MultiPleCodeSyncApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/FixActiveInfoQo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/AggMultiPleCodeEvent.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 投影同步与补偿",
+            "page": "multiple-code-projection-compensation.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置 CC 投影同步页并对照当前发送器与 MC-SYNC-001/MC-COMP-001。CC 组装有序 types 并从 Redis 获取活动品，空集合跳过发消息；发送成功与列表顺序不能证明消费成功或最终一致。fixSyncActiveInfo 是显式重放，不是失败自动补偿；页面所有链路 afterCommit 的概括不纳入规则。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-projection-compensation.md": "7e7aaf9967d34c5c491c08a73548c1f8fbc04dcd3e63fc3325c1a6527ca79c9b",
+            "coverage.json#CAND-195539B50ECB": "04525b114627d77046c1c7f89193b01b5985f189a8c2e30b6cf313260c88fa1a",
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md": "70d872b573a76e3ffd82421d34ccbaaa7c86ba4842ebee434a69ee946994ff3e",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java": "7fe6713d5f871495500d85475b98af444781b1f434a8be8070a3fbfc7a65e799",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/MultiPleCodeSyncApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/FixActiveInfoQo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/AggMultiPleCodeEvent.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 投影同步与补偿",
+            "page": "multiple-code-projection-compensation.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-SYNC-001"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "复核聚合入口、MinApi及反射执行：扩展传null且缺失行解引用，记CONF-003；不采信自动补偿和有效规则全局过滤推论，MC-SYNC-001承接。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-projection-compensation.md": "7e7aaf9967d34c5c491c08a73548c1f8fbc04dcd3e63fc3325c1a6527ca79c9b",
+            "coverage.json#CAND-195539B50ECB": "04525b114627d77046c1c7f89193b01b5985f189a8c2e30b6cf313260c88fa1a",
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md": "045d772ed3d505f632e75dd88f933c6a322f0d105073ceb86ee8235f1093c5bd",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java": "7fe6713d5f871495500d85475b98af444781b1f434a8be8070a3fbfc7a65e799",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/MultiPleCodeSyncApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/FixActiveInfoQo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/AggMultiPleCodeEvent.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 投影同步与补偿",
+            "page": "multiple-code-projection-compensation.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-SYNC-001"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮MC-SYNC-001已实现null QO补建按目标主表身份/机构，真实聚合入口和后续投影隔离测试通过；候选仍映射既有规则，未新增规则过滤，其他SQL异常与重试边界不变，运行验收未执行。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-21",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-projection-compensation.md": "7e7aaf9967d34c5c491c08a73548c1f8fbc04dcd3e63fc3325c1a6527ca79c9b",
+        "coverage.json#CAND-195539B50ECB": "04525b114627d77046c1c7f89193b01b5985f189a8c2e30b6cf313260c88fa1a",
+        "docs/business-rules/multiple-code/rules/MC-SYNC-001.md": "ac67ca78d6770a5522d20c838fae06e21e66c11d7e74126d7d3c0e81f16754f1",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java": "7fe6713d5f871495500d85475b98af444781b1f434a8be8070a3fbfc7a65e799",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428"
+      },
+      "reviewer": "Codex（两项修复增量复核）",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/MultiPleCodeSyncApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/FixActiveInfoQo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/AggMultiPleCodeEvent.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品 / 投影同步与补偿",
+        "page": "multiple-code-projection-compensation.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-SYNC-001"
+      ]
+    },
+    "CAND-1D52B469BE4A": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/README.md"
+          ],
+          "needs_recheck": false,
+          "notes": "2026-09-12 已重新读取 CC GitNexus 一品多码根导航和当前 README；本轮变更仅同步已接受基线及删除规则纠错状态，消息/关系/同步补偿均已在现有能力中，未新增独立能力。保持 duplicate；候选页面仅导航，不据其一致性概括证明运行结果。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-1D52B469BE4A": "f8d25f2c063572c382bd993f3700fe9484bdf8ee393eef37b7810e87517dec26",
+            "docs/business-rules/multiple-code/README.md": "144b206afb1204fe05eef0fbaa8024ab813f11b00502ccccae50a5870eb0aef3",
+            "item2/jzt-item-cc/.gitnexus/wiki/multiple-code.md": "a326cccfa1795c296f2cfa0c6c00b2f19647903ca4a391b79f23e544f585db99"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置 CC 一品多码根页。当前 CC 聚合执行入口已 Deprecated 且为空方法，实际反射调度由 consumer 承担；页面把 CC DTO/Handler、消息与自动一致性连成运行链的表述不能采信。现有 MC-ENTRY-001 区分同名跨仓职责，MC-SYNC-001/COMP-001 记录同步与补偿边界，无新增独立能力。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code.md": "a326cccfa1795c296f2cfa0c6c00b2f19647903ca4a391b79f23e544f585db99",
+            "coverage.json#CAND-1D52B469BE4A": "f8d25f2c063572c382bd993f3700fe9484bdf8ee393eef37b7810e87517dec26",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java": "5c36143b73d4e4bea91cbb4fdc895e610a254bc40357966f4537c1b7a8a9bf23",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "CC旧ItemStoreCreateApiImpl仍Deprecated且聚合方法为空；新ProductFissionDubboServiceImpl是独立规则/删除入口，MC-ENTRY-001已区分，不恢复旧运行链推论。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code.md": "a326cccfa1795c296f2cfa0c6c00b2f19647903ca4a391b79f23e544f585db99",
+            "coverage.json#CAND-1D52B469BE4A": "f8d25f2c063572c382bd993f3700fe9484bdf8ee393eef37b7810e87517dec26",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java": "5c36143b73d4e4bea91cbb4fdc895e610a254bc40357966f4537c1b7a8a9bf23",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "files": [],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "CC新增batchQueryCreationContext为复制按钮与创建准入的只读上下文；旧废弃创建与空聚合源码指纹未变，不据新增服务恢复旧入口推论。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code.md": "a326cccfa1795c296f2cfa0c6c00b2f19647903ca4a391b79f23e544f585db99",
+        "coverage.json#CAND-1D52B469BE4A": "f8d25f2c063572c382bd993f3700fe9484bdf8ee393eef37b7810e87517dec26",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java": "5c36143b73d4e4bea91cbb4fdc895e610a254bc40357966f4537c1b7a8a9bf23",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品",
+        "page": "multiple-code.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-ENTRY-001"
+      ]
+    },
+    "CAND-236C7E311CB9": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "2026-09-22 核对自营/三方 handlePriceOnly、输入 DTO 与 Kafka 字段发送；营销活动商品仅调价导航已写入 MC-ACT-001 字段合同和 activity-update。展示状态仅限供应商隐藏，未扩展到普通价格/上下架/禁销；不代表运行验证或整能力发布。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        "../aliases.md": "bac73b2503869f8bd2897ccd20d64c692146970c33f0fd9a097e7254a5bc242f",
+        "coverage.json#CAND-236C7E311CB9": "236c7e311cb9686c470b2364783109ade579c16624004065266960b0fa848276",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java": "2c9a89999ddc6c8306022bb42a4395bfef5c4c6fa6757085b6a6bb3bac3788b6",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "80b69afc3ea919c8d0fb15d3f5a2f91919155ef7fa5cdd84c7b9519c48fa6375",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java": "c53775053ce555e5513df7ec9f1878ae9cba6e4e9228118c59fa04430a0016fb"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| 营销活动商品仅调价、活动商品、活动价格与供应商隐藏局部更新、活动搜索轻量刷新 | 一品多码 | 仅调价入口见 MC-ACT-001；不将所有价格或展示状态归入本能力 | `jzt-item-consumer` |"
+      },
+      "target_lifecycle_files": [
+        "lifecycle/activity-update.md"
+      ],
+      "target_rules": [
+        "MC-ACT-001"
+      ]
+    },
+    "CAND-44DE46F8A236": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ACT-002.md",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java"
+          ],
+          "needs_recheck": false,
+          "notes": "Consumer 活动消息入口、四阶段 Handler 链和结果消息已由活动生命周期及 MC-ACT/MC-SYNC 规则覆盖。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-04",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-44DE46F8A236": "5678bd83f7aee34d62f2b10593da58e62d4117bbb9994b7cf3d66833db6734e4",
+            "jzt-item-consumer/.gitnexus/wiki/multiple-code-activity-lifecycle.md": "86f827b459d3c5c517e49bf7ebb96fd2af1ca4c61575724291495b4051c562e2",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java": "7fd50581514486136d88f74697ee8da7438a7cae72f6f5a2978d04829d2ebba7"
+          },
+          "reviewer": "codex",
+          "source": {
+            "files": [
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemStoreInfoActiveCreateResultRocketService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemStoreInfoActiveCreateResultToOrderService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/Handler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemPlatformCategoryHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemSalesHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStoreCategoryHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStorePriceOnlyHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStoreSearchHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemActiveLimitHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemBackLimitHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemCannotPutonReasonNoTranHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemDailyPriceRangeHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemForbidRecordHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemMedicalInsuranceSettingHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemOutBoundLimitHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorageGradeHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorageHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreFileHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorePriceHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreSaleAreaDetailHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreSaleClassifyRefHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/MultipleItemBrandRefHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemCannotReasonHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveCreateHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChineseDrugRatioHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoActiveExtendHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoActiveHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoExtHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateLimitMQDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateMQDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateResultMQDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveMarketDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateLimitMQV2DTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateMQV2DTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateResultMQV2DTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateStoreMQDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/service/ItemStoreInfoActiveCreateSendRocketService.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 活动品消息与生命周期",
+            "page": "multiple-code-activity-lifecycle.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ACT-002.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置 consumer 生命周期页。对照当前监听器和链配置，MQ 三字段为生产者约定而非完整消费校验；==3 是代码分支，不能写超过3均停；当前非事务链含 NEW 自动上架，不能沿用旧15项图。四阶段和结果回执已覆盖于 MC-ACT-001/002 与活动生命周期，结果发送不是全部投影或订单接收已完成。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code-activity-lifecycle.md": "86f827b459d3c5c517e49bf7ebb96fd2af1ca4c61575724291495b4051c562e2",
+            "coverage.json#CAND-44DE46F8A236": "5678bd83f7aee34d62f2b10593da58e62d4117bbb9994b7cf3d66833db6734e4",
+            "docs/business-rules/multiple-code/rules/MC-ACT-002.md": "a181d3033005e450eb49b8904dc5f4ca5d865dee50dd8e7bad9b2a5e0dca353e",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java": "7fd50581514486136d88f74697ee8da7438a7cae72f6f5a2978d04829d2ebba7",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java": "e89b80c8ab989a3881966f39efda0b1def9fad9ef45d7667672b8deb22d2f099",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java": "0c33a3c3bfbf03edf6743050b10aeaeb8d9b2f707a7f67d64f33d6c0ee666509"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemStoreInfoActiveCreateResultRocketService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemStoreInfoActiveCreateResultToOrderService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/Handler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemPlatformCategoryHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemSalesHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStoreCategoryHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStorePriceOnlyHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStoreSearchHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemActiveLimitHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemBackLimitHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemCannotPutonReasonNoTranHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemDailyPriceRangeHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemForbidRecordHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemMedicalInsuranceSettingHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemOutBoundLimitHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorageGradeHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorageHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreFileHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorePriceHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreSaleAreaDetailHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreSaleClassifyRefHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/MultipleItemBrandRefHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemCannotReasonHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveCreateHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChineseDrugRatioHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoActiveExtendHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoActiveHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoExtHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoHandler.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateLimitMQDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateMQDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateResultMQDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveMarketDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateLimitMQV2DTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateMQV2DTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateResultMQV2DTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateStoreMQDTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/service/ItemStoreInfoActiveCreateSendRocketService.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 活动品消息与生命周期",
+            "page": "multiple-code-activity-lifecycle.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ACT-002"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "ConcreteHandlerConfig当前tran9/noTran16/redis2/es4，价格规则位5、Redis关系位8；旧结果发送边界仍适用普通营销，新增type2不发该结果，由MC-SYNC-002补充。 本轮未运行外部投影验收，旧审校历史保留。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-21",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code-activity-lifecycle.md": "86f827b459d3c5c517e49bf7ebb96fd2af1ca4c61575724291495b4051c562e2",
+        "coverage.json#CAND-44DE46F8A236": "5678bd83f7aee34d62f2b10593da58e62d4117bbb9994b7cf3d66833db6734e4",
+        "docs/business-rules/multiple-code/rules/MC-ACT-002.md": "a181d3033005e450eb49b8904dc5f4ca5d865dee50dd8e7bad9b2a5e0dca353e",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java": "7fd50581514486136d88f74697ee8da7438a7cae72f6f5a2978d04829d2ebba7",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java": "e89b80c8ab989a3881966f39efda0b1def9fad9ef45d7667672b8deb22d2f099",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java": "07ff1e20111fe46d310de07a3de557659dca99844bdd9431bb5e5b71390e8ff6"
+      },
+      "reviewer": "Codex（增量源码审校）",
+      "source": {
+        "files": [
+          "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveSelfCreateMQListener.java",
+          "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemStoreInfoActiveThirdCreateMQListener.java",
+          "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemStoreInfoActiveCreateResultRocketService.java",
+          "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemStoreInfoActiveCreateResultToOrderService.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/Handler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemPlatformCategoryHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemSalesHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStoreCategoryHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStorePriceOnlyHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/es/EsItemStoreSearchHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemActiveLimitHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemBackLimitHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemCannotPutonReasonNoTranHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemDailyPriceRangeHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemForbidRecordHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemMedicalInsuranceSettingHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemOutBoundLimitHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorageGradeHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorageHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreFileHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStorePriceHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreSaleAreaDetailHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemStoreSaleClassifyRefHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/MultipleItemBrandRefHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemCannotReasonHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveCreateHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChineseDrugRatioHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoActiveExtendHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoActiveHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoExtHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreInfoHandler.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateLimitMQDTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateMQDTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveCreateResultMQDTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/ItemStoreInfoActiveMarketDTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateLimitMQV2DTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateMQV2DTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateResultMQV2DTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveCreateStoreMQDTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/service/ItemStoreInfoActiveCreateSendRocketService.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品 / 活动品消息与生命周期",
+        "page": "multiple-code-activity-lifecycle.md",
+        "repository": "jzt-item-consumer"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-ACT-002",
+        "MC-SYNC-002"
+      ]
+    },
+    "CAND-47FB5BA62FBB": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：一品多码 活动品 裂变品 复制品 activeItemStoreId newItemStoreId addActiveItemStoreIds sendResultMQ。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-47FB5BA62FBB": "47fb5ba62fbb7a30dfc0151431d59b050249516b1477350566beecb2d39e9e5a",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "一品多码 活动品 裂变品 复制品 activeItemStoreId newItemStoreId addActiveItemStoreIds sendResultMQ"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：一品多码 活动品 裂变品 复制品 activeItemStoreId newItemStoreId addActiveItemStoreIds sendResultMQ。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。\n2026-09-20 别名局部复核：一品多码段的活动品语境、activeItemStoreId/newItemStoreId 对象映射未变；其他能力短词不扩大该候选为独立业务不变量。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 out_of_scope。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-47FB5BA62FBB": "47fb5ba62fbb7a30dfc0151431d59b050249516b1477350566beecb2d39e9e5a",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "一品多码 活动品 裂变品 复制品 activeItemStoreId newItemStoreId addActiveItemStoreIds sendResultMQ"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：一品多码 活动品 裂变品 复制品 activeItemStoreId newItemStoreId addActiveItemStoreIds sendResultMQ。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。\n2026-09-20 别名局部复核：一品多码段的活动品语境、activeItemStoreId/newItemStoreId 对象映射未变；其他能力短词不扩大该候选为独立业务不变量。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 out_of_scope。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：活动品语境与 activeItemStoreId/newItemStoreId 映射未变；标题、别名和对象导航没有成为新的独立业务不变量。 本条导航正文与原证据/目标映射仍相符。 本次保留 out_of_scope；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+            "coverage.json#CAND-47FB5BA62FBB": "47fb5ba62fbb7a30dfc0151431d59b050249516b1477350566beecb2d39e9e5a",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "一品多码 活动品 裂变品 复制品 activeItemStoreId newItemStoreId addActiveItemStoreIds sendResultMQ"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "推荐关键词仍导航普通活动投影，type2独立创建及DB关系查询已补专段；检索词不作为业务证据。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            "../aliases.md": "9dfcee96609a6af7df6d09c47335b310199903157b41ce5d60f840cfe14b006d",
+            "coverage.json#CAND-47FB5BA62FBB": "47fb5ba62fbb7a30dfc0151431d59b050249516b1477350566beecb2d39e9e5a",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "一品多码 活动品 裂变品 复制品 activeItemStoreId newItemStoreId addActiveItemStoreIds sendResultMQ"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "推荐词仍只作导航；PRICE_ONLY不经过完整创建链，复制按钮共用准入不等于创建执行，具体结论归现有规则。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "out_of_scope",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        "../aliases.md": "bac73b2503869f8bd2897ccd20d64c692146970c33f0fd9a097e7254a5bc242f",
+        "coverage.json#CAND-47FB5BA62FBB": "47fb5ba62fbb7a30dfc0151431d59b050249516b1477350566beecb2d39e9e5a",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "一品多码 活动品 裂变品 复制品 activeItemStoreId newItemStoreId addActiveItemStoreIds sendResultMQ"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    },
+    "CAND-48901C740C28": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "2026-09-22 核对自营/三方 handlePriceOnly、输入 DTO 与 Kafka 字段发送；营销活动商品仅调价导航已写入 MC-ACT-001 字段合同和 activity-update。展示状态仅限供应商隐藏，未扩展到普通价格/上下架/禁销；不代表运行验证或整能力发布。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        "../aliases.md": "bac73b2503869f8bd2897ccd20d64c692146970c33f0fd9a097e7254a5bc242f",
+        "coverage.json#CAND-48901C740C28": "48901c740c28e3073d9c8b5a10865b9e7a683b427bdb8de70117b892258eb5d6",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mq/dto/v2/ItemStoreInfoActiveMarketV2DTO.java": "2c9a89999ddc6c8306022bb42a4395bfef5c4c6fa6757085b6a6bb3bac3788b6",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "80b69afc3ea919c8d0fb15d3f5a2f91919155ef7fa5cdd84c7b9519c48fa6375",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java": "c53775053ce555e5513df7ec9f1878ae9cba6e4e9228118c59fa04430a0016fb"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "营销活动商品仅调价、活动价格与供应商隐藏局部更新、活动搜索轻量刷新，导航到 [MC-ACT-001 字段合同](multiple-code/rules/MC-ACT-001.md#仅调价字段合同) 与 [活动更新](multiple-code/lifecycle/activity-update.md)，对应 `PRICE_ONLY` → `handlePriceOnly` → `updateESItemStorePriceOnly`。这里的展示状态具体指供应商隐藏 `isHideStore`；不涵盖普通价格审核、托管、上下架或禁销。2026-09-22 已核对消费侧源码，营销生产者与实际搜索效果未验证。"
+      },
+      "target_lifecycle_files": [
+        "lifecycle/activity-update.md"
+      ],
+      "target_rules": [
+        "MC-ACT-001"
+      ]
+    },
+    "CAND-6DACDF5E42B0": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "CC 原品活动品关系、Redis 查询合同及废弃空调度实现已由 MC-ENTRY-001 和关系查询验证案例覆盖。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-12",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-6DACDF5E42B0": "ceb8316fad948be78848579e7aa67365a6dfd25399e8bc0fb0baac139940c652",
+            "item2/jzt-item-cc/.gitnexus/wiki/multiple-code-relations-contracts.md": "60f0c8ecce1c152b6e34ae343fec7c421fc44b811bc64210278039a8fc4be63a",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java": "5c36143b73d4e4bea91cbb4fdc895e610a254bc40357966f4537c1b7a8a9bf23",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java": "85f4f116347329df4c10a8ba176c310aedb4193d8412b1824a6e43aff491c886"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveCreateTypeEnum.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveToEsEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemOriginalActiveRelationRedisDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreActiveCommonQO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreActiveCreateQO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreInfoActiveDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreInfoActiveTotalDTO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveExtDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveExtendDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveExtMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveExtendMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/service/ItemStoreInfoActiveExtService.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/service/impl/ItemStoreInfoActiveExtServiceImpl.java",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 原品活动品关系与契约",
+            "page": "multiple-code-relations-contracts.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置 CC 关系契约页并复核现有入口卡/README。Redis 关系与 DB 查询、Common/Min 批量上限及废弃空聚合入口属于现有导航。活动品不要求原品始终正常上架；缓存缺失不自动回查 DB，关系集合与 DB 不因本页模型图保证一致。旧 limitSaleSign 2 的 DTO 口径不能覆盖现行 0/1/3 分支，以 MC-LIMIT-001 等当前规则为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-relations-contracts.md": "60f0c8ecce1c152b6e34ae343fec7c421fc44b811bc64210278039a8fc4be63a",
+            "coverage.json#CAND-6DACDF5E42B0": "ceb8316fad948be78848579e7aa67365a6dfd25399e8bc0fb0baac139940c652",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java": "85f4f116347329df4c10a8ba176c310aedb4193d8412b1824a6e43aff491c886",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java": "5601aad53aba94f9586091308f7e0a519de1dd89a4d77c4b3e6a3b57dece78fa"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveCreateTypeEnum.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveToEsEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemOriginalActiveRelationRedisDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreActiveCommonQO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreActiveCreateQO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreInfoActiveDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreInfoActiveTotalDTO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveExtDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveExtendDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveExtMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveExtendMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/service/ItemStoreInfoActiveExtService.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/service/impl/ItemStoreInfoActiveExtServiceImpl.java",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 原品活动品关系与契约",
+            "page": "multiple-code-relations-contracts.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "新增batchGetOriginalItemStoreIdDB先按原列表5000上限校验再滤null去重，SQL只按ID/type、不排除删除态；MC-ENTRY-001已维护，不能与有效Redis关系等价。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-relations-contracts.md": "60f0c8ecce1c152b6e34ae343fec7c421fc44b811bc64210278039a8fc4be63a",
+            "coverage.json#CAND-6DACDF5E42B0": "ceb8316fad948be78848579e7aa67365a6dfd25399e8bc0fb0baac139940c652",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java": "014b1679ea1ea07889ba5e8cad25ba0fae3edf453f942af18471dc75a0a2a0d8",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java": "5601aad53aba94f9586091308f7e0a519de1dd89a4d77c4b3e6a3b57dece78fa"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveCreateTypeEnum.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveToEsEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemOriginalActiveRelationRedisDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreActiveCommonQO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreActiveCreateQO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreInfoActiveDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreInfoActiveTotalDTO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveExtDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveExtendDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveExtMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveExtendMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/service/ItemStoreInfoActiveExtService.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/service/impl/ItemStoreInfoActiveExtServiceImpl.java",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 原品活动品关系与契约",
+            "page": "multiple-code-relations-contracts.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "CC旧原品关系查询证据指纹未变，新增复制准入上下文不改变按ID/type查询的旧合同；两类读取由MC-ENTRY-001分别说明。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-relations-contracts.md": "60f0c8ecce1c152b6e34ae343fec7c421fc44b811bc64210278039a8fc4be63a",
+        "coverage.json#CAND-6DACDF5E42B0": "ceb8316fad948be78848579e7aa67365a6dfd25399e8bc0fb0baac139940c652",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java": "014b1679ea1ea07889ba5e8cad25ba0fae3edf453f942af18471dc75a0a2a0d8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java": "5601aad53aba94f9586091308f7e0a519de1dd89a4d77c4b3e6a3b57dece78fa"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveCreateTypeEnum.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveToEsEvent.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemOriginalActiveRelationRedisDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreActiveCommonQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreActiveCreateQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreInfoActiveDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ItemStoreInfoActiveTotalDTO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveExtDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/entity/ItemStoreInfoActiveExtendDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveExtMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveExtendMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/service/ItemStoreInfoActiveExtService.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/multiplecode/service/impl/ItemStoreInfoActiveExtServiceImpl.java",
+          "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品 / 原品活动品关系与契约",
+        "page": "multiple-code-relations-contracts.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-ENTRY-001"
+      ]
+    },
+    "CAND-76194572B8C8": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java"
+          ],
+          "needs_recheck": false,
+          "notes": "CC client 中旧消息 DTO 与 Handler 合同没有形成独立运行入口；当前运行时活动生命周期由 consumer 规则和源码覆盖。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-12",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-76194572B8C8": "7bbaa435481a3844589e70ea101c930335292c098942faf387f1c37961671cb6",
+            "item2/jzt-item-cc/.gitnexus/wiki/multiple-code-activity-lifecycle.md": "a1f8fccae9538c86d93b11a94c45afd40ff416a79d6407fa13d952fa2b84511b",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java": "92b010a24e711f114e45eb79508d8978b4800a3663e3677af2948c00059636ef"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateLimitMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateResultMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveMarketDTO.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 活动品消息与生命周期",
+            "page": "multiple-code-activity-lifecycle.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置 CC 生命周期页并核对旧 client Handler 与废弃空实现。DTO/抽象类不构成当前消费者运行入口；Handler 当前分支若抛异常不会无条件 next，Serializable 也不证明 MQ 使用 Java 原生序列化。已有 MC-ENTRY-001 区分旧 CC 契约和 consumer 运行逻辑，不将旧消息位和同步标记直接提升为新规则。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-activity-lifecycle.md": "a1f8fccae9538c86d93b11a94c45afd40ff416a79d6407fa13d952fa2b84511b",
+            "coverage.json#CAND-76194572B8C8": "7bbaa435481a3844589e70ea101c930335292c098942faf387f1c37961671cb6",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java": "92b010a24e711f114e45eb79508d8978b4800a3663e3677af2948c00059636ef",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java": "5c36143b73d4e4bea91cbb4fdc895e610a254bc40357966f4537c1b7a8a9bf23"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateLimitMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateResultMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveMarketDTO.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 活动品消息与生命周期",
+            "page": "multiple-code-activity-lifecycle.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "CC旧Handler契约及废弃空聚合入口没有因新type2服务恢复使用；MC-ENTRY-001区分当前consumer与新CC专属入口。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-activity-lifecycle.md": "a1f8fccae9538c86d93b11a94c45afd40ff416a79d6407fa13d952fa2b84511b",
+            "coverage.json#CAND-76194572B8C8": "7bbaa435481a3844589e70ea101c930335292c098942faf387f1c37961671cb6",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java": "92b010a24e711f114e45eb79508d8978b4800a3663e3677af2948c00059636ef",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java": "5c36143b73d4e4bea91cbb4fdc895e610a254bc40357966f4537c1b7a8a9bf23"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateLimitMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateResultMQDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveMarketDTO.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 活动品消息与生命周期",
+            "page": "multiple-code-activity-lifecycle.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "旧CC Handler与废弃创建实现证据指纹未变；新复制按钮/上下文证据补充不改变其废弃及空聚合边界，继续映射现有入口规则。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/multiple-code-activity-lifecycle.md": "a1f8fccae9538c86d93b11a94c45afd40ff416a79d6407fa13d952fa2b84511b",
+        "coverage.json#CAND-76194572B8C8": "7bbaa435481a3844589e70ea101c930335292c098942faf387f1c37961671cb6",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java": "92b010a24e711f114e45eb79508d8978b4800a3663e3677af2948c00059636ef",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java": "5c36143b73d4e4bea91cbb4fdc895e610a254bc40357966f4537c1b7a8a9bf23"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/handler/Handler.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateLimitMQDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateMQDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveCreateResultMQDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/mq/dto/ItemStoreInfoActiveMarketDTO.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品 / 活动品消息与生命周期",
+        "page": "multiple-code-activity-lifecycle.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-ENTRY-001"
+      ]
+    },
+    "CAND-A2E15366A08A": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ACT-002.md",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "Consumer 关系表、编排实现和 Handler 落点已由 README 数据模型、生命周期与现有规则覆盖。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-04",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-A2E15366A08A": "387233f49fe44915c4bc149c12a3199a3c019569464f8d1548deb31b0067c8f4",
+            "jzt-item-consumer/.gitnexus/wiki/multiple-code-relations-contracts.md": "5a33dc88670c3e849458a559af6c99f0729ef94647e03a678a105597bdaea190",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc"
+          },
+          "reviewer": "codex",
+          "source": {
+            "files": [
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveDelMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActiveCreateTypeEnum.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ItemStoreActiveCreateQO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveDelDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveExtDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveExtendDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveDelMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveExtMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveExtendMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/ItemStoreSelfCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveCommonApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveExtService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveExtendService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveMinApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveCommonApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveExtServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveExtendServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/ItemStoreThirdCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveDelMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 原品活动品关系与契约",
+            "page": "multiple-code-relations-contracts.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ACT-002.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置 consumer 关系契约页并对照本轮卡片。handActive 不是整体原子操作：tran 失败 false，后续共用 catch 可使 true 携带未完成投影；链内 Redis 不参与 DB 回滚，非事务操作失败可阻断后续段。删除 count/cursor 有界但无起始快照，MQ 与 ES 完成不可互换。当前 README/MC-ACT/DEL/REL/COMP 已逐项记录，不重复新增规则。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code-relations-contracts.md": "5a33dc88670c3e849458a559af6c99f0729ef94647e03a678a105597bdaea190",
+            "coverage.json#CAND-A2E15366A08A": "387233f49fe44915c4bc149c12a3199a3c019569464f8d1548deb31b0067c8f4",
+            "docs/business-rules/multiple-code/rules/MC-ACT-002.md": "a181d3033005e450eb49b8904dc5f4ca5d865dee50dd8e7bad9b2a5e0dca353e",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java": "9ea3cd16086ee1d42dfc8efda4afec014f17e7d18c6179dc6c0fa0ff226bb907",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java": "c53775053ce555e5513df7ec9f1878ae9cba6e4e9228118c59fa04430a0016fb"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveDelMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActiveCreateTypeEnum.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ItemStoreActiveCreateQO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveDelDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveExtDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveExtendDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveDelMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveExtMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveExtendMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/ItemStoreSelfCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveCommonApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveExtService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveExtendService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveMinApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveCommonApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveExtServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveExtendServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/ItemStoreThirdCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveDelMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 原品活动品关系与契约",
+            "page": "multiple-code-relations-contracts.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ACT-002"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ACT-002.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "MultipleCodeHandleService.tran先normalizeCreateType，null归一1/2保留/其他拒绝；旧handActive事务失败false、后置catch返回true仍成立，新增type2规则命中直接返回不补偿。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code-relations-contracts.md": "5a33dc88670c3e849458a559af6c99f0729ef94647e03a678a105597bdaea190",
+            "coverage.json#CAND-A2E15366A08A": "387233f49fe44915c4bc149c12a3199a3c019569464f8d1548deb31b0067c8f4",
+            "docs/business-rules/multiple-code/rules/MC-ACT-002.md": "a181d3033005e450eb49b8904dc5f4ca5d865dee50dd8e7bad9b2a5e0dca353e",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java": "9adf05fb96d04d4a738239558ea43cb4343834d0ba4618f5c2222778dc59dd1c",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java": "c53775053ce555e5513df7ec9f1878ae9cba6e4e9228118c59fa04430a0016fb"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "files": [
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveDelMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "bin/main/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActiveCreateTypeEnum.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ItemStoreActiveCreateQO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveDelDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveExtDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveExtendDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveDelMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveExtMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveExtendMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/ItemStoreSelfCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveCommonApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveExtService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveExtendService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveMinApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveCommonApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveExtServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveExtendServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveServiceImpl.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/ItemStoreThirdCreateApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveDelMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+              "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 原品活动品关系与契约",
+            "page": "multiple-code-relations-contracts.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ACT-002",
+            "MC-SYNC-002"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前MultipleCodeHandleService新增DependsOn保证链先组装，tran/noTran/redis/es方法及normalize语义未改；当前11项隔离测试通过。旧handActive的事务失败false与后置catch返回true保持，type2命中规则仍短路。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code-relations-contracts.md": "5a33dc88670c3e849458a559af6c99f0729ef94647e03a678a105597bdaea190",
+        "coverage.json#CAND-A2E15366A08A": "387233f49fe44915c4bc149c12a3199a3c019569464f8d1548deb31b0067c8f4",
+        "docs/business-rules/multiple-code/rules/MC-ACT-002.md": "a181d3033005e450eb49b8904dc5f4ca5d865dee50dd8e7bad9b2a5e0dca353e",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java": "139c3a6abf29692d653fc2c381583a48f665ca67517790aea3067d00bab39b6e",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java": "c53775053ce555e5513df7ec9f1878ae9cba6e4e9228118c59fa04430a0016fb"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "bin/main/mapper/multiplecode/ItemStoreInfoActiveDelMapper.xml",
+          "bin/main/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+          "bin/main/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+          "bin/main/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActiveCreateTypeEnum.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ActivityMQType.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/dto/ItemStoreActiveCreateQO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveDO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveDelDO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveExtDO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/entity/ItemStoreInfoActiveExtendDO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveDelMapper.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveExtMapper.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveExtendMapper.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/ItemStoreSelfCreateApi.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreCreateApi.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveCommonApi.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveExtService.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveExtendService.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveMinApi.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/ItemStoreInfoActiveService.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveCommonApiImpl.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveExtServiceImpl.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveExtendServiceImpl.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveServiceImpl.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/ItemStoreThirdCreateApi.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+          "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveDelMapper.xml",
+          "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtMapper.xml",
+          "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveExtendMapper.xml",
+          "src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml"
+        ],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品 / 原品活动品关系与契约",
+        "page": "multiple-code-relations-contracts.md",
+        "repository": "jzt-item-consumer"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-ACT-002",
+        "MC-SYNC-002"
+      ]
+    },
+    "CAND-BDD0EDAA3AF9": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "needs_recheck": false,
+          "notes": "核对 aliases 导航与 MC-ENTRY-001：activeItemStoreId 仍为活动品 ID，别名段落仅用于导航；本次只更新该卡源码审校日期及报告，不增加独立业务不变量。保留原 out_of_scope 处置。 历史处置（2026-09-10，liyang，human，out_of_scope）：activeItemStoreId 已在 MC-ENTRY-001/MC-DEL-002 等规则卡中充分引用，aliases.md 第44行仅为导航摘要，无需提升",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-11",
+          "reviewed_source_hashes": {
+            "../aliases.md": "218769b89df181503428bb8113a66ff2d66b221386cbccca2f91f0584c24ab65",
+            "coverage.json#CAND-BDD0EDAA3AF9": "bdd0edaa3af97ee0b2605cd901611210920a3ea594c4d1fd44aeb20126d499d7",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "f735312a2e8840df2a2ac3ae97bb61fd45bfb889e54ecfa19ffa76197898fe2d"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-BDD0EDAA3AF9": "bdd0edaa3af97ee0b2605cd901611210920a3ea594c4d1fd44aeb20126d499d7",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。\n2026-09-20 别名局部复核：一品多码段的活动品语境、activeItemStoreId/newItemStoreId 对象映射未变；其他能力短词不扩大该候选为独立业务不变量。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 out_of_scope。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-BDD0EDAA3AF9": "bdd0edaa3af97ee0b2605cd901611210920a3ea594c4d1fd44aeb20126d499d7",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已逐项核对当前 aliases 一品多码段、MC-ENTRY-001 及结果消息映射：在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。。该条是标题/别名/推荐检索词/对象导航，activeItemStoreId 是活动品，结果 newItemStoreId 承载活动品；不构成独立业务不变量，保持导航范围。\n2026-09-20 别名局部复核：一品多码段的活动品语境、activeItemStoreId/newItemStoreId 对象映射未变；其他能力短词不扩大该候选为独立业务不变量。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 out_of_scope。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：活动品语境与 activeItemStoreId/newItemStoreId 映射未变；标题、别名和对象导航没有成为新的独立业务不变量。 本条导航正文与原证据/目标映射仍相符。 本次保留 out_of_scope；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+            "coverage.json#CAND-BDD0EDAA3AF9": "bdd0edaa3af97ee0b2605cd901611210920a3ea594c4d1fd44aeb20126d499d7",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "对象段仍以activeItemStoreId标识目标商品；type2与普通营销结果发送边界由本轮MC-ENTRY-001、MC-SYNC-002区分。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            "../aliases.md": "9dfcee96609a6af7df6d09c47335b310199903157b41ce5d60f840cfe14b006d",
+            "coverage.json#CAND-BDD0EDAA3AF9": "bdd0edaa3af97ee0b2605cd901611210920a3ea594c4d1fd44aeb20126d499d7",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "kind": "alias",
+            "text": "在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "activeItemStoreId目标活动商品语义未变；本轮新增价格合同和复制按钮证据不改变对象区分，不另立规则。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "out_of_scope",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        "../aliases.md": "bac73b2503869f8bd2897ccd20d64c692146970c33f0fd9a097e7254a5bc242f",
+        "coverage.json#CAND-BDD0EDAA3AF9": "bdd0edaa3af97ee0b2605cd901611210920a3ea594c4d1fd44aeb20126d499d7",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "在一品多码语境中，上述称呼指向为活动建立或维护的门店商品投影，标识为 `activeItemStoreId`。事实入口见 [一品多码术语与对象](multiple-code/README.md#术语与对象)，创建生命周期见 [活动创建](multiple-code/lifecycle/activity-create.md)。这组别名仅用于该语境，不据此推断其他业务中的同名对象。"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    },
+    "CAND-C11E61FF08DC": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "前台本地活动品到原品 Redis 只读入口已提升到 MC-ENTRY-001、README 入口表和 MC-V-033。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-07-12",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-C11E61FF08DC": "b6e0b27ff9262107938ef664ec825fa32193e1e2105a563d037e5082face9269",
+            "item-front/item-front-server/.gitnexus/wiki/multiple-code.md": "f15b679823fb9044bea447bfbb3ef4c8599499e02a30bd2443855af41232ee54",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java": "8b98705d0f22aca727d1cfb69e4a2558138ade03bc97f88a3482ae14f3d703f4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "item-front/item-front-server"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置前台一品多码页并复核本地只读映射实现；单条 null 无映射，批量上限5000且 removeIf 修改入参，Redis catch 返回当前结果可能部分填充，removeIf 在 try 外。不能采用页面所有异常为空且不影响上游的概括。有效入口和边界已维护到 MC-ENTRY-001、README 与 MC-V-033，保持提升到既有规则。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/item-front-server-7e5a4a874a79/wiki/multiple-code.md": "f15b679823fb9044bea447bfbb3ef4c8599499e02a30bd2443855af41232ee54",
+            "coverage.json#CAND-C11E61FF08DC": "b6e0b27ff9262107938ef664ec825fa32193e1e2105a563d037e5082face9269",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "163f997aec9ec9c2079e4ea9fec608377b7698aba2db89c2eb60e10c5c0d6d01",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java": "8b98705d0f22aca727d1cfb69e4a2558138ade03bc97f88a3482ae14f3d703f4"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "item-front/item-front-server"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "重新读取front本地反向Redis方法：批量removeIf仍在try外且修改调用方列表，5000上限与Redis异常返回当前map不变，保持映射MC-ENTRY-001。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            ".gitnexus/item-front-server-7e5a4a874a79/wiki/multiple-code.md": "f15b679823fb9044bea447bfbb3ef4c8599499e02a30bd2443855af41232ee54",
+            "coverage.json#CAND-C11E61FF08DC": "b6e0b27ff9262107938ef664ec825fa32193e1e2105a563d037e5082face9269",
+            "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java": "8b98705d0f22aca727d1cfb69e4a2558138ade03bc97f88a3482ae14f3d703f4"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "files": [
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品",
+            "page": "multiple-code.md",
+            "repository": "item-front/item-front-server"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-ENTRY-001"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "front本地反向Redis读取源码指纹未变，沿用既有5000上限、修改入参及异常边界审校；新增按钮走Web/CC共用准入，不替代front现有读取。 2026-09-22按当前源码及已审校指纹复核，未执行外部运行验收；旧审校历史保留。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-22",
+      "reviewed_source_hashes": {
+        ".gitnexus/item-front-server-7e5a4a874a79/wiki/multiple-code.md": "f15b679823fb9044bea447bfbb3ef4c8599499e02a30bd2443855af41232ee54",
+        "coverage.json#CAND-C11E61FF08DC": "b6e0b27ff9262107938ef664ec825fa32193e1e2105a563d037e5082face9269",
+        "docs/business-rules/multiple-code/rules/MC-ENTRY-001.md": "7ba371f40838a0a99635f3c134feb24f355c8fc7284b4dc8d31231734fba4307",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java": "8b98705d0f22aca727d1cfb69e4a2558138ade03bc97f88a3482ae14f3d703f4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+          "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品",
+        "page": "multiple-code.md",
+        "repository": "item-front/item-front-server"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-ENTRY-001"
+      ]
+    },
+    "CAND-D114098802FE": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "docs/business-rules/multiple-code/rules/MC-SYNC-001.md",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+      ],
+      "history": [
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+          ],
+          "needs_recheck": false,
+          "notes": "Consumer 聚合 Topic、监听器、反射调度和补偿入口已由现有投影与补偿规则覆盖。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-12",
+          "reviewed_source_hashes": {
+            "coverage.json#CAND-D114098802FE": "e54e91cb4ce67dc1131259f7418e801918b2d589833eb833ef5a219d950034f3",
+            "jzt-item-consumer/.gitnexus/wiki/multiple-code-projection-compensation.md": "2c09b2efe1a39cd682c5ff8324c47d47e3631a8467f46a525032d1b858ba5808",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java": "526629d899093b3c849fe8e4ffe2854c16417b22f28379587b760a3e9406e658",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java": "c5ba0368980871235631bef645bfd75cee27faeb957edd7dbaf6796194b3ed7b"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/MultiPleCodeSyncApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 投影同步与补偿",
+            "page": "multiple-code-projection-compensation.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "已读取外置 consumer 投影同步页并复核调度链。aggMultiPleCodeHandle 逐个反射调用，异常可中断后续；==16 分支仅记录警告，局部方法吞异常不进入监听器重试。MQ 同步发送不是非阻塞保证，initMultipleCode 是直接 DB 修补。MC-SYNC-001/COMP-001 覆盖准确机制，不采信页面推断的自动补偿、幂等和最终一致保证。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code-projection-compensation.md": "2c09b2efe1a39cd682c5ff8324c47d47e3631a8467f46a525032d1b858ba5808",
+            "coverage.json#CAND-D114098802FE": "e54e91cb4ce67dc1131259f7418e801918b2d589833eb833ef5a219d950034f3",
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md": "70d872b573a76e3ffd82421d34ccbaaa7c86ba4842ebee434a69ee946994ff3e",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java": "526629d899093b3c849fe8e4ffe2854c16417b22f28379587b760a3e9406e658",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java": "c0d805b5fd99bae7fcaa28a0dbef4e4e54541eeda09aed9f440a1315efa7b2c2",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java": "c5ba0368980871235631bef645bfd75cee27faeb957edd7dbaf6796194b3ed7b"
+          },
+          "reviewer": "Codex（源码审校）",
+          "source": {
+            "files": [
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/MultiPleCodeSyncApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 投影同步与补偿",
+            "page": "multiple-code-projection-compensation.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-SYNC-001"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md"
+          ],
+          "evidence_paths": [
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+          ],
+          "needs_recheck": true,
+          "notes": "consumer反射扩展分支传null，缺失扩展补建可中断后续types，当前监听器恰好16次吞错边界未变；MC-SYNC-001更新CONF-003，无自动恢复保证。 本轮未运行外部投影验收，旧审校历史保留。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-21",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code-projection-compensation.md": "2c09b2efe1a39cd682c5ff8324c47d47e3631a8467f46a525032d1b858ba5808",
+            "coverage.json#CAND-D114098802FE": "e54e91cb4ce67dc1131259f7418e801918b2d589833eb833ef5a219d950034f3",
+            "docs/business-rules/multiple-code/rules/MC-SYNC-001.md": "045d772ed3d505f632e75dd88f933c6a322f0d105073ceb86ee8235f1093c5bd",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java": "526629d899093b3c849fe8e4ffe2854c16417b22f28379587b760a3e9406e658",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java": "c0d805b5fd99bae7fcaa28a0dbef4e4e54541eeda09aed9f440a1315efa7b2c2",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java": "c5ba0368980871235631bef645bfd75cee27faeb957edd7dbaf6796194b3ed7b"
+          },
+          "reviewer": "Codex（增量源码审校）",
+          "source": {
+            "files": [
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+              "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/MultiPleCodeSyncApi.java",
+              "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "一品多码与活动品 / 投影同步与补偿",
+            "page": "multiple-code-projection-compensation.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MC-SYNC-001"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮MC-SYNC-001已实现null QO补建按目标主表身份/机构，真实聚合入口和后续投影隔离测试通过；候选仍映射既有规则，未新增规则过滤，其他SQL异常与重试边界不变，运行验收未执行。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-21",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/multiple-code-projection-compensation.md": "2c09b2efe1a39cd682c5ff8324c47d47e3631a8467f46a525032d1b858ba5808",
+        "coverage.json#CAND-D114098802FE": "e54e91cb4ce67dc1131259f7418e801918b2d589833eb833ef5a219d950034f3",
+        "docs/business-rules/multiple-code/rules/MC-SYNC-001.md": "ac67ca78d6770a5522d20c838fae06e21e66c11d7e74126d7d3c0e81f16754f1",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java": "526629d899093b3c849fe8e4ffe2854c16417b22f28379587b760a3e9406e658",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java": "c0d805b5fd99bae7fcaa28a0dbef4e4e54541eeda09aed9f440a1315efa7b2c2",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java": "c5ba0368980871235631bef645bfd75cee27faeb957edd7dbaf6796194b3ed7b"
+      },
+      "reviewer": "Codex（两项修复增量复核）",
+      "source": {
+        "files": [
+          "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+          "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/MultiPleCodeSyncApi.java",
+          "src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "一品多码与活动品 / 投影同步与补偿",
+        "page": "multiple-code-projection-compensation.md",
+        "repository": "jzt-item-consumer"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MC-SYNC-001"
+      ]
+    }
+  },
+  "capability": {
+    "slug": "multiple-code",
+    "wiki_revision": 41
+  },
+  "retired_candidates": {},
+  "schema_version": 1,
+  "updated_at": "2026-09-22"
+}

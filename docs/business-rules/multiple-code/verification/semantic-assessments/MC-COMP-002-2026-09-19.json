@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-COMP-002",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "当前源码逐项复核并修正已发现边界；既有证据保留。",
+  "source_hashes": {
+    "rules/MC-COMP-002.md": "faff5644d075199d4f5786cbf5745662f8f8ff236763d3a3045bc13226bfe844",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java": "025d4f27ea6241157fb3586b070b5e5754427164f68956987fe46089d42c652b",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "直接service的列表为空不加in条件，可能全表；Job只允许非空解析列表才调用。查询无显式删除态筛选。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "delete key然后逐项SADD，无Redis事务与DB快照，可能部分写入。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "查询非空按原品分组，再删后建正向集合；不写反向关系。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "整体/部分原品查询为空均不清这些旧key，Job空参数仍成功；已补方法与Job范围差异。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+      ]
+    }
+  ]
+}

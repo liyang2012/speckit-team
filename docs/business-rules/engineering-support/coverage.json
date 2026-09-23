@@ -1,0 +1,317 @@
+{
+  "candidate_review_summary": {
+    "needs_recheck": 0,
+    "open": 0,
+    "processed": 0,
+    "total": 0
+  },
+  "candidate_sources": {
+    "aliases": {
+      "available": true,
+      "matches": []
+    },
+    "facts_open_items": [
+      "仅声明文件中的依赖/本地配置。端点路径、鉴权、Prometheus 抓取、Dubbo 指标实际注册和线上 Consul 状态均未验证。",
+      "共享配置的内部内容、客户端缓存/启动容错、网络区域、动态刷新成功和 Dubbo 重建影响均需实际配置或框架/运行证据；不再宣称 Nacos 断连必然启动失败且无缓存。",
+      "仅上述配置和两个调用样例；不再声明所有调用均 tryLock、所有 finally 都检查持有者、全库 leaseTime 最大为300秒或 Redis 故障统一降级。",
+      "仅依赖选择及上述频控方法；内部 starter 自动配置、Nacos 内容、资源生效和熔断降级未验证。具体前台规则见 FQ-RATE-001。",
+      "仅声明的五个配置/工具文件；MQ/Dubbo框架池、全库调用清单和运行上下文传播未验证。",
+      "仅 Consumer 依赖、日志配置、工具/切面和包装生产者样例；不外推五仓全部日志、Kafka或全部异步链路。"
+    ],
+    "gitnexus_wiki": {
+      "available": true,
+      "repositories": [
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "dc63d861a71b8df24b8c31a931d2c003a887fd02",
+          "dirty": false,
+          "from_commit": "f7bb6ba2ae53e9a84f8ab35ab28deecf9f5f9856",
+          "generated_at": "2026-06-17T15:59:25.683Z",
+          "repository": "item-front/item-front-server",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "fc95c83ad36e0673fcd686690ad4c0a3da730ad9",
+          "dirty": false,
+          "from_commit": "fa53c5f4b2c383a7fec84219be94523b3ad34c21",
+          "generated_at": "2026-06-17T15:39:39.494Z",
+          "repository": "item-front/item-front-web",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+          "dirty": false,
+          "from_commit": "80c880c660b8beb5ecfc5f5a2a160f4bb23b8811",
+          "generated_at": "2026-07-11T07:07:19.683Z",
+          "repository": "item2/jzt-item-cc",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+          "dirty": false,
+          "from_commit": "5e05725606f53a7d50ad3a4d7682ed6589c461fd",
+          "generated_at": "2026-06-17T10:43:39.230Z",
+          "repository": "item2/jzt-item-web",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+          "dirty": false,
+          "from_commit": "9b8d0cb4536e37f7d6b94b5f8681a27104389ec2",
+          "generated_at": "2026-07-10T02:44:13.954Z",
+          "repository": "jzt-item-consumer",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        }
+      ],
+      "terms": [
+        "engineering-support",
+        "工程与运行支撑（Engineering Support）"
+      ]
+    },
+    "impact_unmapped_signals": []
+  },
+  "capability": {
+    "slug": "engineering-support",
+    "wiki_revision": 14
+  },
+  "documented": {
+    "entrypoint_snippets": [],
+    "evidence_paths": [
+      "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java",
+      "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/config/redisson/RedissonConfig.java",
+      "item-front/item-front-server/item-front-service/src/main/resources/application-local.yml",
+      "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+      "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/RedisConsumerSave.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/datahouse/ClickhouseDataSourceFactory.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/redisson/RedissonConfig.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/resources/application-local.yml",
+      "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml",
+      "item2/jzt-item-web/build.gradle",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/config/GlobalExceptionAdvice.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/config/redisson/RedissonConfig.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/resources/bootstrap.yml",
+      "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+      "jzt-item-consumer/build.gradle",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/aop/RocketMQHandlerLogAspect.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/UserDanwNmToCompanyIdService.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/config/XxlJobConfig.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/nacos/NacosConfig.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/redisson/RedissonConfig.java",
+      "jzt-item-consumer/src/main/resources/bootstrap.yml",
+      "jzt-item-consumer/src/main/resources/logback.xml"
+    ],
+    "lifecycle_files": [
+      "lifecycle/app-startup-config.md",
+      "lifecycle/monitoring-observability.md"
+    ],
+    "rules": [
+      "ES-ACTUATOR-001",
+      "ES-NACOS-001",
+      "ES-REDISLOCK-001",
+      "ES-SENTINEL-001",
+      "ES-THREADPOOL-001",
+      "ES-TLOG-001"
+    ],
+    "verification_cases": [
+      "ES-V-001",
+      "ES-V-002",
+      "ES-V-003",
+      "ES-V-004",
+      "ES-V-005",
+      "ES-V-006"
+    ]
+  },
+  "gap_review_summary": {
+    "closed": 0,
+    "needs_recheck": 0,
+    "open": 6,
+    "reviewed": 6
+  },
+  "gaps": [
+    {
+      "description": "仅依赖选择及上述频控方法；内部 starter 自动配置、Nacos 内容、资源生效和熔断降级未验证。具体前台规则见 FQ-RATE-001。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "0DD862CA86B0E1AEFA48435F5514FF0EA846BF2D50DA047F90663AABFDE3EA52",
+      "id": "COV-0DD862CA86B0",
+      "legacy_id": "COV-003",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：仅依赖选择及上述频控方法；内部 starter 自动配置、Nacos 内容、资源生效和熔断降级未验证。具体前台规则见 FQ-RATE-001。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "仅上述配置和两个调用样例；不再声明所有调用均 tryLock、所有 finally 都检查持有者、全库 leaseTime 最大为300秒或 Redis 故障统一降级。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "40DA552D3A44CF4C5B52BC51963E20F2697F73ED768E8AF59C330F0E18309865",
+      "id": "COV-40DA552D3A44",
+      "legacy_id": "COV-002",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：仅上述配置和两个调用样例；不再声明所有调用均 tryLock、所有 finally 都检查持有者、全库 leaseTime 最大为300秒或 Redis 故障统一降级。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "仅声明文件中的依赖/本地配置。端点路径、鉴权、Prometheus 抓取、Dubbo 指标实际注册和线上 Consul 状态均未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "4765E667D1C9FFDFFA7002934A249922492D4DC50A9D4095F6F27771F9668B90",
+      "id": "COV-4765E667D1C9",
+      "legacy_id": "COV-004",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：仅声明文件中的依赖/本地配置。端点路径、鉴权、Prometheus 抓取、Dubbo 指标实际注册和线上 Consul 状态均未验证。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "仅 Consumer 依赖、日志配置、工具/切面和包装生产者样例；不外推五仓全部日志、Kafka或全部异步链路。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "A84880F07C05AEAB1C7711881822F4B8DB4839888DA67A700ABD202470A487C2",
+      "id": "COV-A84880F07C05",
+      "legacy_id": "COV-001",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：仅 Consumer 依赖、日志配置、工具/切面和包装生产者样例；不外推五仓全部日志、Kafka或全部异步链路。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "共享配置的内部内容、客户端缓存/启动容错、网络区域、动态刷新成功和 Dubbo 重建影响均需实际配置或框架/运行证据；不再宣称 Nacos 断连必然启动失败且无缓存。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "E1961A2956D5973C5A14FADC78687E55D30726DFE62060292FCA9279A6486025",
+      "id": "COV-E1961A2956D5",
+      "legacy_id": "COV-006",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：共享配置的内部内容、客户端缓存/启动容错、网络区域、动态刷新成功和 Dubbo 重建影响均需实际配置或框架/运行证据；不再宣称 Nacos 断连必然启动失败且无缓存。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "仅声明的五个配置/工具文件；MQ/Dubbo框架池、全库调用清单和运行上下文传播未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "F8450AD9D3CEA2029A0BA2DBEFAB7BA5D9356300471FE3B48657332B21D80F30",
+      "id": "COV-F8450AD9D3CE",
+      "legacy_id": "COV-005",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：仅声明的五个配置/工具文件；MQ/Dubbo框架池、全库调用清单和运行上下文传播未验证。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    }
+  ],
+  "review_summary": {
+    "needs_recheck": 0,
+    "reviewed": 6,
+    "unreviewed": 0
+  },
+  "risk_review_summary": {
+    "needs_recheck": 0,
+    "total": 0
+  },
+  "schema_version": 2,
+  "source_hashes": {
+    "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+    "README.md": "bf75a9dafc7f5464138a5a50b00af009bd5e2c29bd3f462de1c00677b315d49e",
+    "facts.json": "03d8fcbc253a0e35bd3ee28b7e15a7bda7633f60215c5963869e35cbc5954463",
+    "gap-review.json": "f7cf2195236dd2f837b6898fb3e65b9356dd9670187be5d66cbf24130cc544aa",
+    "lifecycle/app-startup-config.md": "59c0311f550500a3ec1675fc82d4dbc4d34da1ff46319d0d22aa88ff5c60ad9a",
+    "lifecycle/monitoring-observability.md": "1d12ca752f29f2f10e85980d212bd9578ca3277292768867d0845edef2ddba98",
+    "review.json": "69101e56ee51f457c81210af442d58cb9fd5c46f0eb5261f7cdc7a914e534181",
+    "risk-review.json": "056280b0d7aff5f738a303bbec55c13b885fbf3e33dac8e86bb1714beedabeab",
+    "rules/ES-ACTUATOR-001.md": "c5151781b692e593f543232566edaa365071e95e1af0b075f2a07f9b36e2235b",
+    "rules/ES-NACOS-001.md": "9df1b554b2b80077e8c16db80c7d1508aaf746f89d6ff5815e731676a35135a7",
+    "rules/ES-REDISLOCK-001.md": "8893c6a1e5fcea8d9dbd7da3fb03c279a4dc6b3a52fc2055c0868ed7a59732eb",
+    "rules/ES-SENTINEL-001.md": "e4c6b424ec9926410aa660f9c3c180db61d520457b9f2de01eafdb6c9bca1ca9",
+    "rules/ES-THREADPOOL-001.md": "60a3c5211b30dbafa3549814306cb2dfa3dbb862e5764614fdd1b8d9191f5e7b",
+    "rules/ES-TLOG-001.md": "78fe71608abf4998272b6cc68067ef417074e7ce6ca769f85ad7f12146a4f13b",
+    "verification/lifecycle-cases.md": "9a51cb0b8892bfc45d628267a9a37ef95ae5059f74964830931adafa05c041db"
+  }
+}

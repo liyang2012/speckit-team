@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "rule_id": "PA-APPLY-007",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "纠正行业库请求后的特管结果处理顺序，删除无源码支持的CHECKING/器械审批表。",
+  "source_hashes": {
+    "rules/PA-APPLY-007.md": "6bdecddd8a03164b6a665719e86b6ebc587e017b38ee84bbb569e23f605cc965",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "5476dadc59454222701b5da613a8ebafd251d662c19f41a6e8f6aa0ac7d2e785"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "specialControlledDrugStrategyApi命中后候选置SUBMIT_FALSE、原因与原因类型为特管，并continue。非特管继续真实匹配分支，不保证通过。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "processor改候选对象而非直接写库，持久化由保存/回写入口负责。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "fillThirdItemCreateInfo先matchingIndustryLibraries再processor，因此不能称特管不请求行业库。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "特管是明确业务分支；没有独立专门审批/自动补偿实现可由此方法证明，异常仍向调用方传播。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java"
+      ]
+    }
+  ]
+}

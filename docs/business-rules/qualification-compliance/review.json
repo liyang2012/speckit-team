@@ -1,0 +1,1048 @@
+{
+  "capability": {
+    "slug": "qualification-compliance",
+    "wiki_revision": 15
+  },
+  "rules": {
+    "QC-CERT-001": {
+      "assessment": {
+        "change_summary": "用缺证30天缓冲与到期复查替换错误有效期/注销决策表，暴露外部失败映射false。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "registrationCheck过滤已有记录后新增日期+30；handleAutoForbidSale复查无证且类别1/2才禁售；autoRemove按有证或类别0清理。Mapper按当天或按经营模式到期查询各有不同条件。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "registrationCheck有事务，ES外部更新不随DB回滚；handleAutoForbidSale在外部禁售调用后更新扫描标记，无跨系统原子性。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "先DZSY校验，再去重插入；到期再查证再禁售；恢复先扫描再删除对应不可售并通知。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "verifyLicenseIsExist仅code200且data真返回真，其他可解析响应返回false，不是不可用一律跳过；抛异常传播，运行影响未验证。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "QC-CERT-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml": "bb46d9e9f0d42147b27e52f607f7871bddf9626666e7cff8e7159ff8bf48026a",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java": "5316cc813ced2c0b9946338dc02eca49b4fcb5880286932c237b8d610d28d82f",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java": "5738f0febec77119d2b0a8aa533ff6235dce6bdf5a769b91af2b0b9a3a328126",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+          "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "注册证不合规检测与30天自动禁售规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "定时任务扫描上架且渠道含btwob门店商品，根据分类判断是否缺失食品/医疗器械注册证，缺失则入库不合规表设定30天缓冲期，期满未补自动禁售下架。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/registration/servie/RegistrationCheckApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "定时扫描无长事务，分批处理；下架操作在本地事务中更新上下架状态并记录变更日志与发MQ。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/registration/servie/RegistrationCheckApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "XXL-Job调度 -> RegistrationCheckApiImpl扫描不合规商品 -> 写入registration_unqualified_record -> 满30天未补全触发禁用下架流程。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/registration/servie/RegistrationCheckApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "单个商品处理失败记录错误日志并跳过，不影响全批次扫描；商家补齐证照审核通过后移出不合规名单。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/registration/servie/RegistrationCheckApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "QC-CERT-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml": "bb46d9e9f0d42147b27e52f607f7871bddf9626666e7cff8e7159ff8bf48026a",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java": "5316cc813ced2c0b9946338dc02eca49b4fcb5880286932c237b8d610d28d82f",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java": "5738f0febec77119d2b0a8aa533ff6235dce6bdf5a769b91af2b0b9a3a328126",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/registration/servie/RegistrationCheckApiImpl.java": "1f5a9378aa8b36f1052ad5f88f6cd799df1ab49f7555f162a3171a68d30d518d",
+              "rules/QC-CERT-001.md": "b748ded1e40912eded93485759aab4bad58345e3645d523de145e8e34a905797"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml": "bb46d9e9f0d42147b27e52f607f7871bddf9626666e7cff8e7159ff8bf48026a",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java": "5316cc813ced2c0b9946338dc02eca49b4fcb5880286932c237b8d610d28d82f",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java": "5738f0febec77119d2b0a8aa533ff6235dce6bdf5a769b91af2b0b9a3a328126",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/registration/servie/RegistrationCheckApiImpl.java": "1f5a9378aa8b36f1052ad5f88f6cd799df1ab49f7555f162a3171a68d30d518d",
+            "rules/QC-CERT-001.md": "b748ded1e40912eded93485759aab4bad58345e3645d523de145e8e34a905797"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml": "bb46d9e9f0d42147b27e52f607f7871bddf9626666e7cff8e7159ff8bf48026a",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java": "5316cc813ced2c0b9946338dc02eca49b4fcb5880286932c237b8d610d28d82f",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java": "5738f0febec77119d2b0a8aa533ff6235dce6bdf5a769b91af2b0b9a3a328126",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+        "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "QC-CERT-002": {
+      "assessment": {
+        "change_summary": "重新核对autoAuditLicense两重载：二参委托三参，业务分支结论保持；将无法唯一解析的方法锚点改为整文件，保留前次审校历史。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "二参autoAuditLicense委托三参并传null；三参执行首组图片OCR及DZSY，原已审状态分流保持。首组图片任一OCR与非空approvalNo相等才remoteDz；不匹配转0待审核或authType2转4签章中。匹配后明确flag=false才FAIL，三方不走此OCR。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "非手签在线程中显式事务提交/回滚；手签在提交事务内；forbidRedis注册afterCommit，回滚不执行通知。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "OCR后DZSY成功才按同店批准文号与返回基本码清理；随后审核记录，再提交后通知。updateLicenseDetail区分审核和免审，免审也可同步手签。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "OCR非成功响应空值转人工；HTTP/解析异常由事务调用方处理，不概括为FAIL。异步catch回滚日志，主请求成功不证明审核通过。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "QC-CERT-002",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java": "d1c3395b625750afdb81723699259344cc9f73f1b81b7b953e03085d98b3f7c8",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+          "rules/QC-CERT-002.md": "c2015bc92054cd52df02f39b31bece1d0b87d561391c95db561b19a87df0345a"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "OCR自动审核与批准文号比对规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "自营/合营提交注册证触发OCR识别，比对提取文号与商品存储approvalNo，一致则自动审核通过推首营，不一致标记上传失败转人工。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemTypeToLicenseTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ApplyToSYWebApi.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "审核状态更新在本地事务中完成，比对通过后事务外/事务后调用首营Dubbo接口推送。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemTypeToLicenseTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ApplyToSYWebApi.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "商家上传证照 -> ItemRegistrationUnqualifiedAuditApiImpl调用OCR -> 比对approvalNo -> 更新qualification_status -> 触发DZSY推送。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemTypeToLicenseTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ApplyToSYWebApi.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "OCR识别超时或解析异常统一置为待人工审核状态，防止误通过阻断合规风险。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemTypeToLicenseTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ApplyToSYWebApi.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "QC-CERT-002",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemTypeToLicenseTypeEnum.java": "1cd6eb8a7f67ebe1f706807a88fb39e131b08011c64fb48dfd5bcef6360ddb00",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ApplyToSYWebApi.java": "0aca65d072ff8a700d51f27059cc63b29469eafd9771d8359cd55f8be9060f60",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java": "9cf1672365de9b073af8d3da52271f9a1276d7889c06ae09792660ddf60ae2b9",
+              "rules/QC-CERT-002.md": "a694ca41d1be8c0e100881e8a73b9949f610091fed9d28c69d290942ae7c195c"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemTypeToLicenseTypeEnum.java": "1cd6eb8a7f67ebe1f706807a88fb39e131b08011c64fb48dfd5bcef6360ddb00",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ApplyToSYWebApi.java": "0aca65d072ff8a700d51f27059cc63b29469eafd9771d8359cd55f8be9060f60",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java": "9cf1672365de9b073af8d3da52271f9a1276d7889c06ae09792660ddf60ae2b9",
+            "rules/QC-CERT-002.md": "a694ca41d1be8c0e100881e8a73b9949f610091fed9d28c69d290942ae7c195c"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        },
+        {
+          "assessment": {
+            "change_summary": "纠正OCR不匹配和手动签章中间态，复核提交后不可售通知。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "首组图片任一OCR与非空approvalNo相等才remoteDz；不匹配转0待审核或authType2转4签章中。匹配后明确flag=false才FAIL，三方不走此OCR。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "非手签在线程中显式事务提交/回滚；手签在提交事务内；forbidRedis注册afterCommit，回滚不执行通知。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "OCR后DZSY成功才按同店批准文号与返回基本码清理；随后审核记录，再提交后通知。updateLicenseDetail区分审核和免审，免审也可同步手签。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "OCR非成功响应空值转人工；HTTP/解析异常由事务调用方处理，不概括为FAIL。异步catch回滚日志，主请求成功不证明审核通过。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "QC-CERT-002",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java": "d1c3395b625750afdb81723699259344cc9f73f1b81b7b953e03085d98b3f7c8",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+              "rules/QC-CERT-002.md": "e11ea0382fb7012a022dd36deb3858b8880e345a36e815f157682484d4f03075"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java": "d1c3395b625750afdb81723699259344cc9f73f1b81b7b953e03085d98b3f7c8",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+            "rules/QC-CERT-002.md": "e11ea0382fb7012a022dd36deb3858b8880e345a36e815f157682484d4f03075"
+          },
+          "reviewer": "codex-source-review",
+          "semantic_verified_at": "2026-09-19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "发布锚点检查发现同名两重载，重新读取两重载后退到整文件证据，不改业务行为；旧assessment保留历史。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java": "d1c3395b625750afdb81723699259344cc9f73f1b81b7b953e03085d98b3f7c8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+        "rules/QC-CERT-002.md": "c2015bc92054cd52df02f39b31bece1d0b87d561391c95db561b19a87df0345a"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "QC-CERT-003": {
+      "assessment": {
+        "change_summary": "纠正消费写入表、查询回退和无限重试描述。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "ItemLicenseToSYListener更新item_store_info的item_basic_id/license_status，不写审核表PASS或签章文件表；三方token非空才处理、按authType签章再发效期消息。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "HTTP/MQ/DB无统一事务，自营finally仍尝试回写当前累积状态；不保证外部失败全回滚。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "有itemBasicId只按ID查，else-if才按primaryCode；updateLicense返回ID后签章，signatureCode非空再getLicense。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "异常重抛给onMessage，计数16只记日志；空ID/流水号是状态失败返回，不能声称每步重试直至成功。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "QC-CERT-003",
+        "schema_version": 1,
+        "source_hashes": {
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java": "0bd9b8723033d814d6d2c256951850416f4f2a3b0503060b65274e502cabd9fc",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java": "fcf626d9eb2c41d7111158f0916ac234b37a921112f252770371d818422679b1",
+          "rules/QC-CERT-003.md": "2da5723b32219cbc7e3399637dc8e5550f14bf1ce0a09b52821fd4de25d7c807"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "电子首营证照推送四步流程规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "商品资质审核通过后RocketMQ推送首营：1.查首营商品 2.更新证照 3.触发数据交换 4.获取盖章文件；各步具备重试兜底。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "Consumer分步消费无跨库分布式事务，通过MQ重试机制保障最终一致性。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "RocketMQ触发ItemLicenseToSYListener -> 查询电子首营平台 -> 推送证照更新 -> 触发首营交换 -> 回写首营同步状态。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "任何步骤失败抛出异常触发RocketMQ重试，达到最大重试次数后告警人工介入。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "QC-CERT-003",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java": "0bd9b8723033d814d6d2c256951850416f4f2a3b0503060b65274e502cabd9fc",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java": "fcf626d9eb2c41d7111158f0916ac234b37a921112f252770371d818422679b1",
+              "rules/QC-CERT-003.md": "fadcb5083a742c43b6d396c66b420a1d39c18fb1da6796602ce99c3d5de44e4b"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java": "0bd9b8723033d814d6d2c256951850416f4f2a3b0503060b65274e502cabd9fc",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java": "fcf626d9eb2c41d7111158f0916ac234b37a921112f252770371d818422679b1",
+            "rules/QC-CERT-003.md": "fadcb5083a742c43b6d396c66b420a1d39c18fb1da6796602ce99c3d5de44e4b"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java": "0bd9b8723033d814d6d2c256951850416f4f2a3b0503060b65274e502cabd9fc",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java": "fcf626d9eb2c41d7111158f0916ac234b37a921112f252770371d818422679b1",
+        "rules/QC-CERT-003.md": "2da5723b32219cbc7e3399637dc8e5550f14bf1ce0a09b52821fd4de25d7c807"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "QC-MED-001": {
+      "assessment": {
+        "change_summary": "复读导入checkData/checkStoreData、页面保存和Redis防重，消除概述卡中全国医保唯一性/分类必填/锁必拒/设计意图的泛化，保持MED专属卡一致。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "checkData国家医保重复baseNo只限导入；价格和甲乙分类可空，非空七位整数正则先于上限。页面只检查列表/type非空、回填和每外层组区域重复，不复用导入门禁。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "页面Redis5秒锁非数据库互斥事务；SYS全局、SALE店铺，其他客户端不走。CC覆盖删后插无整体事务，原风险仍保留。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "页面先尝试锁再检查外层参数，回填身份/默认地区再compareMap；导入查存在性与格式/区域后写入，两个入口不混作一步。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "setIfAbsent false才拒绝且不排队，Redis异常默认true；null子列表解引用风险保留，保存或消息成功不证明ES/活动品完成。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "QC-MED-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java": "2e8d3cd368f7dc2081915bfb82721c11c284e08c1cdcb8a08165d3579647f6ca",
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+          "rules/QC-MED-001.md": "df85ebcd80c37092fc0fb837225ca1dbc2c3457bd70df0461b1f417bfb2881b3"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "医保三级类型与区域交叉去重规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "医保按1国家/2平台/3门店三级维护，同一baseNo在同级别下区域禁止交叉重叠（startsWith比对）；覆盖导入先删后插。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "覆盖导入在本地事务中先物理删除重叠区域配置，再批量插入新配置，保证替换原子性。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "Controller解析导入数据 -> 区域重叠校验 -> CC服务事务内删除旧配置并插入新配置 -> 刷新缓存与ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "校验失败直接拦截导入；插入异常事务回滚，保留原有医保配置不受影响。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "QC-MED-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java": "2e8d3cd368f7dc2081915bfb82721c11c284e08c1cdcb8a08165d3579647f6ca",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+              "rules/QC-MED-001.md": "7188354f2758bfebf9a3fb7ef4aec1676c18b9899d7735789ad6bcd1ff945045"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java": "2e8d3cd368f7dc2081915bfb82721c11c284e08c1cdcb8a08165d3579647f6ca",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+            "rules/QC-MED-001.md": "7188354f2758bfebf9a3fb7ef4aec1676c18b9899d7735789ad6bcd1ff945045"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        },
+        {
+          "assessment": {
+            "change_summary": "区分导入与页面保存校验、缓存重建和失败边界。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "枚举类型1国家/2地方/3店铺/4组合删除，甲乙1/2；对象按baseNo或itemStoreId隔离，地区双向startsWith；导入最多1000，价格非空7位整数2小数与数值范围共同约束。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "普通写入与覆盖导入无整体事务注解；覆盖先删后插，catch返回失败会留下部分完成。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "普通保存差量DB后MQ/cache删除重建，type3活动品；覆盖导入另发批量MQ；删除type4处理地方及店铺缓存。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "页面SYS/SALE setIfAbsent明确false拒绝，Redis异常dulpLock默认true；活动品同步catch只记日志，不承诺自动补偿或最终一致。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "QC-MED-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java": "2e8d3cd368f7dc2081915bfb82721c11c284e08c1cdcb8a08165d3579647f6ca",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+              "rules/QC-MED-001.md": "7fc59ab0fd8531601647a25678f3f7c22ec7c22baa3f9ad17473068b093890a6"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java": "2e8d3cd368f7dc2081915bfb82721c11c284e08c1cdcb8a08165d3579647f6ca",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+            "rules/QC-MED-001.md": "7fc59ab0fd8531601647a25678f3f7c22ec7c22baa3f9ad17473068b093890a6"
+          },
+          "reviewer": "codex-source-review",
+          "semantic_verified_at": "2026-09-19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "跨能力事实一致性复核：本轮重新读取当前导入/页面/锁三个分支后更正，非运行测试；保留上一审校历史。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java": "2e8d3cd368f7dc2081915bfb82721c11c284e08c1cdcb8a08165d3579647f6ca",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+        "rules/QC-MED-001.md": "df85ebcd80c37092fc0fb837225ca1dbc2c3457bd70df0461b1f417bfb2881b3"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "QC-TRACK-001": {
+      "assessment": {
+        "change_summary": "把中药改为A中西成药，纠正ERP字段、通知通道及下架异常边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "API及实体标识0/1；Mapper ERP is_electronicmonitoring in1/13/14；批量门禁为三方、关闭ERP同步、设无追溯码、A类、B2B上架组合。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "批量维护未声明整体事务，写自定义/日志/计算及外部下架不是同一原子操作。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "自定义优先；同步ERP删除自定义后重算；三方计算扩展活动品再筛选下架并发基础信息MQ，自营可发Kafka。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "下架catch记录异常且不检查业务返回，通知可继续；不能由日志/接口返回证明实际下架。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "QC-TRACK-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java": "5f0f04fa6e15c9715d284b7f1ada2fec746f6103c247b59e401c9e69f564ba9e",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java": "d4f64e46975e993cf28526f531d9d477568f2fd0fc0a641376b09fdfaf95dc84",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml": "f28685c80d3c265e8d9341bd91c6f81cb02b3bb3869f516a728708b5f79bd646",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java": "3a7f9d691471c0f0b1485083aa2ff9ac098977161093a6fe7d278c0ce28dac84",
+          "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "三方中药追溯码强制要求与无码自动下架规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "三方B2B在售中药饮片/成药必须具备追溯码，禁止将标识改为空；自定义标识优先于ERP，无码商品自动下架。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "修改追溯码在单表事务中更新，下架联动触发商品状态更新与MQ通知。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "维护追溯码 -> 校验三方中药商品必须有码 -> 写入item_store_info_tracking -> 若无码触发自动下架流程。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "违反追溯码必填规则抛出业务校验异常阻断操作；下架失败重试并记录告警。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "QC-TRACK-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java": "5f0f04fa6e15c9715d284b7f1ada2fec746f6103c247b59e401c9e69f564ba9e",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java": "d4f64e46975e993cf28526f531d9d477568f2fd0fc0a641376b09fdfaf95dc84",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java": "3a7f9d691471c0f0b1485083aa2ff9ac098977161093a6fe7d278c0ce28dac84",
+              "rules/QC-TRACK-001.md": "a0aa119e3a5644907716b6a12b5fdbe7475d7c6e7588fa928b95377c06448840"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java": "5f0f04fa6e15c9715d284b7f1ada2fec746f6103c247b59e401c9e69f564ba9e",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java": "d4f64e46975e993cf28526f531d9d477568f2fd0fc0a641376b09fdfaf95dc84",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java": "3a7f9d691471c0f0b1485083aa2ff9ac098977161093a6fe7d278c0ce28dac84",
+            "rules/QC-TRACK-001.md": "a0aa119e3a5644907716b6a12b5fdbe7475d7c6e7588fa928b95377c06448840"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/trackingcode/api/ItemStoreInfoTrackingApi.java": "5f0f04fa6e15c9715d284b7f1ada2fec746f6103c247b59e401c9e69f564ba9e",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/trackingcode/entity/ItemStoreInfoTrackingDO.java": "d4f64e46975e993cf28526f531d9d477568f2fd0fc0a641376b09fdfaf95dc84",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml": "f28685c80d3c265e8d9341bd91c6f81cb02b3bb3869f516a728708b5f79bd646",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/trackingcode/service/ItemStoreInfoTrackingApiImpl.java": "3a7f9d691471c0f0b1485083aa2ff9ac098977161093a6fe7d278c0ce28dac84",
+        "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "QC-VALID-001": {
+      "assessment": {
+        "change_summary": "删除无来源锁库/过期下架与RocketMQ三次表，补空响应和空列表差异。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "updateItemValidityInfo默认与非默认均写warehouse，默认另写ext；retryCount0首次空响应/空列表发RabbitMQ一次；第二次空列表清日期、空字符串不写。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "主方法无整体事务，先warehouse后ext；JZZC批量DB后逐商品多码同步，存在部分完成边界。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "先默认仓/ERP地址检查再HTTP解析；JZZC每100写入；补全任务查询有库存无效期再发消息。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "无仓/地址直接返回，HTTP异常传播不同于空返回；发送器确认为RabbitMQ，未声明90/180天库存门禁或运行ES完成。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "QC-VALID-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java": "b32e2f4dea51a83cfb8de6c3a549f040bb9e1ee06aa8baab24ab7708a4719742",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java": "b94a05fb17032ba3fc0c6f5bbc8cc31a98c1e8f92cf1bb1505793863ef6868ee",
+          "rules/QC-VALID-001.md": "1f0307f7a1f9ba8641c5ff8fbc0d138b6554cb9d6a5b0e15b46195e2c6924097"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "效期ERP同步与多仓管理规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "效期从ERP拉取同步，默认仓存item_store_info_ext，多仓存item_warehouse_storage；ERP失败延迟MQ重试，变更经DataX同步ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemValidityApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "效期更新在本地数据库事务中写入，ERP调用为外部RPC，通过延迟MQ补偿解耦。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemValidityApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "ERP效期变更消息/定时拉取 -> ItemValidityApiImpl区分默认仓/多仓更新DB -> DataX/Logstash同步至ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemValidityApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "ERP接口调用失败发送延迟重试MQ（最多1次）；数据格式异常记录日志并跳过。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemValidityApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "QC-VALID-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java": "bbf233be9164f970ac47ee192cd1c029daada03bbde50c440526cff614948f14",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java": "b94a05fb17032ba3fc0c6f5bbc8cc31a98c1e8f92cf1bb1505793863ef6868ee",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemValidityApiImpl.java": "32e27041196a8b9966d240ceb526b6585993770255a0a939f8787a87fce77f7b",
+              "rules/QC-VALID-001.md": "5bb544469cc41aee5f863501ef2248a40b16c0dc22ddf3bb1349cfd60a50588b"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java": "bbf233be9164f970ac47ee192cd1c029daada03bbde50c440526cff614948f14",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java": "b94a05fb17032ba3fc0c6f5bbc8cc31a98c1e8f92cf1bb1505793863ef6868ee",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemValidityApiImpl.java": "32e27041196a8b9966d240ceb526b6585993770255a0a939f8787a87fce77f7b",
+            "rules/QC-VALID-001.md": "5bb544469cc41aee5f863501ef2248a40b16c0dc22ddf3bb1349cfd60a50588b"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前检出源码逐项审校；未执行申码/资质业务测试，未连接外围系统。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java": "b32e2f4dea51a83cfb8de6c3a549f040bb9e1ee06aa8baab24ab7708a4719742",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java": "b94a05fb17032ba3fc0c6f5bbc8cc31a98c1e8f92cf1bb1505793863ef6868ee",
+        "rules/QC-VALID-001.md": "1f0307f7a1f9ba8641c5ff8fbc0d138b6554cb9d6a5b0e15b46195e2c6924097"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-19"
+}

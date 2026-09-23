@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "rule_id": "PRICE-006",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核对商品与店铺两级helper及Redis黑名单，纠正买方ERP为卖方branchId、黑名单只拦店铺级加价，补商品级过期可落店铺级。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PRICE-006.md": "0c19c45d280c02be9f8664a0c3408a291bd7aa20216125ce00d7d011c0586832",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核对商品与店铺两级helper及Redis黑名单，纠正买方ERP为卖方branchId、黑名单只拦店铺级加价，补商品级过期可落店铺级。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "此规则读取策略/黑名单并改返回对象，无数据库写入或事务；Redis与配置读取不保证同一版本快照。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "正价合营卖方ERP候选后先商品级再黑名单再店铺级；区间左开右闭，店铺候选顺序来自缓存列表，不能称最精确区域排序；百分比/固定差额均两位UP。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "没有配置时保留原价，但异常没有统一catch兜底；商品日期单端缺失、店铺日期空、商品ID黑名单混店铺风险保留。实际配置和运行结果未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    }
+  ]
+}

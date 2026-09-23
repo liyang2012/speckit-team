@@ -1,0 +1,1313 @@
+{
+  "candidates": {
+    "CAND-1D607BF018BE": {
+      "basis": "mixed",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/PMD-BASE-001.md",
+        "rules/PMD-BASE-002.md",
+        "rules/PMD-CLASSIFY-001.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选88文件含标品创建/导入/清理；本轮仅审编辑、分类与查询。下一步分入口核验未覆盖创建/导入，不能提升全部模块。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-base-product.md": "198b15dc6d063f9200b5745abc931c785dbabcc0f9e18a7efa500122d5e0d26f",
+        "coverage.json#CAND-1D607BF018BE": "05faec0ce53a11c7e345cec3259274419ce5387ac2c5146bfe61ebabf46a0fd4",
+        "rules/PMD-BASE-001.md": "a7fc824f283ca74c83aed1b6dff407e27deed04449f3ff927821be19450f0bc2",
+        "rules/PMD-BASE-002.md": "71781e0e957f38cb099bb831a3b7e7922d2b47f81cfe9f4e95fca4ef37e907d4",
+        "rules/PMD-CLASSIFY-001.md": "7642b588b54c2a3bacef874b03b3f23388de18058c87c853da4632686911fb6c"
+      },
+      "reviewer": "codex-source-review",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemBaseInfoDubboApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemSaleCheckRecordApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/co/ItemAllVersionCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/co/ItemBaseInfoJpsCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/co/ItemBaseInfoSpuVCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/co/ItemSaleCheckRecordCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/co/OperationLogCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/co/QueryItemBaseInfoToSalesCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/StoreConstant.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ControlSellPushVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ImportResultVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemBaseInfo4SearchDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemBaseInfoJpsDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemBaseRatationWordDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemBaseRatationWordListVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemBaseRatationWordRsVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemDailyPriceInfoDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemMinDailyPriceInfoVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemOnlyZytBuyItemStoreDetailQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemOnlyZytBuyItemStoreQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemProdTypeVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemSaleCheckRecordDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/OutItemBaseInfoQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/QueryItemBaseInfoToSalesDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseClassifyRequestQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseFromSytCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseImgSyncDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseImgSyncRequestQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseInfoCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseInfoImportQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseInfoListCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseInfoQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseInfoRequestQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseInfoToSfCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseToSytCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemMedicalBaseInfoListCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemMedicalBaseInfoRequestQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemProdTypeCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/PicOcrStrListCo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/SaleClassifyRefCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/qo/ItemBaseInfo4SearchQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/qo/ItemBaseInfoQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/qo/ItemChangeBrandInfoQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/qo/ItemSaleCheckRecordQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/qo/ItemSearchBaseInfoQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/qo/OperationLogQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/popularname/api/PopularNameApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/popularname/dto/EditPopularNameRequestQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/popularname/dto/QueryPopularNameRequestQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/popularname/dto/clientobject/PopularNameInfoCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/spu/api/SpuDubboApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/spu/dto/clientobject/SpuListCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/spu/dto/clientobject/SpuRequestQry.java",
+          "jzt-item-infra/src/main/java/com/jzt/wotu/base/util/BeanConvertUtil.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/entity/ItemBaseInfoDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/entity/ItemBaseInfoSpuVDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/entity/ItemBaseInfoVDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/entity/ItemErpControlSellDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/entity/ItemSaleCheckRecordDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/entity/MatchSfItemDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/mapper/ItemBaseInfoMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/mapper/ItemErpControlSellMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/mapper/ItemSaleCheckRecordMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/popularname/entity/PopularNameDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/popularname/entity/PopularNameVDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/popularname/mapper/PopularNameMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/spu/entity/SpuDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/spu/entity/SpuVDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/spu/mapper/SpuMapper.java",
+          "jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/base/ItemErpControlSellMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/base/ItemSaleCheckRecordMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/popularname/PopularNameMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/spu/SpuMapper.xml",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemSaleCheckRecordApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/utils/ItemBaseInfoBeanUtils.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/base/KafkaConcurrentEventContainer.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/base/KafkaEventConsumer.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/base/KafkaEventContainerFactory.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/base/KafkaEventContainerFactoryBeanBuilder.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/base/KafkaEventEndpoint.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/base/KafkaEventHandler.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/base/KafkaProperties.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/popularname/service/PopularNameApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/spu/service/SpuDubboApiImpl.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 标品基础信息",
+        "page": "product-master-data-base-product.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "PMD-BASE-001",
+        "PMD-BASE-002",
+        "PMD-CLASSIFY-001"
+      ]
+    },
+    "CAND-22A3F2475280": {
+      "basis": "mixed",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/PMD-SEARCH-001.md",
+        "rules/PMD-SEARCH-002.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。V2接口候选还包含其他查询/模型；已审两项搜索与批量查询，不声称整个接口合同一致。下一步逐个评估剩余接口。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-v2.md": "74e28cf3444f2301d11266b1cdf836844a54d2e82c1ec79722246d8563397c71",
+        "coverage.json#CAND-22A3F2475280": "4eac1eab9f2305eea429808e7b49acdcb3254d7316283f54a971dafad9b6aabe",
+        "rules/PMD-SEARCH-001.md": "7dc9c69ab4f079b78a2f152544b70f6159eede7bb49bb97244adcf649057c848",
+        "rules/PMD-SEARCH-002.md": "74930d0f024333848cf1237e7ee645dc8521e6f79e46555ecbb53317459a02b6"
+      },
+      "reviewer": "codex-source-review",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/v2/api/ItemOperationStoreInfoApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/v2/api/ItemStoreInfoEsV2Api.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/v2/api/ItemStoreInfoV2Api.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/v2/api/ItemSyncStoreInfoApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/v2/qo/ItemStoreListV2QO.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - V2 接口与模型",
+        "page": "product-master-data-store-contracts-v2.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "PMD-SEARCH-001",
+        "PMD-SEARCH-002"
+      ]
+    },
+    "CAND-3DC776D90922": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "README.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。23个Dubbo合同包含价格库存等跨能力API，接口声明不证明实现；下一步按实际调用方与实现分派，不从接口列表生成业务规则。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-api.md": "a765e457570fb9d912ca0ee3a70ee65e16a5b96682e2921463deb27cd6326f23",
+            "README.md": "30c1f9881b78d3bc206070a04fa43befa754aef06724f2d04cdc73eb33b97354",
+            "coverage.json#CAND-3DC776D90922": "f980a5c6eaa35c477326e5be6a7277a0f45a468ff523179399e0eeb4ca760735"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemBrowseRecordApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemChanceApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRegCheckApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemSaleStoreConfigApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStopSaleApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoCogradientApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoEsApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoExtApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoExtMoreApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoMarketingApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreIntegratedApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreLicenseApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreMainPromotionInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreSalesReportApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemThirdStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/SyncTaskApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemAiOperationDiagnosisApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemCheckThirdStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemOperationThirdStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemSearchThirdStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemThirdStoreConfigApi.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - Dubbo API 契约",
+            "page": "product-master-data-store-contracts-api.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。23个Dubbo合同包含价格库存等跨能力API，接口声明不证明实现；下一步按实际调用方与实现分派，不从接口列表生成业务规则。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-api.md": "a765e457570fb9d912ca0ee3a70ee65e16a5b96682e2921463deb27cd6326f23",
+            "README.md": "77416853d93b33daf3ba28d9704b91604abb60acea818fc7fab156d2589a2c89",
+            "coverage.json#CAND-3DC776D90922": "f980a5c6eaa35c477326e5be6a7277a0f45a468ff523179399e0eeb4ca760735"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemBrowseRecordApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemChanceApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRegCheckApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemSaleStoreConfigApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStopSaleApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoCogradientApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoEsApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoExtApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoExtMoreApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoMarketingApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreIntegratedApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreLicenseApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreMainPromotionInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreSalesReportApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemThirdStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/SyncTaskApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemAiOperationDiagnosisApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemCheckThirdStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemOperationThirdStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemSearchThirdStoreInfoApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemThirdStoreConfigApi.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - Dubbo API 契约",
+            "page": "product-master-data-store-contracts-api.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。23个Dubbo合同包含价格库存等跨能力API，接口声明不证明实现；下一步按实际调用方与实现分派，不从接口列表生成业务规则。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。\n2026-09-20 当前文档同步复核：README只纠正ItemPicSyncRocketService为消息生产者；未因此覆盖这些契约、DTO、工具、选品或其它主数据模块。 比对原候选范围、修正文案及已审规则后保持原deferred处置。责任信息仍待确认，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-api.md": "a765e457570fb9d912ca0ee3a70ee65e16a5b96682e2921463deb27cd6326f23",
+        "README.md": "1bd8e4fec924c6d673f41a91ccc8f2cce6e4916c01c55e8e5ba9f66042e07e31",
+        "coverage.json#CAND-3DC776D90922": "f980a5c6eaa35c477326e5be6a7277a0f45a468ff523179399e0eeb4ca760735"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemBrowseRecordApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemChanceApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRegCheckApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemSaleStoreConfigApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStopSaleApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoCogradientApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoEsApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoExtApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoExtMoreApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoMarketingApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreIntegratedApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreLicenseApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreMainPromotionInfoApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreSalesReportApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemThirdStoreInfoApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemValidityApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/SyncTaskApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemAiOperationDiagnosisApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemCheckThirdStoreInfoApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemOperationThirdStoreInfoApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemSearchThirdStoreInfoApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/api/ItemThirdStoreConfigApi.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - Dubbo API 契约",
+        "page": "product-master-data-store-contracts-api.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    },
+    "CAND-4D063BAE7D42": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "README.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。56个DTO包含多业务对象，字段结构不能证明门禁或流程；下一步按已有规则使用关系补充，不将DTO目录当规则覆盖。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-dto.md": "eb25d238774d011cb9091fd7f7d0ea95bc27225ee40d64ee0ba933e0bd6151ac",
+            "README.md": "30c1f9881b78d3bc206070a04fa43befa754aef06724f2d04cdc73eb33b97354",
+            "coverage.json#CAND-4D063BAE7D42": "6c2cae3c095629695cd6b41b64a599178d9e8335ad51b4ea58c37db7238b9362"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ComparisonPriceInitEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ComparisonPushEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/DataCenterDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemAggregatesDataDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailExtDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailSaleClassifyQO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemHySaleDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemImportThreeElementDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemImportTwoElementDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemInfoDefaultIoIdDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemJoinRoundAddPriceMemoryDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemJoinRoundAddPriceProdDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemLotNoExpiryDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemPriceBaseDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemPriceUpdateDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemProdNameDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemRatioChangeDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSaleStoreInfoMemoryDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSaleStoreValidateResultDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSearchBaseInfoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreBaseInfo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoBaseDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByBaseNoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByItemId.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByStoreId.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountToOpenPlatformDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoExtDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoStoreIdDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoSyncDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoTagDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreIntegrateDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreMainPromotionInfoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaByStoreIdCountDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaCountDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaNameDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesBatchDetailDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesBatchReportDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesOtherInfo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesReportDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreStatisticsResult.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/LoadItemInfoFlagToEsDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/LotnoAndExpiryDate.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/QueryLimitItemInfoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/QueryStoreInfoByBaseNoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SalePointDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SaleQualityInfoQo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SearchItemStoreInfoDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreCustInfo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreItemAndCustInfo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreLicenseExpireItemStoreEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncRestrictToEsQo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncThirdPriceDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncThirdPriceItemDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ThirdItemPriceUpdDTO.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - DTO 数据模型",
+            "page": "product-master-data-store-contracts-dto.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。56个DTO包含多业务对象，字段结构不能证明门禁或流程；下一步按已有规则使用关系补充，不将DTO目录当规则覆盖。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-dto.md": "eb25d238774d011cb9091fd7f7d0ea95bc27225ee40d64ee0ba933e0bd6151ac",
+            "README.md": "77416853d93b33daf3ba28d9704b91604abb60acea818fc7fab156d2589a2c89",
+            "coverage.json#CAND-4D063BAE7D42": "6c2cae3c095629695cd6b41b64a599178d9e8335ad51b4ea58c37db7238b9362"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ComparisonPriceInitEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ComparisonPushEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/DataCenterDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemAggregatesDataDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailExtDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailSaleClassifyQO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemHySaleDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemImportThreeElementDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemImportTwoElementDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemInfoDefaultIoIdDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemJoinRoundAddPriceMemoryDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemJoinRoundAddPriceProdDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemLotNoExpiryDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemPriceBaseDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemPriceUpdateDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemProdNameDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemRatioChangeDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSaleStoreInfoMemoryDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSaleStoreValidateResultDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSearchBaseInfoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreBaseInfo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoBaseDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByBaseNoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByItemId.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByStoreId.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountToOpenPlatformDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoExtDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoStoreIdDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoSyncDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoTagDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreIntegrateDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreMainPromotionInfoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaByStoreIdCountDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaCountDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaNameDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesBatchDetailDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesBatchReportDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesOtherInfo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesReportDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreStatisticsResult.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/LoadItemInfoFlagToEsDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/LotnoAndExpiryDate.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/QueryLimitItemInfoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/QueryStoreInfoByBaseNoDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SalePointDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SaleQualityInfoQo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SearchItemStoreInfoDto.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreCustInfo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreItemAndCustInfo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreLicenseExpireItemStoreEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncRestrictToEsQo.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncThirdPriceDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncThirdPriceItemDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ThirdItemPriceUpdDTO.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - DTO 数据模型",
+            "page": "product-master-data-store-contracts-dto.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。56个DTO包含多业务对象，字段结构不能证明门禁或流程；下一步按已有规则使用关系补充，不将DTO目录当规则覆盖。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。\n2026-09-20 当前文档同步复核：README只纠正ItemPicSyncRocketService为消息生产者；未因此覆盖这些契约、DTO、工具、选品或其它主数据模块。 比对原候选范围、修正文案及已审规则后保持原deferred处置。责任信息仍待确认，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-dto.md": "eb25d238774d011cb9091fd7f7d0ea95bc27225ee40d64ee0ba933e0bd6151ac",
+        "README.md": "1bd8e4fec924c6d673f41a91ccc8f2cce6e4916c01c55e8e5ba9f66042e07e31",
+        "coverage.json#CAND-4D063BAE7D42": "6c2cae3c095629695cd6b41b64a599178d9e8335ad51b4ea58c37db7238b9362"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ComparisonPriceInitEvent.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ComparisonPushEvent.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/DataCenterDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemAggregatesDataDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailExtDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailSaleClassifyQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemDetailVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemHySaleDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemImportThreeElementDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemImportTwoElementDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemInfoDefaultIoIdDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemJoinRoundAddPriceMemoryDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemJoinRoundAddPriceProdDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemLotNoExpiryDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemPriceBaseDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemPriceUpdateDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemProdNameDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemRatioChangeDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSaleStoreInfoMemoryDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSaleStoreValidateResultDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemSearchBaseInfoDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreBaseInfo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoBaseDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByBaseNoDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByItemId.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountByStoreId.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoCountToOpenPlatformDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoExtDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoStoreIdDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoSyncDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoTagDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreIntegrateDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreMainPromotionInfoDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaByStoreIdCountDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaCountDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesAreaNameDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesBatchDetailDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesBatchReportDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesOtherInfo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreSalesReportDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreStatisticsResult.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/LoadItemInfoFlagToEsDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/LotnoAndExpiryDate.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/QueryLimitItemInfoDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/QueryStoreInfoByBaseNoDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SalePointDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SaleQualityInfoQo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SearchItemStoreInfoDto.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreCustInfo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreItemAndCustInfo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/StoreLicenseExpireItemStoreEvent.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncRestrictToEsQo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncThirdPriceDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/SyncThirdPriceItemDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ThirdItemPriceUpdDTO.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - DTO 数据模型",
+        "page": "product-master-data-store-contracts-dto.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    },
+    "CAND-5DC08D949DB1": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/PMD-SEARCH-001.md",
+        "rules/PMD-SEARCH-002.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/PMD-SEARCH-001.md",
+            "rules/PMD-SEARCH-002.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。搜索中心/YJJ批量查询别名对应两项已审真实实现；仅归并导航，源码边界以更新规则为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-5DC08D949DB1": "5dc08d949db1ec8e2731476442ff20f71ec6eaed915ebca47a290375dd44b249",
+            "rules/PMD-SEARCH-001.md": "7dc9c69ab4f079b78a2f152544b70f6159eede7bb49bb97244adcf649057c848",
+            "rules/PMD-SEARCH-002.md": "74930d0f024333848cf1237e7ee645dc8521e6f79e46555ecbb53317459a02b6"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| 搜索中心标品查询、YJJ 标品聚合、按商品名品牌查标品、门店商品关联 YJJ 查询、批量新品标品查询 | 标品与商品主数据 | 已确认导航 | `jzt-item-cc` |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "PMD-SEARCH-001",
+            "PMD-SEARCH-002"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/PMD-SEARCH-001.md",
+            "rules/PMD-SEARCH-002.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。搜索中心/YJJ批量查询别名对应两项已审真实实现；仅归并导航，源码边界以更新规则为准。\n2026-09-20 别名局部复核：本条搜索中心/YJJ 查询导航行未变，仍由 PMD-SEARCH-001/002 承接；其他新增短词不改变查询对象与聚合边界。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-5DC08D949DB1": "5dc08d949db1ec8e2731476442ff20f71ec6eaed915ebca47a290375dd44b249",
+            "rules/PMD-SEARCH-001.md": "7dc9c69ab4f079b78a2f152544b70f6159eede7bb49bb97244adcf649057c848",
+            "rules/PMD-SEARCH-002.md": "74930d0f024333848cf1237e7ee645dc8521e6f79e46555ecbb53317459a02b6"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| 搜索中心标品查询、YJJ 标品聚合、按商品名品牌查标品、门店商品关联 YJJ 查询、批量新品标品查询 | 标品与商品主数据 | 已确认导航 | `jzt-item-cc` |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "PMD-SEARCH-001",
+            "PMD-SEARCH-002"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。搜索中心/YJJ批量查询别名对应两项已审真实实现；仅归并导航，源码边界以更新规则为准。\n2026-09-20 别名局部复核：本条搜索中心/YJJ 查询导航行未变，仍由 PMD-SEARCH-001/002 承接；其他新增短词不改变查询对象与聚合边界。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-5DC08D949DB1": "5dc08d949db1ec8e2731476442ff20f71ec6eaed915ebca47a290375dd44b249",
+        "rules/PMD-SEARCH-001.md": "7dc9c69ab4f079b78a2f152544b70f6159eede7bb49bb97244adcf649057c848",
+        "rules/PMD-SEARCH-002.md": "74930d0f024333848cf1237e7ee645dc8521e6f79e46555ecbb53317459a02b6"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| 搜索中心标品查询、YJJ 标品聚合、按商品名品牌查标品、门店商品关联 YJJ 查询、批量新品标品查询 | 标品与商品主数据 | 已确认导航 | `jzt-item-cc` |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "PMD-SEARCH-001",
+        "PMD-SEARCH-002"
+      ]
+    },
+    "CAND-674B50B74974": {
+      "basis": "mixed",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/PMD-IMG-001.md",
+        "rules/PMD-SEARCH-001.md",
+        "rules/PMD-SEARCH-002.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。83个基础设施文件覆盖商机/报表等；本轮只读规则引用的具体SQL。下一步细分剩余操作，旧标签统计不证明全Mapper业务覆盖。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-persistence.md": "18386bcdfadbe9ea82d18a7b20647b94f18a0d2978639e97b7923d335f279d08",
+        "coverage.json#CAND-674B50B74974": "f83e1f4c359ccfa642443d2c0925492cb442a9997411c714189f0026406e34d3",
+        "rules/PMD-IMG-001.md": "ca7be04ed02c3cf20df435c156e252165c8994abf87531fd7c0b7b4e675b596c",
+        "rules/PMD-SEARCH-001.md": "7dc9c69ab4f079b78a2f152544b70f6159eede7bb49bb97244adcf649057c848",
+        "rules/PMD-SEARCH-002.md": "74930d0f024333848cf1237e7ee645dc8521e6f79e46555ecbb53317459a02b6"
+      },
+      "reviewer": "codex-source-review",
+      "source": {
+        "files": [
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemAssignpersonStopSaleErpSyncDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemBasePriceReportInfoDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemBaseTradingInfoMonthDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemBaseTradingInfoMonthPriceDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemChanceApplyDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemChanceDetailDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemChanceInfoDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemChanceStoreDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemComparisonPriceDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemPriceReportInfoDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemProdNameDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemSaleStoreInfoDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusVDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoCommonDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoEsSyncCO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoExtDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoExtFullDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoExtMoreDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoFullDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoMatchDo.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoVDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreLicenseConfigRefDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreMainPromotionInfoDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemSyncValidityStatisticsDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemAssignpersonStopSaleErpSyncMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemBasePriceReportInfoMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemBaseTradingInfoMonthMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemBaseTradingInfoMonthPriceMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemChanceApplyMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemChanceDetailMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemChanceInfoMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemChanceStoreMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemComparisonPriceMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemPriceJobMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemPriceReportInfoMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemProdNameMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemSaleStoreConfigMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemSaleStoreInfoMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemStoreInfoChannelStatusMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemStoreInfoExtMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemStoreInfoExtMoreMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemStoreInfoMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemStoreLicenseConfigRefMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemStoreMainPromotionInfoMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemSyncValidityStatisticsMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemThirdStoreInfoMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/IItemBaseInfoService.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/IItemSalesApplyService.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/IItemStoreInfoExtService.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/IItemStoreInfoService.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/impl/ItemBaseInfoServiceImpl.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/impl/ItemSalesApplyServiceImpl.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/impl/ItemStoreInfoExtServiceImpl.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/impl/ItemStoreInfoServiceImpl.java",
+          "jzt-item-infra/src/main/resources/mapper/item/store/ItemActiveLimitMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemAssignpersonShareStockErpSyncMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemAssignpersonStopSaleErpSyncMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemBasePriceReportInfoMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemBaseTradingInfoMonthMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemBaseTradingInfoMonthPriceMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemChanceApplyMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemChanceDetailMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemChanceInfoMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemChanceStoreMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemComparisonPriceMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemNoShareStockGoodsMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemNoShareStockMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemPriceJobMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemPriceReportInfoMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemProdNameMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemSaleStoreConfigMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemSaleStoreInfoMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemSalesApplyChecksMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemStoreErpEntityMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoChannelStatusMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoExtMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoExtMoreMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemStoreMainPromotionInfoMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemStoreShareStockMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemSyncValidityStatisticsMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemThirdStoreInfoMapper.xml"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 门店商品持久化与基础设施",
+        "page": "product-master-data-store-persistence.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "PMD-IMG-001",
+        "PMD-SEARCH-001",
+        "PMD-SEARCH-002"
+      ]
+    },
+    "CAND-705EEFCA0629": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "README.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选是Redis key和JSON序列化工具，属于共享技术边界；下一步对应具体价格/序列化使用场景核验，不能仅由工具代码形成主数据流程。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-util.md": "b0a67acd60c631fb55a986456d87fbaf3b1b626f49457762868cd1e82ca06299",
+            "README.md": "30c1f9881b78d3bc206070a04fa43befa754aef06724f2d04cdc73eb33b97354",
+            "coverage.json#CAND-705EEFCA0629": "2232c5c7519e8d3addd13ce7b4ba1a2813c9a4220bdc69258aefd771dab1ed06"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/util/ItemStoreUtils.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/util/JsonNullUtils.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - 契约工具",
+            "page": "product-master-data-store-contracts-util.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选是Redis key和JSON序列化工具，属于共享技术边界；下一步对应具体价格/序列化使用场景核验，不能仅由工具代码形成主数据流程。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-util.md": "b0a67acd60c631fb55a986456d87fbaf3b1b626f49457762868cd1e82ca06299",
+            "README.md": "77416853d93b33daf3ba28d9704b91604abb60acea818fc7fab156d2589a2c89",
+            "coverage.json#CAND-705EEFCA0629": "2232c5c7519e8d3addd13ce7b4ba1a2813c9a4220bdc69258aefd771dab1ed06"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/util/ItemStoreUtils.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/util/JsonNullUtils.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - 契约工具",
+            "page": "product-master-data-store-contracts-util.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选是Redis key和JSON序列化工具，属于共享技术边界；下一步对应具体价格/序列化使用场景核验，不能仅由工具代码形成主数据流程。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。\n2026-09-20 当前文档同步复核：README只纠正ItemPicSyncRocketService为消息生产者；未因此覆盖这些契约、DTO、工具、选品或其它主数据模块。 比对原候选范围、修正文案及已审规则后保持原deferred处置。责任信息仍待确认，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-store-contracts-util.md": "b0a67acd60c631fb55a986456d87fbaf3b1b626f49457762868cd1e82ca06299",
+        "README.md": "1bd8e4fec924c6d673f41a91ccc8f2cce6e4916c01c55e8e5ba9f66042e07e31",
+        "coverage.json#CAND-705EEFCA0629": "2232c5c7519e8d3addd13ce7b4ba1a2813c9a4220bdc69258aefd771dab1ed06"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/util/ItemStoreUtils.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/util/JsonNullUtils.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 门店商品接口契约与数据模型 - 契约工具",
+        "page": "product-master-data-store-contracts-util.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    },
+    "CAND-8EBA303A0CC5": {
+      "basis": "mixed",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/PMD-BASE-002.md",
+        "rules/PMD-IMG-001.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已核对主图读取及标品编辑图片通知；20文件另含ERP图片/说明书/OCR，且页面默认回退概述缺少当前SQL入口限制。下一步核验其余资产入口。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-assets.md": "b6545abd71f56741988b1b0049821307cd7655b25aed298025754bd2e8c93068",
+        "coverage.json#CAND-8EBA303A0CC5": "e856c8ce6bf8ebb057f64db08d14a8f6e1c8524f806fa985dbb00b6715209dbc",
+        "rules/PMD-BASE-002.md": "71781e0e957f38cb099bb831a3b7e7922d2b47f81cfe9f4e95fca4ef37e907d4",
+        "rules/PMD-IMG-001.md": "ca7be04ed02c3cf20df435c156e252165c8994abf87531fd7c0b7b4e675b596c"
+      },
+      "reviewer": "codex-source-review",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/ItemBaseFile.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemAnalyzingImagesCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseFile4ErpCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseInfoFileCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/dto/clientobject/ItemBaseInfoFileResultCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreFileApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemBaseFileCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemStoreFile4ErpCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemStoreFileCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemStoreFileInfoCo.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemApplyErpImageDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemApplyLicenseFileDTO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/entity/ItemBaseFileDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/base/mapper/ItemBaseFileMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemApplyLicenseFileDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreFileDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemStoreFileMapper.java",
+          "jzt-item-infra/src/main/resources/mapper/base/ItemBaseFileMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/store/ItemStoreFileMapper.xml",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreFileApiImpl.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 图片、文件与说明书",
+        "page": "product-master-data-assets.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "PMD-BASE-002",
+        "PMD-IMG-001"
+      ]
+    },
+    "CAND-C1D3F67176E5": {
+      "basis": "mixed",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/PMD-BASE-001.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源码文件的主数据总览归并现有README导航；其子模块残余范围各有deferred候选，不确认所有图边。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data.md": "9a2430785e028fcca074c9aa3a392c36ec0b2b0fa428dc415f662685608bbfdd",
+        "coverage.json#CAND-C1D3F67176E5": "82ea6a961d81a92af572cc35e0aa4ebc88c21a5e1d7000f07e3fd09a0606e692",
+        "rules/PMD-BASE-001.md": "a7fc824f283ca74c83aed1b6dff407e27deed04449f3ff927821be19450f0bc2"
+      },
+      "reviewer": "codex-source-review",
+      "source": {
+        "files": [],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据",
+        "page": "product-master-data.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "PMD-BASE-001"
+      ]
+    },
+    "CAND-CD0C3643EC70": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "README.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面实际为AI补货建议与标品清理选取，48文件超出当前8卡；下一步按两个业务场景分别建立源码规则，不冒充已审搜索接口。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-selection-query.md": "33fe66b9314bd7fbc3923f3ec5510855bb26733a2da4bef68d7f28e02ed8b24e",
+            "README.md": "30c1f9881b78d3bc206070a04fa43befa754aef06724f2d04cdc73eb33b97354",
+            "coverage.json#CAND-CD0C3643EC70": "468c232b8a177d4b9a434a751c2d7d229dd1b44e8ec00a73a87979884d0f8298"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ItemSuggestBlackApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ReplenishmentSuggestionsApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ReplenishmentSuggestionsHistoryApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/IteStoreForSuggestBlackDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemReplenishmentSuggestionsCO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemSuggestBlackDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemSupplySumDetailDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ReplenishmentSuggestionListDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/IteStoreForSuggestBlackVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ItemSuggestBlackVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ReplenishmentSuggestionsHistoryVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ReplenishmentSuggestionsVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/SuggestionListVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/api/ItemBaseSelectionApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/api/ItemBaseSelectionImgApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/co/ItemBaseSelectionCO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/co/ItemBaseSelectionImgCO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectStatusDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionAddDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionImgAddDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionImgQry.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionQry.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionReqEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionResEvent.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ItemSuggestBlackDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ReplenishmentSuggestionsDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ReplenishmentSuggestionsHistoryDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ItemSuggestBlackMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ReplenishmentSuggestionsHistoryMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ReplenishmentSuggestionsMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/entity/ItemBaseSelectionDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/entity/ItemBaseSelectionImgDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/mapper/ItemBaseSelectionImgMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/mapper/ItemBaseSelectionMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/IItemBaseSelectionImgService.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/IItemBaseSelectionService.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/impl/ItemBaseSelectionImgServiceImpl.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/impl/ItemBaseSelectionServiceImpl.java",
+              "jzt-item-infra/src/main/resources/mapper/itemSuggest/ItemSuggestBlackMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/itemSuggest/ReplenishmentSuggestionsHistoryMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/itemSuggest/ReplenishmentSuggestionsMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/itembaseselection/ItemBaseSelectionImgMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/itembaseselection/ItemBaseSelectionMapper.xml",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ItemSuggestBlackApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ReplenishmentSuggestionsApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ReplenishmentSuggestionsHistoryApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itembaseselection/service/ItemBaseSelectionApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itembaseselection/service/ItemBaseSelectionImgApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 商品选品与查询",
+            "page": "product-master-data-selection-query.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面实际为AI补货建议与标品清理选取，48文件超出当前8卡；下一步按两个业务场景分别建立源码规则，不冒充已审搜索接口。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-selection-query.md": "33fe66b9314bd7fbc3923f3ec5510855bb26733a2da4bef68d7f28e02ed8b24e",
+            "README.md": "77416853d93b33daf3ba28d9704b91604abb60acea818fc7fab156d2589a2c89",
+            "coverage.json#CAND-CD0C3643EC70": "468c232b8a177d4b9a434a751c2d7d229dd1b44e8ec00a73a87979884d0f8298"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "files": [
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ItemSuggestBlackApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ReplenishmentSuggestionsApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ReplenishmentSuggestionsHistoryApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/IteStoreForSuggestBlackDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemReplenishmentSuggestionsCO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemSuggestBlackDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemSupplySumDetailDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ReplenishmentSuggestionListDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/IteStoreForSuggestBlackVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ItemSuggestBlackVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ReplenishmentSuggestionsHistoryVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ReplenishmentSuggestionsVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/SuggestionListVO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/api/ItemBaseSelectionApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/api/ItemBaseSelectionImgApi.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/co/ItemBaseSelectionCO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/co/ItemBaseSelectionImgCO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectStatusDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionAddDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionImgAddDTO.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionImgQry.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionQry.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionReqEvent.java",
+              "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionResEvent.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ItemSuggestBlackDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ReplenishmentSuggestionsDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ReplenishmentSuggestionsHistoryDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ItemSuggestBlackMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ReplenishmentSuggestionsHistoryMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ReplenishmentSuggestionsMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/entity/ItemBaseSelectionDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/entity/ItemBaseSelectionImgDO.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/mapper/ItemBaseSelectionImgMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/mapper/ItemBaseSelectionMapper.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/IItemBaseSelectionImgService.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/IItemBaseSelectionService.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/impl/ItemBaseSelectionImgServiceImpl.java",
+              "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/impl/ItemBaseSelectionServiceImpl.java",
+              "jzt-item-infra/src/main/resources/mapper/itemSuggest/ItemSuggestBlackMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/itemSuggest/ReplenishmentSuggestionsHistoryMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/itemSuggest/ReplenishmentSuggestionsMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/itembaseselection/ItemBaseSelectionImgMapper.xml",
+              "jzt-item-infra/src/main/resources/mapper/itembaseselection/ItemBaseSelectionMapper.xml",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ItemSuggestBlackApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ReplenishmentSuggestionsApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ReplenishmentSuggestionsHistoryApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itembaseselection/service/ItemBaseSelectionApiImpl.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/itembaseselection/service/ItemBaseSelectionImgApiImpl.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 商品选品与查询",
+            "page": "product-master-data-selection-query.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面实际为AI补货建议与标品清理选取，48文件超出当前8卡；下一步按两个业务场景分别建立源码规则，不冒充已审搜索接口。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。\n2026-09-20 当前文档同步复核：README只纠正ItemPicSyncRocketService为消息生产者；未因此覆盖这些契约、DTO、工具、选品或其它主数据模块。 比对原候选范围、修正文案及已审规则后保持原deferred处置。责任信息仍待确认，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-selection-query.md": "33fe66b9314bd7fbc3923f3ec5510855bb26733a2da4bef68d7f28e02ed8b24e",
+        "README.md": "1bd8e4fec924c6d673f41a91ccc8f2cce6e4916c01c55e8e5ba9f66042e07e31",
+        "coverage.json#CAND-CD0C3643EC70": "468c232b8a177d4b9a434a751c2d7d229dd1b44e8ec00a73a87979884d0f8298"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ItemSuggestBlackApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ReplenishmentSuggestionsApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/api/ReplenishmentSuggestionsHistoryApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/IteStoreForSuggestBlackDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemReplenishmentSuggestionsCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemSuggestBlackDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ItemSupplySumDetailDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/dto/ReplenishmentSuggestionListDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/IteStoreForSuggestBlackVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ItemSuggestBlackVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ReplenishmentSuggestionsHistoryVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/ReplenishmentSuggestionsVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itemSuggest/vo/SuggestionListVO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/api/ItemBaseSelectionApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/api/ItemBaseSelectionImgApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/co/ItemBaseSelectionCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/co/ItemBaseSelectionImgCO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectStatusDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionAddDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionImgAddDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionImgQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionQry.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionReqEvent.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/itembaseselection/dto/ItemBaseSelectionResEvent.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ItemSuggestBlackDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ReplenishmentSuggestionsDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/entity/ReplenishmentSuggestionsHistoryDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ItemSuggestBlackMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ReplenishmentSuggestionsHistoryMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itemSuggest/mapper/ReplenishmentSuggestionsMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/entity/ItemBaseSelectionDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/entity/ItemBaseSelectionImgDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/mapper/ItemBaseSelectionImgMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/mapper/ItemBaseSelectionMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/IItemBaseSelectionImgService.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/IItemBaseSelectionService.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/impl/ItemBaseSelectionImgServiceImpl.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/itembaseselection/service/impl/ItemBaseSelectionServiceImpl.java",
+          "jzt-item-infra/src/main/resources/mapper/itemSuggest/ItemSuggestBlackMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/itemSuggest/ReplenishmentSuggestionsHistoryMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/itemSuggest/ReplenishmentSuggestionsMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/itembaseselection/ItemBaseSelectionImgMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/itembaseselection/ItemBaseSelectionMapper.xml",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ItemSuggestBlackApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ReplenishmentSuggestionsApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/itemSuggest/service/ReplenishmentSuggestionsHistoryApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/itembaseselection/service/ItemBaseSelectionApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/itembaseselection/service/ItemBaseSelectionImgApiImpl.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 商品选品与查询",
+        "page": "product-master-data-selection-query.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    },
+    "CAND-F100584562AE": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "README.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选为商品名称同步事件/生产者，未读取其消费与补偿；下一步独立追syncProdName到当前消费，生产者不能证明ES一致。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-master-core.md": "8da222c39255f8d65abaecb425508fdf46034033893d259d9f6b5f8c73fd7db1",
+            "README.md": "30c1f9881b78d3bc206070a04fa43befa754aef06724f2d04cdc73eb33b97354",
+            "coverage.json#CAND-F100584562AE": "769973ecef29aa3f600a291122dfbd07c5037cc18355fe46129ec7e4659051a3"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemSyncProdNameEvent.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemSyncProdNameRocketService.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 商品主数据扩展",
+            "page": "product-master-data-master-core.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        },
+        {
+          "basis": "code",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "README.md"
+          ],
+          "evidence_paths": [
+            "README.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选为商品名称同步事件/生产者，未读取其消费与补偿；下一步独立追syncProdName到当前消费，生产者不能证明ES一致。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-master-core.md": "8da222c39255f8d65abaecb425508fdf46034033893d259d9f6b5f8c73fd7db1",
+            "README.md": "77416853d93b33daf3ba28d9704b91604abb60acea818fc7fab156d2589a2c89",
+            "coverage.json#CAND-F100584562AE": "769973ecef29aa3f600a291122dfbd07c5037cc18355fe46129ec7e4659051a3"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "files": [
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemSyncProdNameEvent.java",
+              "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemSyncProdNameRocketService.java"
+            ],
+            "kind": "gitnexus",
+            "module_path": "标品与商品主数据 / 商品主数据扩展",
+            "page": "product-master-data-master-core.md",
+            "repository": "item2/jzt-item-cc"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": []
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选为商品名称同步事件/生产者，未读取其消费与补偿；下一步独立追syncProdName到当前消费，生产者不能证明ES一致。\n2026-09-20 最终导航复核：已核对 PMD-SEARCH-001/002 和本次 navigation-source-corrections：YJJ绑定是分步查询且不要求本地默认版本；门店关联YJJ实际为ItemStoreInfoV2ApiImpl.queryItemStoreYjjBaseInfoCO分三次SQL后Java组装。aliases与README删除不存在Service/Mapper方法及审计字段声明。原候选仅归并这两个已维护查询入口，其余创建/导入等开放范围不变。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。\n2026-09-20 当前文档同步复核：README只纠正ItemPicSyncRocketService为消息生产者；未因此覆盖这些契约、DTO、工具、选品或其它主数据模块。 比对原候选范围、修正文案及已审规则后保持原deferred处置。责任信息仍待确认，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/product-master-data-master-core.md": "8da222c39255f8d65abaecb425508fdf46034033893d259d9f6b5f8c73fd7db1",
+        "README.md": "1bd8e4fec924c6d673f41a91ccc8f2cce6e4916c01c55e8e5ba9f66042e07e31",
+        "coverage.json#CAND-F100584562AE": "769973ecef29aa3f600a291122dfbd07c5037cc18355fe46129ec7e4659051a3"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemSyncProdNameEvent.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemSyncProdNameRocketService.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "标品与商品主数据 / 商品主数据扩展",
+        "page": "product-master-data-master-core.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": []
+    }
+  },
+  "capability": {
+    "slug": "product-master-data",
+    "wiki_revision": 16
+  },
+  "retired_candidates": {},
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

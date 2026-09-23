@@ -1,0 +1,167 @@
+{
+  "capability": {
+    "slug": "category-brand-tag",
+    "wiki_revision": 13
+  },
+  "pending_gaps": {},
+  "risks": {
+    "RISK-V370-CB-ACTIVE-001": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemActiveTagRelationInfoListener.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "handle异常先写ERROR/failReason再重新抛出，外层除重消费恰为16仅日志外会重试；旧文“SQL失败不自动重试”错误。关系事务与状态/投影不是一体；时间窗口延迟、HashSet无稳定顺序及交集错误需专项验证。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F0D593FC95BD": "3e9f882a91eca897494402571dd09f5c77e95664e6740c30cbd4f72ffb3ba38a",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemActiveTagRelationInfoListener.java": "35b46ab0ade35acde8ef7d64dec3a5c6e6896f8017441aa99392f35f26e29601"
+      },
+      "reviewer": "Codex",
+      "risk_key": "v370-cb-active-001",
+      "severity": "medium",
+      "source_gap_fingerprint": "3e9f882a91eca897494402571dd09f5c77e95664e6740c30cbd4f72ffb3ba38a",
+      "source_gap_id": "COV-F0D593FC95BD",
+      "status": "identified",
+      "title": "handle异常先写ERROR/failReason再重新抛出，外层除重消费恰为16仅日志外会重试；旧文“SQL失败不自动重试”错误。关系事务与状态/投影不是一体；时间窗口延迟、HashSet无稳定顺序及交集错误需专项验证。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-V370-CB-BRAND-001": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "父记录缺失仍启用、编码循环无硬上限、查询查重的并发窗口均保留为代码风险；不修改业务实现。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-ED09AE54B0BE": "46e5d04b2aea94b38e7b3461315d42772c5a92160e9635fa19d9fa949fb3d8ac",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java": "9fe7d021f93bc7e0c9c4aecdf81593f7166a8670c9a53a830ba91aaabc756bb4"
+      },
+      "reviewer": "Codex",
+      "risk_key": "v370-cb-brand-001",
+      "severity": "medium",
+      "source_gap_fingerprint": "46e5d04b2aea94b38e7b3461315d42772c5a92160e9635fa19d9fa949fb3d8ac",
+      "source_gap_id": "COV-ED09AE54B0BE",
+      "status": "identified",
+      "title": "父记录缺失仍启用、编码循环无硬上限、查询查重的并发窗口均保留为代码风险；不修改业务实现。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-V370-CB-DICT-001": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "Redis失败无自动DB兜底；初始化false分支与未生效的排序wrapper需要专项复核。内存跨实例刷新时效和Redis有效值均未验证。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F367F3559214": "f7493ef6550d139ba940e08bc1dd54b04ef11696ac257fe9f9594db6f0eb6205",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java": "41fa38b3223eeaba93c0ce3448cee26f78a226263365074e06ad9882eff027db"
+      },
+      "reviewer": "Codex",
+      "risk_key": "v370-cb-dict-001",
+      "severity": "medium",
+      "source_gap_fingerprint": "f7493ef6550d139ba940e08bc1dd54b04ef11696ac257fe9f9594db6f0eb6205",
+      "source_gap_id": "COV-F367F3559214",
+      "status": "identified",
+      "title": "Redis失败无自动DB兜底；初始化false分支与未生效的排序wrapper需要专项复核。内存跨实例刷新时效和Redis有效值均未验证。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-V370-CB-JSP-001": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/jspclassify/service/impl/JspClassifyServiceImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "校验只填DTO，不是上架或下单事务。桥接删后插无整体事务；异常重消费恰为3时只记录，其他抛异常。两端差异、空数据早返回旧关系残留需业务意图和运行样本复核。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-7E3A4D68AE64": "d2bd26b9a95ee55b9fc1546dc9c41d3f34db8c16eff981650ca183b4f67c41bd",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/jspclassify/service/impl/JspClassifyServiceImpl.java": "3a6c21e0755f43d8c1bcba6d0c12ed56baf2925c44491c8b0aced996e56e30a9"
+      },
+      "reviewer": "Codex",
+      "risk_key": "v370-cb-jsp-001",
+      "severity": "medium",
+      "source_gap_fingerprint": "d2bd26b9a95ee55b9fc1546dc9c41d3f34db8c16eff981650ca183b4f67c41bd",
+      "source_gap_id": "COV-7E3A4D68AE64",
+      "status": "identified",
+      "title": "校验只填DTO，不是上架或下单事务。桥接删后插无整体事务；异常重消费恰为3时只记录，其他抛异常。两端差异、空数据早返回旧关系残留需业务意图和运行样本复核。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-V370-CB-SC-001": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyDubboApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "物理删除后简码关系残留、保存多步部分完成、并发检查与写入竞态、Redis失败及事件发送失败需验证；不宣称自动恢复或跨系统原子性。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-CE2AC996CBC3": "b7b66d8329747bf73d2ba78ffea33e1204836a7602c422591c87b6d675713893",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyDubboApiImpl.java": "ef6860d8a66bfce30544ce25c79dcb9e44690358d2213add4f5c0c397f33f7ba"
+      },
+      "reviewer": "Codex",
+      "risk_key": "v370-cb-sc-001",
+      "severity": "medium",
+      "source_gap_fingerprint": "b7b66d8329747bf73d2ba78ffea33e1204836a7602c422591c87b6d675713893",
+      "source_gap_id": "COV-CE2AC996CBC3",
+      "status": "identified",
+      "title": "物理删除后简码关系残留、保存多步部分完成、并发检查与写入竞态、Redis失败及事件发送失败需验证；不宣称自动恢复或跨系统原子性。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-V370-CB-TAG-001": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "归档每批异常捕获后继续推进游标，可能部分完成；expriedDeleteAllPage SQL未使用pageSize LIMIT。延期/回收/关系同步也非跨DB-MQ事务；jobSyncPostpon捕获异常仅记录，不能保证下次必补齐。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F99EB3C7236F": "f3feddd88529e1adb33f754a0634b9d0eaeb67d049b4bf1124ff9c78c8595c2e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java": "dcb9ab475ee69bd6fbeb8a85bd030e39b1a884631677cb41a738f8092d27a863"
+      },
+      "reviewer": "Codex",
+      "risk_key": "v370-cb-tag-001",
+      "severity": "medium",
+      "source_gap_fingerprint": "f3feddd88529e1adb33f754a0634b9d0eaeb67d049b4bf1124ff9c78c8595c2e",
+      "source_gap_id": "COV-F99EB3C7236F",
+      "status": "identified",
+      "title": "归档每批异常捕获后继续推进游标，可能部分完成；expriedDeleteAllPage SQL未使用pageSize LIMIT。延期/回收/关系同步也非跨DB-MQ事务；jobSyncPostpon捕获异常仅记录，不能保证下次必补齐。 责任待确认；需要指定输入与对应状态/消息证据复核，不计作已解决。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

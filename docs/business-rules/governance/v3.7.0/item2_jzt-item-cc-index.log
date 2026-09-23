@@ -1,0 +1,27 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+[2K
+embedding dimensions changed (index built with FLOAT[1024], this run embeds at 384); forcing a full rebuild so the vector column is recreated at the new width. Tip: set GITNEXUS_EMBEDDING_DIMS (or --embedding-dims) to pin it across runs.
+[2K
+  Skipped 2 large files (>512KB, likely generated/vendored)
+[2K
+  - jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml
+[2K
+  - jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java
+[2K
+  Set GITNEXUS_MAX_FILE_SIZE=<KB> to include files above the default cap.
+{"level":40,"time":1789814731028,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":3454,"entryPointsUnexplored":0,"walksCutByBudget":11,"tracesDepthCapped":0,"calleesDropped":2492,"processesDropped":0},"msg":"[processes] 524 flows reported, but whole flows are MISSING: 3454 of 3654 candidate entry point(s) never ranked in, 0 ranked entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 2492 callee(s) skipped at maxBranching, 11 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code path does not exist."}
+[2K
+Rebuilt the graph and FTS while reusing cached parser output for 2881 file(s) (parse cache 99+1.6.12). For same-version capture/query development changes, increment SCHEMA_BUMP in src/storage/parse-cache.ts to invalidate parser output.
+[2K
+Embeddings skipped: 152,552 nodes exceeds the 50,000-node safety cap. Override with `--embeddings 0` to disable the cap, or `--embeddings <n>` to set a custom cap.
+[2K
+Parse cache: pruned 6 stale chunk entries
+
+  Repository indexed successfully (25.2s)
+
+  152,552 nodes | 324,743 edges | 846 clusters | 524 flows
+  /Users/liyang/dev/ziyws/dev2/item2/jzt-item-cc
+

@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "capability": "product-admission",
+  "baseline": "../../governance/v3.7.0/baseline.json",
+  "original_gap_count": 16,
+  "reviewed_at": "2026-09-19",
+  "scope": "逐项对照原始Gap、当前源码审校和正式处置；消失不等于关闭，resolved仅表示对应文档或已完成审查缺口关闭。",
+  "entries": [
+    {
+      "id": "COV-04907530828D",
+      "original_id": "COV-04907530828D",
+      "original_gap": {
+        "candidate_id": "CAND-8B73F36B6984",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "三方 MQ 创建与后置处理仍由 third-apply-create 和 PA-APPLY-004 至 PA-APPLY-008 覆盖。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-10",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:商品准入与申码 / 三方申码"
+        ],
+        "gap_key": "04907530828DF6EF96BA0155AC788C840128D112B04418F562695935D08E55F5",
+        "id": "COV-04907530828D",
+        "legacy_id": "COV-010",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-8B73F36B6984：三方 MQ 创建与后置处理仍由 third-apply-create 和 PA-APPLY-004 至 PA-APPLY-008 覆盖。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。consumer页面包含发布/重提/匹配12文件，CC已审方法不能代替同名consumer实现；下一步独立核验releasedThirdItemInfo/retrySalesApplyFail。",
+      "evidence": [
+        "rules/PA-APPLY-005.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-8B73F36B6984",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-17D0477B7E5F",
+      "original_id": "COV-17D0477B7E5F",
+      "original_gap": {
+        "candidate_id": "CAND-CB4ADB2AC509",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "GitNexus 与当前源码确认该实现是通用二要素商品导入匹配器，调用方覆盖价格、普通商品、三方商品和批量匹配，只返回商品匹配结果，不创建或推进 item_sales_apply 申码状态；不属于 product-admission 业务事实。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:商品准入与申码 / 标品与行业库匹配"
+        ],
+        "gap_key": "17D0477B7E5F1D79418D620F55F853F88FB5F4E9A0D59280CA6831A81ADC16F7",
+        "id": "COV-17D0477B7E5F",
+        "legacy_id": "COV-008",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应 CAND-CB4ADB2AC509 已通过 GitNexus 调用关系和当前源码确认是通用商品导入匹配能力，不进入 item_sales_apply 申码状态机，排除出 product-admission。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面为通用Excel匹配框架，涉及价格/库存/基础资料多类型请求；本轮CC申码匹配不证明这个框架所有调用方。下一步按请求类型核验而非直接提升申码规则。",
+      "evidence": [
+        "candidate-review.json",
+        "README.md"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-CB4ADB2AC509",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-1B42177F22DC",
+      "original_id": "COV-1B42177F22DC",
+      "original_gap": {
+        "candidate_id": "CAND-5077D7B1A715",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "候选仅用于导航；复核当前 README、规则与生命周期后，未发现独立业务事实。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+        ],
+        "gap_key": "1B42177F22DC401818C5CE872D1257CE258969A7E814CC1BF492CFB2228EB2B4",
+        "id": "COV-1B42177F22DC",
+        "legacy_id": "COV-014",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-5077D7B1A715：候选仅用于导航；复核当前 README、规则与生命周期后，未发现独立业务事实。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。三方创建和去重已由规则覆盖，但别名还包含失败重提及库存价格同步；本轮不以README代替这些连接证据。下一步对照准入旅程及价格/库存同步规则。",
+      "evidence": [
+        "rules/PA-APPLY-004.md",
+        "rules/PA-APPLY-005.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-004-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-5077D7B1A715",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-1D93BC6CC4BD",
+      "original_id": "COV-1D93BC6CC4BD",
+      "original_gap": {
+        "candidate_id": "CAND-185C2E2CC775",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "当前 GitNexus 合营页面为重生成扩展；saveSalesApply 源码仍按 applyType 分流，首销日期提示、状态锁定和采购渠道行为分别由 PA-APPLY-001/002/009/010 覆盖，电子首营与跨店链路已由既有生命周期/规则覆盖；页面中的资质管理内容按能力边界归 qualification-compliance，不形成新的 product-admission 规则。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:商品准入与申码 / 合营申码与首营申请"
+        ],
+        "gap_key": "1D93BC6CC4BDF6FC0EB0FB0EBBED15D5002CC89C063436DA9552F8533D0BBE75",
+        "id": "COV-1D93BC6CC4BD",
+        "legacy_id": "COV-003",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-185C2E2CC775：当前 GitNexus 合营页面为重生成扩展；saveSalesApply 源码仍按 applyType 分流，首销日期提示、状态锁定和采购渠道行为分别由 PA-APPLY-001/002/009/010 覆盖，电子首营与跨店链路已由既有生命周期/规则覆盖；页面中的资质管理内容按能力边界归 qualification-compliance，不形成新的 product-admission 规则。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选118文件还覆盖复核、撤销及回执；本轮只确认保存和候选查询，页面状态图含旧码/取消推断，不续签全模块duplicate。下一步分别核验撤销和回执入口。",
+      "evidence": [
+        "rules/PA-APPLY-001.md",
+        "rules/PA-APPLY-002.md",
+        "rules/PA-APPLY-009.md",
+        "rules/PA-APPLY-010.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-001-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-002-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-009-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-010-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-185C2E2CC775",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-1F2481D28988",
+      "original_id": "COV-1F2481D28988",
+      "original_gap": {
+        "candidate_id": "CAND-9DBD0C6BE025",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "当前 GitNexus module_tree 的“商品准入与申码”父节点仅聚合子模块；推导出的 product-onboarding.md 页面已不存在，不承载可提升的独立业务事实。正式 README.md 已维护能力边界、规则索引与生命周期导航。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:商品准入与申码"
+        ],
+        "gap_key": "1F2481D289885C25B8A7E12E8F1B3EDB3B11EDE5F8C8E43018098208CC0F5A08",
+        "id": "COV-1F2481D28988",
+        "legacy_id": "COV-001",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-9DBD0C6BE025：当前 GitNexus module_tree 的“商品准入与申码”父节点仅聚合子模块；推导出的 product-onboarding.md 页面已不存在，不承载可提升的独立业务事实。正式 README.md 已维护能力边界、规则索引与生命周期导航。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的CC模块总览仅归并到既有准入目录导航；图中外部时序未由归并确认。",
+      "evidence": [
+        "rules/PA-APPLY-001.md",
+        "rules/PA-APPLY-004.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-001-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-004-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-9DBD0C6BE025",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-24838555C1B9",
+      "original_id": "COV-24838555C1B9",
+      "original_gap": {
+        "description": "`ItemSalesApplyToSfApiImpl#batchSaveSaleApplySfByMq` 在 `BATCH_JK` 批量创建中，单条商品写库或补充信息异常时只回滚该条事务并记录日志，不额外落失败申码记录；后续条目继续处理。失败商品无法通过 `item_sales_apply` 追踪，需要业务确认是否补充失败记录或补偿机制。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "24838555C1B9ABE3422F16A5A4F17BA099B9F747B5A6FAFFF60A255A70FA1459",
+        "id": "COV-24838555C1B9",
+        "legacy_id": "COV-015",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "当前源码确认：batchSaveSaleApplySfByMq 对每条数据开启 REQUIRES_NEW；异常分支仅记录日志并回滚该条，随后继续循环，不额外写入失败申码记录。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-07-13",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "当前BATCH_JK单条REQUIRES_NEW异常回滚并继续，未额外落失败申码；本轮还确认同步ID加入早于commit的残留边界，风险未修复。",
+      "evidence": [
+        "rules/PA-APPLY-004.md",
+        "risk-review.json",
+        "verification/PA-APPLY-004-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "业务所有者确认失败记录/补偿要求并完成受控失败案例后复核。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-24C3CF3234AB",
+      "original_id": "COV-24C3CF3234AB",
+      "original_gap": {
+        "candidate_id": "CAND-2C6B25507136",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "行业库匹配消费结果仍属于现有三方申码匹配生命周期，PA-APPLY-005 已维护状态机。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-10",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:商品准入与申码 / 标品与行业库匹配"
+        ],
+        "gap_key": "24C3CF3234ABB838DC8F4DE880E3E4A76F8753BBFDAD55091EF2AA756E6F6DE7",
+        "id": "COV-24C3CF3234AB",
+        "legacy_id": "COV-012",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-2C6B25507136：行业库匹配消费结果仍属于现有三方申码匹配生命周期，PA-APPLY-005 已维护状态机。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。消费者异步matchingIndustryProcessor与本輪已审CC同步结果处理分属不同仓；下一步读当前consumer处理器的完整分支与监听异常合同，再决定提升。",
+      "evidence": [
+        "rules/PA-APPLY-005.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-2C6B25507136",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-25DF660F464F",
+      "original_id": "COV-25DF660F464F",
+      "original_gap": {
+        "candidate_id": "CAND-BB7CF303D9AB",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "候选仅用于导航；复核当前 README、规则与生命周期后，未发现独立业务事实。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:商品准入与申码"
+        ],
+        "gap_key": "25DF660F464F0C69916270C6385733648509C31E6C9E74CDD12B0D4A80308559",
+        "id": "COV-25DF660F464F",
+        "legacy_id": "COV-005",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-BB7CF303D9AB：候选仅用于导航；复核当前 README、规则与生命周期后，未发现独立业务事实。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的Web模块总览仅归并准入入口导航；通用导入和其他分支另以具体候选保留待审。",
+      "evidence": [
+        "rules/PA-APPLY-003.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-003-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-BB7CF303D9AB",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-44F76AE09E2D",
+      "original_id": "COV-44F76AE09E2D",
+      "original_gap": {
+        "candidate_id": "CAND-CFAD64B057FF",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "合营消费端申码处理仍属于 hybrid-apply-submit 和 PA-APPLY-001 的后置链路。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-10",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:商品准入与申码 / 合营申码与首营申请"
+        ],
+        "gap_key": "44F76AE09E2DB66BBDC36AA2B9B2D904B089F2866ED474B6AC96A1F60D1622A9",
+        "id": "COV-44F76AE09E2D",
+        "legacy_id": "COV-011",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-CFAD64B057FF：合营消费端申码处理仍属于 hybrid-apply-submit 和 PA-APPLY-001 的后置链路。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已审ERP发送与跨店消费的实际remote；候选仍含24个consumer文件及首营回执/补偿，下一步单独追剩余回执与重试。",
+      "evidence": [
+        "rules/PA-APPLY-001.md",
+        "rules/PA-APPLY-006.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-001-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-006-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-CFAD64B057FF",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-626EC8223308",
+      "original_id": "COV-626EC8223308",
+      "original_gap": {
+        "candidate_id": "CAND-3CD36BF92085",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "当前 GitNexus 三方页面为重生成扩展；batchSaveSaleApplySfByMq 的逐条新事务、失败状态、erpNo 去重、afterCommit 同步和异常残留风险已由 third-apply-create、third-apply-retry 及 PA-APPLY-004 至 PA-APPLY-008 覆盖。页面中的生产厂家审核、商品删除和平台配置属于资质、商品维护或配置边界，不在本候选中新增商品准入规则。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:商品准入与申码 / 三方申码"
+        ],
+        "gap_key": "626EC822330862D67225FB11EA9095405222F29A95501834E6A1DADD9B02D140",
+        "id": "COV-626EC8223308",
+        "legacy_id": "COV-002",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-3CD36BF92085：当前 GitNexus 三方页面为重生成扩展；batchSaveSaleApplySfByMq 的逐条新事务、失败状态、erpNo 去重、afterCommit 同步和异常残留风险已由 third-apply-create、third-apply-retry 及 PA-APPLY-004 至 PA-APPLY-008 覆盖。页面中的生产厂家审核、商品删除和平台配置属于资质、商品维护或配置边界，不在本候选中新增商品准入规则。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已审两套去重、批量事务、状态回写、特管与厂家门禁；候选45文件还含删除/回收/发布，不把部分规则审校覆盖整个模块。下一步核验余下发布和删除入口。",
+      "evidence": [
+        "rules/PA-APPLY-004.md",
+        "rules/PA-APPLY-005.md",
+        "rules/PA-APPLY-007.md",
+        "rules/PA-APPLY-008.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-004-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-005-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-007-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-008-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-3CD36BF92085",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-7B383FB8EB3B",
+      "original_id": "COV-7B383FB8EB3B",
+      "original_gap": {
+        "candidate_id": "CAND-F645140E4461",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "当前 GitNexus 匹配页面为重生成扩展；MatchingIndustryLibrariesRocketService 仍向 MATCHING_INDUSTRY_LIBRARIES_TOPIC 同步发送事件并固定返回 true，生产入口和三方匹配状态机已由 third-apply-create 与 PA-APPLY-005 覆盖。DTO 字段转换和前端展示细节属于技术导航，不形成新的商品准入业务不变量。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:商品准入与申码 / 标品与行业库匹配"
+        ],
+        "gap_key": "7B383FB8EB3BB6C98F38F2F62DD87F621EB2DA6174335AC69187B917EC40995C",
+        "id": "COV-7B383FB8EB3B",
+        "legacy_id": "COV-004",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-F645140E4461：当前 GitNexus 匹配页面为重生成扩展；MatchingIndustryLibrariesRocketService 仍向 MATCHING_INDUSTRY_LIBRARIES_TOPIC 同步发送事件并固定返回 true，生产入口和三方匹配状态机已由 third-apply-create 与 PA-APPLY-005 覆盖。DTO 字段转换和前端展示细节属于技术导航，不形成新的商品准入业务不变量。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。CC匹配候选11文件，已确认createThirdGoods生产消息与同步fillThirdItemCreateInfo；异步执行已迁consumer，不以旧页面宣称CC完整处理链。下一步按topic核对现行消费者。",
+      "evidence": [
+        "rules/PA-APPLY-005.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-F645140E4461",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-8142E8820772",
+      "original_id": "COV-8142E8820772",
+      "original_gap": {
+        "candidate_id": "CAND-F6FB873B2962",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "候选仅用于导航；复核当前 README、规则与生命周期后，未发现独立业务事实。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "jzt-item-consumer:商品准入与申码"
+        ],
+        "gap_key": "8142E8820772EA1BED34F3F81A886B1EA902E95E957086E24BDB079125F7A479",
+        "id": "COV-8142E8820772",
+        "legacy_id": "COV-009",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-F6FB873B2962：候选仅用于导航；复核当前 README、规则与生命周期后，未发现独立业务事实。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的consumer总览仅归并准入导航；独立异步匹配/发布候选保留deferred，不确认图中自动串联。",
+      "evidence": [
+        "rules/PA-APPLY-001.md",
+        "rules/PA-APPLY-006.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-001-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-006-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-F6FB873B2962",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-8271BB63E1E1",
+      "original_id": "COV-8271BB63E1E1",
+      "original_gap": {
+        "candidate_id": "CAND-61234ADB0596",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "GitNexus 与当前源码确认 ExcelImportCommonService 是价格、运费、商品追踪、商品匹配等多场景共享的导入参数校验与商品编码回填组件；它不写入或推进 item_sales_apply，不形成商品准入独立规则。",
+          "review_status": "out_of_scope",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:商品准入与申码 / 合营申码与首营申请"
+        ],
+        "gap_key": "8271BB63E1E10C8BBE1B146E60EFF6F90F1602C17816FD48AEACDA31DD99FD8C",
+        "id": "COV-8271BB63E1E1",
+        "legacy_id": "COV-007",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应 CAND-61234ADB0596 已确认是多业务共享 Excel 导入校验组件，不写入或推进 item_sales_apply，排除出 product-admission。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面实际是追溯码/价格/运费等Excel通用校验，而非仅合营申码；不能继续单凭模块标题认定规则覆盖。下一步按具体导入请求类型分派到所属能力，保留候选。",
+      "evidence": [
+        "candidate-review.json",
+        "README.md"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-61234ADB0596",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-A1F08454A825",
+      "original_id": "COV-A1F08454A825",
+      "original_gap": {
+        "candidate_id": "CAND-3F07019263D9",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "候选仅用于导航；复核当前 README、规则与生命周期后，未发现独立业务事实。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+        "evidence": [
+          "aliases.md:25: | 合营申码、合营首营申请、合营快速申码、自动跨店申码 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+        ],
+        "gap_key": "A1F08454A825809012EC4BC07B8E0E0E54A781177E928ED495D1DC14FDA7A130",
+        "id": "COV-A1F08454A825",
+        "legacy_id": "COV-013",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-3F07019263D9：候选仅用于导航；复核当前 README、规则与生命周期后，未发现独立业务事实。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "dismissed",
+      "disposition": "dismissed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "原别名加入“申码”短名后候选ID变化；已逐项比对原合营/跨店范围，映射到CAND-3F2F2C17834A。已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。申码短名只归并已审合营保存与consumer跨店入口导航；不新增同义业务规则。",
+      "evidence": [
+        "rules/PA-APPLY-001.md",
+        "rules/PA-APPLY-006.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-001-semantic-review-2026-09-19.json",
+        "verification/PA-APPLY-006-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-3F2F2C17834A",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-AE9EE0A2D596",
+      "original_id": "COV-AE9EE0A2D596",
+      "original_gap": {
+        "candidate_id": "CAND-299BB6BBD2CE",
+        "candidate_review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "三方页面入口已由 third-apply-create、third-apply-retry 与 PA-APPLY-004 覆盖。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-06-21",
+          "reviewer": "manual-review"
+        },
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-web:商品准入与申码 / 三方申码"
+        ],
+        "gap_key": "AE9EE0A2D596FE205CD67D0975594DA2A498E5EB03373B32EB210452C6FB418B",
+        "id": "COV-AE9EE0A2D596",
+        "legacy_id": "COV-006",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "对应候选已按当前代码和正式 Wiki 复核为 duplicate；该覆盖信号不构成独立业务缺口。 候选 CAND-299BB6BBD2CE：三方页面入口已由 third-apply-create、third-apply-retry 与 PA-APPLY-004 覆盖。",
+          "review_status": "dismissed",
+          "reviewed_at": "2026-07-11",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "low",
+        "status": "closed",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "status": "deferred",
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。Web三方候选含导入、审批、清洗、发布22文件；当前CC去重已审不能代替全部Web调用链。下一步独立追新旧Controller到CC，不能因Sf/Third名称视为同语义。",
+      "evidence": [
+        "rules/PA-APPLY-004.md",
+        "candidate-review.json",
+        "verification/PA-APPLY-004-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "导航源、关联规则或剩余入口变化时复核；deferred项须按notes中的下一步完成独立源码核验。",
+      "current_candidate_id": "CAND-299BB6BBD2CE",
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-E09400B48375",
+      "original_id": "COV-E09400B48375",
+      "original_gap": {
+        "description": "工艺标签匹配（糖度/浓缩/人工或天然）存在已确认的代码级弱匹配风险：糖度允许源商品未标注时匹配目标\"有糖\"并写入 `sugarTag=2`，浓缩仅区分\"非浓缩\"/\"浓缩\"/双方未标注，人工/天然分支存在复用糖度未标注变量的实现；该风险不影响当前状态机事实，但需要业务确认是否接受该弱匹配口径。",
+        "evidence": [
+          "facts.json"
+        ],
+        "gap_key": "E09400B483758F0002D5FE7DDE943FADDBF4F976312CE8378963501520B3C5FE",
+        "id": "COV-E09400B48375",
+        "legacy_id": "COV-016",
+        "review": {
+          "basis": "code",
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "当前源码确认：工艺标签仍包含源糖度未标注匹配目标有糖的弱匹配，人工/天然第 4 分支仍误用 noneMatchOrigin（糖度变量）而非 noneMatchOriginCraft。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-07-13",
+          "reviewer": "codex-source-review"
+        },
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+        "type": "open_item"
+      },
+      "status": "confirmed",
+      "disposition": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "糖度未标注匹配有糖、人工天然复用变量仍在当前实现；保持工艺弱匹配风险，不因状态机文档更新而关闭。",
+      "evidence": [
+        "rules/PA-APPLY-005.md",
+        "risk-review.json",
+        "verification/PA-APPLY-005-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "业务确认弱匹配口径或实现改正并有场景验证后复核。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    }
+  ]
+}

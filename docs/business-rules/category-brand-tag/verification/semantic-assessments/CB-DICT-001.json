@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "rule_id": "CB-DICT-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐卡校验当前实现与Mapper，纠正全局化描述、事务、集合运算及异常边界。",
+  "source_hashes": {
+    "rules/CB-DICT-001.md": "d1984388f2b8f29a1cb915306cfba9b497e612deb0d53fc5bc8e924089b98624",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java": "41fa38b3223eeaba93c0ce3448cee26f78a226263365074e06ad9882eff027db",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/DictitemDubboApiImpl.java": "eee6d4a626ae1b77933eb675e4a4d1c3e2c01c260d3f4f274a4865bc8cc48536",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/DictitemTypeEnum.java": "15b56601d1193b925d18f31675f4fa0d333a7f489ad3d0e5abb0540afae6697d",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/NonCategoryDictItemEnum.java": "2e633bb2c4c763103de897389a3c76981f3166801ba273b645feb6aced7a83da"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "true默认仅税务内存，false Redis24h；一般字典名称map内存优先，反向map直DB，枚举不是运行全量。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/DictitemDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/DictitemTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/NonCategoryDictItemEnum.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "只读数据库+缓存回填，不存在跨实例或Redis/DB一致性事务保证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/DictitemDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/DictitemTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/NonCategoryDictItemEnum.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "税务miss才DB构树回填；名称字典内存异常/空查DB但不回填，init false没有实际读Redis。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/DictitemDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/DictitemTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/NonCategoryDictItemEnum.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "税务Redis异常不降级；排序wrapper未传查询；字典内存异常捕获再DB，不能混同两入口。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/DictitemDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/DictitemTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/NonCategoryDictItemEnum.java"
+      ]
+    }
+  ]
+}

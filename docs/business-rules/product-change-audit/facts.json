@@ -1,0 +1,594 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "product-change-audit",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "商品变更与审核业务规则",
+    "verified_at": "2026-09-10",
+    "wiki_revision": 13
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 2,
+      "processed": 3,
+      "total": 3
+    },
+    "closed_gap_count": 2,
+    "gap_counts": {
+      "candidate_not_promoted": 3,
+      "open_item": 6
+    },
+    "gap_review_summary": {
+      "closed": 2,
+      "needs_recheck": 0,
+      "open": 7,
+      "reviewed": 9
+    },
+    "open_gap_count": 7,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 5,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 9,
+    "risk_review_summary": {
+      "identified": 4,
+      "needs_recheck": 0,
+      "total": 4
+    }
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "单次查询命中时，已核对的调用入口返回失败；并发唯一性须另有当前源码/约束证据。",
+        "分别验证审核记录、具体委托返回/目标数据、分支日志和异步投影。调用updateShelfStatus并不自动证明已上架。",
+        "已核对Web路径拒绝范围交集；不能扩张成所有直调CC或并发请求都有数据库级不重叠约束。",
+        "结果与经营模式、类型、checkValue和ES当前投影一致；空查询结果不能证明没有业务变更。"
+      ],
+      "entrypoints": [
+        "提交端读取待审状态后决定拦截；audit先尝试更新审核字段再执行类型委托；日志与通知按分支处理。配置管理、日志读取是独立入口，不是每次审核的强制步骤。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/change-audit-flow.md",
+      "related_rules": [
+        "PCA-AUDIT-001",
+        "PCA-AUDIT-002",
+        "PCA-AUDIT-003",
+        "PCA-AUDIT-005"
+      ],
+      "title": "变更审核、配置和日志查询边界"
+    },
+    {
+      "completion_conditions": [
+        "需人工审核的仍待审；自动拒绝的不加入图片更新集合。审核记录写入使用CC Mapper REPLACE INTO，不据此推断未核实的物理唯一键。"
+      ],
+      "entrypoints": [
+        "需审配置命中→PENDING；否则逐图下载/OCR/敏感词→拒绝或SYSTEM→先批量写审核记录→再更新允许通过的图片。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/image-auto-audit.md",
+      "related_rules": [
+        "PCA-AUDIT-004"
+      ],
+      "title": "批量图片人工与自动审核分流"
+    }
+  ],
+  "open_items": [
+    "查询后提交存在竞争窗口；当前证据不足以声明所有入口或数据库唯一性保障，实际并发重复未运行验证。",
+    "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。",
+    "版本条件更新零行仍可能继续后置操作；委托业务返回失败也未统一阻断审批提交。当前仅源码风险，实际发生情况未验证。",
+    "直调CC不走Web范围检测、查重写入存在竞争窗口；本轮未查真实数据库约束或验证并发。",
+    "外部/OCR异常与文件超限共用驳回文案，排障需原异常证据；不能据空敏感词或SYSTEM证明外部识别覆盖完整。",
+    "仅确认当前静态查询逻辑，ES投影新鲜度与运行故障未验证。"
+  ],
+  "rules": [
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+          "symbol": null
+        }
+      ],
+      "id": "PCA-AUDIT-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "单次查询命中时，已核对的调用入口返回失败；并发唯一性须另有当前源码/约束证据。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "查询后提交存在竞争窗口；当前证据不足以声明所有入口或数据库唯一性保障，实际并发重复未运行验证。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "AUDIT",
+        "ItemChangeAuditApiImpl.java",
+        "ItemRestrictController.java",
+        "ItemStorePriceController.java",
+        "PENDING_REVIEW",
+        "SYSTEM",
+        "approve_status",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "isUnderReview 按 changeType、itemStoreId、approve_status=PENDING_REVIEW 查询计数并返回是否大于0；batchIsUnderReview 返回匹配商品ID去重列表。该方法只查询，并不自己阻断、加锁或插入。已核对价格与加购限购 Web 提交入口调用后返回“已有待审核数据，不能再添加数据”。",
+      "title": "PCA-AUDIT-001 同类型同商品待审查询与提交入口门禁",
+      "verification_case_ids": [
+        "PCA-V-006"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "PCA-AUDIT-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "分别验证审核记录、具体委托返回/目标数据、分支日志和异步投影。调用updateShelfStatus并不自动证明已上架。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "版本条件更新零行仍可能继续后置操作；委托业务返回失败也未统一阻断审批提交。当前仅源码风险，实际发生情况未验证。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "AUDIT",
+        "ChangeAuditCfgEnum.java",
+        "Exception.class",
+        "ItemChangeAuditApiImpl.java",
+        "Transactional",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "audit 在本地 @Transactional(rollbackFor=Exception.class) 中查待审核记录及门店商品，先 auditRejected 更新审批字段，再按通过/驳回分支处理。通过时1/20/21/22执行品牌图片及可选同步标品；2从审核afterInfo转价格DTO调用examinePrice；3从请求qo.afterInfo转ItemRestrictDTO调用addItemRestrict，是加购限购变更，不能称限销；4/5构造PUT_ON_APPROVAL→PUT_ON请求。驳回4/5构造→WAIT_PUT_ON请求。",
+      "title": "PCA-AUDIT-002 变更审核按类型调用后置操作及失败边界",
+      "verification_case_ids": [
+        "PCA-V-001",
+        "PCA-V-002",
+        "PCA-V-003",
+        "PCA-V-004",
+        "PCA-V-005",
+        "PCA-V-011"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PCA-AUDIT-003",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "已核对Web路径拒绝范围交集；不能扩张成所有直调CC或并发请求都有数据库级不重叠约束。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "直调CC不走Web范围检测、查重写入存在竞争窗口；本轮未查真实数据库约束或验证并发。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "AUDIT",
+        "ItemChangeAuditCfgApiImpl.java",
+        "ItemChangeAuditCfgController.java",
+        "ItemChangeAuditCfgMapper.xml",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "Web新增add先调用addJudge，CC addJudgeCount对未删除、相同change_type记录，以applicationScopeList逐项FIND_IN_SET求交；重复返回失败。Web修改modify要求用户与范围非空，getSame查同change_type，排除当前配置ID后逐个split逗号精确比较，交集则失败；不会trim空格。新增和修改不是同一种算法，新增SQL并未整体废弃。",
+      "title": "PCA-AUDIT-003 审核配置新增SQL查重与修改范围交集校验",
+      "verification_case_ids": [
+        "PCA-V-007"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PCA-AUDIT-004",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "需人工审核的仍待审；自动拒绝的不加入图片更新集合。审核记录写入使用CC Mapper REPLACE INTO，不据此推断未核实的物理唯一键。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "外部/OCR异常与文件超限共用驳回文案，排障需原异常证据；不能据空敏感词或SYSTEM证明外部识别覆盖完整。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "AUDIT",
+        "INTO",
+        "ItemChangeAuditApiImpl.java",
+        "ItemChangeAuditMapper.xml",
+        "Mapper",
+        "REPLACE",
+        "ZipUploadServiceImpl.java",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "已核对ZipUploadServiceImpl批量图片分支：经营模式命中需审核配置时创建PENDING_REVIEW记录，本分支不进行OCR自动通过。无需人工审核时遍历图片URL，OCR文本及分词每50项发敏感词检测；命中敏感词则REJECTED并阻止该商品图片更新，敏感词串最多截180字符；无敏感词的已检查图片置SYSTEM。",
+      "title": "PCA-AUDIT-004 批量图片按人工审核配置或OCR结果分流",
+      "verification_case_ids": [
+        "PCA-V-008",
+        "PCA-V-009",
+        "PCA-V-012"
+      ]
+    },
+    {
+      "confidence": "conflict",
+      "configuration_dependencies": [],
+      "conflicts": [
+        "冲突：旧文档与当前源码的差异已按本文更正；尚未取得运行证据。"
+      ],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "PCA-AUDIT-005",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "结果与经营模式、类型、checkValue和ES当前投影一致；空查询结果不能证明没有业务变更。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "仅确认当前静态查询逻辑，ES投影新鲜度与运行故障未验证。"
+      ],
+      "scope": [
+        "仅本文命名入口和所列条件；其他入口、数据库物理约束及运行投影需要分别验证。"
+      ],
+      "search_terms": [
+        "AUDIT",
+        "ChangeAuditCfgEnum.java",
+        "ItemChangeLogApiImpl.java",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "findItemChangeLogByItemStoreId先查门店经营模式，等于3才三方，未查到按非三方分支；实际pageItemChangeLogByCondition读取ES。三方过滤2/10/11/16/17/18/36/37，非三方过滤同集合中除18/36外的6项。checkValue不等于1时还排除change_content匹配“智药通”的日志，按change_create_time降序分页。",
+      "title": "PCA-AUDIT-005 商品变更日志按经营模式和渠道过滤ES结果",
+      "verification_case_ids": [
+        "PCA-V-010"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "48f39b5a24f9e6aea5f218f1aa3c90a762ec8e7fcccca0161c526ce1754aa48e",
+    "lifecycle/change-audit-flow.md": "3cc89e7986242d9e15b72a008959dd92236c26fe7bc97eb3cdc8c8fc3e37929e",
+    "lifecycle/image-auto-audit.md": "66e8bab36f433d8dd3e8e24c30a7eb61ff50a7e729b918c1a6861caca4264bdc",
+    "rules/PCA-AUDIT-001.md": "c0a90ef9f95c41016fb7ecff32978794a9d22b74da188f42eb14212d225346c3",
+    "rules/PCA-AUDIT-002.md": "3f7fcdfed4854d82741b1e74d7644c34085f1c210501079413e1f95f31685876",
+    "rules/PCA-AUDIT-003.md": "f8ebeee6582e7c141abc5cb0e5efc7b535cbf30e1c54b9c71570665c108c1164",
+    "rules/PCA-AUDIT-004.md": "71d3dcdc06cf0ce7fcc8d1ce7c4f5a71c1170f3b5eaebdc4cc7f495cdff22fe1",
+    "rules/PCA-AUDIT-005.md": "21c3892d61eb291c13c70c33ba0d953b0470aa66067481d9011972c09899bde3",
+    "verification/lifecycle-cases.md": "0ef05ab9257664768fc03cb84916cd72308e1bc32a7781aa07edf56f483ba963"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "门店商品更新，日志写入",
+      "id": "PCA-V-001",
+      "observation": "`item_store_info`、`item_change_log`",
+      "rule_ids": [
+        "PCA-AUDIT-002"
+      ],
+      "scenario": "基础信息审核通过"
+    },
+    {
+      "expected_result": "调用examinePrice；ERP价型通知仅列表非空",
+      "id": "PCA-V-002",
+      "observation": "委托/日志/通知",
+      "rule_ids": [
+        "PCA-AUDIT-002"
+      ],
+      "scenario": "价格审核通过"
+    },
+    {
+      "expected_result": "请求从待审批转PUT_ON；本层未检查业务返回",
+      "id": "PCA-V-003",
+      "observation": "updateShelfStatus请求和返回",
+      "rule_ids": [
+        "PCA-AUDIT-002"
+      ],
+      "scenario": "上架通过委托"
+    },
+    {
+      "expected_result": "请求目标WAIT_PUT_ON；实际更新须核实",
+      "id": "PCA-V-004",
+      "observation": "updateShelfStatus请求",
+      "rule_ids": [
+        "PCA-AUDIT-002"
+      ],
+      "scenario": "上架驳回委托"
+    },
+    {
+      "expected_result": "使用qo.afterInfo调用addItemRestrict，不是限销服务",
+      "id": "PCA-V-005",
+      "observation": "请求afterInfo及委托",
+      "rule_ids": [
+        "PCA-AUDIT-002"
+      ],
+      "scenario": "加购限购审核"
+    },
+    {
+      "expected_result": "顺序请求命中后拒绝；非数据库唯一性证明",
+      "id": "PCA-V-006",
+      "observation": "查询与API",
+      "rule_ids": [
+        "PCA-AUDIT-001"
+      ],
+      "scenario": "已核对提交入口拦截"
+    },
+    {
+      "expected_result": "匹配2后返回失败；新增仍用FIND_IN_SET",
+      "id": "PCA-V-007",
+      "observation": "Java split比较",
+      "rule_ids": [
+        "PCA-AUDIT-003"
+      ],
+      "scenario": "配置范围修改交集"
+    },
+    {
+      "expected_result": "REJECTED，不加入图片更新集合",
+      "id": "PCA-V-008",
+      "observation": "审核与图片集合",
+      "rule_ids": [
+        "PCA-AUDIT-004"
+      ],
+      "scenario": "免人工审核敏感词驳回"
+    },
+    {
+      "expected_result": "PENDING，本分支不执行OCR自动通过",
+      "id": "PCA-V-009",
+      "observation": "审核状态",
+      "rule_ids": [
+        "PCA-AUDIT-004"
+      ],
+      "scenario": "需人工审核不自动通过"
+    },
+    {
+      "expected_result": "类型 2 不显示",
+      "id": "PCA-V-010",
+      "observation": "查询结果",
+      "rule_ids": [
+        "PCA-AUDIT-005"
+      ],
+      "scenario": "三方变更日志过滤"
+    },
+    {
+      "expected_result": "本层不检查更新行数，可能继续；不宣称乐观锁阻断",
+      "id": "PCA-V-011",
+      "observation": "后置业务是否调用",
+      "rule_ids": [
+        "PCA-AUDIT-002"
+      ],
+      "scenario": "版本更新零行边界"
+    },
+    {
+      "expected_result": "REJECTED且统一图片大于5M文案；需原异常定位",
+      "id": "PCA-V-012",
+      "observation": "状态及原因",
+      "rule_ids": [
+        "PCA-AUDIT-004"
+      ],
+      "scenario": "OCR异常错误文案"
+    }
+  ]
+}

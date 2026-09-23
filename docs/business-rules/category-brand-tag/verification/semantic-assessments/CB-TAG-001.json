@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "rule_id": "CB-TAG-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐卡校验当前实现与Mapper，纠正全局化描述、事务、集合运算及异常边界。",
+  "source_hashes": {
+    "rules/CB-TAG-001.md": "fd04c0d60f518113b84fb75becda99fd7c4da59b15b1915b70e80c60e6a9a0c9",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java": "dcb9ab475ee69bd6fbeb8a85bd030e39b1a884631677cb41a738f8092d27a863",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/tagclassify/mapper/TagClassifyMapper.java": "e9656234bc452f8802237a9bd5ef06fc341b0cb6a4d794fc910f9432ea3db3d4",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tag/service/TagInfoApiImpl.java": "df427fbd56fdf198e7c38a9deb77f4b34e1138f557199a2f8b3063ab1fda4545",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/tag/TagInfoMapper.xml": "a8165fba851abbcbd57190b20465da02addbd3e4c0cf3916ab900f4a21288cf8",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/itemtag/service/ItemTagRefApiImpl.java": "752172b221828ff508178d523648cfe6a80be9b0ea9727d3b5d572f4d1e22a20",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "分类全局名称查重，新建才level<=3；回收条件expired_time而非recycle_time；30天后备份硬删。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/tagclassify/mapper/TagClassifyMapper.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tag/service/TagInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/tag/TagInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/itemtag/service/ItemTagRefApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "editTag声明事务，但延期/回收/备份硬删无整体声明；注释不是事务证据。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/tagclassify/mapper/TagClassifyMapper.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tag/service/TagInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/tag/TagInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/itemtag/service/ItemTagRefApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "回收先限销延期再在线支付延期再过期标记与关系；归档主表备份→删→关系备份删除。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/tagclassify/mapper/TagClassifyMapper.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tag/service/TagInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/tag/TagInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/itemtag/service/ItemTagRefApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "归档catch后继续游标且SQL无LIMIT；jobSyncPostpon吞异常；调度执行与Redis/ES运行边界未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/tagclassify/mapper/TagClassifyMapper.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tag/service/TagInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/tag/TagInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/itemtag/service/ItemTagRefApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+      ]
+    }
+  ]
+}

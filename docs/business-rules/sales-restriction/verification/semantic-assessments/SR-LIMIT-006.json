@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "SR-LIMIT-006",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "v3.7.0当前源码逐段核验；纠正门禁、投影及异常过度承诺，具体结论见checks。",
+  "source_hashes": {
+    "rules/SR-LIMIT-006.md": "545a4c2176a72c9de0a267dd38c36e573d7e8804740089afa670e778ea3b2e67",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java": "27822382c82702e705e210a4600c9b10802a545533c4ecc696c399bb0bf27e2d",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java": "f0aba76d23c8a1b92e741771ae7f8f27de47e653ec4505a4a17f5eea4918fd92",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java": "fd63330e565995f6908dd8dc61ff0d6ab3547a770f3e90e94ed83e46aaa91b26",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java": "9bc642a6d93f81857dc8a6f7efb0bb6a4e7e93208391aecf412de0362f87d07b",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java": "b4354a868f0fc8fa03521e5ff4d414c0457195c75eca23acd09322125c1c487e"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "ItemActiveLimitDO注释与convertBigToSmallCategories共同确认是客户大类/小类，不是商品分类；type1按businessType选择映射展开，type2原样返回，其余null。API声明增改/删除，addOrUpdate写入1行后投影；特药Listener是独立事件入口。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "addOrUpdate未声明事务，DB先写后调用updateEs；Kafka与DB无原子绑定。del/physicalDel只有Mapper调用，不在方法内发投影消息。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "校验必要参数→读取含删除记录→新增/更新→检查影响行数→updateEs。后者无活动关系直接返回；有关系才组合客户小类与既有全国禁销/历史营销字段发jzzc-item-active-limit。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "写入后计算/请求异常未被addOrUpdate捕获，Kafka结果未等待；活动关系缺失时仍可能返回true。特药事件Listener的16次边界仅记录，不能推断Kafka下游重试保证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java"
+      ]
+    }
+  ]
+}

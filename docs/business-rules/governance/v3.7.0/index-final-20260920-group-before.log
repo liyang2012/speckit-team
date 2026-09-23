@@ -1,0 +1,16 @@
+Group: item-domain (last sync: 2026-09-19T12:17:17.435Z)
+
+  Repo index / contracts staleness:
+  jzt-item-consumer         OK         CONTRACTS_STALE
+  item2/jzt-item-web        OK         CONTRACTS_STALE
+  item2/jzt-item-cc         OK         CONTRACTS_STALE
+  item-front/item-front-server OK         CONTRACTS_STALE
+  item-front/item-front-web OK         CONTRACTS_STALE
+  datax-item-erp            OK         CONTRACTS_STALE
+  datax-item-yjj            OK         CONTRACTS_STALE
+
+  Last sync skipped matching stages: wildcard
+     Cross-links those stages would have found are absent by request.
+     Re-run `gitnexus group sync` without --exact-only for the complete set.
+
+  GitNexus Group Status (1.6.12)

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "PRICE-015",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "补齐单店、子类型冲突与关系排序，删除无证据的ES投影承诺。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PRICE-015.md": "1c7361c3c7aec5e2c58cc2be601f74b8ba5162a0301611519d85054aa2fa7aef",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java": "58f2e4d620d72e0b512c2216d794de4d3bca432e9a014df6a59054e69833456b",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml": "cd0e6e7d53fb1c65b426006c1ba79cef02707f88581ce464f221ddd13e5f7290",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyRelationshipMapper.xml": "71266bfe15b6d75a0d35113de4faa73d8775bb1b2560786bea0eaecbc411f4cd",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java": "d0768b4fb049bcdf0cb4a272b46d9827f6018e001dd6bdd831193e5744392103",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/openprice/controller/OpenPriceController.java": "a850ee11fc4425e6e792aa5ce9e2d4da668813b08f89c52ed5674c3ccb9c2e56"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "补齐单店、子类型冲突与关系排序，删除无证据的ES投影承诺。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyRelationshipMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/openprice/controller/OpenPriceController.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "insertOrUpdate有@Transactional；失败Response正常返回不触发回滚，enablePriceStrategy无该事务声明。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyRelationshipMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/openprice/controller/OpenPriceController.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "校验→新增/更新主表→删除旧关系→验证并写新关系；失败对象可能发生于写入之后。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyRelationshipMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/openprice/controller/OpenPriceController.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "校验阶段捕获异常转失败；写入异常可传播；关系业务校验失败未抛异常，未发现专用自动恢复。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyRelationshipMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/openprice/controller/OpenPriceController.java"
+      ]
+    }
+  ]
+}

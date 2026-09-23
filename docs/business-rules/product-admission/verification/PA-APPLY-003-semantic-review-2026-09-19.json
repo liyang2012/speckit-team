@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "rule_id": "PA-APPLY-003",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "复核正式提交中商业企业经营范围校验及返回边界。",
+  "source_hashes": {
+    "rules/PA-APPLY-003.md": "c740e05284b13b074d961ea6b2220c32d6349717a747208aef8e8572935ec8fd",
+    "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyDubboApiClient.java": "0bb6695ebbb99e149b1a8415df4e036d4c19aec93b841a6b3d4d41372c33e28c"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "saveItemSalesApply 仅 operationType2进入，CE_TYPE且经营简码集合非空时分别检查供应商与店铺范围；生产企业跳过此块。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyDubboApiClient.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "此Web门禁在后端申码保存之前，通过远程查询与返回失败实现，不声明远程事务。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyDubboApiClient.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "先查询合营关系和商户类型，再供应商范围，再店铺范围，再供应商证照检查。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyDubboApiClient.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "超范围直接返回带编码说明的失败，远程返回缺数据不等于范围已合规；不推断未执行的后端步骤成功。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyDubboApiClient.java"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "capability": {
+    "slug": "product-master-data",
+    "wiki_revision": 16
+  },
+  "pending_gaps": {},
+  "risks": {
+    "RISK-AFTER-COMMIT-PARTIAL-NOTIFICATION": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "提交后事件顺序调用存在部分发送边界，不能将接口成功或第一条事件发送当作全部投影完成。 本轮未改业务代码；需业务所有者评估或安排验证。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-DD258103D5DB": "3fbea37ead43ada8fda887bc9107edd00eab76b292d647ceb0931c95199cc4da",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java": "d87dea09e5ae2f84c71b36f2dc6902d5c00fced4026f36fb6e00538ca2233a31"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "after-commit-partial-notification",
+      "severity": "medium",
+      "source_gap_fingerprint": "3fbea37ead43ada8fda887bc9107edd00eab76b292d647ceb0931c95199cc4da",
+      "source_gap_id": "COV-DD258103D5DB",
+      "status": "identified",
+      "title": "提交后事件顺序调用存在部分发送边界，不能将接口成功或第一条事件发送当作全部投影完成。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-CLASSIFICATION-ORDER-AND-DELETED-FALLBACK": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoPendingDubboApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "JpsOneFlag 排除项缺少后续0112分支列出的“地诺前列酮”；普通/进口、H批文且仅该名称时先命中0101。历史兜底也未显式过滤删除标品。应确认业务口径，当前不改代码。 本轮未改业务代码；需业务所有者评估或安排验证。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C4FC59A9A5DF": "16cd652433dc29722e3e2e29b7f762d7055d2e39cc9f677d222d4f8d4e6a7306",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoPendingDubboApiImpl.java": "74c5b8b8c818c243d2b2db2b49a1d4acca411e9fc6bfdd13039fa5bf3e80d000"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "classification-order-and-deleted-fallback",
+      "severity": "medium",
+      "source_gap_fingerprint": "16cd652433dc29722e3e2e29b7f762d7055d2e39cc9f677d222d4f8d4e6a7306",
+      "source_gap_id": "COV-C4FC59A9A5DF",
+      "status": "identified",
+      "title": "JpsOneFlag 排除项缺少后续0112分支列出的“地诺前列酮”；普通/进口、H批文且仅该名称时先命中0101。历史兜底也未显式过滤删除标品。应确认业务口径，当前不改代码。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-EMPTY-BRAND-REFERENCE-RESIDUE": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "空品牌集合保留旧 item_base_brand_ref，而主表品牌被清空；属性又按基本码跨版本写入，需业务评估这些不一致边界。 本轮未改业务代码；需业务所有者评估或安排验证。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3098B84B7AF3": "b756561fc51493f052617debc5205eff70f943679db971382184ca5fcf2db9f9",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java": "d87dea09e5ae2f84c71b36f2dc6902d5c00fced4026f36fb6e00538ca2233a31"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "empty-brand-reference-residue",
+      "severity": "medium",
+      "source_gap_fingerprint": "b756561fc51493f052617debc5205eff70f943679db971382184ca5fcf2db9f9",
+      "source_gap_id": "COV-3098B84B7AF3",
+      "status": "identified",
+      "title": "空品牌集合保留旧 item_base_brand_ref，而主表品牌被清空；属性又按基本码跨版本写入，需业务评估这些不一致边界。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-VERSION-IMAGE-MISSING-DEFAULT-ROW": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseFileMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreFileMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreFileApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "没有默认版本主图时，对应版本主图可被入口 SQL 遗漏；多个默认主图行按时间降序遍历并覆盖 map，不能认作严格取最新图。 本轮未改业务代码；需业务所有者评估或安排验证。",
+      "owner": "unassigned",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-8422F48A7ED7": "bde54ae7c9bd2cf29decd994debe304718101a5ee7400fc2de71b121da87df2e",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseFileMapper.xml": "68494c977eb52d70c9453e9a0b126a142e0f83058c816ad6e01a90e703a2574e",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreFileMapper.xml": "d48496213e6d97e1fe591a62783de48b089659c5964df28eaf1a50d166107a46",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java": "d87dea09e5ae2f84c71b36f2dc6902d5c00fced4026f36fb6e00538ca2233a31",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreFileApiImpl.java": "ffdd6d47ce425cfdc4c964baa007c790734634524eaf66779498cc52fca53066"
+      },
+      "reviewer": "codex-source-review",
+      "risk_key": "version-image-missing-default-row",
+      "severity": "medium",
+      "source_gap_fingerprint": "bde54ae7c9bd2cf29decd994debe304718101a5ee7400fc2de71b121da87df2e",
+      "source_gap_id": "COV-8422F48A7ED7",
+      "status": "identified",
+      "title": "没有默认版本主图时，对应版本主图可被入口 SQL 遗漏；多个默认主图行按时间降序遍历并覆盖 map，不能认作严格取最新图。",
+      "verification_evidence": [],
+      "work_item_ref": null,
+      "work_item_url": null
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

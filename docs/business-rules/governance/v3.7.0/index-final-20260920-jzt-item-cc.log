@@ -1,0 +1,17 @@
+COMMAND ["gitnexus", "analyze", "--index-only", "--pdg", "--workers", "4"]
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+[2K  Skipped 2 large files (>512KB, likely generated/vendored)
+[2K  - jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml
+[2K  - jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java
+[2K  Set GITNEXUS_MAX_FILE_SIZE=<KB> to include files above the default cap.
+[2KIncremental: changed=0, added=0, deleted=0 (skipping wipe + 3288 unchanged file rows preserved)
+[2KEmbeddings skipped: 152,552 nodes exceeds the 50,000-node safety cap. Override with `--embeddings 0` to disable the cap, or `--embeddings <n>` to set a custom cap.
+
+  Repository indexed successfully (13.5s)
+
+  152,552 nodes | 324,743 edges | 846 clusters | 524 flows
+  /Users/liyang/dev/ziyws/dev2/item2/jzt-item-cc
+

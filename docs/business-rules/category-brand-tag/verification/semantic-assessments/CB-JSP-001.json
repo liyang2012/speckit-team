@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "rule_id": "CB-JSP-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐卡校验当前实现与Mapper，纠正全局化描述、事务、集合运算及异常边界。",
+  "source_hashes": {
+    "rules/CB-JSP-001.md": "84fbed8970a72131da557ef3fd1a1ba30f72ea93c4eaf3691091413d83de6aeb",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/jspclassify/service/impl/JspClassifyServiceImpl.java": "3a6c21e0755f43d8c1bcba6d0c12ed56baf2925c44491c8b0aced996e56e30a9",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/JspClassifyDubboApiImpl.java": "1165e91a1b448c8636332a3d9dd28d477eecc027ef0d7440c9121213d833e80a",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/CommonNameUpdateJspClassifyListener.java": "8ab3e10c9c31f48d68106bed60c0e589f2126fe917e3856984af61367c7db0be",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/saleclassify/service/impl/SaleClassifyCommonNameServiceImpl.java": "8862ffbf9f922bb43b445f1b8005c0ffbe0103b4730c212866bf41f00ded0421"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "前台V2平台先行、已建采且filter2才店铺，新分类fallback；Consumer无该fallback；状态11只拒绝不重置成功。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/jspclassify/service/impl/JspClassifyServiceImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/JspClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/CommonNameUpdateJspClassifyListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/saleclassify/service/impl/SaleClassifyCommonNameServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "DTO校验无持久化事务；桥接服务先删后批量插无整体事务。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/jspclassify/service/impl/JspClassifyServiceImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/JspClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/CommonNameUpdateJspClassifyListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/saleclassify/service/impl/SaleClassifyCommonNameServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "Consumer店铺失败continue，平台在后；Listener itemId和commonName可先后都调用，桥接聚合挂网分类非简码。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/jspclassify/service/impl/JspClassifyServiceImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/JspClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/CommonNameUpdateJspClassifyListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/saleclassify/service/impl/SaleClassifyCommonNameServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "空范围拒绝，桥接无标品/分类早返回可能留旧值；重消费3仅日志，不保证必补。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/jspclassify/service/impl/JspClassifyServiceImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/JspClassifyDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/CommonNameUpdateJspClassifyListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/saleclassify/service/impl/SaleClassifyCommonNameServiceImpl.java"
+      ]
+    }
+  ]
+}

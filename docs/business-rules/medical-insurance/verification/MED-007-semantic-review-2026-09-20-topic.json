@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "rule_id": "MED-007",
+  "reviewed_at": "2026-09-20",
+  "change_summary": "复读fillMedicalInsurancePrice 1222–1310行：先按type3/2/1构造读取顺序，命中黑名单只读type3；每商品首个地区匹配保留，之后跳过，命中后赋DTO展示字段。首段补医保价格展示和选择主题，不改变异常保留旧值与未运行边界。 声明源码指纹全部与前次一致，未变化的细节沿用前次审校范围。",
+  "source_hashes": {
+    "rules/MED-007.md": "57c0cdee63f3eeb13ba80eee032758dc8fc5047202e1c07402e3b86dd88f8094",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "复读fillMedicalInsurancePrice 1222–1310行：先按type3/2/1构造读取顺序，命中黑名单只读type3；每商品首个地区匹配保留，之后跳过，命中后赋DTO展示字段。首段补医保价格展示和选择主题，不改变异常保留旧值与未运行边界。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    },
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：3→2→1首个匹配、地区精确contains；展示type压成1/2；黑名单只跳过2/1。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：只读缓存与DTO赋值，无DB事务。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：按pipeline顺序匹配，已有命中跳过低优先级，后批量填DTO。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：未命中不reset；整段catch日志，可部分赋值，无DBfallback。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+      ]
+    }
+  ]
+}

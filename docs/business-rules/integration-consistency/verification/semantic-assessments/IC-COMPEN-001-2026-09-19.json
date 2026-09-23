@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "rule_id": "IC-COMPEN-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "任务适配入口、处理类型与局部缓存刷新；收窄全局推论，保留原证据。",
+  "source_hashes": {
+    "rules/IC-COMPEN-001.md": "e2b8cf1da329bbca5ee7cb2db2d72d46117c5d51b22ba759001d2e8dda2eecbf",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java": "025d4f27ea6241157fb3586b070b5e5754427164f68956987fe46089d42c652b",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java": "35c70e4f7cec36ecb008208267ab20860973318db560d9024224ad07b7d0b811",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java": "5e8978f2115c8a9ff7adbaf4ad765baa6ba18545c1a028fd2ccee6a34ef873b7"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "Consumer XxlJobHandler.exeItemCommonJob读取非空参数、解析ItemCommonJobQO后调用itemCommonJobApi；空参数或解析结果为空也可能走handleSuccess。ItemCommonJobHandleTypeEnum是任务类型导航，包含22个枚举项；其中8为上下架一致性检查、9为增量检查、10为修复，不能合并成type=8自动修复。\n\nCC initMedicalInsuranceCacheJobHandler尝试调用医保缓存初始化，正常报告成功，catch报告失败。CommonMemoryCacheApiImpl.jobTaxClassifyMemoryList声明cron=0 0 0/24 * * ?，仅在初始化latch已完成后清空税务分类内存并重新调用远端加载。这些入口能定位补偿/刷新候选，不能证明每类MQ丢失都有对应修复、分页统一20000页或线上调度已经启用。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "本地事务/锁/条件SQL只保护具名范围；没有把消息发送、接口返回或任务成功等同于跨系统提交。只核验具名XXL适配方法、枚举定义及一个@Scheduled样例；其余任务名称保留为导航，不自动承诺投影重建效果。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "XXL参数解析/远端调用后报告状态；税务分类刷新先clear再load，不是原子替换缓存。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "XXL异常报告失败不等于自动重试，空参数报告成功不等于修复；税务刷新失败可能留下空缓存，实际调度、失败告警和恢复需运行核验。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java"
+      ]
+    }
+  ]
+}

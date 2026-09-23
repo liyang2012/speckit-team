@@ -1,0 +1,831 @@
+{
+  "abstention_expected": 10,
+  "abstention_hit_rate": 1.0,
+  "abstention_hits": 10,
+  "capability_expected": 123,
+  "capability_hit_rate": 0.8374,
+  "capability_hits": 103,
+  "categories": {
+    "baseline": {
+      "expected": 101,
+      "hits": 81,
+      "rate": 0.802
+    },
+    "business-ambiguity": {
+      "expected": 1,
+      "hits": 0,
+      "rate": 0.0
+    },
+    "cross-capability-complete": {
+      "expected": 2,
+      "hits": 1,
+      "rate": 0.5
+    },
+    "cross-capability-entry": {
+      "expected": 4,
+      "hits": 3,
+      "rate": 0.75
+    },
+    "knowledge-boundary": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "negative": {
+      "expected": 6,
+      "hits": 6,
+      "rate": 1.0
+    },
+    "negative-overlapping-term": {
+      "expected": 3,
+      "hits": 3,
+      "rate": 1.0
+    },
+    "paraphrase": {
+      "expected": 14,
+      "hits": 11,
+      "rate": 0.7857
+    },
+    "runtime-boundary": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "scenario-boundary": {
+      "expected": 2,
+      "hits": 1,
+      "rate": 0.5
+    },
+    "source-boundary": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    }
+  },
+  "complete_rule_group_hit_at_k": {
+    "1": 0.0,
+    "10": 0.3333,
+    "3": 0.3333,
+    "5": 0.3333
+  },
+  "dimensions": {
+    "ambiguous": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "capability_coverage": {
+      "expected": 3,
+      "hits": 1,
+      "rate": 0.3333
+    },
+    "complete_rule_groups": {
+      "expected": 3,
+      "hits": 1,
+      "rate": 0.3333
+    },
+    "first_rule": {
+      "expected": 8,
+      "hits": 4,
+      "rate": 0.5
+    },
+    "not_found": {
+      "expected": 10,
+      "hits": 10,
+      "rate": 1.0
+    },
+    "primary_capability": {
+      "expected": 123,
+      "hits": 103,
+      "rate": 0.8374
+    },
+    "rule_any": {
+      "expected": 123,
+      "hits": 106,
+      "rate": 0.8618
+    },
+    "runtime_required": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "source_check_boundary": {
+      "expected": 7,
+      "hits": 7,
+      "rate": 1.0
+    },
+    "source_required": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "status": {
+      "expected": 136,
+      "hits": 125,
+      "rate": 0.9191
+    }
+  },
+  "failures": [
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "engineering-support",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "ES-THREADPOOL-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "thread-pool-convention",
+      "question": "老项目里的线程池为什么分成三类，异步任务怎么选？"
+    },
+    {
+      "actual_capability": "price",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "PRICE-022",
+        "SS-SHELF-003",
+        "PRICE-005"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "price",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "PRICE-011",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "rule_any"
+      ],
+      "id": "below-cost-auto-shelf-off",
+      "question": "销售价低于核算成本价为什么会自动下架？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "purchase-restriction",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "PR-CHANNEL-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "batch-purchase-restriction",
+      "question": "批量采购为什么和普通前台使用不同的限购额度判断？"
+    },
+    {
+      "actual_capability": "sales-restriction",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "SR-LIMIT-003",
+        "RC-SPECIAL-001",
+        "SR-LIMIT-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "risk-control",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "RC-SPECIAL-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability"
+      ],
+      "id": "special-drug-visibility",
+      "question": "特管药品如何做三源匹配，不可见不可买和可见不可买有什么区别？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "front-query-operations",
+      "expected_capability_any": null,
+      "expected_first_rule": "FQ-CACHE-001",
+      "expected_requires_source_check": null,
+      "expected_rule": "FQ-CACHE-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any",
+        "first_rule"
+      ],
+      "id": "identifier-front-detail-cache",
+      "question": "getItemDetailFromEs 查询为什么要走两级缓存？"
+    },
+    {
+      "actual_capability": "multiple-code",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "MC-RESTRICT-001",
+        "PR-STEP-001",
+        "PR-QUOTA-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "purchase-restriction",
+      "expected_capability_any": null,
+      "expected_first_rule": "PR-QUOTA-001",
+      "expected_requires_source_check": null,
+      "expected_rule": "PR-QUOTA-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability",
+        "first_rule"
+      ],
+      "id": "identifier-restrict-quota-table",
+      "question": "item_restrict 里的 dayCount、weekCount 和 monthCount 分别怎么生效？"
+    },
+    {
+      "actual_capability": "multiple-code",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "MC-ENTRY-001",
+        "MC-RESTRICT-001",
+        "PR-QUOTA-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "multiple-code",
+      "expected_capability_any": null,
+      "expected_first_rule": "MC-RESTRICT-001",
+      "expected_requires_source_check": null,
+      "expected_rule": "MC-RESTRICT-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "first_rule"
+      ],
+      "id": "identifier-active-restrict-projection",
+      "question": "syncActiveRestictInfo 为什么要执行 DB、ES、Redis 和前台 runtime 四类投影？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "engineering-support",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "ES-THREADPOOL-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "variant-thread-pool",
+      "question": "代码里提交异步任务的时候应该丢到哪个池子里跑？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "shelf-status",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "SS-SHELF-003",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "variant-shelf-limit",
+      "question": "一天下架太多商品会被系统拦下来吗？"
+    },
+    {
+      "actual_capability": "price",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "PRICE-022",
+        "PRICE-005",
+        "PRICE-009"
+      ],
+      "actual_status": "ambiguous",
+      "expected_capabilities_all": [
+        "price",
+        "shelf-status"
+      ],
+      "expected_capability": null,
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": true,
+      "expected_rule": null,
+      "expected_rule_any": null,
+      "expected_rule_groups": [
+        [
+          "PRICE-011"
+        ],
+        [
+          "SS-SHELF-008"
+        ]
+      ],
+      "expected_status": "ambiguous",
+      "failed_dimensions": [
+        "capability_coverage",
+        "complete_rule_groups"
+      ],
+      "id": "variant-below-cost",
+      "question": "商品卖价定得比成本还低会怎么样？"
+    },
+    {
+      "actual_capability": "integration-consistency",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "IC-DATAX-001",
+        "IC-ESPROJ-001",
+        "MED-010"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "front-query-operations",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "FQ-CACHE-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "variant-detail-cache",
+      "question": "前台详情页查数据为什么先查 Redis 再查 ES？"
+    },
+    {
+      "actual_capability": "multiple-code",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "MC-COMP-002",
+        "MED-010",
+        "CB-DICT-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "category-brand-tag",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "CB-DICT-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability"
+      ],
+      "id": "dict-dual-cache",
+      "question": "字典数据为什么要同时放内存和 Redis 两份？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "engineering-support",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "ES-TLOG-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "tlog-trace",
+      "question": "全链路日志追踪是怎么把各服务串起来的？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "engineering-support",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "ES-ACTUATOR-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "actuator-metrics",
+      "question": "服务的健康检查和监控指标是怎么暴露的？"
+    },
+    {
+      "actual_capability": "price",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "PRICE-012",
+        "SR-LIMIT-003",
+        "FQ-PRICE-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "front-query-operations",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "FQ-PRICE-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability"
+      ],
+      "id": "front-price-margin",
+      "question": "前台价格展示时毛利率是怎么算的？"
+    },
+    {
+      "actual_capability": "multiple-code",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "MC-COMP-002",
+        "MC-CONS-001",
+        "IC-TXMQ-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "integration-consistency",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "IC-COMPEN-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "xxljob-compensation",
+      "question": "补偿修复的 XXL-Job 定时任务都有哪些？"
+    },
+    {
+      "actual_capability": "qualification-compliance",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "QC-CERT-003",
+        "IC-DZSY-001",
+        "QC-CERT-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "integration-consistency",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "IC-DZSY-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability"
+      ],
+      "id": "dzsy-integration",
+      "question": "电子首营和商品系统是怎么双向集成的？"
+    },
+    {
+      "actual_capability": "medical-insurance",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "MED-009"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "medical-insurance",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "MED-005",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "rule_any"
+      ],
+      "id": "med-cache-projection",
+      "question": "医保数据的缓存投影和读取是怎么做的？"
+    },
+    {
+      "actual_capability": "multiple-code",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "MC-ENTRY-001",
+        "MED-007",
+        "MC-LIMIT-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "medical-insurance",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "MED-009",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "med-linkage",
+      "question": "一品多码的医保配置怎么联动？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "price",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "PRICE-005",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "price-fallback-floor",
+      "question": "兜底价是怎么生成的，触底防御防的是什么？"
+    },
+    {
+      "actual_capability": "product-master-data",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "PMD-CLASSIFY-001",
+        "CB-SC-001",
+        "PMD-BASE-002"
+      ],
+      "actual_status": "ambiguous",
+      "expected_capabilities_all": null,
+      "expected_capability": "product-master-data",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "PMD-CLASSIFY-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status"
+      ],
+      "id": "pmd-auto-classify",
+      "question": "通用名怎么按经营简码自动分类？"
+    },
+    {
+      "actual_capability": "product-change-audit",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "PCA-AUDIT-002",
+        "PRICE-012",
+        "PCA-AUDIT-004"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "purchase-restriction",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "PR-AUDIT-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "pr-audit-lock",
+      "question": "限购变更审核前为什么要先锁定配置？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "purchase-restriction",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "PR-THIRD-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "pr-third-diff",
+      "question": "三方限购和自营有什么差异？"
+    },
+    {
+      "actual_capability": null,
+      "actual_requires_source_check": true,
+      "actual_rules": [],
+      "actual_status": "not_found",
+      "expected_capabilities_all": null,
+      "expected_capability": "supply-procurement",
+      "expected_capability_any": null,
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": "SP-FREIGHT-001",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "status",
+        "primary_capability",
+        "rule_any"
+      ],
+      "id": "sp-freight",
+      "question": "运费策略分哪些类型，怎么计费？"
+    },
+    {
+      "actual_capability": "inventory",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "INV-STOCK-001",
+        "PRICE-001",
+        "IC-TXMQ-001"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": null,
+      "expected_capability_any": [
+        "product-admission",
+        "integration-consistency",
+        "price"
+      ],
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": null,
+      "expected_rule_any": [
+        "IC-DATAX-001",
+        "PRICE-013",
+        "PRICE-001"
+      ],
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "primary_capability"
+      ],
+      "id": "cross-third-sync",
+      "question": "三方商品创建之后，库存和价格数据是怎么同步进来的？"
+    },
+    {
+      "actual_capability": "price",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "PRICE-022",
+        "PRICE-005",
+        "PRICE-007"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": null,
+      "expected_capability": "price",
+      "expected_capability_any": null,
+      "expected_first_rule": "PRICE-011",
+      "expected_requires_source_check": null,
+      "expected_rule": "PRICE-011",
+      "expected_rule_any": null,
+      "expected_rule_groups": [],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "rule_any",
+        "first_rule"
+      ],
+      "id": "below-cost-after-cost-change",
+      "question": "核算成本价变更后，销售价低于成本价的商品会怎样？"
+    },
+    {
+      "actual_capability": "medical-insurance",
+      "actual_requires_source_check": true,
+      "actual_rules": [
+        "MED-007"
+      ],
+      "actual_status": "matched",
+      "expected_capabilities_all": [
+        "medical-insurance",
+        "shelf-status"
+      ],
+      "expected_capability": null,
+      "expected_capability_any": [
+        "medical-insurance",
+        "shelf-status"
+      ],
+      "expected_first_rule": null,
+      "expected_requires_source_check": null,
+      "expected_rule": null,
+      "expected_rule_any": [
+        "MED-007",
+        "SS-SHELF-001"
+      ],
+      "expected_rule_groups": [
+        [
+          "MED-007"
+        ],
+        [
+          "SS-SHELF-001"
+        ]
+      ],
+      "expected_status": "matched",
+      "failed_dimensions": [
+        "capability_coverage",
+        "complete_rule_groups"
+      ],
+      "id": "cross-med-price-and-shelf-short",
+      "question": "医保价怎么展示，普通商品怎么上下架？"
+    }
+  ],
+  "first_rule_expected": 8,
+  "first_rule_hit_rate": 0.5,
+  "first_rule_hits": 4,
+  "grouped_case_expected": 3,
+  "metric_definitions": {
+    "complete_rule_group_hit_at_k": "全部必要规则组均命中的问题比例",
+    "evidence_scope": "仅统计主 rules，不使用 weak_candidates；不证明业务规则或运行态正确",
+    "rule_group_recall_at_k": "必要规则组的命中比例，每组内允许等价规则",
+    "rule_hit_at_k": "问题级任一期望规则命中率；不是全部相关规则的召回率",
+    "rule_recall_at_k": "rule_hit_at_k 的旧字段别名"
+  },
+  "rule_expected": 123,
+  "rule_group_expected": 6,
+  "rule_group_recall_at_k": {
+    "1": 0.3333,
+    "10": 0.6667,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "rule_hit_at_k": {
+    "1": 0.7398,
+    "10": 0.8862,
+    "3": 0.8618,
+    "5": 0.8699
+  },
+  "rule_hit_rate": 0.8618,
+  "rule_hits": 106,
+  "rule_recall_at_k": {
+    "1": 0.7398,
+    "10": 0.8862,
+    "3": 0.8618,
+    "5": 0.8699
+  },
+  "total_cases": 136
+}

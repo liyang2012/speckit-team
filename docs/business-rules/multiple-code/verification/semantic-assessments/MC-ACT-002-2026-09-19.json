@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-ACT-002",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "当前源码逐项复核并修正已发现边界；既有证据保留。",
+  "source_hashes": {
+    "rules/MC-ACT-002.md": "a181d3033005e450eb49b8904dc5f4ca5d865dee50dd8e7bad9b2a5e0dca353e",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java": "c53775053ce555e5513df7ec9f1878ae9cba6e4e9228118c59fa04430a0016fb"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "新增handActive真后尝试营销+订单，更新/恢复只营销；两个send均检查活动ID并catch异常。标题纠正为返回后尝试。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "tran异常返回false；后续三阶段共享catch，已提交本地事务不因消息失败回滚。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "原品不存在且非删除时提前true；新增ID为空不发，已有ID仍可尝试营销。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "结果发送吞错，返回true不证明执行过事务或完成投影，无统一发送补偿证据。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java"
+      ]
+    }
+  ]
+}

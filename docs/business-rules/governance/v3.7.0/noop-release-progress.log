@@ -1,0 +1,22 @@
+category-brand-tag 13
+engineering-support 14
+front-query-operations 17
+integration-consistency 18
+inventory 14
+medical-insurance 11
+multiple-code 36
+price 25
+product-admission 34
+product-change-audit 13
+product-master-data 16
+product-pool 9
+purchase-restriction 39
+qualification-compliance 15
+risk-control 16
+sales-restriction 13
+shelf-status 18
+supply-procurement 13
+journey-order-pre-validation 1
+journey-price-inventory-sync 1
+journey-product-admission 1
+NOOP True []

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "journey_id": "JOURNEY-02",
+  "edge_id": "JOURNEY-02-E01",
+  "rule_id": "JOURNEY-02-E01",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+  "source_hashes": {
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "1fff50e8bded43c0b5ca44cf1cbd01cc866f3c166af1ec13a24413a8a2467025",
+    "rules/JOURNEY-02-E01.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+  },
+  "dependency_hashes": {
+    "inventory/INV-STOCK-001": {
+      "document": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8",
+      "evidence": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java": "9d2a511d2fa9c1a2ebf18c7874dd8f69702a084288f51c4de724103bebd4a62a",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "b8f8bc1fec3328c46e9a71c8a6282690cbc65cb48d6af5bc05e96235b0b6bfe5",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "7a972c0e7bb3f9808c601e7ffc0560e65e52cc692abaf9ed517e222f224adfc5"
+      },
+      "review": "2ada650cbe44d52f0a386dc82d071dd34b24ac18d32e75180043916322739c91"
+    }
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "进入 amsChangeItemDetailStorage；先调用 amsStorage；该调用正常返回后，外层继续检查默认仓配置。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsStorage"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "外层声明@Transactional；amsStorage内部catch可吞掉写入或注册回调异常，且锁finally释放。事务代理生效与提交后事件运行结果未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsStorage"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "当前源码在 ams 到 warehouse 的次序和条件：先调用 amsStorage；该调用正常返回后，外层继续检查默认仓配置。；关联规则确认不能替代本连接核验。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsStorage"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "多仓内部catch记录并返回，调用返回不证明多仓写成功；外层事务代理实际生效未验证。 本连接不承诺回滚全部多仓或自动重试，需根据日志和实际仓数据复核。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsChangeItemDetailStorage",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java#ItemStorageApiImpl#amsStorage"
+      ]
+    }
+  ]
+}

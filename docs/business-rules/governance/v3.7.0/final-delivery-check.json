@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "acceptance_report_links": "all existing",
+  "final_query_case_and_revision_checks": "passed",
+  "input_manifest_matches_evaluation": true,
+  "script_tests": 407,
+  "query_cases": 136,
+  "open_current_items": 332,
+  "business_scenarios": 552,
+  "business_tests_executed": 0,
+  "source_doc_scope": "18 capabilities / 146 rules / 3 journeys / 10 edges"
+}

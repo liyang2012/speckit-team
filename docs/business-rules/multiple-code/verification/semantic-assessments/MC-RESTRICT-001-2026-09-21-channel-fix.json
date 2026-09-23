@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-RESTRICT-001",
+  "reviewed_at": "2026-09-21",
+  "change_summary": "本轮只修改渠道复制方法；限购复制、两更新重载、旧新ID广播及异常边界未变。 对照revision37及当前git diff复核，变化仅为渠道初始化和相关import；运行投影未验证。",
+  "source_hashes": {
+    "rules/MC-RESTRICT-001.md": "f14c2e50097e74fd60319e49c6d226de41e141648c62f8353b505085bad77699",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java": "7dcf73959c9fa85f49f05c2f4be176d553146fb0101627baed4ee93eb4375f54",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "50b12afa502d58d3d292ae9147b94b71be4af7ed4f26a44168476615a85584a8",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemRestrictRecordMapper.java": "7da1004ffa1b002675775e6c70f15cfce6b7973f360e24e2d899665e51dfb83e",
+    "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml": "a96383f33c6c44e242aacf97bd7ec0c4bf5d1831de1983d9a054cd13932a81fb",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemRestrictRecordRuntimeRefreshRocketService.java": "8f435f7f3d495be1d942617bb4dd180d904145d4bae1e6b02a940355cbced15c",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/rocketmq/consumer/ItemRestrictRecordRuntimeIncrementRefreshListener.java": "ee36a559629cc1dd31925feac4e3446fae90c7dbd4c1e2fde4804665028fffaa",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRecordRuntimeBuilder.java": "5af9a53e37817c2723ae2a83d1f7d656c32c500b7516a674d66d2dab6e93ee13",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java": "c5ba0368980871235631bef645bfd75cee27faeb957edd7dbaf6796194b3ed7b",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java": "394954ca177cc8af12e45838ab6224cc456c78bbc37e6e3ce60f23f5fecf3097",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java": "eb8702487b9695f93e11a1a94e4f3d5410c8fd0f424cf00541a19a0956c7b8cc",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java": "a98e18f17e04401635a1f021621c433f107df1de266911139e0349465cf003c2",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java": "9ff0a9fe08face36a8a738affc66e3b241f2eb02a1abcd099e4d2e3e16b24a99",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java": "d3d6dd8355b9a708250ee6f7987c61d7cdb44d14d37b3e32c387f0e60ee1c8cf"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "本轮只修改渠道复制方法；限购复制、两更新重载、旧新ID广播及异常边界未变。 重读createDBItemRestrict/Record和两updateDBItemRestrictRecord重载，新增复制、更新sign0/3不重建与有效旧ID集合逻辑未变；CC diff仅详情DTO填hasRestricted，不变更活动投影链。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemRestrictRecordMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemRestrictRecordRuntimeRefreshRocketService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/rocketmq/consumer/ItemRestrictRecordRuntimeIncrementRefreshListener.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRecordRuntimeBuilder.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "本轮只修改渠道复制方法；限购复制、两更新重载、旧新ID广播及异常边界未变。 明细复制/失效/广播在非事务链，多处catch，不能作为原子整体；新价格规则事务并未把限购Handler迁入事务。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemRestrictRecordMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemRestrictRecordRuntimeRefreshRocketService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/rocketmq/consumer/ItemRestrictRecordRuntimeIncrementRefreshListener.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRecordRuntimeBuilder.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "本轮只修改渠道复制方法；限购复制、两更新重载、旧新ID广播及异常边界未变。 聚合限购仍按旧DB、新明细、ES、Redis事件；旧ID逻辑删后复制原品有效明细，合并新旧ID广播；关联SQL/front/Producer文件与既有审校版本一致。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemRestrictRecordMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemRestrictRecordRuntimeRefreshRocketService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/rocketmq/consumer/ItemRestrictRecordRuntimeIncrementRefreshListener.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRecordRuntimeBuilder.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "本轮只修改渠道复制方法；限购复制、两更新重载、旧新ID广播及异常边界未变。 两更新重载捕获异常；三方原品普通聚合提前返回，营销sign0/3仍广播旧ID；物理删除不广播及订单外围未验证边界保留。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemRestrictHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemRestrictRecordMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemRestrictRecordRuntimeRefreshRocketService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/rocketmq/consumer/ItemRestrictRecordRuntimeIncrementRefreshListener.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/RestrictRecordRuntimeBuilder.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/HasRestrictedListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/ratio/service/ItemRatioApiImpl.java"
+      ]
+    }
+  ]
+}

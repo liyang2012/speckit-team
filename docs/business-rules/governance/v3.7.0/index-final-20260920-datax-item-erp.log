@@ -1,0 +1,12 @@
+COMMAND ["gitnexus", "analyze", "--index-only", "--name", "datax-item-erp"]
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+[2KIncremental: changed=0, added=0, deleted=0 (skipping wipe + 349 unchanged file rows preserved)
+
+  Repository indexed successfully (1.5s)
+
+  456 nodes | 624 edges | 1 clusters | 0 flows
+  /Users/liyang/dev/ziyws/dev2/datax-item-erp
+

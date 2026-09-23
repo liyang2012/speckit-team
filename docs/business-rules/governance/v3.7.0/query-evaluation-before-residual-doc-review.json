@@ -1,0 +1,163 @@
+{
+  "abstention_expected": 9,
+  "abstention_hit_rate": 1.0,
+  "abstention_hits": 9,
+  "capability_expected": 124,
+  "capability_hit_rate": 1.0,
+  "capability_hits": 124,
+  "categories": {
+    "baseline": {
+      "expected": 101,
+      "hits": 101,
+      "rate": 1.0
+    },
+    "business-ambiguity": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "cross-capability-complete": {
+      "expected": 2,
+      "hits": 2,
+      "rate": 1.0
+    },
+    "cross-capability-entry": {
+      "expected": 4,
+      "hits": 4,
+      "rate": 1.0
+    },
+    "knowledge-boundary-navigation": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "negative": {
+      "expected": 6,
+      "hits": 6,
+      "rate": 1.0
+    },
+    "negative-overlapping-term": {
+      "expected": 3,
+      "hits": 3,
+      "rate": 1.0
+    },
+    "paraphrase": {
+      "expected": 14,
+      "hits": 14,
+      "rate": 1.0
+    },
+    "runtime-boundary": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "scenario-boundary": {
+      "expected": 2,
+      "hits": 2,
+      "rate": 1.0
+    },
+    "source-boundary": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    }
+  },
+  "complete_rule_group_hit_at_k": {
+    "1": 0.0,
+    "10": 1.0,
+    "3": 1.0,
+    "5": 1.0
+  },
+  "dimensions": {
+    "ambiguous": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "capability_coverage": {
+      "expected": 3,
+      "hits": 3,
+      "rate": 1.0
+    },
+    "complete_rule_groups": {
+      "expected": 3,
+      "hits": 3,
+      "rate": 1.0
+    },
+    "first_rule": {
+      "expected": 8,
+      "hits": 8,
+      "rate": 1.0
+    },
+    "not_found": {
+      "expected": 9,
+      "hits": 9,
+      "rate": 1.0
+    },
+    "primary_capability": {
+      "expected": 124,
+      "hits": 124,
+      "rate": 1.0
+    },
+    "rule_any": {
+      "expected": 124,
+      "hits": 124,
+      "rate": 1.0
+    },
+    "runtime_required": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "source_check_boundary": {
+      "expected": 8,
+      "hits": 8,
+      "rate": 1.0
+    },
+    "source_required": {
+      "expected": 1,
+      "hits": 1,
+      "rate": 1.0
+    },
+    "status": {
+      "expected": 136,
+      "hits": 136,
+      "rate": 1.0
+    }
+  },
+  "failures": [],
+  "first_rule_expected": 8,
+  "first_rule_hit_rate": 1.0,
+  "first_rule_hits": 8,
+  "grouped_case_expected": 3,
+  "metric_definitions": {
+    "complete_rule_group_hit_at_k": "全部必要规则组均命中的问题比例",
+    "evidence_scope": "仅统计主 rules，不使用 weak_candidates；不证明业务规则或运行态正确",
+    "rule_group_recall_at_k": "必要规则组的命中比例，每组内允许等价规则",
+    "rule_hit_at_k": "问题级任一期望规则命中率；不是全部相关规则的召回率",
+    "rule_recall_at_k": "rule_hit_at_k 的旧字段别名"
+  },
+  "rule_expected": 124,
+  "rule_group_expected": 6,
+  "rule_group_recall_at_k": {
+    "1": 0.5,
+    "10": 1.0,
+    "3": 1.0,
+    "5": 1.0
+  },
+  "rule_hit_at_k": {
+    "1": 0.8952,
+    "10": 1.0,
+    "3": 1.0,
+    "5": 1.0
+  },
+  "rule_hit_rate": 1.0,
+  "rule_hits": 124,
+  "rule_recall_at_k": {
+    "1": 0.8952,
+    "10": 1.0,
+    "3": 1.0,
+    "5": 1.0
+  },
+  "total_cases": 136
+}

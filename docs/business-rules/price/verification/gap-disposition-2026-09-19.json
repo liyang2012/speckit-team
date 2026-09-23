@@ -1,0 +1,1254 @@
+{
+  "baseline": "../../governance/v3.7.0/baseline.json",
+  "scope": "原始78项，派生扫描前逐项保留；消失的条目不等于运行风险消除",
+  "gaps": [
+    {
+      "id": "COV-02ACF837E6C8",
+      "legacy_id": "COV-009",
+      "classification": "deferred",
+      "notes": "CC商品价格主题由PRICE012/013/014/020覆盖明确方法，前台所有调用者仍需独立链路取证。 原始证据：item2/jzt-item-cc:价格 / 商品价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "CC商品价格主题由PRICE012/013/014/020覆盖明确方法，前台所有调用者仍需独立链路取证。 原始证据：item2/jzt-item-cc:价格 / 商品价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:价格 / 商品价格"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-0C3BC91D208A",
+      "legacy_id": "COV-076",
+      "classification": "resolved",
+      "notes": "规则 PRICE-021 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-021.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-021 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-021.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-021.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-0DBBCC15BBE8",
+      "legacy_id": "COV-006",
+      "classification": "deferred",
+      "notes": "CC价格infra已读相应Mapper，未查物理表结构；目录本身不能证明所有约束和持久化行为覆盖。 原始证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 持久化与基础设施。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "CC价格infra已读相应Mapper，未查物理表结构；目录本身不能证明所有约束和持久化行为覆盖。 原始证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 持久化与基础设施。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:价格 / 价格策略与成本核算 - 持久化与基础设施"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-17D0477B7E5F",
+      "legacy_id": "COV-018",
+      "classification": "deferred",
+      "notes": "标品匹配属于准入独立链，通用申码成功价格触发未建立，PRICE001已降为已确认触发；交由admission链补证。 原始证据：item2/jzt-item-web:商品准入与申码 / 标品与行业库匹配。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "标品匹配属于准入独立链，通用申码成功价格触发未建立，PRICE001已降为已确认触发；交由admission链补证。 原始证据：item2/jzt-item-web:商品准入与申码 / 标品与行业库匹配。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:商品准入与申码 / 标品与行业库匹配"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-184424822AFD",
+      "legacy_id": "COV-060",
+      "classification": "confirmed",
+      "notes": "PRICE011已核实本监听仅发B2B下架，旧描述扩大为全系统其他渠道豁免已纠正；运行渠道风险仍需验证。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "PRICE011已核实本监听仅发B2B下架，旧描述扩大为全系统其他渠道豁免已纠正；运行渠道风险仍需验证。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-1B42177F22DC",
+      "legacy_id": "COV-034",
+      "classification": "deferred",
+      "notes": "三方申码词组跨准入/价格/库存，PRICE001未找到通用申码成功触发；准入协同待明确真实调用。 原始证据：aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "三方申码词组跨准入/价格/库存，PRICE001未找到通用申码成功触发；准入协同待明确真实调用。 原始证据：aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-1F6DFD30DCDA",
+      "legacy_id": "COV-057",
+      "classification": "deferred",
+      "notes": "ERP混合词含价格、共享成本等多链，PRICE003/010/020只承担其明确源码部分。 原始证据：aliases.md:533: ERP 价格同步 custLevelPrice merchandiseLevelPrice priceStrategyToES erpNewPrice sharecostaccounting。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP混合词含价格、共享成本等多链，PRICE003/010/020只承担其明确源码部分。 原始证据：aliases.md:533: ERP 价格同步 custLevelPrice merchandiseLevelPrice priceStrategyToES erpNewPrice sharecostaccounting。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:533: ERP 价格同步 custLevelPrice merchandiseLevelPrice priceStrategyToES erpNewPrice sharecostaccounting"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-20175D07E635",
+      "legacy_id": "COV-008",
+      "classification": "deferred",
+      "notes": "CC领域实现导航部分已由PRICE001–023实读，目录不能整体提升；后续以未映射方法与分支清单补齐。 原始证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 领域服务与实现。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "CC领域实现导航部分已由PRICE001–023实读，目录不能整体提升；后续以未映射方法与分支清单补齐。 原始证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 领域服务与实现。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:价格 / 价格策略与成本核算 - 领域服务与实现"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-20DF8D88082F",
+      "legacy_id": "COV-047",
+      "classification": "deferred",
+      "notes": "YJJ客户价格Redis路径未由Java读端PRICE020证明写端完整，需配置字段、Key与删除行为审校。 原始证据：aliases.md:460: | 客户级别价格到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/custLevelPrice` | 客户级别价格到 Redis |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "YJJ客户价格Redis路径未由Java读端PRICE020证明写端完整，需配置字段、Key与删除行为审校。 原始证据：aliases.md:460: | 客户级别价格到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/custLevelPrice` | 客户级别价格到 Redis |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:460: | 客户级别价格到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/custLevelPrice` | 客户级别价格到 Redis |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-248CB32F33B1",
+      "legacy_id": "COV-017",
+      "classification": "deferred",
+      "notes": "Web商品价格主题不能由CC同名服务覆盖；PRICE012明确CC执行门槛，Web其余参数校验需按入口补证。 原始证据：item2/jzt-item-web:价格 / 商品价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Web商品价格主题不能由CC同名服务覆盖；PRICE012明确CC执行门槛，Web其余参数校验需按入口补证。 原始证据：item2/jzt-item-web:价格 / 商品价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:价格 / 商品价格"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-2630254F1838",
+      "legacy_id": "COV-016",
+      "classification": "deferred",
+      "notes": "Web策略主题已由PRICE009/015/018/021读取必要链路，目录还可能含独立权限与页面前置条件，待逐端点清单。 原始证据：item2/jzt-item-web:价格 / 价格策略与成本核算。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Web策略主题已由PRICE009/015/018/021读取必要链路，目录还可能含独立权限与页面前置条件，待逐端点清单。 原始证据：item2/jzt-item-web:价格 / 价格策略与成本核算。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:价格 / 价格策略与成本核算"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-2B99CA7C0225",
+      "legacy_id": "COV-035",
+      "classification": "deferred",
+      "notes": "价格同步词已由PRICE001区分已确认标识触发与通用申码后触发缺证，后续以调用者源码补足。 原始证据：aliases.md:286: - 三方申码价格同步。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "价格同步词已由PRICE001区分已确认标识触发与通用申码后触发缺证，后续以调用者源码补足。 原始证据：aliases.md:286: - 三方申码价格同步。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:286: - 三方申码价格同步"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-365A9F142C82",
+      "legacy_id": "COV-075",
+      "classification": "resolved",
+      "notes": "规则 PRICE-020 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-020.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-020 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-020.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-020.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-3C443C3CE4E0",
+      "legacy_id": "COV-032",
+      "classification": "deferred",
+      "notes": "ERP/开放平台外围目录含外部结果；PRICE001/013只证明本地收发，外围回复和真实运行仍需补证。 原始证据：jzt-item-consumer:集成与数据一致性 / ERP、开放平台与外围系统。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP/开放平台外围目录含外部结果；PRICE001/013只证明本地收发，外围回复和真实运行仍需补证。 原始证据：jzt-item-consumer:集成与数据一致性 / ERP、开放平台与外围系统。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / ERP、开放平台与外围系统"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-3CB88B1AAE7E",
+      "legacy_id": "COV-027",
+      "classification": "deferred",
+      "notes": "Consumer策略主题已由PRICE007/010/011/016/018读实现；目录其余分支不作为已覆盖声明。 原始证据：jzt-item-consumer:价格 / 价格策略与成本核算。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer策略主题已由PRICE007/010/011/016/018读实现；目录其余分支不作为已覆盖声明。 原始证据：jzt-item-consumer:价格 / 价格策略与成本核算。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:价格 / 价格策略与成本核算"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-3D4C97CC07BB",
+      "legacy_id": "COV-044",
+      "classification": "deferred",
+      "notes": "前台价格展示仍为待定位导航；不能以SalePriceV5存在推导前台必然调用。 原始证据：aliases.md:418: | 前台价格展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "前台价格展示仍为待定位导航；不能以SalePriceV5存在推导前台必然调用。 原始证据：aliases.md:418: | 前台价格展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:418: | 前台价格展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-3F971621EDE1",
+      "legacy_id": "COV-005",
+      "classification": "deferred",
+      "notes": "CC同步/变更聚合需区分PRICE012单条事务、013三方无总事务和017报表，其他变更入口须逐方法范围补证。 原始证据：item2/jzt-item-cc:价格 / 价格同步与变更。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "CC同步/变更聚合需区分PRICE012单条事务、013三方无总事务和017报表，其他变更入口须逐方法范围补证。 原始证据：item2/jzt-item-cc:价格 / 价格同步与变更。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:价格 / 价格同步与变更"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-406B9AA0AF8D",
+      "legacy_id": "COV-023",
+      "classification": "deferred",
+      "notes": "Web Rocket核心目录与Consumer三方价格不是同仓；未将同名监听汇聚，保留精确Topic调用链待核验。 原始证据：item2/jzt-item-web:集成与数据一致性 / RocketMQ 核心消费。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Web Rocket核心目录与Consumer三方价格不是同仓；未将同名监听汇聚，保留精确Topic调用链待核验。 原始证据：item2/jzt-item-web:集成与数据一致性 / RocketMQ 核心消费。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性 / RocketMQ 核心消费"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-41FA4925DC3E",
+      "legacy_id": "COV-015",
+      "classification": "deferred",
+      "notes": "Web价格同步主题需逐端点跟踪，已确认PRICE019两DataX接收Web忽略下游Response，其他同步入口仍需具体源码。 原始证据：item2/jzt-item-web:价格 / 价格同步与变更。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Web价格同步主题需逐端点跟踪，已确认PRICE019两DataX接收Web忽略下游Response，其他同步入口仍需具体源码。 原始证据：item2/jzt-item-web:价格 / 价格同步与变更。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:价格 / 价格同步与变更"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-46809C8E01D6",
+      "legacy_id": "COV-058",
+      "classification": "deferred",
+      "notes": "前台医保价格组装由medical-insurance能力接续审校，未将普通价格V5规则等同医保展示和黑名单。 原始证据：aliases.md:556: | `ItemStoreInfoMergeServerImpl#fillMedicalInsurancePrice` | `item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java` | 前台医保价展示与黑名单过滤 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "前台医保价格组装由medical-insurance能力接续审校，未将普通价格V5规则等同医保展示和黑名单。 原始证据：aliases.md:556: | `ItemStoreInfoMergeServerImpl#fillMedicalInsurancePrice` | `item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java` | 前台医保价展示与黑名单过滤 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:556: | `ItemStoreInfoMergeServerImpl#fillMedicalInsurancePrice` | `item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java` | 前台医保价展示与黑名单过滤 |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-47DF7A3AA39D",
+      "legacy_id": "COV-013",
+      "classification": "deferred",
+      "notes": "库存接口契约仅为PRICE013/022依赖；不能提升为价格独立规则，待按库存规则逐入口跟踪。 原始证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 接口契约与数据模型。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "库存接口契约仅为PRICE013/022依赖；不能提升为价格独立规则，待按库存规则逐入口跟踪。 原始证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 接口契约与数据模型。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:库存 / 库存管理与同步 - 接口契约与数据模型"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-49DF7B040905",
+      "legacy_id": "COV-022",
+      "classification": "deferred",
+      "notes": "门店页面接口/模型不能证明价格触发；需按具体页面→Service→API独立连接并核实。 原始证据：item2/jzt-item-web:标品与商品主数据 / 门店商品页面接口与请求模型。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "门店页面接口/模型不能证明价格触发；需按具体页面→Service→API独立连接并核实。 原始证据：item2/jzt-item-web:标品与商品主数据 / 门店商品页面接口与请求模型。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:标品与商品主数据 / 门店商品页面接口与请求模型"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-4CF1E0180640",
+      "legacy_id": "COV-077",
+      "classification": "resolved",
+      "notes": "规则 PRICE-022 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-022.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-022 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-022.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-022.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-4FB4A34D5B01",
+      "legacy_id": "COV-078",
+      "classification": "resolved",
+      "notes": "规则 PRICE-023 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-023.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-023 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-023.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-023.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-530C1EFE88A2",
+      "legacy_id": "COV-070",
+      "classification": "resolved",
+      "notes": "规则 PRICE-006 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-006.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-006 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-006.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-006.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-546D8921CE10",
+      "legacy_id": "COV-069",
+      "classification": "resolved",
+      "notes": "规则 PRICE-005 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-005.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-005 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-005.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-005.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-58954D3BA313",
+      "legacy_id": "COV-001",
+      "classification": "deferred",
+      "notes": "ERP Pricing目录聚合未等同全配置取证；PRICE003已核实realtime NewPrice两个YAML，其余客户/商品级Redis及策略ES配置应逐具体映射审校。 原始证据：datax-item-erp:Pricing。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP Pricing目录聚合未等同全配置取证；PRICE003已核实realtime NewPrice两个YAML，其余客户/商品级Redis及策略ES配置应逐具体映射审校。 原始证据：datax-item-erp:Pricing。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "datax-item-erp:Pricing"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-5924E0ADB0C8",
+      "legacy_id": "COV-012",
+      "classification": "deferred",
+      "notes": "库存infra目录不能作为价格事实；PRICE022仅读库存填充调用，具体库存源由inventory规则承担。 原始证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 持久化与基础设施。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "库存infra目录不能作为价格事实；PRICE022仅读库存填充调用，具体库存源由inventory规则承担。 原始证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 持久化与基础设施。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:库存 / 库存管理与同步 - 持久化与基础设施"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-5B0DC9CDE55F",
+      "legacy_id": "COV-025",
+      "classification": "deferred",
+      "notes": "Consumer价格聚合中的托管/入站/策略/成本已逐卡核实；未枚举的消费者不能随目录整体提升。 原始证据：jzt-item-consumer:价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer价格聚合中的托管/入站/策略/成本已逐卡核实；未枚举的消费者不能随目录整体提升。 原始证据：jzt-item-consumer:价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:价格"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-5D77636FDAB9",
+      "legacy_id": "COV-063",
+      "classification": "confirmed",
+      "notes": "PRICE023已证各填价方法都跳过已有非零，旧V1覆盖说法纠正；实际V1 Longmap/erpNo键不匹配风险保留。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "PRICE023已证各填价方法都跳过已有非零，旧V1覆盖说法纠正；实际V1 Longmap/erpNo键不匹配风险保留。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-5E02273A0653",
+      "legacy_id": "COV-019",
+      "classification": "deferred",
+      "notes": "公共组件主题无具体价格规则；缓存读穿已在PRICE020，其他公共行为须先明确价格调用点。 原始证据：item2/jzt-item-web:工程与运行支撑 / 公共组件与工具。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "公共组件主题无具体价格规则；缓存读穿已在PRICE020，其他公共行为须先明确价格调用点。 原始证据：item2/jzt-item-web:工程与运行支撑 / 公共组件与工具。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:工程与运行支撑 / 公共组件与工具"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-5F3EBD3E50E4",
+      "legacy_id": "COV-028",
+      "classification": "deferred",
+      "notes": "Consumer商品价格主题部分由PRICE013及比价生命周期确认，全部主数据/事件入口尚无完整映射表。 原始证据：jzt-item-consumer:价格 / 商品价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer商品价格主题部分由PRICE013及比价生命周期确认，全部主数据/事件入口尚无完整映射表。 原始证据：jzt-item-consumer:价格 / 商品价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:价格 / 商品价格"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-6336AF260ECB",
+      "legacy_id": "COV-002",
+      "classification": "deferred",
+      "notes": "ERP基础资料目录含价格依赖，不是单一价格规则；以PRICE003比例/单位及PRICE019类型接收为已证范围，余下配置按Service/Repo另建入口。 原始证据：datax-item-erp:Reference Data & Master Data。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP基础资料目录含价格依赖，不是单一价格规则；以PRICE003比例/单位及PRICE019类型接收为已证范围，余下配置按Service/Repo另建入口。 原始证据：datax-item-erp:Reference Data & Master Data。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "datax-item-erp:Reference Data & Master Data"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-650E45B9FBB5",
+      "legacy_id": "COV-068",
+      "classification": "deferred",
+      "notes": "PRICE005已明确正策略价不受兜底保护，未收到低价必拦业务要求；保留业务意图待确认，不擅改源码。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "PRICE005已明确正策略价不受兜底保护，未收到低价必拦业务要求；保留业务意图待确认，不擅改源码。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-662813A8B665",
+      "legacy_id": "COV-036",
+      "classification": "deferred",
+      "notes": "准入全生命周期文本不是价格门禁；仅托管END与手工改价触发已确认，不推导全部申码成功必发。 原始证据：aliases.md:290: 三方店铺商品进入商品中心后的申码 / 首营申请链路，包含后台批量导入、标品 / 行业库匹配、开放平台商品创建同步、失败申码重提、数药通对码，以及申码成功后的库存和价格同步。。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "准入全生命周期文本不是价格门禁；仅托管END与手工改价触发已确认，不推导全部申码成功必发。 原始证据：aliases.md:290: 三方店铺商品进入商品中心后的申码 / 首营申请链路，包含后台批量导入、标品 / 行业库匹配、开放平台商品创建同步、失败申码重提、数药通对码，以及申码成功后的库存和价格同步。。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:290: 三方店铺商品进入商品中心后的申码 / 首营申请链路，包含后台批量导入、标品 / 行业库匹配、开放平台商品创建同步、失败申码重提、数药通对码，以及申码成功后的库存和价格同步。"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-665C4CFE6B9C",
+      "legacy_id": "COV-049",
+      "classification": "deferred",
+      "notes": "YJJ策略ES导航可能解释PRICE016独立投影，但未由Java监听证明；需DataX配置与写入动作核验。 原始证据：aliases.md:462: | 价格策略到 ES | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/priceStrategyToES` | 客户价格策略 / 商品价格策略到 ES |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "YJJ策略ES导航可能解释PRICE016独立投影，但未由Java监听证明；需DataX配置与写入动作核验。 原始证据：aliases.md:462: | 价格策略到 ES | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/priceStrategyToES` | 客户价格策略 / 商品价格策略到 ES |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:462: | 价格策略到 ES | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/priceStrategyToES` | 客户价格策略 / 商品价格策略到 ES |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-66F8A6EEBF98",
+      "legacy_id": "COV-061",
+      "classification": "deferred",
+      "notes": "PRICE014已纠正实际ItemStorePriceApiImpl与EsCommonOptionServiceImpl方法，新增混合遗漏风险；完整调用覆盖仍待核验。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "PRICE014已纠正实际ItemStorePriceApiImpl与EsCommonOptionServiceImpl方法，新增混合遗漏风险；完整调用覆盖仍待核验。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-6995D3DC423F",
+      "legacy_id": "COV-071",
+      "classification": "resolved",
+      "notes": "规则 PRICE-012 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-012.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-012 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-012.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-012.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-6C212C4CC8FC",
+      "legacy_id": "COV-033",
+      "classification": "deferred",
+      "notes": "Rabbit事件已确认PRICE018特殊加价及016客户广播；不能证明全部事件队列启动或投递状态。 原始证据：jzt-item-consumer:集成与数据一致性 / RabbitMQ 事件处理。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Rabbit事件已确认PRICE018特殊加价及016客户广播；不能证明全部事件队列启动或投递状态。 原始证据：jzt-item-consumer:集成与数据一致性 / RabbitMQ 事件处理。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / RabbitMQ 事件处理"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-6FEA8C52D9B7",
+      "legacy_id": "COV-042",
+      "classification": "confirmed",
+      "notes": "Consumer发送器实际已确认托管END触发，aliases申码成功概括过强；PRICE001保留通用触发缺证。 原始证据：aliases.md:365: | `ItemApplySendOpenPriceRocketService#send` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java` | 三方申码成功后价格同步 MQ |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "Consumer发送器实际已确认托管END触发，aliases申码成功概括过强；PRICE001保留通用触发缺证。 原始证据：aliases.md:365: | `ItemApplySendOpenPriceRocketService#send` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java` | 三方申码成功后价格同步 MQ |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:365: | `ItemApplySendOpenPriceRocketService#send` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java` | 三方申码成功后价格同步 MQ |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-704219C3E28A",
+      "legacy_id": "COV-056",
+      "classification": "deferred",
+      "notes": "YJJ混合查询词跨价格和库存，逐入口交叉核实，不作为一条可直接提升门禁。 原始证据：aliases.md:517: 价格库存同步 custLevelPrice merchandiseLevelPrice priceStrategyToES storageGrade storageToRedis。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "YJJ混合查询词跨价格和库存，逐入口交叉核实，不作为一条可直接提升门禁。 原始证据：aliases.md:517: 价格库存同步 custLevelPrice merchandiseLevelPrice priceStrategyToES storageGrade storageToRedis。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:517: 价格库存同步 custLevelPrice merchandiseLevelPrice priceStrategyToES storageGrade storageToRedis"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-730A9210D8B6",
+      "legacy_id": "COV-011",
+      "classification": "deferred",
+      "notes": "三方库存目录与价格自动上架候选有关，但PRICE013只核实候选投递；真实库存及上架判定见inventory/shelf-status。 原始证据：item2/jzt-item-cc:库存 / 三方库存。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "三方库存目录与价格自动上架候选有关，但PRICE013只核实候选投递；真实库存及上架判定见inventory/shelf-status。 原始证据：item2/jzt-item-cc:库存 / 三方库存。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:库存 / 三方库存"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-754D8AB2E051",
+      "legacy_id": "COV-043",
+      "classification": "deferred",
+      "notes": "front-server仓库职责无法证明所有价格展示调用；先进入frontend-query并沿实际API取证。 原始证据：aliases.md:409: | `item-front/item-front-server` | 前台服务侧项目，承接前台商品查询、价格库存展示、限销规则、对外 Dubbo client / service 接口等链路 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "front-server仓库职责无法证明所有价格展示调用；先进入frontend-query并沿实际API取证。 原始证据：aliases.md:409: | `item-front/item-front-server` | 前台服务侧项目，承接前台商品查询、价格库存展示、限销规则、对外 Dubbo client / service 接口等链路 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:409: | `item-front/item-front-server` | 前台服务侧项目，承接前台商品查询、价格库存展示、限销规则、对外 Dubbo client / service 接口等链路 |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-80392B66F3C6",
+      "legacy_id": "COV-062",
+      "classification": "confirmed",
+      "notes": "PRICE008当前batchReplace确实空实现返回success；文档标明不能关闭实现缺口。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "PRICE008当前batchReplace确实空实现返回success；文档标明不能关闭实现缺口。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-8C2A4911BB1C",
+      "legacy_id": "COV-048",
+      "classification": "deferred",
+      "notes": "YJJ商品价格Redis路径与PRICE020读端相接，写端Schema/Repo仍应独立取证，保持缺口。 原始证据：aliases.md:461: | 商品级别价格到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/merchandiseLevelPrice` | 商品级别价格到 Redis |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "YJJ商品价格Redis路径与PRICE020读端相接，写端Schema/Repo仍应独立取证，保持缺口。 原始证据：aliases.md:461: | 商品级别价格到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/merchandiseLevelPrice` | 商品级别价格到 Redis |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:461: | 商品级别价格到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/merchandiseLevelPrice` | 商品级别价格到 Redis |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-8E6817FFC135",
+      "legacy_id": "COV-031",
+      "classification": "deferred",
+      "notes": "Consumer主数据核心与价格旗标交叉，已确认PRICE016，其他对象创建链应连admission具体入口。 原始证据：jzt-item-consumer:标品与商品主数据 / 门店商品核心实现。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer主数据核心与价格旗标交叉，已确认PRICE016，其他对象创建链应连admission具体入口。 原始证据：jzt-item-consumer:标品与商品主数据 / 门店商品核心实现。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:标品与商品主数据 / 门店商品核心实现"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-915082C16579",
+      "legacy_id": "COV-066",
+      "classification": "confirmed",
+      "notes": "PRICE009/021已确认保存编辑托管拦截，删除按时间/长期条件跳过且返回success；没有一致source保护承诺。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "PRICE009/021已确认保存编辑托管拦截，删除按时间/长期条件跳过且返回success；没有一致source保护承诺。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-92E4C43E98D2",
+      "legacy_id": "COV-010",
+      "classification": "deferred",
+      "notes": "测试目录导航未证明业务测试已执行；本轮仅维护78条未执行验证预期，后续需真实调用断言及运行证据。 原始证据：item2/jzt-item-cc:工程与运行支撑 / 测试。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "测试目录导航未证明业务测试已执行；本轮仅维护78条未执行验证预期，后续需真实调用断言及运行证据。 原始证据：item2/jzt-item-cc:工程与运行支撑 / 测试。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:工程与运行支撑 / 测试"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-9D7BFD6C971D",
+      "legacy_id": "COV-059",
+      "classification": "deferred",
+      "notes": "已确认PRICE010/011真正调用真实成本与比较方法；接口导航不表示本轮下架使用另一个merge方法。 原始证据：aliases.md:601: | `ItemPriceCostaccountingRealApi` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java` | 本级与上级核算成本价批量比对 RPC 接口 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "已确认PRICE010/011真正调用真实成本与比较方法；接口导航不表示本轮下架使用另一个merge方法。 原始证据：aliases.md:601: | `ItemPriceCostaccountingRealApi` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java` | 本级与上级核算成本价批量比对 RPC 接口 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:601: | `ItemPriceCostaccountingRealApi` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java` | 本级与上级核算成本价批量比对 RPC 接口 |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-9DE6FA2AA139",
+      "legacy_id": "COV-040",
+      "classification": "confirmed",
+      "notes": "生产者只证明发送方法，已由PRICE001纠正为已确认调用；aliases通用申码成功文字待父任务同步修正。 原始证据：aliases.md:349: | `ItemApplySendOpenPriceRocketService#send` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java` | 三方申码成功后价格同步 MQ |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "生产者只证明发送方法，已由PRICE001纠正为已确认调用；aliases通用申码成功文字待父任务同步修正。 原始证据：aliases.md:349: | `ItemApplySendOpenPriceRocketService#send` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java` | 三方申码成功后价格同步 MQ |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:349: | `ItemApplySendOpenPriceRocketService#send` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java` | 三方申码成功后价格同步 MQ |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-A15F11002EA4",
+      "legacy_id": "COV-021",
+      "classification": "deferred",
+      "notes": "门店主数据编排可影响价格标志；已确认ItemStoreInfo标志更新调用线索，未把整个主数据链合并为PRICE001。 原始证据：item2/jzt-item-web:标品与商品主数据 / 门店商品应用服务与业务编排。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "门店主数据编排可影响价格标志；已确认ItemStoreInfo标志更新调用线索，未把整个主数据链合并为PRICE001。 原始证据：item2/jzt-item-web:标品与商品主数据 / 门店商品应用服务与业务编排。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:标品与商品主数据 / 门店商品应用服务与业务编排"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-A30CCB0F2B87",
+      "legacy_id": "COV-074",
+      "classification": "resolved",
+      "notes": "规则 PRICE-018 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-018.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-018 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-018.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-018.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-AA2C1D13C4F0",
+      "legacy_id": "COV-038",
+      "classification": "deferred",
+      "notes": "前台双仓查询导航尚未由本轮CC价格计算证明端到端，待frontend-query读取真实入口/加载器。 原始证据：aliases.md:29: | 前台商品查询、前台价格库存展示、前台限销规则 | 前台查询与商品运营 | 待确认导航 | `item-front-server`、`item-front-web` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "前台双仓查询导航尚未由本轮CC价格计算证明端到端，待frontend-query读取真实入口/加载器。 原始证据：aliases.md:29: | 前台商品查询、前台价格库存展示、前台限销规则 | 前台查询与商品运营 | 待确认导航 | `item-front-server`、`item-front-web` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:29: | 前台商品查询、前台价格库存展示、前台限销规则 | 前台查询与商品运营 | 待确认导航 | `item-front-server`、`item-front-web` |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-AA7E3494EF74",
+      "legacy_id": "COV-072",
+      "classification": "resolved",
+      "notes": "规则 PRICE-014 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-014.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-014 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-014.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-014.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-AC0699C284EA",
+      "legacy_id": "COV-046",
+      "classification": "deferred",
+      "notes": "药九九价格库存标题不是规则；需明确custLevelPrice/merchandiseLevelPrice/策略ES具体映射。 原始证据：aliases.md:456: ### 药九九价格库存同步。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "药九九价格库存标题不是规则；需明确custLevelPrice/merchandiseLevelPrice/策略ES具体映射。 原始证据：aliases.md:456: ### 药九九价格库存同步。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:456: ### 药九九价格库存同步"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-AC8425C1A874",
+      "legacy_id": "COV-037",
+      "classification": "deferred",
+      "notes": "CC仓库职责标签不能证明申码触发，PRICE001明确producer本身只有发送，需实际调用路径。 原始证据：aliases.md:297: | `item2/jzt-item-cc` | 三方申码保存、标品 / 行业库匹配、开放平台创建、失败重提、库存 / 价格同步生产者 | `jzt-item-cc` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "CC仓库职责标签不能证明申码触发，PRICE001明确producer本身只有发送，需实际调用路径。 原始证据：aliases.md:297: | `item2/jzt-item-cc` | 三方申码保存、标品 / 行业库匹配、开放平台创建、失败重提、库存 / 价格同步生产者 | `jzt-item-cc` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:297: | `item2/jzt-item-cc` | 三方申码保存、标品 / 行业库匹配、开放平台创建、失败重提、库存 / 价格同步生产者 | `jzt-item-cc` |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-B6BBDA782139",
+      "legacy_id": "COV-026",
+      "classification": "deferred",
+      "notes": "Consumer同步变更已区分本地ItemStorePriceApi和CC同名实现；其余监听需从Topic具体清单继续取证。 原始证据：jzt-item-consumer:价格 / 价格同步与变更。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer同步变更已区分本地ItemStorePriceApi和CC同名实现；其余监听需从Topic具体清单继续取证。 原始证据：jzt-item-consumer:价格 / 价格同步与变更。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:价格 / 价格同步与变更"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-B82E04CF2250",
+      "legacy_id": "COV-064",
+      "classification": "deferred",
+      "notes": "区间SQL采用商品列表，本轮未压测或EXPLAIN，不宣称性能缺陷或安全容量已验证；后续单独容量测试。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "区间SQL采用商品列表，本轮未压测或EXPLAIN，不宣称性能缺陷或安全容量已验证；后续单独容量测试。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-BA94854AC1AA",
+      "legacy_id": "COV-030",
+      "classification": "deferred",
+      "notes": "Consumer主数据Mapper范围大于价格，本轮仅必要SQL审校；具体新事实应按表与调用方法补证。 原始证据：jzt-item-consumer:标品与商品主数据 / 门店商品持久化与映射。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer主数据Mapper范围大于价格，本轮仅必要SQL审校；具体新事实应按表与调用方法补证。 原始证据：jzt-item-consumer:标品与商品主数据 / 门店商品持久化与映射。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:标品与商品主数据 / 门店商品持久化与映射"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-BE6DB5B86B67",
+      "legacy_id": "COV-051",
+      "classification": "deferred",
+      "notes": "ERP价格库存标题是导航，不提升为规则；按实际环境/形态进入具体配置审校。 原始证据：aliases.md:487: ### ERP 价格库存同步。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP价格库存标题是导航，不提升为规则；按实际环境/形态进入具体配置审校。 原始证据：aliases.md:487: ### ERP 价格库存同步。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:487: ### ERP 价格库存同步"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-C05A683BCC24",
+      "legacy_id": "COV-050",
+      "classification": "deferred",
+      "notes": "ERP storeinfo通配覆盖init/realtime多环境，不能用单一Java接口或realtime新价配置概括。 原始证据：aliases.md:479: | 门店商品同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/base/item/storeinfo` | 门店商品主链路、扩展字段、ES 投影、价格类型 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP storeinfo通配覆盖init/realtime多环境，不能用单一Java接口或realtime新价配置概括。 原始证据：aliases.md:479: | 门店商品同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/base/item/storeinfo` | 门店商品主链路、扩展字段、ES 投影、价格类型 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:479: | 门店商品同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/base/item/storeinfo` | 门店商品主链路、扩展字段、ES 投影、价格类型 |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-C07724ADCCE6",
+      "legacy_id": "COV-041",
+      "classification": "promoted",
+      "notes": "价格同义词映射已由23卡当前源码和13篇生命周期承接；词语导航不提升为运行证据。 原始证据：aliases.md:34: | 价格同步、独立定价、最终售价、兜底价、价格托管、客户定价策略、核算成本价、环形加价、售价低于成本自动下架、价格变更审核 | 价格 | 已确认导航，词组源自规则卡 | `jzt-item-cc`、`jzt-item-web`、`jzt-item-consumer`、`datax-item-erp` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "promoted",
+      "reason": "价格同义词映射已由23卡当前源码和13篇生命周期承接；词语导航不提升为运行证据。 原始证据：aliases.md:34: | 价格同步、独立定价、最终售价、兜底价、价格托管、客户定价策略、核算成本价、环形加价、售价低于成本自动下架、价格变更审核 | 价格 | 已确认导航，词组源自规则卡 | `jzt-item-cc`、`jzt-item-web`、`jzt-item-consumer`、`datax-item-erp` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:34: | 价格同步、独立定价、最终售价、兜底价、价格托管、客户定价策略、核算成本价、环形加价、售价低于成本自动下架、价格变更审核 | 价格 | 已确认导航，词组源自规则卡 | `jzt-item-cc`、`jzt-item-web`、`jzt-item-consumer`、`datax-item-erp` |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-C1826D185EC7",
+      "legacy_id": "COV-014",
+      "classification": "deferred",
+      "notes": "Web价格聚合只导航，配置/主表部分入口已实读，未声称完整页面权限/所有接口校验。 原始证据：item2/jzt-item-web:价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Web价格聚合只导航，配置/主表部分入口已实读，未声称完整页面权限/所有接口校验。 原始证据：item2/jzt-item-web:价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:价格"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-C1D55A070908",
+      "legacy_id": "COV-073",
+      "classification": "resolved",
+      "notes": "规则 PRICE-017 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-017.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "规则 PRICE-017 引用缺口已补齐：当前price-decision/prod-price-strategy/price-reporting/open-platform-price承接，关联规则与边界已核对。 原始证据：rules/PRICE-017.md。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "rules/PRICE-017.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-C4F393BF8605",
+      "legacy_id": "COV-024",
+      "classification": "deferred",
+      "notes": "活动品联动由PRICE013/016确认调用，但一品多码完整生命周期另由multiple-code承担，运行投影仍未验。 原始证据：jzt-item-consumer:一品多码与活动品 / 活动品消息与生命周期。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "活动品联动由PRICE013/016确认调用，但一品多码完整生命周期另由multiple-code承担，运行投影仍未验。 原始证据：jzt-item-consumer:一品多码与活动品 / 活动品消息与生命周期。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:一品多码与活动品 / 活动品消息与生命周期"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-CF59242BA7B9",
+      "legacy_id": "COV-004",
+      "classification": "deferred",
+      "notes": "CC价格整个领域大于23卡范围；已恢复实际计算/写入/配置入口证据，不能由目录概括推出没有未覆盖规则。 原始证据：item2/jzt-item-cc:价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "CC价格整个领域大于23卡范围；已恢复实际计算/写入/配置入口证据，不能由目录概括推出没有未覆盖规则。 原始证据：item2/jzt-item-cc:价格。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:价格"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-CFB72793D3F0",
+      "legacy_id": "COV-055",
+      "classification": "deferred",
+      "notes": "ERP新价realtime NewPrice Schema/Repo已读入PRICE003；通配其余initdata/黑名单/客户类型仍需配置取证。 原始证据：aliases.md:494: | ERP 新价格 | `datax-item-erp/product/jzzc-prod-ali/*/item*/erpNewPrice` | ERP 新价格、客户黑名单、价格客户类型 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP新价realtime NewPrice Schema/Repo已读入PRICE003；通配其余initdata/黑名单/客户类型仍需配置取证。 原始证据：aliases.md:494: | ERP 新价格 | `datax-item-erp/product/jzzc-prod-ali/*/item*/erpNewPrice` | ERP 新价格、客户黑名单、价格客户类型 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:494: | ERP 新价格 | `datax-item-erp/product/jzzc-prod-ali/*/item*/erpNewPrice` | ERP 新价格、客户黑名单、价格客户类型 |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-D55A267BFD0D",
+      "legacy_id": "COV-007",
+      "classification": "deferred",
+      "notes": "CC价格契约/DTO已按23卡必要入口核实，不以接口名推断全部消费者或运行成功，其他契约需具体触发问题。 原始证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 接口契约与数据模型。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "CC价格契约/DTO已按23卡必要入口核实，不以接口名推断全部消费者或运行成功，其他契约需具体触发问题。 原始证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 接口契约与数据模型。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:价格 / 价格策略与成本核算 - 接口契约与数据模型"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-D8D2D215CF72",
+      "legacy_id": "COV-065",
+      "classification": "confirmed",
+      "notes": "与原60同一B2B边界，已收敛为PRICE011具体监听范围，保留运行风险，未关闭。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "与原60同一B2B边界，已收敛为PRICE011具体监听范围，保留运行风险，未关闭。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-DA0BB6CAA0D5",
+      "legacy_id": "COV-054",
+      "classification": "deferred",
+      "notes": "ERP价格策略ES仍需配置证明；PRICE016已明确ERP新增监听不写策略，不能用注释代替DataX证据。 原始证据：aliases.md:493: | 价格策略到 ES | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/priceStrategyToES` | 价格策略到 ES |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP价格策略ES仍需配置证明；PRICE016已明确ERP新增监听不写策略，不能用注释代替DataX证据。 原始证据：aliases.md:493: | 价格策略到 ES | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/priceStrategyToES` | 价格策略到 ES |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:493: | 价格策略到 ES | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/priceStrategyToES` | 价格策略到 ES |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-DAE9A7444708",
+      "legacy_id": "COV-045",
+      "classification": "deferred",
+      "notes": "YJJ storeinfo含价格字段，但该导航未展开实际Repo/Schema和目标，交集成能力保留待审。 原始证据：aliases.md:450: | 门店商品同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/base/item/storeinfo` | 门店商品、扩展字段、ES 投影、价格类型、标签标记 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "YJJ storeinfo含价格字段，但该导航未展开实际Repo/Schema和目标，交集成能力保留待审。 原始证据：aliases.md:450: | 门店商品同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/base/item/storeinfo` | 门店商品、扩展字段、ES 投影、价格类型、标签标记 |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:450: | 门店商品同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/base/item/storeinfo` | 门店商品、扩展字段、ES 投影、价格类型、标签标记 |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-E63751D0DF2E",
+      "legacy_id": "COV-052",
+      "classification": "deferred",
+      "notes": "ERP客户价格Redis同步写端与PRICE020读端不同，需精确字段/Key/删除规则；保留DataX后续入口。 原始证据：aliases.md:491: | 客户级别价格同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/custLevelPrice` | 客户级别价格同步 / Redis |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP客户价格Redis同步写端与PRICE020读端不同，需精确字段/Key/删除规则；保留DataX后续入口。 原始证据：aliases.md:491: | 客户级别价格同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/custLevelPrice` | 客户级别价格同步 / Redis |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:491: | 客户级别价格同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/custLevelPrice` | 客户级别价格同步 / Redis |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-E74F1EBE85FD",
+      "legacy_id": "COV-029",
+      "classification": "deferred",
+      "notes": "Consumer测试主题没有本轮运行结果；不把目录或脚手架当业务测试通过。 原始证据：jzt-item-consumer:工程与运行支撑 / 测试。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer测试主题没有本轮运行结果；不把目录或脚手架当业务测试通过。 原始证据：jzt-item-consumer:工程与运行支撑 / 测试。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:工程与运行支撑 / 测试"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-EB0BE64E7C90",
+      "legacy_id": "COV-067",
+      "classification": "deferred",
+      "notes": "当前未有运营口径，不能把推测列为已发生冲突；PRICE005事实是Fallback非Floor，业务意图仍待指定负责人确认。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "当前未有运营口径，不能把推测列为已发生冲突；PRICE005事实是Fallback非Floor，业务意图仍待指定负责人确认。 原始证据：facts.json。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-EBD3AC1D7144",
+      "legacy_id": "COV-003",
+      "classification": "deferred",
+      "notes": "ERP Store Information Management目录未形成具体门禁；门店价格类型接收已在PRICE019，其他storeinfo字段与删除依赖仍待DataX治理。 原始证据：datax-item-erp:Store Information Management。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP Store Information Management目录未形成具体门禁；门店价格类型接收已在PRICE019，其他storeinfo字段与删除依赖仍待DataX治理。 原始证据：datax-item-erp:Store Information Management。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "datax-item-erp:Store Information Management"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-F4BF38C18A49",
+      "legacy_id": "COV-020",
+      "classification": "deferred",
+      "notes": "Web测试目录不等于价格覆盖，PRICE矩阵均未执行；后续按测试源码与结果建立可验证链接。 原始证据：item2/jzt-item-web:工程与运行支撑 / 测试。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Web测试目录不等于价格覆盖，PRICE矩阵均未执行；后续按测试源码与结果建立可验证链接。 原始证据：item2/jzt-item-web:工程与运行支撑 / 测试。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-web:工程与运行支撑 / 测试"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-F97CDF85B5E8",
+      "legacy_id": "COV-039",
+      "classification": "deferred",
+      "notes": "DataX集成总词组是广域导航；PRICE003明确ERP新价YAML，其他价格/库存应按具体配置对照。 原始证据：aliases.md:30: | 商品增量同步、价格库存同步、三方库存同步、ERP 商品同步 | 集成与数据一致性 | 已确认导航 | `datax-item-yjj`、`datax-item-erp` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "DataX集成总词组是广域导航；PRICE003明确ERP新价YAML，其他价格/库存应按具体配置对照。 原始证据：aliases.md:30: | 商品增量同步、价格库存同步、三方库存同步、ERP 商品同步 | 集成与数据一致性 | 已确认导航 | `datax-item-yjj`、`datax-item-erp` |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:30: | 商品增量同步、价格库存同步、三方库存同步、ERP 商品同步 | 集成与数据一致性 | 已确认导航 | `datax-item-yjj`、`datax-item-erp` |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-FB2BC4DFD4CD",
+      "legacy_id": "COV-053",
+      "classification": "deferred",
+      "notes": "ERP商品价格Redis同步需核实价格编码转换与写入目标，PRICE020只读端不足以关闭。 原始证据：aliases.md:492: | 商品级别价格同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/merchandiseLevelPrice` | 商品级别价格同步 / Redis |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "ERP商品价格Redis同步需核实价格编码转换与写入目标，PRICE020只读端不足以关闭。 原始证据：aliases.md:492: | 商品级别价格同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/merchandiseLevelPrice` | 商品级别价格同步 / Redis |。责任人待指定；源码/文档治理处置，运行未验证。",
+      "evidence": [
+        "aliases.md:492: | 商品级别价格同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/merchandiseLevelPrice` | 商品级别价格同步 / Redis |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    }
+  ]
+}

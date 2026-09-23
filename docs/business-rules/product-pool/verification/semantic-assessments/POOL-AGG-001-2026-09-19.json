@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "POOL-AGG-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "商品池 V1 聚合顺序与 V2 可选比价；纠正历史范围和保证，逐项读取当前源码。",
+  "source_hashes": {
+    "rules/POOL-AGG-001.md": "b7ce6448a4e38a05bbc28070b5d6acfab4cb9a1fbf669cba0bdd6ebbe11f1396",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+    "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "V1 应用服务先获取三方价格/库存同步开关写入 QO，再调用 CC 列表，随后对 isDuplicate=1 的记录批量填充营销活动详情（无匹配详情时赋空 DTO）。此开关调用在方法中没有 businessModel=3 判断。\n\nV1 控制器仅在列表非空时，以 itemStoreId 集合查询状态 1/4/7/8/17/18、开始时间为当前时间向前一个日历月的订单；再取上月销量和比价。每项填充未支付、待审核、待接单/发货等库存/订单派生字段；supplierId 非空时额外逐项查上次供货价并设置 salesLastMonth（无销量时为 0）。最后填服务费率与控制器营销标签。三方模式查询导单系数的局部片段有 catch，但不覆盖其他聚合。\n\nV2 控制器查得非空列表后，只有 isLoadPriceComparison=true 才调用比价；否则仍给各项初始化空比价 DTO。不能把 V1 所有订单/销量增强套用到 V2。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java#ItemStoreInfoService#findItemStoreList",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java#ItemStoreInfoService#fillActiveInfo",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller#findItemStoreList"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "这些读/参数组装入口没有建立跨服务事务或跨查询统一快照；不把正常返回等同于下游状态一致。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "V1 先同步开关、CC 列表、应用层活动信息，再控制器订单/销量/比价与逐项填充；V2 先列表后可选比价。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "V1 的订单、销量、比价、营销调用和 V2 比价没有统一局部 try/catch；只确认三方导单系数片段有保护。不承诺所有增强失败均降级返回。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+      ]
+    }
+  ]
+}

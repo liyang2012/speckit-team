@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "rule_id": "SR-LIMIT-003",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "v3.7.0当前源码逐段核验；纠正门禁、投影及异常过度承诺，具体结论见checks。",
+  "source_hashes": {
+    "rules/SR-LIMIT-003.md": "d59275594d22188bf4a7251f522ac5ef470bc09743565624b473a9a313d33652",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java": "b4555bf36e5a484875d156ecaadd6c818233f405a9dd5c23ad40baef9f083b35",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java": "60c9bb98023017bd7aa8fa920a29fa535a112cd450949971ef94032d16c9158c",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java": "76445bc205a502ff9f0b65e4926790498c9b25ccb51dce9de717970412299edd"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "ItemStoreLimitSaleDO字段仅是输入。fillData与checkIsLimitSale看完整串是否含1-，不是命中单条；getIsShowPrice取isShow=1且非白名单最新createTime，getBusinessMap独立取最新非空电话。原因枚举第一个参数code、第二showSeq。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "DTO展示状态计算没有本地写库事务；Consumer字段装配只发异步消息，不能扩展为页面或ES事务性完成。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先判定客户是否受限，再按整串展示级别设置2/7；价格展示与联系方式分别聚合，未绑定本次命中客户记录。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "格式错误可向外抛出；Consumer有逐商品catch且Kafka结果未等待，不能承诺短暂延迟必自动恢复。实际页面行为和外部投影保留未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java"
+      ]
+    }
+  ]
+}

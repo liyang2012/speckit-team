@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "PRICE-011",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核对监听器与真实service实现，纠正把新merge接口当调用，删除无关hyRound配置及ES默认索引推断；限定自营/合营、非赠品正成本和B2B前缀候选。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PRICE-011.md": "dfbdc5b6c636e87bec786b7c0673161be665226e09c2ccb33a89b636227376b8",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "cc48389e26b3abd0eeab98bb7fda4fa7d668c8c7f9eadb2e636e56b291804aef",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "62954946d4356bb306ec83ff6b10d9631dc825a8605134493e723a1658f8a545"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核对监听器与真实service实现，纠正把新merge接口当调用，删除无关hyRound配置及ES默认索引推断；限定自营/合营、非赠品正成本和B2B前缀候选。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "监听器无统一事务，比较读取后调用下架再外部通知；不检查下架业务结果，通知投递不等于状态/ES投影已一致。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先DB成本过滤再经营模式/渠道，再自主类型或客户/商品策略比较；命中后B2B下架随后采购/主管通知。merge与活动品还原是其他入口，非此链自动保证。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "等于成本不命中；缺人员映射跳过通知；重试判断==5不是>=5。混合合营分支候选范围、忽略下架返回及通知部分失败保留风险，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java"
+      ]
+    }
+  ]
+}

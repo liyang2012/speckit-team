@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "wiki_revision": 16,
+  "verified_at": "2026-09-10",
+  "snapshot_generated_at": "2026-09-20",
+  "repositories": {
+    "item-front/item-front-server": {
+      "commit": "dc63d861a71b8df24b8c31a931d2c003a887fd02",
+      "changes": {}
+    },
+    "item2/jzt-item-cc": {
+      "commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+      "changes": {}
+    },
+    "item2/jzt-item-web": {
+      "commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+      "changes": {}
+    },
+    "jzt-item-consumer": {
+      "commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+      "changes": {}
+    }
+  },
+  "unversioned_evidence": [],
+  "documents": {
+    "README.md": "a1bd353aaddcb9d19f5e0145ee5231f8639c0ac5c4ffb58d56d78fdcac65f8c9",
+    "coverage-report.md": "b7f89b1528d6750d7565cfe80cdc5c355b85004ce4d844736e866559f9ad814f",
+    "deep-scan-conflicts.md": "35d855b1e50819de476ba45e33b889256ff8e108e09e2fe31f06d433e014d6ff",
+    "impact-report.md": "11935077daf539cf3816b0d9e0423503bae3aacbe2682629ce06a1aad1038978",
+    "lifecycle/forbid-blacklist.md": "d1f2ca24233a411e015b7daa2b002eb292e4c187d722daf5f571279eafd95189",
+    "lifecycle/risk-integration.md": "ac28425dadeff4b18705241a748c2e77af8b266b1369146f58e7def5dcc5f588",
+    "lifecycle/risk-strategy-special-drug.md": "726af6ac16f7f59fcd713cd69cf9398583a1d7633cb2998fe3f3da5d77f0e757",
+    "regeneration-diff.md": "9969bec58c1c78190dba524e2d8d7f049ea085844ecce6b3cdb6c90e603ffa19",
+    "rules/RC-BLACK-001.md": "2df54f56aa07420a31dc9e55345bf81621e59037931483772744fc61f1f1b711",
+    "rules/RC-FORBID-001.md": "b7ffef1f18b8377d1631a1e68e436ffb50d74a7ab28112b6f623772853892915",
+    "rules/RC-INTEG-001.md": "9c7c1e4d28e7bd0f3d41f2d67fb016ec40daf5b573887627440990f67f0150e6",
+    "rules/RC-OUTBOUND-001.md": "33eb870478d414bef41da1de8a836b84ae73aaf7d7bd995b85b36057a152182e",
+    "rules/RC-RISK-001.md": "e49e58f069befe6f0f05a7c3c9cca18f7f17531abced3e7ddcb8ed0b0c5b7440",
+    "rules/RC-SPECIAL-001.md": "1711267ec102ea29d661b23804d50af7a0f77472c363072d6a87c4e04dc165a4",
+    "verification/lifecycle-cases.md": "477d64e8645b5e5c53c4029a3a1963efc7aa50894dec6a6a2a1d479f2a2ab631",
+    "facts.json": "015556108313e968ee439df4861dd60cb5554845027be3ab9fbe1b082fa9ad01",
+    "review.json": "f2db4d33846b42980940d675284edf6f10857775d6fbeb2946e3e16f385843ed",
+    "coverage.json": "e2eca2d98b22ea08d5ca8e5dbb87a0a8fd64137ec120e5c06f6a4d6df85bdd29",
+    "gap-review.json": "3888b3ef20bdd8a40cd7d1e2375397f3ad2c01967468f11e3ac798ee85b6bcae",
+    "risk-review.json": "7c9d6fbdf70ff5cbce196cf3ce82fc30f65be9fee8617251599cc2d4a013a388"
+  },
+  "rules": {
+    "RC-BLACK-001": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+          "sha256": "60f79424860734ddbf11bdb40d7e340f7fafe32fc8500b90965a8e092628a563"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java",
+          "sha256": "acf2038b7d0104827b8b9912b186d2289a56a75d360fc53a5e409f3358373426"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java",
+          "sha256": "ea7235b75e6b2b39c3e265d60a02a36ec40600a4c689f8584a25ac2a4ed219e0"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java",
+          "sha256": "824bb7a29bcaf1c4017e8c4342233b1b5a44f80301cc421f5ff3d217ace57ab5"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml",
+          "sha256": "dcd5562cb55729dffa478c1c263087602baf2e957e526d2547d7de89fdfcd800"
+        }
+      ]
+    },
+    "RC-FORBID-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+          "sha256": "664d8829a1505b6b2be95a1eddfe308dff85abc70163a07e90e472b130a06169"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+          "sha256": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml",
+          "sha256": "18ba8ce60be0d518da7bfc0db8d5ccb45773631cf79bc430a433b81d5a90bb08"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml",
+          "sha256": "4a355bc9008cf32d3d017fa295826eb41651e536f499025567f0a9bdc5cd033e"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java",
+          "sha256": "ac6c0d0652fcbb608b24a6fbf4e85a0c57392f475fba85f623a6d34e717bb93f"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java",
+          "sha256": "e871a3c4e5fdd6616ffbe9b079a3eff2cd46c4e62f9898b4902d7968b4fdaa21"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java",
+          "sha256": "683b5949a7b6d45ac3842444b8f121a696885d4cc2b7347e101c8557c29518a9"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+          "sha256": "117249f99a2befbd2400e2c1fe39c7e3cc77af5a1b40a3c7078f557344def484"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java",
+          "sha256": "5b43bb4dcbdb384ba5ac0b02da9d77df9c52b665ebb90fb2d86700ed51d63225"
+        }
+      ]
+    },
+    "RC-INTEG-001": {
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+          "sha256": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+          "sha256": "753b4ad724fa67d6a3d79b732ac12a773dc895cf0d318e94d2cb363f72e9c5e3"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "sha256": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+          "sha256": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+          "sha256": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab"
+        }
+      ]
+    },
+    "RC-OUTBOUND-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java",
+          "sha256": "bc14a23e75fe7674a79147e74b92c6827421ebd5466acfc8340fb3f22ecff59f"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml",
+          "sha256": "9fea6949562f88da6d07a0f9c2644275d8b90b7d84d3164abdded75c7207ccb0"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+          "sha256": "44da994524ba6ede53853e2d08188db52f2ec01daf57ca6663e4ffc5e95fe3b5"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java",
+          "sha256": "0a4b87cfa984e9b3a93a81c1c290e500ddf7c3f6bc8808e97eb17e20414254a8"
+        }
+      ]
+    },
+    "RC-RISK-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+          "sha256": "0eed37f430751c61d41f224e9a72e91ae10388396c3728af6f2c58b2a1126234"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml",
+          "sha256": "0cee4c03ce34c0bb739f9a2a0a75fa4fc8d00dbdb4d2b90398558ca4605afe0d"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java",
+          "sha256": "43367330d9337727117292e34dca31385ee0db3e3986ca30bde7190fb4472ade"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java",
+          "sha256": "a2b60b7516953ef93f85dd87cc8726bdcdcec29b91675fba2d5e372dcf9dbf90"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+          "sha256": "b911e4f0ea64d111872ea628cf85db348c609368b85cb0bfb209b1619a3b666d"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+          "sha256": "c832a9e3059b2d7bdac4386a78821aa2a3f0edd53517e656509747cc3821f8f6"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java",
+          "sha256": "082adcc868223f8db532ae126f47c9c6bdce61b4b304b10e63d1f46bdf77319f"
+        }
+      ]
+    },
+    "RC-SPECIAL-001": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+          "sha256": "5e83d98e773faffa3a5c9adae5bd9679bac4bdd28e5e642fd734340e6d8ab037"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+          "sha256": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java",
+          "sha256": "d97410f46dd16709debbd632386d8b7529f2f5aef00e8edbd464c1b86be0e5a3"
+        }
+      ]
+    }
+  }
+}

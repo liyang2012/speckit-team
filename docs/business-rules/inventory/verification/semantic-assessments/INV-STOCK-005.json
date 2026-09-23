@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "rule_id": "INV-STOCK-005",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐分支核对StockStatusEnum：特殊999999999999返回-1；>60为1；>=30且<60为2；>=7且<30为3；其他4。明确遗漏边界60当前为4，不擅改实现或声称符合未提供的业务意图。 本轮为Codex当前源码审校，不是运行验收。",
+  "source_hashes": {
+    "rules/INV-STOCK-005.md": "7c384831260f1f801b2f505c5f1ee2697804167480c73f3c49554d1a1eaaed58",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java": "9e05bdea5b144ea99061e18e7dbb26696ead1990e549e5765c7c9dac27f44793"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "逐分支核对StockStatusEnum：特殊999999999999返回-1；>60为1；>=30且<60为2；>=7且<30为3；其他4。明确遗漏边界60当前为4，不擅改实现或声称符合未提供的业务意图。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "静态枚举分类只有字符串判断和Conv.NI转换，无事务、DB、缓存或MQ写入；结果只构成返回值。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "特殊字符串优先于数字转换，随后按else-if顺序比较严格和包含端点；7、30、59、60、61均已从分支推导到验证矩阵。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "当前无显式通用参数异常分支；外部Conv.NI转换非法值的行为未由此文件定义。60异常边界留风险，未执行运行测试。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java"
+      ]
+    }
+  ]
+}

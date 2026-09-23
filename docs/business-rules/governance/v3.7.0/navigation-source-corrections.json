@@ -1,0 +1,1435 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-09-20",
+  "reviewer": "Codex",
+  "scope": "aliases.md navigation corrections only; no rule, governance queue, source, or runtime mutation",
+  "aliases_sha256_before": "6e5686824d8930f7991ff57be8b1bddfb1f155098bc3bf6816834127eab0c573",
+  "aliases_sha256_after": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+  "runtime_verified": false,
+  "corrections": [
+    {
+      "group": "pmd-search",
+      "before_lines": [
+        93
+      ],
+      "before": "YJJ 描述字段来源，通过 `yjj_info_id` 内连接本地默认版本标品",
+      "after": "YJJ 描述字段来源；先查 YJJ，再按 `yjj_info_id` 查询未删除本地绑定，绑定查询不要求默认版本",
+      "after_lines": [
+        93
+      ],
+      "conclusion": "YJJ 描述数据与本地绑定分开查询；绑定查询只筛 is_delete，不限定本地默认版本。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "line_start": 1560,
+          "line_end": 1592,
+          "source_sha256": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "line_start": 1647,
+          "line_end": 1681,
+          "source_sha256": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "line_start": 2284,
+          "line_end": 2326,
+          "source_sha256": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177"
+        }
+      ],
+      "related_rules": [
+        "product-master-data/rules/PMD-SEARCH-001.md"
+      ]
+    },
+    {
+      "group": "pmd-batch",
+      "before_lines": [
+        118
+      ],
+      "before": "| `ItemStoreYjjBaseQueryService#query` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/service/ItemStoreYjjBaseQueryService.java` | 参数校验、首次顺序去重、未命中省略与响应重排 |",
+      "after": "| `ItemStoreInfoV2ApiImpl#queryItemStoreYjjBaseInfoCO` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java` | 参数校验、首次顺序去重，分开查询门店商品、本地标品和 YJJ 后在 Java 中组装；未命中省略，不筛选上下架状态 |",
+      "after_lines": [
+        118
+      ],
+      "conclusion": "公开接口委派至 queryItemStoreYjjBaseInfoCO；分三次 Mapper 查询并用 Java 组装，按输入首次顺序去重、门店未命中省略，SQL 无上下架过滤，响应 DTO 无审计人/审计时间字段。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "line_start": 995,
+          "line_end": 999,
+          "source_sha256": "0daf0a54888a843bad8ec64e8c940b4b076731f66f6b0767da7f89dcde14bbbe"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "line_start": 1795,
+          "line_end": 1895,
+          "source_sha256": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "line_start": 12418,
+          "line_end": 12427,
+          "source_sha256": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "line_start": 2500,
+          "line_end": 2514,
+          "source_sha256": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+          "line_start": 151,
+          "line_end": 166,
+          "source_sha256": "a8df740d5cc87c322ca5091d9221699024dbde0cbd5dddb5ac239dbb3701b665"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+          "line_start": 1,
+          "line_end": 67,
+          "source_sha256": "64f9aa39b8784611009dbda17a501f496935fc949a08441e4960ac7662936979"
+        }
+      ],
+      "related_rules": [
+        "product-master-data/rules/PMD-SEARCH-002.md"
+      ]
+    },
+    {
+      "group": "pmd-batch",
+      "before_lines": [
+        119
+      ],
+      "before": "| `YjjBaseInfoMapper#selectItemStoreYjjBaseInfoByItemStoreIds` | `item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/yjj/mapper/YjjBaseInfoMapper.java` | 三表批量查询入口 |",
+      "after": "| `YjjBaseInfoMapper#selectYjjBasicByIds` | `item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/yjj/mapper/YjjBaseInfoMapper.java` | 按 YJJ ID 批量读取有效记录；与门店商品、本地标品分开查询 |",
+      "after_lines": [
+        119
+      ],
+      "conclusion": "公开接口委派至 queryItemStoreYjjBaseInfoCO；分三次 Mapper 查询并用 Java 组装，按输入首次顺序去重、门店未命中省略，SQL 无上下架过滤，响应 DTO 无审计人/审计时间字段。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "line_start": 995,
+          "line_end": 999,
+          "source_sha256": "0daf0a54888a843bad8ec64e8c940b4b076731f66f6b0767da7f89dcde14bbbe"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "line_start": 1795,
+          "line_end": 1895,
+          "source_sha256": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "line_start": 12418,
+          "line_end": 12427,
+          "source_sha256": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "line_start": 2500,
+          "line_end": 2514,
+          "source_sha256": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+          "line_start": 151,
+          "line_end": 166,
+          "source_sha256": "a8df740d5cc87c322ca5091d9221699024dbde0cbd5dddb5ac239dbb3701b665"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+          "line_start": 1,
+          "line_end": 67,
+          "source_sha256": "64f9aa39b8784611009dbda17a501f496935fc949a08441e4960ac7662936979"
+        }
+      ],
+      "related_rules": [
+        "product-master-data/rules/PMD-SEARCH-002.md"
+      ]
+    },
+    {
+      "group": "pmd-batch",
+      "before_lines": [
+        120
+      ],
+      "before": "| `item_store_info` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml` | 查询主表和外层厂家、规格来源；只过滤删除状态 |",
+      "after": "| `item_store_info` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml` | `selectStoreBasicByItemStoreIds` 读取有效门店商品及厂家、规格；不筛选上下架状态 |",
+      "after_lines": [
+        120
+      ],
+      "conclusion": "公开接口委派至 queryItemStoreYjjBaseInfoCO；分三次 Mapper 查询并用 Java 组装，按输入首次顺序去重、门店未命中省略，SQL 无上下架过滤，响应 DTO 无审计人/审计时间字段。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "line_start": 995,
+          "line_end": 999,
+          "source_sha256": "0daf0a54888a843bad8ec64e8c940b4b076731f66f6b0767da7f89dcde14bbbe"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "line_start": 1795,
+          "line_end": 1895,
+          "source_sha256": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "line_start": 12418,
+          "line_end": 12427,
+          "source_sha256": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "line_start": 2500,
+          "line_end": 2514,
+          "source_sha256": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+          "line_start": 151,
+          "line_end": 166,
+          "source_sha256": "a8df740d5cc87c322ca5091d9221699024dbde0cbd5dddb5ac239dbb3701b665"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+          "line_start": 1,
+          "line_end": 67,
+          "source_sha256": "64f9aa39b8784611009dbda17a501f496935fc949a08441e4960ac7662936979"
+        }
+      ],
+      "related_rules": [
+        "product-master-data/rules/PMD-SEARCH-002.md"
+      ]
+    },
+    {
+      "group": "pmd-batch",
+      "before_lines": [
+        121
+      ],
+      "before": "| `item_base_info` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml` | 通过 item_id 提供 yjj_info_id 关联桥梁 |",
+      "after": "| `item_base_info` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml` | `selectBaseInfoForYjjQuery` 按 item_id 查询本地标品并提供 yjj_info_id 关联桥梁 |",
+      "after_lines": [
+        121
+      ],
+      "conclusion": "公开接口委派至 queryItemStoreYjjBaseInfoCO；分三次 Mapper 查询并用 Java 组装，按输入首次顺序去重、门店未命中省略，SQL 无上下架过滤，响应 DTO 无审计人/审计时间字段。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "line_start": 995,
+          "line_end": 999,
+          "source_sha256": "0daf0a54888a843bad8ec64e8c940b4b076731f66f6b0767da7f89dcde14bbbe"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "line_start": 1795,
+          "line_end": 1895,
+          "source_sha256": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "line_start": 12418,
+          "line_end": 12427,
+          "source_sha256": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "line_start": 2500,
+          "line_end": 2514,
+          "source_sha256": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+          "line_start": 151,
+          "line_end": 166,
+          "source_sha256": "a8df740d5cc87c322ca5091d9221699024dbde0cbd5dddb5ac239dbb3701b665"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+          "line_start": 1,
+          "line_end": 67,
+          "source_sha256": "64f9aa39b8784611009dbda17a501f496935fc949a08441e4960ac7662936979"
+        }
+      ],
+      "related_rules": [
+        "product-master-data/rules/PMD-SEARCH-002.md"
+      ]
+    },
+    {
+      "group": "pmd-batch",
+      "before_lines": [
+        122
+      ],
+      "before": "有效 YJJ 业务及审计字段来源",
+      "after": "`selectYjjBasicByIds` 提供有效 YJJ 业务字段；当前扁平响应 DTO 不含审计人和审计时间字段",
+      "after_lines": [
+        122
+      ],
+      "conclusion": "公开接口委派至 queryItemStoreYjjBaseInfoCO；分三次 Mapper 查询并用 Java 组装，按输入首次顺序去重、门店未命中省略，SQL 无上下架过滤，响应 DTO 无审计人/审计时间字段。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "line_start": 995,
+          "line_end": 999,
+          "source_sha256": "0daf0a54888a843bad8ec64e8c940b4b076731f66f6b0767da7f89dcde14bbbe"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "line_start": 1795,
+          "line_end": 1895,
+          "source_sha256": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "line_start": 12418,
+          "line_end": 12427,
+          "source_sha256": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "line_start": 2500,
+          "line_end": 2514,
+          "source_sha256": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+          "line_start": 151,
+          "line_end": 166,
+          "source_sha256": "a8df740d5cc87c322ca5091d9221699024dbde0cbd5dddb5ac239dbb3701b665"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+          "line_start": 1,
+          "line_end": 67,
+          "source_sha256": "64f9aa39b8784611009dbda17a501f496935fc949a08441e4960ac7662936979"
+        }
+      ],
+      "related_rules": [
+        "product-master-data/rules/PMD-SEARCH-002.md"
+      ]
+    },
+    {
+      "group": "pmd-batch",
+      "before_lines": [
+        127
+      ],
+      "before": "门店商品 YJJ 新品标品 批量厂家规格 queryItemStoreYjjBaseInfoByItemStoreIds ItemStoreYjjBaseQueryService item_store_info item_id yjj_info_id",
+      "after": "门店商品 YJJ 新品标品 批量厂家规格 queryItemStoreYjjBaseInfoByItemStoreIds queryItemStoreYjjBaseInfoCO selectStoreBasicByItemStoreIds selectBaseInfoForYjjQuery selectYjjBasicByIds item_store_info item_id yjj_info_id",
+      "after_lines": [
+        127
+      ],
+      "conclusion": "公开接口委派至 queryItemStoreYjjBaseInfoCO；分三次 Mapper 查询并用 Java 组装，按输入首次顺序去重、门店未命中省略，SQL 无上下架过滤，响应 DTO 无审计人/审计时间字段。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+          "line_start": 995,
+          "line_end": 999,
+          "source_sha256": "0daf0a54888a843bad8ec64e8c940b4b076731f66f6b0767da7f89dcde14bbbe"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java",
+          "line_start": 1795,
+          "line_end": 1895,
+          "source_sha256": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "line_start": 12418,
+          "line_end": 12427,
+          "source_sha256": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml",
+          "line_start": 2500,
+          "line_end": 2514,
+          "source_sha256": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml",
+          "line_start": 151,
+          "line_end": 166,
+          "source_sha256": "a8df740d5cc87c322ca5091d9221699024dbde0cbd5dddb5ac239dbb3701b665"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java",
+          "line_start": 1,
+          "line_end": 67,
+          "source_sha256": "64f9aa39b8784611009dbda17a501f496935fc949a08441e4960ac7662936979"
+        }
+      ],
+      "related_rules": [
+        "product-master-data/rules/PMD-SEARCH-002.md"
+      ]
+    },
+    {
+      "group": "admission-auth",
+      "before_lines": [
+        234
+      ],
+      "before": "新品申码，提交后走电子首营资质推送",
+      "after": "新品申码；正式提交后 authType=0/1 发电子首营 MQ，=2 同步手动签署，为空不推送",
+      "after_lines": [
+        234
+      ],
+      "conclusion": "新品正式提交调用 saleApplyToDZSY；authType 0/1 发 MQ，2 同步手动签署，null 不推送。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+          "line_start": 661,
+          "line_end": 677,
+          "source_sha256": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+          "line_start": 752,
+          "line_end": 770,
+          "source_sha256": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291"
+        }
+      ],
+      "related_rules": [
+        "product-admission/rules/PA-APPLY-001.md"
+      ]
+    },
+    {
+      "group": "admission-auth",
+      "before_lines": [
+        249
+      ],
+      "before": "合营申码 saveItemSalesApply saveSalesApply ItemSalesApplyApiImpl applyType businessModel supplierId storeId",
+      "after": "合营申码 saveItemSalesApply saveSalesApply ItemSalesApplyApiImpl applyType authType saleApplyToDZSY businessModel supplierId storeId",
+      "after_lines": [
+        249
+      ],
+      "conclusion": "新品正式提交调用 saleApplyToDZSY；authType 0/1 发 MQ，2 同步手动签署，null 不推送。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+          "line_start": 661,
+          "line_end": 677,
+          "source_sha256": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+          "line_start": 752,
+          "line_end": 770,
+          "source_sha256": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291"
+        }
+      ],
+      "related_rules": [
+        "product-admission/rules/PA-APPLY-001.md"
+      ]
+    },
+    {
+      "group": "admission-match",
+      "before_lines": [
+        339,
+        376
+      ],
+      "before": "`ItemSalesApplyToSfApiImpl#itemStoreMatchingResponse`",
+      "after": "`ItemSalesApplyToSfApiImpl#getThirdItemInfoV2`",
+      "after_lines": [
+        339,
+        376
+      ],
+      "conclusion": "itemStoreMatchingResponse 是局部变量，实际包围方法是 getThirdItemInfoV2；其先匹配主数据再按 THIRD_PARTY 匹配商品。推荐词同时指向另已确认的 matchItemInfoByItemId。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java",
+          "line_start": 1497,
+          "line_end": 1520,
+          "source_sha256": "b05422452ec68a3306d66f7d1b64ca0f7cf0cb6f14e135305816462db9b780e1"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemBaseInfoDubboApi.java",
+          "line_start": 228,
+          "line_end": 234,
+          "source_sha256": "075889b9d5a9d7f1e4bfcd418961cedf1ccfbc8a9b1811f07e9b2a7df2bf525b"
+        }
+      ],
+      "related_rules": []
+    },
+    {
+      "group": "admission-base",
+      "before_lines": [
+        344
+      ],
+      "before": "`ItemBaseInfoDubboApi#getItemBaseInfoToSf`",
+      "after": "`ItemBaseInfoDubboApi#matchItemInfoByItemId`",
+      "after_lines": [
+        344
+      ],
+      "conclusion": "接口真实签名为 matchItemInfoByItemId，实现按 itemId 读取并构建标品信息；旧 getItemBaseInfoToSf 方法名不存在于该接口。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemBaseInfoDubboApi.java",
+          "line_start": 228,
+          "line_end": 234,
+          "source_sha256": "075889b9d5a9d7f1e4bfcd418961cedf1ccfbc8a9b1811f07e9b2a7df2bf525b"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java",
+          "line_start": 1792,
+          "line_end": 1822,
+          "source_sha256": "d87dea09e5ae2f84c71b36f2dc6902d5c00fced4026f36fb6e00538ca2233a31"
+        }
+      ],
+      "related_rules": []
+    },
+    {
+      "group": "admission-match",
+      "before_lines": [
+        390
+      ],
+      "before": "三方申码 ItemSalesApplyToThirdApiImpl createThirdGoods filterExistErpNo thirdStoreId erpNo callWay",
+      "after": "三方申码 ItemSalesApplyToThirdApiImpl createThirdGoods filterExistErpNo getThirdItemInfoV2 matchItemInfoByItemId thirdStoreId erpNo callWay",
+      "after_lines": [
+        390
+      ],
+      "conclusion": "itemStoreMatchingResponse 是局部变量，实际包围方法是 getThirdItemInfoV2；其先匹配主数据再按 THIRD_PARTY 匹配商品。推荐词同时指向另已确认的 matchItemInfoByItemId。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java",
+          "line_start": 1497,
+          "line_end": 1520,
+          "source_sha256": "b05422452ec68a3306d66f7d1b64ca0f7cf0cb6f14e135305816462db9b780e1"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemBaseInfoDubboApi.java",
+          "line_start": 228,
+          "line_end": 234,
+          "source_sha256": "075889b9d5a9d7f1e4bfcd418961cedf1ccfbc8a9b1811f07e9b2a7df2bf525b"
+        }
+      ],
+      "related_rules": []
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        401
+      ],
+      "before": "## 前台查询与商品运营待确认词",
+      "after": "## 前台查询与商品运营入口及待确认范围",
+      "after_lines": [
+        401
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        403
+      ],
+      "before": "`item-front-server` 和 `item-front-web` 的旧别名文件没有记录已确认入口，只记录了待确认业务词和仓库定位。后续补充时必须绑定真实 Controller、service、DTO、Dubbo 接口、字段或配置路径。",
+      "after": "当前已定位 PC 详情、基础详情缓存读取及价格/库存加载入口，范围以 FQ-DETAIL-001、FQ-CACHE-001、FQ-PRICE-001 为准；其他列表、APP、搜索、下单及取消链路仍须分别定位和复核。入口已定位不表示完整业务覆盖或运行结果已验证。",
+      "after_lines": [
+        403
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        412
+      ],
+      "before": "### 待确认业务词",
+      "after": "### 业务词与当前定位范围",
+      "after_lines": [
+        412
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        414
+      ],
+      "before": "| 业务词 | 候选仓库 | 状态 |",
+      "after": "| 业务词 | 仓库 | 状态 |",
+      "after_lines": [
+        414
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        416
+      ],
+      "before": "| 前台商品查询 | `item-front-server`、`item-front-web` | 待定位真实入口 |",
+      "after": "| 前台商品查询 | `item-front-server`、`item-front-web` | 已定位 PC 详情 `ItemStoreInfoMergeServerImpl#loadItemInfo`、`StoreServiceImpl#pcDetailInfo`（FQ-DETAIL-001）；其他查询场景分别复核 |",
+      "after_lines": [
+        416
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        417
+      ],
+      "before": "| 前台商品详情 | `item-front-server`、`item-front-web` | 待定位真实入口 |",
+      "after": "| 前台商品详情 | `item-front-server`、`item-front-web` | PC 详情见 FQ-DETAIL-001；V1/V2 `ItemLimitSaleEsHandler#getItemDetailFromEs` / `ItemLimitSaleEsV2Handler#getItemDetailFromEs` 基础详情缓存读取见 FQ-CACHE-001 |",
+      "after_lines": [
+        417
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        418
+      ],
+      "before": "| 前台价格展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |",
+      "after": "| 前台价格展示 | `item-front-server`、`item-front-web` | 已定位 `loadItemInfo` 的价格加载及 `StoreServiceImpl#getGrossProfitInfoDetail` 毛利计算入口（FQ-DETAIL-001、FQ-PRICE-001）；价格策略全链路及运行结果另行核验 |",
+      "after_lines": [
+        418
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        419
+      ],
+      "before": "| 前台库存展示 | `item-front-server`、`item-front-web` | 待定位真实入口 |",
+      "after": "| 前台库存展示 | `item-front-server`、`item-front-web` | 已定位 `loadItemInfo` 的库存加载入口（FQ-DETAIL-001）；库存规则与实际展示值另行核验 |",
+      "after_lines": [
+        419
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        420
+      ],
+      "before": "| 前台限销规则 | `item-front-server` | 待定位真实入口 |",
+      "after": "| 前台限销规则 | `item-front-server` | 已定位详情处理器的基础详情缓存读取（FQ-CACHE-001）；完整限销门禁仍待单独复核 |",
+      "after_lines": [
+        420
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "front-entry",
+      "before_lines": [
+        426
+      ],
+      "before": "### 新增映射模板",
+      "after": "### 推荐查询词\n\n```text\n前台商品详情 PC详情 ItemStoreInfoMergeServerImpl loadItemInfo StoreServiceImpl pcDetailInfo ItemLimitSaleEsHandler ItemLimitSaleEsV2Handler getItemDetailFromEs 价格加载 库存加载\n```\n\n### 新增映射模板",
+      "after_lines": [
+        426
+      ],
+      "conclusion": "已审校规则和当前源码支持 PC 详情、V1/V2 基础详情缓存读取、加载器价格/库存分支及 Web 毛利显示函数的导航。毛利函数为 StoreServiceImpl#getGrossProfitInfoDetail，不能归给 loadItemInfo。其他 APP/列表/搜索/订单完整链路和实际展示值不据此确认。",
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 250,
+          "line_end": 268,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 538,
+          "line_end": 544,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "line_start": 587,
+          "line_end": 628,
+          "source_sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 180,
+          "line_end": 224,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "line_start": 654,
+          "line_end": 675,
+          "source_sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "line_start": 223,
+          "line_end": 277,
+          "source_sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "line_start": 87,
+          "line_end": 136,
+          "source_sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        }
+      ],
+      "related_rules": [
+        "front-query-operations/rules/FQ-DETAIL-001.md",
+        "front-query-operations/rules/FQ-CACHE-001.md",
+        "front-query-operations/rules/FQ-PRICE-001.md"
+      ]
+    },
+    {
+      "group": "medical-replay",
+      "before_lines": [
+        565
+      ],
+      "before": "| `initMedicalInsuranceCacheJobHandler`、`batchSendMedicalInsuranceByTimeJobHandler` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java` | 医保缓存/ES 定时补偿任务 |",
+      "after": "| `initMedicalInsuranceCacheJobHandler` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java` | 全量遍历后逐条发送区域 MQ，后续进入 ES 投影链路；本入口不证明 Redis 重建（MED-005） |\n| `batchSendMedicalInsuranceByTimeJobHandler` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java` | 按时间范围重发医保缓存/区域事件；分组完整性、消息交付和实际投影结果另行核验（MED-005、MED-006） |",
+      "after_lines": [
+        571
+      ],
+      "conclusion": "全量初始化逐记录 sendMq 仅发区域事件；按时间任务发缓存批次事件，由缓存消费者转发区域事件并写 Redis，区域消费者发 Kafka。配置分组完整性、异步顺序/交付及最终投影未运行核验。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+          "line_start": 1758,
+          "line_end": 1793,
+          "source_sha256": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "line_start": 630,
+          "line_end": 634,
+          "source_sha256": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "line_start": 655,
+          "line_end": 698,
+          "source_sha256": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "line_start": 871,
+          "line_end": 918,
+          "source_sha256": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+          "line_start": 89,
+          "line_end": 151,
+          "source_sha256": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+          "line_start": 167,
+          "line_end": 182,
+          "source_sha256": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39"
+        }
+      ],
+      "related_rules": [
+        "medical-insurance/rules/MED-005.md",
+        "medical-insurance/rules/MED-006.md"
+      ]
+    },
+    {
+      "group": "medical-replay",
+      "before_lines": [
+        570
+      ],
+      "before": "医保配置 医保价 甲类 乙类 医保区域 item_medical_insurance_setting 医保黑名单 item_medical_store_black_setting",
+      "after": "医保配置 医保价 甲类 乙类 医保区域 item_medical_insurance_setting 医保黑名单 item_medical_store_black_setting initMedicalInsuranceCacheJobHandler batchSendMedicalInsuranceByTimeJobHandler",
+      "after_lines": [
+        577
+      ],
+      "conclusion": "全量初始化逐记录 sendMq 仅发区域事件；按时间任务发缓存批次事件，由缓存消费者转发区域事件并写 Redis，区域消费者发 Kafka。配置分组完整性、异步顺序/交付及最终投影未运行核验。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+          "line_start": 1758,
+          "line_end": 1793,
+          "source_sha256": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "line_start": 630,
+          "line_end": 634,
+          "source_sha256": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "line_start": 655,
+          "line_end": 698,
+          "source_sha256": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "line_start": 871,
+          "line_end": 918,
+          "source_sha256": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+          "line_start": 89,
+          "line_end": 151,
+          "source_sha256": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+          "line_start": 167,
+          "line_end": 182,
+          "source_sha256": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39"
+        }
+      ],
+      "related_rules": [
+        "medical-insurance/rules/MED-005.md",
+        "medical-insurance/rules/MED-006.md"
+      ]
+    },
+    {
+      "group": "shelf-entry",
+      "before_lines": [
+        596
+      ],
+      "before": "上下架统一最底层 6 步事务入口",
+      "after": "已弃用的兼容委派入口；推荐 checkAndUpdateShelfStatus，B2B 上架先执行 V2 校验；实际写入方法无整体事务保证（SS-SHELF-001）",
+      "after_lines": [
+        603
+      ],
+      "conclusion": "旧 updateShelfStatus 标 Deprecated 并委派；推荐入口 checkAndUpdateShelfStatus 在 B2B 上架时先调用 V2 校验，实际写入方法的事务注解被注释，不能承诺整体六步事务。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "line_start": 1799,
+          "line_end": 1842,
+          "source_sha256": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "line_start": 339,
+          "line_end": 359,
+          "source_sha256": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40"
+        }
+      ],
+      "related_rules": [
+        "shelf-status/rules/SS-SHELF-001.md",
+        "shelf-status/rules/SS-SHELF-008.md"
+      ]
+    },
+    {
+      "group": "shelf-log",
+      "before_lines": [
+        604
+      ],
+      "before": "商品变更日志表（changeType=19 自动上架/自动上架失败，changeType=29 自动下架）",
+      "after": "商品变更日志表（changeType=19 自动上架，changeType=29 自动下架）；自动上架失败仅构造并发送 Kafka 日志事件，本路径不写该表（SS-SHELF-008）",
+      "after_lines": [
+        611
+      ],
+      "conclusion": "两条自动上架失败日志路径只构造日志并调用 putChangeLogToES；CC 和 Consumer 实现均发 Kafka，不在这些路径写 item_change_log DB。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+          "line_start": 483,
+          "line_end": 520,
+          "source_sha256": "f136c00744713d8d44e47e0357a96227afe3109218c9e15025d47186ba9ba043"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+          "line_start": 241,
+          "line_end": 275,
+          "source_sha256": "008895da00d622de356166cbd6d2566840dfa578b4eea8622930489c259f3163"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+          "line_start": 345,
+          "line_end": 358,
+          "source_sha256": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/change/api/impl/ItemChangeLogApiImpl.java",
+          "line_start": 152,
+          "line_end": 165,
+          "source_sha256": "faa57eb4fd21a6e74e0599dc2807f515afa4552b2870fc11abd7a92e874e5249"
+        }
+      ],
+      "related_rules": [
+        "shelf-status/rules/SS-SHELF-008.md"
+      ]
+    },
+    {
+      "group": "shelf-entry",
+      "before_lines": [
+        610
+      ],
+      "before": "上下架 自动上架 自动下架 updateShelfStatus putOnCheck putOnCheckCommon 核算成本价 自动上架失败 核心证照门禁 item_store_info_channel_status StopReasonEnum",
+      "after": "上下架 自动上架 自动下架 updateShelfStatus checkAndUpdateShelfStatus putOnCheck putOnCheckV2 putOnCheckV3 putOnCheckCommon 核算成本价 自动上架失败 核心证照门禁 item_store_info_channel_status StopReasonEnum",
+      "after_lines": [
+        617
+      ],
+      "conclusion": "旧 updateShelfStatus 标 Deprecated 并委派；推荐入口 checkAndUpdateShelfStatus 在 B2B 上架时先调用 V2 校验，实际写入方法的事务注解被注释，不能承诺整体六步事务。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "line_start": 1799,
+          "line_end": 1842,
+          "source_sha256": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "line_start": 339,
+          "line_end": 359,
+          "source_sha256": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40"
+        }
+      ],
+      "related_rules": [
+        "shelf-status/rules/SS-SHELF-001.md",
+        "shelf-status/rules/SS-SHELF-008.md"
+      ]
+    },
+    {
+      "group": "pool-entry",
+      "before_lines": [
+        643
+      ],
+      "before": "`ItemThirdStoreInfoController#findItemStoreList`",
+      "after": "`ItemThirdStoreInfoController#thirdFindItemStoreList`",
+      "after_lines": [
+        650
+      ],
+      "conclusion": "三方商品池 /list 的当前 Controller 方法是 thirdFindItemStoreList，非 findItemStoreList；只确认入口，不证明身份隔离。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdStoreInfoController.java",
+          "line_start": 428,
+          "line_end": 451,
+          "source_sha256": "b49b04ccf6a3224e02fdf8394c53d1733d90e830983ccb8d3353dd8faf74ad3a"
+        }
+      ],
+      "related_rules": []
+    },
+    {
+      "group": "pool-entry",
+      "before_lines": [
+        651
+      ],
+      "before": "商品池 众采商品池 店铺商品池 全量商品池 自营商品池 合营商品池 ItemStoreInfoController findItemStoreList findItemPoolCount ItemStoreInfoV2Controller jzzcDownload",
+      "after": "商品池 众采商品池 店铺商品池 全量商品池 自营商品池 合营商品池 ItemStoreInfoController findItemStoreList findItemPoolCount ItemStoreInfoV2Controller ItemThirdStoreInfoController thirdFindItemStoreList jzzcDownload",
+      "after_lines": [
+        658
+      ],
+      "conclusion": "三方商品池 /list 的当前 Controller 方法是 thirdFindItemStoreList，非 findItemStoreList；只确认入口，不证明身份隔离。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdStoreInfoController.java",
+          "line_start": 428,
+          "line_end": 451,
+          "source_sha256": "b49b04ccf6a3224e02fdf8394c53d1733d90e830983ccb8d3353dd8faf74ad3a"
+        }
+      ],
+      "related_rules": []
+    }
+  ],
+  "preserved_root_additions": [
+    "医保价格",
+    "追溯码",
+    "采购中心"
+  ],
+  "source_evidence_status": "complete",
+  "basis": "current_source_and_current_reviewed_rules",
+  "source_hashes": {
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStoreInfoV2ApiImpl.java": "375425ae3fbf0cf44da956a10474e0ef6f41a5942b6ec63f917f31f291bc2396",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemBaseInfoMapper.xml": "feb425eee5b0d83b75f466247342c08baf7aa1c408df9ac476424d1041895177",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java": "0daf0a54888a843bad8ec64e8c940b4b076731f66f6b0767da7f89dcde14bbbe",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/yjj/YjjBaseInfoMapper.xml": "a8df740d5cc87c322ca5091d9221699024dbde0cbd5dddb5ac239dbb3701b665",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreYjjBaseInfoCO.java": "64f9aa39b8784611009dbda17a501f496935fc949a08441e4960ac7662936979",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java": "b05422452ec68a3306d66f7d1b64ca0f7cf0cb6f14e135305816462db9b780e1",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemBaseInfoDubboApi.java": "075889b9d5a9d7f1e4bfcd418961cedf1ccfbc8a9b1811f07e9b2a7df2bf525b",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoDubboApiImpl.java": "d87dea09e5ae2f84c71b36f2dc6902d5c00fced4026f36fb6e00538ca2233a31",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+    "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "f136c00744713d8d44e47e0357a96227afe3109218c9e15025d47186ba9ba043",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java": "008895da00d622de356166cbd6d2566840dfa578b4eea8622930489c259f3163",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/change/api/impl/ItemChangeLogApiImpl.java": "faa57eb4fd21a6e74e0599dc2807f515afa4552b2870fc11abd7a92e874e5249",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdStoreInfoController.java": "b49b04ccf6a3224e02fdf8394c53d1733d90e830983ccb8d3353dd8faf74ad3a"
+  },
+  "reviewed_rule_hashes": {
+    "docs/business-rules/product-master-data/rules/PMD-SEARCH-001.md": "7dc9c69ab4f079b78a2f152544b70f6159eede7bb49bb97244adcf649057c848",
+    "docs/business-rules/product-master-data/rules/PMD-SEARCH-002.md": "74930d0f024333848cf1237e7ee645dc8521e6f79e46555ecbb53317459a02b6",
+    "docs/business-rules/product-admission/rules/PA-APPLY-001.md": "46ccb93153c034a7dd239ef2f6ed8e8ab148b8686a2d81bfbbcc9dc6f9665eed",
+    "docs/business-rules/front-query-operations/rules/FQ-DETAIL-001.md": "0213f1cb0ac0c5030862fa5ca96c47e12cb575fcfc4faa679cdc97fd421a1298",
+    "docs/business-rules/front-query-operations/rules/FQ-CACHE-001.md": "f14b9aafb77de117b3e1f8c48ccaddb925ab844accf9b6a3e33fbae28148bd69",
+    "docs/business-rules/front-query-operations/rules/FQ-PRICE-001.md": "0e9105aa75ba2b1a4a7d0fc23e90a1303ccd520a0dee40a08ceb4ee416bdf094",
+    "docs/business-rules/medical-insurance/rules/MED-005.md": "b87c680fe757a16064fba0b225ec818275fa64be86c02e96dd159b3c9175882c",
+    "docs/business-rules/medical-insurance/rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021",
+    "docs/business-rules/shelf-status/rules/SS-SHELF-001.md": "4896d5f3aab28e204d946082179d2942d1f27d752d21b8f5d144f5cda9b03274",
+    "docs/business-rules/shelf-status/rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+  },
+  "correction_groups": 10,
+  "remaining_boundaries": [
+    "未连接中间件或操作业务数据；配置实际值、异步交付、投影结果均未运行验证。",
+    "导航入口已定位不代表完整 APP/搜索/订单业务范围已覆盖。",
+    "自动上架失败日志仅确认生产 Kafka 事件，未证明 ES 落地。",
+    "未修改规则审校日期、治理队列或发布基线；后续派生及队列再审由 root 统一处理。"
+  ],
+  "followup_required": [],
+  "aliases_sha256_before_root_precision_edit": "935ba94eb0c9ae5747966146ea9619cea9e7c5b85184dc0332d9462220cb1b34",
+  "aliases_final_status": "frozen_content_observed",
+  "root_precision_edit": {
+    "status": "observed_applied",
+    "before": "已定位 `loadItemInfo` 的价格加载与毛利计算入口",
+    "after": "已定位 `loadItemInfo` 的价格加载及 `StoreServiceImpl#getGrossProfitInfoDetail` 毛利计算入口",
+    "line": 418
+  },
+  "final_wording_review": {
+    "reviewed_at": "2026-09-20",
+    "all_29_replacements_reviewed": true,
+    "additional_factual_errors_found": [],
+    "source_hashes_rechecked": 25,
+    "remaining_required_change": null
+  }
+}

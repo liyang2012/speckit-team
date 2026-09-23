@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "QC-VALID-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "删除无来源锁库/过期下架与RocketMQ三次表，补空响应和空列表差异。",
+  "source_hashes": {
+    "rules/QC-VALID-001.md": "1f0307f7a1f9ba8641c5ff8fbc0d138b6554cb9d6a5b0e15b46195e2c6924097",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java": "b94a05fb17032ba3fc0c6f5bbc8cc31a98c1e8f92cf1bb1505793863ef6868ee",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java": "b32e2f4dea51a83cfb8de6c3a549f040bb9e1ee06aa8baab24ab7708a4719742"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "updateItemValidityInfo默认与非默认均写warehouse，默认另写ext；retryCount0首次空响应/空列表发RabbitMQ一次；第二次空列表清日期、空字符串不写。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "主方法无整体事务，先warehouse后ext；JZZC批量DB后逐商品多码同步，存在部分完成边界。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先默认仓/ERP地址检查再HTTP解析；JZZC每100写入；补全任务查询有库存无效期再发消息。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "无仓/地址直接返回，HTTP异常传播不同于空返回；发送器确认为RabbitMQ，未声明90/180天库存门禁或运行ES完成。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemValidityApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java"
+      ]
+    }
+  ]
+}

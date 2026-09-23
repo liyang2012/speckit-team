@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "ES-ACTUATOR-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "Actuator 本地依赖与指标配置边界；保留全部原代码证据并逐项复核，修正样例外推。",
+  "source_hashes": {
+    "rules/ES-ACTUATOR-001.md": "c5151781b692e593f543232566edaa365071e95e1af0b075f2a07f9b36e2235b",
+    "jzt-item-consumer/build.gradle": "404f02aa0d55b0a7ddaec4ac18d4d1553621fd0f6973b83fd75f348315529646",
+    "item2/jzt-item-cc/jzt-item-server/src/main/resources/application-local.yml": "5383ef03651e9afcd784c54e1abbe636a8bebcdcd6cbc2d92efc84cda0d58d74",
+    "item-front/item-front-server/item-front-service/src/main/resources/application-local.yml": "31a46de8800664a94ef7feaf94d20338fb741e031bf75d484263f55f592df35a",
+    "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml": "155e32ef43492784b0773fbbdd348515c29da7a2919a1adf8e6bbdddeaa8f782",
+    "jzt-item-consumer/src/main/resources/bootstrap.yml": "e48c9d28944e3e9c4fe9b90a63ee937c9ab8df3804777459acb5adfe9fe309d8"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "Consumer build.gradle 声明 Spring Boot Actuator 2.3.12.RELEASE、Micrometer Prometheus 1.5.14 和内部 wotu-actuator。这说明项目选择了这些依赖，不能证明实际端点已暴露或抓取成功。\n\nCC 与 front-server 的 application-local.yml **确有** wotu.actuator.metrics.dubbo.thread-pool.enabled=true，本地文件不是缺失此项。但实际环境是否加载 local 配置及远程覆盖值需另验。CC bootstrap 中 consul.enabled=false，虽下方声明 health-check-critical-timeout=30s，也不能说健康检查已启用；Consumer 对应 Consul 段落为注释。",
+      "evidence": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/application-local.yml",
+        "item-front/item-front-server/item-front-service/src/main/resources/application-local.yml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "上述工程集成/锁/线程池/配置不构成跨系统事务保证；本轮未将依赖、锁或正常返回当作运行一致性证据。",
+      "evidence": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/application-local.yml",
+        "item-front/item-front-server/item-front-service/src/main/resources/application-local.yml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先确认运行 profile 和最终属性来源，再检查实际端点与抓取；源码没有给出本次运行的完成顺序。",
+      "evidence": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/application-local.yml",
+        "item-front/item-front-server/item-front-service/src/main/resources/application-local.yml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "缺依赖/配置与运行失败不是同一结论；不能承诺指标采集故障绝不影响业务或自动恢复。",
+      "evidence": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/application-local.yml",
+        "item-front/item-front-server/item-front-service/src/main/resources/application-local.yml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ]
+    }
+  ]
+}

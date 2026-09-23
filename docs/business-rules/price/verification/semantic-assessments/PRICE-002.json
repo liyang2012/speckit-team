@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "PRICE-002",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核对接口实现与配置Mapper，纠正将类型允许校验误当独立价格写入与最高优先级；明确空参数/功能关闭放行及有效配置查询。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PRICE-002.md": "384c433aa78215578ccb4214ffad315d4cae606f68087b8818b9788ad0b37f2f",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java": "0fad6160dde2ecce1b677cbcb3800a695993d3fa2c001eb42b127526c92fd64a",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml": "6714460f13882b1f76d11fffd120f3b88a6010387150db4e5576d65be067e3a0"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核对接口实现与配置Mapper，纠正将类型允许校验误当独立价格写入与最高优先级；明确空参数/功能关闭放行及有效配置查询。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "方法仅缓存读取+配置表select，无事务、价格写入或同步消息；列表为全局有效配置按店铺开关启用。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先参数空返回true，再店铺开关，再按code查询is_delete0；列表空店铺/关闭返回empty，与校验返回true不同。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "外部缓存/查询异常没有本层兜底；空参数true不能替代业务必填门禁。实际店铺开关、数据与售价覆盖效果未运行验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "ES-SENTINEL-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "Sentinel 依赖声明与独立访问频控；保留全部原代码证据并逐项复核，修正样例外推。",
+  "source_hashes": {
+    "rules/ES-SENTINEL-001.md": "e4c6b424ec9926410aa660f9c3c180db61d520457b9f2de01eafdb6c9bca1ca9",
+    "jzt-item-consumer/build.gradle": "404f02aa0d55b0a7ddaec4ac18d4d1553621fd0f6973b83fd75f348315529646",
+    "item2/jzt-item-web/build.gradle": "c520a582aaf95e3c2d0a544afe5a47dd87ebfc10d015aa3ce7f6da99bd4cd34e",
+    "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java": "90c38ac2426fa9e15a83cd427cfb60ec856db8e1fe926d470616099cba539fa2",
+    "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java": "bbcd92652fcf4aa656404e2dcb01562c28bd214d16505b805a4c14a999278c04",
+    "jzt-item-consumer/src/main/resources/bootstrap.yml": "e48c9d28944e3e9c4fe9b90a63ee937c9ab8df3804777459acb5adfe9fe309d8"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "Consumer 与 Web build.gradle 声明内部 spring-cloud-starter-jzt-sentinel、sentinel-datasource-nacos、sentinel-dubbo-adapter。Consumer bootstrap 引用 Nacos 共享配置，但没有在该文件给出 Sentinel 资源规则、持久化内容或阈值，不能认定所有 Dubbo 调用已受保护。\n\nfront-web PcRateLimitServiceImpl 与 AppRateLimitServiceImpl 是独立 Redis/Redisson 频控实现：先读受限标记、再每日计数、再每分钟 RRateLimiter.tryAcquire。分钟频率从 AliCaptchaNacosConfig 读取；未获许可写状态2，日计数 >= 阈值写状态1。两个入口 catch Exception 后记录并返回 null。",
+      "evidence": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-web/build.gradle",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "上述工程集成/锁/线程池/配置不构成跨系统事务保证；本轮未将依赖、锁或正常返回当作运行一致性证据。",
+      "evidence": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-web/build.gradle",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "前台先已有受限状态，再日限额，最后分钟许可；达到前置状态则不继续取分钟许可。",
+      "evidence": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-web/build.gradle",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "前台检查失败在本方法返回 null；不能写成 Redis 异常总是向外抛或由 Dubbo 自动业务降级。Sentinel 异常路径需实际框架规则。",
+      "evidence": [
+        "jzt-item-consumer/build.gradle",
+        "item2/jzt-item-web/build.gradle",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+        "jzt-item-consumer/src/main/resources/bootstrap.yml"
+      ]
+    }
+  ]
+}

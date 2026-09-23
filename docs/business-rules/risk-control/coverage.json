@@ -1,0 +1,336 @@
+{
+  "candidate_review_summary": {
+    "needs_recheck": 0,
+    "open": 0,
+    "processed": 0,
+    "total": 0
+  },
+  "candidate_sources": {
+    "aliases": {
+      "available": true,
+      "matches": []
+    },
+    "facts_open_items": [
+      "空event/itemStoreId检查构造成功响应却未return，后续仍可能解引用；删旧后插入或发消息失败可留下不一致。责任待确认；复核条件为具体event、两级关系、DB自动来源记录及Redis投影。",
+      "控销导入deleteItemIdList分支加入了itemStoreId而非itemId，且分批lambda转换使用外层sellPushVos，可能重复处理整批；未修业务代码。初始化游标SQL没有ORDER BY，不能保证全量覆盖。责任待确认，需专用数据和运行证据复核。",
+      "V2/V3门禁差异和动态策略/硬编码展示差异保留，不伪造统一规则。责任待确认；复核需明确HTTP/Dubbo入口、渠道、商品、缓存/ES版本与异步消息结果。",
+      "提交后故障、无门店过滤的查询和异常入参需专项验证；登记风险，不修改生产代码。责任待确认。医保广播及价格黑名单运行行为由对应能力单列验证。",
+      "并发检查与写入之间有竞争窗口；状态可能先于异步结果更新，重试可能重复执行部分副作用。责任待确认；复核需指定策略ID、消息及不可上架原因/商品状态证据。",
+      "混合1+2时聚合不可见但活动限销分支仍添加，必须按各投影观察；三源部分执行、重复消息及终止重试需要运行核验。责任待确认。"
+    ],
+    "gitnexus_wiki": {
+      "available": true,
+      "repositories": [
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "dc63d861a71b8df24b8c31a931d2c003a887fd02",
+          "dirty": false,
+          "from_commit": "f7bb6ba2ae53e9a84f8ab35ab28deecf9f5f9856",
+          "generated_at": "2026-06-17T15:59:25.683Z",
+          "repository": "item-front/item-front-server",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+          "dirty": false,
+          "from_commit": "80c880c660b8beb5ecfc5f5a2a160f4bb23b8811",
+          "generated_at": "2026-07-11T07:07:19.683Z",
+          "repository": "item2/jzt-item-cc",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+          "dirty": false,
+          "from_commit": "5e05725606f53a7d50ad3a4d7682ed6589c461fd",
+          "generated_at": "2026-06-17T10:43:39.230Z",
+          "repository": "item2/jzt-item-web",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+          "dirty": false,
+          "from_commit": "9b8d0cb4536e37f7d6b94b5f8681a27104389ec2",
+          "generated_at": "2026-07-10T02:44:13.954Z",
+          "repository": "jzt-item-consumer",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        }
+      ],
+      "terms": [
+        "risk-control",
+        "风控与特殊商品（risk-control）"
+      ]
+    },
+    "impact_unmapped_signals": []
+  },
+  "capability": {
+    "slug": "risk-control",
+    "wiki_revision": 16
+  },
+  "documented": {
+    "entrypoint_snippets": [],
+    "evidence_paths": [
+      "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+      "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java",
+      "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java",
+      "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java",
+      "jzt-item-consumer/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml"
+    ],
+    "lifecycle_files": [
+      "lifecycle/forbid-blacklist.md",
+      "lifecycle/risk-integration.md",
+      "lifecycle/risk-strategy-special-drug.md"
+    ],
+    "rules": [
+      "RC-BLACK-001",
+      "RC-FORBID-001",
+      "RC-INTEG-001",
+      "RC-OUTBOUND-001",
+      "RC-RISK-001",
+      "RC-SPECIAL-001"
+    ],
+    "verification_cases": [
+      "RC-V-001",
+      "RC-V-002",
+      "RC-V-003",
+      "RC-V-004",
+      "RC-V-005",
+      "RC-V-006",
+      "RC-V-007",
+      "RC-V-008",
+      "RC-V-009",
+      "RC-V-010",
+      "RC-V-011",
+      "RC-V-012",
+      "RC-V-013",
+      "RC-V-014",
+      "RC-V-015",
+      "RC-V-016",
+      "RC-V-017",
+      "RC-V-018",
+      "RC-V-019",
+      "RC-V-020",
+      "RC-V-021",
+      "RC-V-022",
+      "RC-V-023",
+      "RC-V-024",
+      "RC-V-025",
+      "RC-V-026",
+      "RC-V-027",
+      "RC-V-028",
+      "RC-V-029",
+      "RC-V-030",
+      "RC-V-031",
+      "RC-V-032"
+    ]
+  },
+  "gap_review_summary": {
+    "closed": 0,
+    "needs_recheck": 0,
+    "open": 6,
+    "reviewed": 6
+  },
+  "gaps": [
+    {
+      "description": "空event/itemStoreId检查构造成功响应却未return，后续仍可能解引用；删旧后插入或发消息失败可留下不一致。责任待确认；复核条件为具体event、两级关系、DB自动来源记录及Redis投影。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "259764218AB6580974F6E1EC3AEA16144C05A8E9C78DF0A11755D64E3EA01FB2",
+      "id": "COV-259764218AB6",
+      "legacy_id": "COV-006",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "空event/itemStoreId检查构造成功响应却未return，后续仍可能解引用；删旧后插入或发消息失败可留下不一致。责任待确认；复核条件为具体event、两级关系、DB自动来源记录及Redis投影。 依据对应规则assessment与当前源码；责任待指定，需用具体数据及消息验证，不记已修复。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "控销导入deleteItemIdList分支加入了itemStoreId而非itemId，且分批lambda转换使用外层sellPushVos，可能重复处理整批；未修业务代码。初始化游标SQL没有ORDER BY，不能保证全量覆盖。责任待确认，需专用数据和运行证据复核。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "6A5615F6956CCA0F991DDCA400E230640E7117D04D3DCFDE63AEA99E1380E7B5",
+      "id": "COV-6A5615F6956C",
+      "legacy_id": "COV-003",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "控销导入deleteItemIdList分支加入了itemStoreId而非itemId，且分批lambda转换使用外层sellPushVos，可能重复处理整批；未修业务代码。初始化游标SQL没有ORDER BY，不能保证全量覆盖。责任待确认，需专用数据和运行证据复核。 依据对应规则assessment与当前源码；责任待指定，需用具体数据及消息验证，不记已修复。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "并发检查与写入之间有竞争窗口；状态可能先于异步结果更新，重试可能重复执行部分副作用。责任待确认；复核需指定策略ID、消息及不可上架原因/商品状态证据。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "7DD5ECCD0F9AAD5F5F1A1CA4877C932D2B5213EFB3715CB889DE9CC2783AF005",
+      "id": "COV-7DD5ECCD0F9A",
+      "legacy_id": "COV-002",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "并发检查与写入之间有竞争窗口；状态可能先于异步结果更新，重试可能重复执行部分副作用。责任待确认；复核需指定策略ID、消息及不可上架原因/商品状态证据。 依据对应规则assessment与当前源码；责任待指定，需用具体数据及消息验证，不记已修复。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "V2/V3门禁差异和动态策略/硬编码展示差异保留，不伪造统一规则。责任待确认；复核需明确HTTP/Dubbo入口、渠道、商品、缓存/ES版本与异步消息结果。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "8F5A5E3CA615C203D5B054AF62967D53D2A8290C34454273029FC979E79EC233",
+      "id": "COV-8F5A5E3CA615",
+      "legacy_id": "COV-001",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "V2/V3门禁差异和动态策略/硬编码展示差异保留，不伪造统一规则。责任待确认；复核需明确HTTP/Dubbo入口、渠道、商品、缓存/ES版本与异步消息结果。 依据对应规则assessment与当前源码；责任待指定，需用具体数据及消息验证，不记已修复。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "混合1+2时聚合不可见但活动限销分支仍添加，必须按各投影观察；三源部分执行、重复消息及终止重试需要运行核验。责任待确认。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "A6A61647D7B8F96BDB929F08F6EA7DC49733C1D0CD6E2A3DB31725352D55F351",
+      "id": "COV-A6A61647D7B8",
+      "legacy_id": "COV-005",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "混合1+2时聚合不可见但活动限销分支仍添加，必须按各投影观察；三源部分执行、重复消息及终止重试需要运行核验。责任待确认。 依据对应规则assessment与当前源码；责任待指定，需用具体数据及消息验证，不记已修复。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "提交后故障、无门店过滤的查询和异常入参需专项验证；登记风险，不修改生产代码。责任待确认。医保广播及价格黑名单运行行为由对应能力单列验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "AFD6866F882889CF581541FB365F5EDCC2EE9D445A060B8BE145ED45E4F7D30D",
+      "id": "COV-AFD6866F8828",
+      "legacy_id": "COV-004",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "提交后故障、无门店过滤的查询和异常入参需专项验证；登记风险，不修改生产代码。责任待确认。医保广播及价格黑名单运行行为由对应能力单列验证。 依据对应规则assessment与当前源码；责任待指定，需用具体数据及消息验证，不记已修复。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    }
+  ],
+  "review_summary": {
+    "needs_recheck": 0,
+    "reviewed": 6,
+    "unreviewed": 0
+  },
+  "risk_review_summary": {
+    "identified": 6,
+    "needs_recheck": 0,
+    "total": 6
+  },
+  "schema_version": 2,
+  "source_hashes": {
+    "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+    "README.md": "a1bd353aaddcb9d19f5e0145ee5231f8639c0ac5c4ffb58d56d78fdcac65f8c9",
+    "facts.json": "015556108313e968ee439df4861dd60cb5554845027be3ab9fbe1b082fa9ad01",
+    "gap-review.json": "3888b3ef20bdd8a40cd7d1e2375397f3ad2c01967468f11e3ac798ee85b6bcae",
+    "lifecycle/forbid-blacklist.md": "d1f2ca24233a411e015b7daa2b002eb292e4c187d722daf5f571279eafd95189",
+    "lifecycle/risk-integration.md": "ac28425dadeff4b18705241a748c2e77af8b266b1369146f58e7def5dcc5f588",
+    "lifecycle/risk-strategy-special-drug.md": "726af6ac16f7f59fcd713cd69cf9398583a1d7633cb2998fe3f3da5d77f0e757",
+    "review.json": "f2db4d33846b42980940d675284edf6f10857775d6fbeb2946e3e16f385843ed",
+    "risk-review.json": "7c9d6fbdf70ff5cbce196cf3ce82fc30f65be9fee8617251599cc2d4a013a388",
+    "rules/RC-BLACK-001.md": "2df54f56aa07420a31dc9e55345bf81621e59037931483772744fc61f1f1b711",
+    "rules/RC-FORBID-001.md": "b7ffef1f18b8377d1631a1e68e436ffb50d74a7ab28112b6f623772853892915",
+    "rules/RC-INTEG-001.md": "9c7c1e4d28e7bd0f3d41f2d67fb016ec40daf5b573887627440990f67f0150e6",
+    "rules/RC-OUTBOUND-001.md": "33eb870478d414bef41da1de8a836b84ae73aaf7d7bd995b85b36057a152182e",
+    "rules/RC-RISK-001.md": "e49e58f069befe6f0f05a7c3c9cca18f7f17531abced3e7ddcb8ed0b0c5b7440",
+    "rules/RC-SPECIAL-001.md": "1711267ec102ea29d661b23804d50af7a0f77472c363072d6a87c4e04dc165a4",
+    "verification/lifecycle-cases.md": "477d64e8645b5e5c53c4029a3a1963efc7aa50894dec6a6a2a1d479f2a2ab631"
+  }
+}

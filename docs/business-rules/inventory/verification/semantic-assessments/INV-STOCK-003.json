@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "INV-STOCK-003",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核对SaleInventoryReasonRule和StockSourceEnum，按非自营、分公司共享、冷藏共享、当前商品两类禁止数据、非三方活动品原品顺序取首个原因。来源枚举只表达1-4来源，不证明来源生成逻辑。 本轮为Codex当前源码审校，不是运行验收。",
+  "source_hashes": {
+    "rules/INV-STOCK-003.md": "00888f344d57e3afb3960e6419fcc307c3f7aaa6a731c61afeca0fc5733c5d00",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java": "fefceec3dac10b33ab2250fddf2d054910aeabc3b97a83d3d5794656afa6b2ef",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java": "bd80378516bef9011eee83b243beb08b7234066aa7ab113e4a2197d53ef292d9"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核对SaleInventoryReasonRule和StockSourceEnum，按非自营、分公司共享、冷藏共享、当前商品两类禁止数据、非三方活动品原品顺序取首个原因。来源枚举只表达1-4来源，不证明来源生成逻辑。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "该规则是内存组装，没有事务或写item_no_share_stock_goods；将原先实时生效/持久化管理表描述收紧为消费已加载数据。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "@Order(31)、stage1，依赖STOCK_LEVEL_DATA/STOCK_NO_SHARE_DATA；calculateReason合并两个来源的上级及上上级flag，数据集存在但flag不命中可留下无后缀泛化原因。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "两个map缺失按空map；均未命中时不显式清理对象原reason。缓存加载失败与策略传播效果不由此规则保证，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1074 @@
+{
+  "candidate_review_summary": {
+    "needs_recheck": 0,
+    "open": 10,
+    "processed": 14,
+    "total": 14
+  },
+  "candidate_sources": {
+    "aliases": {
+      "available": true,
+      "matches": [
+        {
+          "line": 25,
+          "text": "| 申码、合营申码、合营首营申请、合营快速申码、自动跨店申码 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+        },
+        {
+          "line": 26,
+          "text": "| 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+        }
+      ]
+    },
+    "facts_open_items": [
+      "先落库后同步签署/MQ，失败不自动回滚已落记录；普通 ERP handle 捕获异常及取锁失败返回不会保证触发 MQ 重试。当前只能确认此失败边界，运行补偿状态未验证。",
+      "`ItemSalesApplyToSfApiImpl#batchSaveSaleApplySfByMq` 在 `BATCH_JK` 批量创建中，单条商品写库或补充信息异常时只回滚该条事务并记录日志，不额外落失败申码记录；后续条目继续处理。失败商品可能无法通过 `item_sales_apply` 追踪。syncItemStoreIds 在单条事务提交前加入 ID，回滚时未移除，外层提交后通知也可能包含该 ID；需结合日志与实际记录确认补偿，不将通知 ID 等同于成功商品。",
+      "工艺标签匹配（糖度/浓缩/人工或天然）存在已确认的代码级弱匹配风险：糖度允许源商品未标注时匹配目标\"有糖\"并写入 `sugarTag=2`，浓缩仅区分\"非浓缩\"/\"浓缩\"/双方未标注，人工/天然分支存在复用糖度未标注变量的实现；该风险不影响当前状态机事实，但需要业务确认是否接受该弱匹配口径。"
+    ],
+    "gitnexus_wiki": {
+      "available": true,
+      "repositories": [
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "商品准入与申码",
+              "module_path": "商品准入与申码",
+              "page": "product-onboarding.md",
+              "score": 9
+            },
+            {
+              "files": [
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemThirdOperateRecordStatusEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/Enum/ThirdSyncTypeEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ItemSalesApplyToSfApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/SalesApplyStatusToSfEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ThirdExceptionInfoDataQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ThirdExceptionInfoQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ThirdItemCreateQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ThirdItemCreateResultVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/OpenThirdItemBaseInfoVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/ThirdItemInfoVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/CheckSalesApplyToSfExcelHeadDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/operaterecord/api/ItemThirdOperateRecordApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/operaterecord/co/ItemThirdOperateRecordCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/operaterecord/dto/ItemThirdOperateRecordQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/api/ItemApplyCheckToThirdApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/api/ItemApplyOneClickMatchingApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/api/ItemSalesApplyApproveApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/api/ItemSalesApplyCleanApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/api/ItemSalesApplyToThirdApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/api/ItemThirdApplyConfigApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/api/ItemThirdExceptionInfoApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/api/ItemThirdStoreOriginalInfoApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/co/ItemSalesApplyToThirdCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/co/ItemSalesApplyToThirdQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/co/ItemThirdApplyStoreConfigCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/co/ItemThirdApplyStoreConfigQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/co/ItemThirdStoreOriginalCountCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/co/ItemThirdStoreOriginalInfoCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/co/ItemThirdStoreOriginalInfoEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/salesapply/co/ItemThirdStoreOriginalInfoQry.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/third/entity/ItemThirdOperateRecordDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/third/mapper/ItemThirdOperateRecordMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/third/service/IItemThirdOperateRecordService.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/third/service/impl/ItemThirdOperateRecordServiceImpl.java",
+                "jzt-item-infra/src/main/resources/mapper/third/ItemThirdOperateRecordMapper.xml",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/operaterecord/service/ItemThirdOperateRecordApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemApplyCheckToThirdApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemApplyOneClickMatchingApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyApproveApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyCleanApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemThirdApplyConfigApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemThirdExceptionInfoApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemThirdStoreOriginalInfoApiImpl.java"
+              ],
+              "module": "三方申码",
+              "module_path": "商品准入与申码 / 三方申码",
+              "page": "product-onboarding-third-application.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/Enum/ApplySuccessTypeEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/Enum/ApplyWayTypeEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/Enum/LicenseFileExpiredStatus.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/Enum/MatchResultEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/Enum/SalesApplyCheckTypeEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ApplyToSYWebApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ItemApplyCheckApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ItemSalesApplyApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/api/ItemSalesApplyAuditLogApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemApplyAllLicenseCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemApplyCheckCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemApplyCheckInfoCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemApplyLicenseDetailCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemApplyLicensePushCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemApplyLicenseRefCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemApplyLicenseTypeCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemLicenseFileCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemSalesApplyAuditLogCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemSalesApplyCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemSalesApplyClassifyConfigCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemSalesApplyCleanCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemSalesApplyListCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemSalesApplyMatchFalseCleanCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemSalesApplyWhiteConfigCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemStoreSalesApplyCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemToothApplyCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/co/ItemToothStoreInfoCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/excel/ItemSaleApplySfExcelStrRes.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/AddSalesApplyHaveQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/AddSalesApplyNonQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemApplyCheckQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemApplyLicenseDetailQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemApplyLicenseFileQo.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemApplyLicenseRefQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemApplyLicenseTypeQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemSaleApplyForFastApplyQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemSaleApplyQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemSaleApplyRejectQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemSaleApplySfExcelQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemSaleApplySfQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemSalesApplyAllQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/ItemSalesApplyWhiteConfigQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/LicenseDateBaseQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/LicenseDetailQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/SQLicenseQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/SalesApplyListQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/StoreDataToSessionQo.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/SystemAutoMateDataQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/DzsyCallBackInfoDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/DzsyLicenseExtEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/DzsyLicenseListEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/DzsyLicenseMainEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/ItemBaseBrandChangeEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/ItemSaleApplyCountByStatusDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/ItemStoreUnitDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/LicenseDetailEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/LicenseDetailToErpEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/LicenseFileEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/LicenseTypeEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/LowestPriceNoticeDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/MainDataCallBackInfoDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/PfItemLicenseFile.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/PfItemLicenseFileVo.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/QueryItemSaleApplyCountDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/ReturnPlanCheckNoticeMessageEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SaleApplyToErpExtEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SalePartnerNameNotifyQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SalesApplyAllocateVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SalesApplyLicenseReturnVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SalesApplyMessageEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SalesApplyToErpEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SalesApplyToErpVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SalesApplyToMainDataVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SalesApplyToSYEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SupplierNameChangeEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SupplyOrderBackFromEcErpDetailEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SupplyOrderBackFromEcErpEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SupplyOrderToEcErpEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SupplyPendingReviewBackFromEcErpEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SupplyPlanCheckNoticeMessageEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/SyncShareAccountingPriceEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/vo/UpdateItemStoreIsPartInfoEvent.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/entity/ItemApplyCheckDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/entity/ItemApplyLicenseRefDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/entity/ItemCleanApplyDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/entity/ItemErpFilterRuleDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/entity/ItemSaleApplyLogDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/entity/ItemSalesApplyAuditLogDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/entity/ItemSalesApplyChecksDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/entity/ItemSalesApplyDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemApplyCheckMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemApplyLicenseFileMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemApplyLicenseRefMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemCleanApplyMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemErpFilterRuleMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemSaleApplyLogMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemSalesApplyAuditLogMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemSalesApplyChecksMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemSalesApplyConfigMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesapply/mapper/ItemSalesApplyMapper.java",
+                "jzt-item-infra/src/main/resources/mapper/salesapply/ItemApplyCheckMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesapply/ItemApplyLicenseFileMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesapply/ItemApplyLicenseRefMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesapply/ItemErpFilterRuleMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyAuditLogMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyConfigMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesapply/itemCleanApplyMapper.xml",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/annotate/AuditLog.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/aop/AuditLogAspect.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemApplyCheckApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyAuditLogApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/utils/BeanExchangeUtils.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/utils/FirstSaleTimeEligibilityUtils.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/utils/SalesApplyHttpUtils.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/utils/ShortIdUtils.java"
+              ],
+              "module": "合营申码与首营申请",
+              "module_path": "商品准入与申码 / 合营申码与首营申请",
+              "page": "product-onboarding-hybrid-application.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/MatchingIndustryDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/MatchingIndustryLibrariesDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/MatchingIndustryLibrariesEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/MatchingIndustryLibrariesListDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/MatchingIndustryMappingDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/MatchingIndustryLibrariesRequest.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/MatchingIndustryLibrariesVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/QueryItemIdByMatchingIndustryVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/QueryMatchingIndustryLibrariesQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesapply/qo/SalesApplyOneClickMatchingQO.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/MatchingIndustryLibrariesRocketService.java"
+              ],
+              "module": "标品与行业库匹配",
+              "module_path": "商品准入与申码 / 标品与行业库匹配",
+              "page": "product-onboarding-matching.md",
+              "score": 4
+            }
+          ],
+          "current_commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+          "dirty": false,
+          "from_commit": "80c880c660b8beb5ecfc5f5a2a160f4bb23b8811",
+          "generated_at": "2026-07-11T07:07:19.683Z",
+          "repository": "item2/jzt-item-cc",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "商品准入与申码",
+              "module_path": "商品准入与申码",
+              "page": "product-onboarding.md",
+              "score": 9
+            },
+            {
+              "files": [
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemSalesApplyToSfController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdSalesApplyController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/thirdoperaterecord/controller/ItemThirdOperateRecordController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/thirdoperaterecord/req/ItemErpNoImportReq.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/thirdoperaterecord/vo/ItemErpNoImportRes.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/vo/ExcelTwoElementThirdPriceHeader.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/excelimport/vo/ExcelImportCommonThirdReq.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/itemthirdoperatercord/service/service/ItemThirdOperateRcordService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/itemthirdoperatercord/service/vo/ItemThirdErpNosSuccessVO.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/itemthirdoperatercord/service/vo/ItemThirdOperateRcordResultVO.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/itemthirdoperatercord/service/vo/ItemThirdOperateRecordFailVO.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemSalesApplyToSfService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemApplyCheckToThirdService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyApproveService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyCleanService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdService.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/itemthirdoperatercord/remote/ItemThirdOperateRcordDubboApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyToSfDubboApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/salesapply/remote/ItemApplyCheckToThirdDubboApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/salesapply/remote/ItemSalesApplyApproveDubboApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/salesapply/remote/ItemSalesApplyCleanDubboApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/salesapply/remote/ItemSalesApplyToThirdDubboApiClient.java"
+              ],
+              "module": "三方申码",
+              "module_path": "商品准入与申码 / 三方申码",
+              "page": "product-onboarding-third-application.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/excelimport/helper/ExcelImportCommonCheckHelper.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/excelimport/service/ExcelImportCommonService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/excelimport/vo/ExcelImportCommonResultVO.java"
+              ],
+              "module": "合营申码与首营申请",
+              "module_path": "商品准入与申码 / 合营申码与首营申请",
+              "page": "product-onboarding-hybrid-application.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/AbstractImportMatchPlus.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/co/ItemImportRes.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/co/ItemImportTwoElementChannelDeliveryNoCo.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/co/ItemImportTwoElementPriceCo.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/impl/ItemImportMatchPlusApi.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/impl/ItemImportMatchPlusApiImpl.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/vo/ExcelThreeElementHeader.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/vo/ExcelTwoElementAndChannelDeliveryNoHeader.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/vo/ExcelTwoElementItemSimpleInfoHeader.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/importmatch/vo/ExcelTwoElementPriceHeader.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/common/importmatch/enums/ImportStatusCodeEnum.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/common/importmatch/vo/ExcelBaseHeader.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/common/importmatch/vo/ExcelTwoElementBaseInfoHeader.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/common/importmatch/vo/ExcelTwoElementHeader.java"
+              ],
+              "module": "标品与行业库匹配",
+              "module_path": "商品准入与申码 / 标品与行业库匹配",
+              "page": "product-onboarding-matching.md",
+              "score": 4
+            }
+          ],
+          "current_commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+          "dirty": false,
+          "from_commit": "5e05725606f53a7d50ad3a4d7682ed6589c461fd",
+          "generated_at": "2026-06-17T10:43:39.230Z",
+          "repository": "item2/jzt-item-web",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "商品准入与申码",
+              "module_path": "商品准入与申码",
+              "page": "product-onboarding.md",
+              "score": 9
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/api/ItemSalesApplyToSfApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/service/ItemSalesApplyToSfApiImpl.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/api/ItemSalesApplyToThirdApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/api/ItemThirdApplyConfigApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/api/ItemThirdExceptionInfoApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/api/ItemThirdStoreOriginalInfoApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/api/impl/ItemSalesApplyToThirdApiImpl.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/api/impl/ItemThirdApplyConfigApiImpl.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/api/impl/ItemThirdExceptionInfoApiImpl.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/api/impl/ItemThirdStoreOriginalInfoApiImpl.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/remote/ItemSalesApplyToThirdDubboApiClient.java",
+                "src/main/java/com/jzt/zhcai/item/batch/third/salesapply/service/ItemSalesApplyToThirdService.java"
+              ],
+              "module": "三方申码",
+              "module_path": "商品准入与申码 / 三方申码",
+              "page": "product-onboarding-third-application.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "bin/main/mapper/salesapply/ItemApplyCheckMapper.xml",
+                "bin/main/mapper/salesapply/ItemCleanApplyMapper.xml",
+                "bin/main/mapper/salesapply/ItemSalesApplyConfigMapper.xml",
+                "bin/main/mapper/salesapply/ItemSalesApplyMapper.xml",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/Enum/ApplySuccessTypeEnum.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/Enum/SalesApplyCheckTypeEnum.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/api/ApplyToSYWebApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/api/ItemSalesApplyApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/entity/ItemApplyCheckDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/entity/ItemCleanApplyDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/entity/ItemSalesApplyDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/mapper/ItemApplyCheckMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/mapper/ItemCleanApplyMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/mapper/ItemSalesApplyConfigMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/mapper/ItemSalesApplyMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/service/ApplyToSYApiImpl.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/service/ItemSalesApplyApiImpl.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/utils/BeanExchangeUtils.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/utils/SalesApplyHttpUtils.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesapply/utils/ShortIdUtils.java",
+                "src/main/resources/mapper/salesapply/ItemApplyCheckMapper.xml",
+                "src/main/resources/mapper/salesapply/ItemCleanApplyMapper.xml",
+                "src/main/resources/mapper/salesapply/ItemSalesApplyConfigMapper.xml",
+                "src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml"
+              ],
+              "module": "合营申码与首营申请",
+              "module_path": "商品准入与申码 / 合营申码与首营申请",
+              "page": "product-onboarding-hybrid-application.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/MatchingIndustryLibrariesListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/MatchingIndustryLibrariesRocketService.java"
+              ],
+              "module": "标品与行业库匹配",
+              "module_path": "商品准入与申码 / 标品与行业库匹配",
+              "page": "product-onboarding-matching.md",
+              "score": 4
+            }
+          ],
+          "current_commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+          "dirty": false,
+          "from_commit": "9b8d0cb4536e37f7d6b94b5f8681a27104389ec2",
+          "generated_at": "2026-07-10T02:44:13.954Z",
+          "repository": "jzt-item-consumer",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        }
+      ],
+      "terms": [
+        "product-admission",
+        "商品准入与申码"
+      ]
+    },
+    "impact_unmapped_signals": []
+  },
+  "capability": {
+    "slug": "product-admission",
+    "wiki_revision": 34
+  },
+  "documented": {
+    "entrypoint_snippets": [
+      "合营新品申码成功后，系统自动触发跨店申码，将商品复制到其他关联店铺。",
+      "MQ 消费入口：`AutoCrossStoreApplyListener#onMessage`",
+      "Topic：`item-cc_auto-cross-store-apply`",
+      "Consumer Group：`AUTO_CROSS_STORE_APPLY`",
+      "saveSalesApply 正式提交 applyType=1 后调用 saleApplyToDZSY。",
+      "合营候选查询、matchingItemStore 老码匹配及 saveSalesApply 提交。",
+      "三方店铺商品通过页面导入、开放平台同步或一键匹配进入申码流程。",
+      "HTTP 入口：`POST /item/third/salesApply/uploadSfExcel`、`POST /item/third/salesApply/matchingSfItemStore`",
+      "开放平台入口：`POST /open/sync/createThirdGoods`",
+      "Dubbo 入口：`ItemSalesApplyToThirdApi#createThirdGoods`、`ItemSalesApplyToThirdApi#createThirdGoodsOriginal`",
+      "三方申码失败数据可从页面入口再次提交。2026-09-20 局部复核当前 CC 实现和 Consumer 本地实现，修正去重、状态、通知顺序及异常重投描述；未执行实际申码或 MQ 验证，关联规则原审校日期不因此刷新。",
+      "HTTP 入口：`POST /item/third/salesApply/retrySalesApplyFailInfo`",
+      "HTTP 入口：`POST /item/salesApplyToSf/retrySalesApplyFailInfo`；当前源码仍声明此入口，不据日志文字判断环境迁移进度",
+      "MQ 消费入口：`RetrySalesApplyFailToCommitListener` 监听 `ITEM_THIRD_RETRY_APPLY_INFO_TOPIC`，调用 Consumer 内的 `batch.salesapply.api.ItemSalesApplyToSfApi` 实现",
+      "CC 的 `ItemSalesApplyToSfApiImpl.retrySalesApplyFail` 是另一份实现；不能因同名就把该监听器画成直接调用 CC"
+    ],
+    "evidence_paths": [
+      "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemSalesApplyController.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemSalesApplyToSfController.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdSalesApplyController.java",
+      "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+      "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyDubboApiClient.java",
+      "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemSalesApplyToSfDubboApiClient.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/AutoCrossStoreApplyListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/RetrySalesApplyFailToCommitListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/ItemSalesApplyToSfApiImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/impl/ItemOldSales2ApplyServiceImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/remote/ItemSalesApplyDubboApiClient.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemSalesApplyService.java"
+    ],
+    "lifecycle_files": [
+      "lifecycle/cross-store-apply.md",
+      "lifecycle/dzsy-push.md",
+      "lifecycle/hybrid-apply-submit.md",
+      "lifecycle/third-apply-create.md",
+      "lifecycle/third-apply-retry.md"
+    ],
+    "rules": [
+      "PA-APPLY-001",
+      "PA-APPLY-002",
+      "PA-APPLY-003",
+      "PA-APPLY-004",
+      "PA-APPLY-005",
+      "PA-APPLY-006",
+      "PA-APPLY-007",
+      "PA-APPLY-008",
+      "PA-APPLY-009",
+      "PA-APPLY-010"
+    ],
+    "verification_cases": [
+      "PA-V-001",
+      "PA-V-002",
+      "PA-V-003",
+      "PA-V-004",
+      "PA-V-005",
+      "PA-V-006",
+      "PA-V-007",
+      "PA-V-008",
+      "PA-V-009",
+      "PA-V-010",
+      "PA-V-011",
+      "PA-V-012",
+      "PA-V-013",
+      "PA-V-014",
+      "PA-V-015",
+      "PA-V-016",
+      "PA-V-017",
+      "PA-V-018",
+      "PA-V-019",
+      "PA-V-020",
+      "PA-V-021",
+      "PA-V-022",
+      "PA-V-023",
+      "PA-V-024",
+      "PA-V-025",
+      "PA-V-026",
+      "PA-V-027",
+      "PA-V-028",
+      "PA-V-029"
+    ]
+  },
+  "gap_review_summary": {
+    "closed": 4,
+    "needs_recheck": 0,
+    "open": 13,
+    "reviewed": 17
+  },
+  "gaps": [
+    {
+      "candidate_id": "CAND-8B73F36B6984",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。consumer页面包含发布/重提/匹配12文件，CC已审方法不能代替同名consumer实现；下一步独立核验releasedThirdItemInfo/retrySalesApplyFail。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:商品准入与申码 / 三方申码"
+      ],
+      "gap_key": "04907530828DF6EF96BA0155AC788C840128D112B04418F562695935D08E55F5",
+      "id": "COV-04907530828D",
+      "legacy_id": "COV-010",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。consumer页面包含发布/重提/匹配12文件，CC已审方法不能代替同名consumer实现；下一步独立核验releasedThirdItemInfo/retrySalesApplyFail。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-CB4ADB2AC509",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面为通用Excel匹配框架，涉及价格/库存/基础资料多类型请求；本轮CC申码匹配不证明这个框架所有调用方。下一步按请求类型核验而非直接提升申码规则。\n2026-09-20 当前文档同步复核：README撤回三年门禁、统一新品MQ和基本码链混同；当前卡只证实具名申码入口，导入检查及通用匹配模块仍未全面核验。 比对原候选范围、修正文案及已审规则后保持原deferred处置。责任信息仍待确认，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:商品准入与申码 / 标品与行业库匹配"
+      ],
+      "gap_key": "17D0477B7E5F1D79418D620F55F853F88FB5F4E9A0D59280CA6831A81ADC16F7",
+      "id": "COV-17D0477B7E5F",
+      "legacy_id": "COV-008",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面为通用Excel匹配框架，涉及价格/库存/基础资料多类型请求；本轮CC申码匹配不证明这个框架所有调用方。下一步按请求类型核验而非直接提升申码规则。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-5077D7B1A715",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "原处置说明（保留供追溯）：已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。三方创建和去重已由规则覆盖，但别名还包含失败重提及库存价格同步；本轮不以README代替这些连接证据。下一步对照准入旅程及价格/库存同步规则。\n2026-09-20 别名局部复核：合营保存、consumer 跨店入口与三方完整链的原覆盖边界维持；新增别名未补足三方失败重提及库存价格连接的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 PA-APPLY-001、三方源码入口与本次导航纠错：applyType=1正式提交仍分authType=0/1消息、2手动同步签署、null不推送；getThirdItemInfoV2与matchItemInfoByItemId为真实方法。它们不补足失败重提与库存价格跨域连接，原deferred保持。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+      "evidence": [
+        "aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+      ],
+      "gap_key": "1B42177F22DC401818C5CE872D1257CE258969A7E814CC1BF492CFB2228EB2B4",
+      "id": "COV-1B42177F22DC",
+      "legacy_id": "COV-014",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "原处置说明（保留供追溯）：候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。三方创建和去重已由规则覆盖，但别名还包含失败重提及库存价格同步；本轮不以README代替这些连接证据。下一步对照准入旅程及价格/库存同步规则。\n2026-09-20 别名局部复核：合营保存、consumer 跨店入口与三方完整链的原覆盖边界维持；新增别名未补足三方失败重提及库存价格连接的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 PA-APPLY-001、三方源码入口与本次导航纠错：applyType=1正式提交仍分authType=0/1消息、2手动同步签署、null不推送；getThirdItemInfoV2与matchItemInfoByItemId为真实方法。它们不补足失败重提与库存价格跨域连接，原deferred保持。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-185C2E2CC775",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选118文件还覆盖复核、撤销及回执；本轮只确认保存和候选查询，页面状态图含旧码/取消推断，不续签全模块duplicate。下一步分别核验撤销和回执入口。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:商品准入与申码 / 合营申码与首营申请"
+      ],
+      "gap_key": "1D93BC6CC4BDF6FC0EB0FB0EBBED15D5002CC89C063436DA9552F8533D0BBE75",
+      "id": "COV-1D93BC6CC4BD",
+      "legacy_id": "COV-003",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。候选118文件还覆盖复核、撤销及回执；本轮只确认保存和候选查询，页面状态图含旧码/取消推断，不续签全模块duplicate。下一步分别核验撤销和回执入口。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-9DBD0C6BE025",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的CC模块总览仅归并到既有准入目录导航；图中外部时序未由归并确认。",
+        "review_status": "duplicate",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:商品准入与申码"
+      ],
+      "gap_key": "1F2481D289885C25B8A7E12E8F1B3EDB3B11EDE5F8C8E43018098208CC0F5A08",
+      "id": "COV-1F2481D28988",
+      "legacy_id": "COV-001",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的CC模块总览仅归并到既有准入目录导航；图中外部时序未由归并确认。",
+        "review_status": "resolved",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-2C6B25507136",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。消费者异步matchingIndustryProcessor与本輪已审CC同步结果处理分属不同仓；下一步读当前consumer处理器的完整分支与监听异常合同，再决定提升。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:商品准入与申码 / 标品与行业库匹配"
+      ],
+      "gap_key": "24C3CF3234ABB838DC8F4DE880E3E4A76F8753BBFDAD55091EF2AA756E6F6DE7",
+      "id": "COV-24C3CF3234AB",
+      "legacy_id": "COV-012",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。消费者异步matchingIndustryProcessor与本輪已审CC同步结果处理分属不同仓；下一步读当前consumer处理器的完整分支与监听异常合同，再决定提升。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-BB7CF303D9AB",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的Web模块总览仅归并准入入口导航；通用导入和其他分支另以具体候选保留待审。",
+        "review_status": "duplicate",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:商品准入与申码"
+      ],
+      "gap_key": "25DF660F464F0C69916270C6385733648509C31E6C9E74CDD12B0D4A80308559",
+      "id": "COV-25DF660F464F",
+      "legacy_id": "COV-005",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的Web模块总览仅归并准入入口导航；通用导入和其他分支另以具体候选保留待审。",
+        "review_status": "resolved",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "`ItemSalesApplyToSfApiImpl#batchSaveSaleApplySfByMq` 在 `BATCH_JK` 批量创建中，单条商品写库或补充信息异常时只回滚该条事务并记录日志，不额外落失败申码记录；后续条目继续处理。失败商品可能无法通过 `item_sales_apply` 追踪。syncItemStoreIds 在单条事务提交前加入 ID，回滚时未移除，外层提交后通知也可能包含该 ID；需结合日志与实际记录确认补偿，不将通知 ID 等同于成功商品。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "4071C205B679C9FD759793B8D1EFC926ECAE2B82CC0DBE8B741679E45C70C32B",
+      "id": "COV-4071C205B679",
+      "legacy_id": "COV-015",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "`ItemSalesApplyToSfApiImpl#batchSaveSaleApplySfByMq` 在 `BATCH_JK` 批量创建中，单条商品写库或补充信息异常时只回滚该条事务并记录日志，不额外落失败申码记录；后续条目继续处理。失败商品可能无法通过 `item_sales_apply` 追踪。syncItemStoreIds 在单条事务提交前加入 ID，回滚时未移除，外层提交后通知也可能包含该 ID；需结合日志与实际记录确认补偿，不将通知 ID 等同于成功商品。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-CFAD64B057FF",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已审ERP发送与跨店消费的实际remote；候选仍含24个consumer文件及首营回执/补偿，下一步单独追剩余回执与重试。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:商品准入与申码 / 合营申码与首营申请"
+      ],
+      "gap_key": "44F76AE09E2DB66BBDC36AA2B9B2D904B089F2866ED474B6AC96A1F60D1622A9",
+      "id": "COV-44F76AE09E2D",
+      "legacy_id": "COV-011",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已审ERP发送与跨店消费的实际remote；候选仍含24个consumer文件及首营回执/补偿，下一步单独追剩余回执与重试。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-3CD36BF92085",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已审两套去重、批量事务、状态回写、特管与厂家门禁；候选45文件还含删除/回收/发布，不把部分规则审校覆盖整个模块。下一步核验余下发布和删除入口。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:商品准入与申码 / 三方申码"
+      ],
+      "gap_key": "626EC822330862D67225FB11EA9095405222F29A95501834E6A1DADD9B02D140",
+      "id": "COV-626EC8223308",
+      "legacy_id": "COV-002",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。已审两套去重、批量事务、状态回写、特管与厂家门禁；候选45文件还含删除/回收/发布，不把部分规则审校覆盖整个模块。下一步核验余下发布和删除入口。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-F645140E4461",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。CC匹配候选11文件，已确认createThirdGoods生产消息与同步fillThirdItemCreateInfo；异步执行已迁consumer，不以旧页面宣称CC完整处理链。下一步按topic核对现行消费者。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:商品准入与申码 / 标品与行业库匹配"
+      ],
+      "gap_key": "7B383FB8EB3BB6C98F38F2F62DD87F621EB2DA6174335AC69187B917EC40995C",
+      "id": "COV-7B383FB8EB3B",
+      "legacy_id": "COV-004",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。CC匹配候选11文件，已确认createThirdGoods生产消息与同步fillThirdItemCreateInfo；异步执行已迁consumer，不以旧页面宣称CC完整处理链。下一步按topic核对现行消费者。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-F6FB873B2962",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的consumer总览仅归并准入导航；独立异步匹配/发布候选保留deferred，不确认图中自动串联。",
+        "review_status": "duplicate",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:商品准入与申码"
+      ],
+      "gap_key": "8142E8820772EA1BED34F3F81A886B1EA902E95E957086E24BDB079125F7A479",
+      "id": "COV-8142E8820772",
+      "legacy_id": "COV-009",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。无独立源文件的consumer总览仅归并准入导航；独立异步匹配/发布候选保留deferred，不确认图中自动串联。",
+        "review_status": "resolved",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-61234ADB0596",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面实际是追溯码/价格/运费等Excel通用校验，而非仅合营申码；不能继续单凭模块标题认定规则覆盖。下一步按具体导入请求类型分派到所属能力，保留候选。\n2026-09-20 当前文档同步复核：README撤回三年门禁、统一新品MQ和基本码链混同；当前卡只证实具名申码入口，导入检查及通用匹配模块仍未全面核验。 比对原候选范围、修正文案及已审规则后保持原deferred处置。责任信息仍待确认，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:商品准入与申码 / 合营申码与首营申请"
+      ],
+      "gap_key": "8271BB63E1E10C8BBE1B146E60EFF6F90F1602C17816FD48AEACDA31DD99FD8C",
+      "id": "COV-8271BB63E1E1",
+      "legacy_id": "COV-007",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。页面实际是追溯码/价格/运费等Excel通用校验，而非仅合营申码；不能继续单凭模块标题认定规则覆盖。下一步按具体导入请求类型分派到所属能力，保留候选。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "先落库后同步签署/MQ，失败不自动回滚已落记录；普通 ERP handle 捕获异常及取锁失败返回不会保证触发 MQ 重试。当前只能确认此失败边界，运行补偿状态未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "85A3DC0F2C5C275118766BAFFEF6942A322F992AF24BFCCCD5E78B741EB3D808",
+      "id": "COV-85A3DC0F2C5C",
+      "legacy_id": "COV-016",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "先落库后同步签署/MQ，失败不自动回滚已落记录；普通 ERP handle 捕获异常及取锁失败返回不会保证触发 MQ 重试。当前只能确认此失败边界，运行补偿状态未验证。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-3F2F2C17834A",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "原处置说明（保留供追溯）：已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。申码短名只归并已审合营保存与consumer跨店入口导航；不新增同义业务规则。\n2026-09-20 别名局部复核：合营保存、consumer 跨店入口与三方完整链的原覆盖边界维持；新增别名未补足三方失败重提及库存价格连接的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 PA-APPLY-001、三方源码入口与本次导航纠错：applyType=1正式提交仍分authType=0/1消息、2手动同步签署、null不推送；getThirdItemInfoV2与matchItemInfoByItemId为真实方法。它们不补足失败重提与库存价格跨域连接，原deferred保持。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "duplicate",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+      "evidence": [
+        "aliases.md:25: | 申码、合营申码、合营首营申请、合营快速申码、自动跨店申码 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+      ],
+      "gap_key": "8F086A5BA6C6E8D3AE4E4926BCB058D6553898AA049C0CE9E894F1AA13603F79",
+      "id": "COV-8F086A5BA6C6",
+      "legacy_id": "COV-013",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "原处置说明（保留供追溯）：候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。申码短名只归并已审合营保存与consumer跨店入口导航；不新增同义业务规则。\n2026-09-20 别名局部复核：合营保存、consumer 跨店入口与三方完整链的原覆盖边界维持；新增别名未补足三方失败重提及库存价格连接的缺证。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 resolved。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 PA-APPLY-001、三方源码入口与本次导航纠错：applyType=1正式提交仍分authType=0/1消息、2手动同步签署、null不推送；getThirdItemInfoV2与matchItemInfoByItemId为真实方法。它们不补足失败重提与库存价格跨域连接，原deferred保持。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留resolved。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "resolved",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-299BB6BBD2CE",
+      "candidate_review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。Web三方候选含导入、审批、清洗、发布22文件；当前CC去重已审不能代替全部Web调用链。下一步独立追新旧Controller到CC，不能因Sf/Third名称视为同语义。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:商品准入与申码 / 三方申码"
+      ],
+      "gap_key": "AE9EE0A2D596FE205CD67D0975594DA2A498E5EB03373B32EB210452C6FB418B",
+      "id": "COV-AE9EE0A2D596",
+      "legacy_id": "COV-006",
+      "review": {
+        "basis": "mixed",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选处置已对照当前导航和实际源码覆盖；已对照当前外置GitNexus页面的模块职责、文件集合与本轮源码审校范围。Web三方候选含导入、审批、清洗、发布22文件；当前CC去重已审不能代替全部Web调用链。下一步独立追新旧Controller到CC，不能因Sf/Third名称视为同语义。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "工艺标签匹配（糖度/浓缩/人工或天然）存在已确认的代码级弱匹配风险：糖度允许源商品未标注时匹配目标\"有糖\"并写入 `sugarTag=2`，浓缩仅区分\"非浓缩\"/\"浓缩\"/双方未标注，人工/天然分支存在复用糖度未标注变量的实现；该风险不影响当前状态机事实，但需要业务确认是否接受该弱匹配口径。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "E09400B483758F0002D5FE7DDE943FADDBF4F976312CE8378963501520B3C5FE",
+      "id": "COV-E09400B48375",
+      "legacy_id": "COV-017",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "工艺标签匹配（糖度/浓缩/人工或天然）存在已确认的代码级弱匹配风险：糖度允许源商品未标注时匹配目标\"有糖\"并写入 `sugarTag=2`，浓缩仅区分\"非浓缩\"/\"浓缩\"/双方未标注，人工/天然分支存在复用糖度未标注变量的实现；该风险不影响当前状态机事实，但需要业务确认是否接受该弱匹配口径。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "codex-source-review"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    }
+  ],
+  "review_summary": {
+    "needs_recheck": 0,
+    "reviewed": 10,
+    "unreviewed": 0
+  },
+  "risk_review_summary": {
+    "identified": 3,
+    "needs_recheck": 0,
+    "resolved": 1,
+    "total": 4
+  },
+  "schema_version": 2,
+  "source_hashes": {
+    "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+    "README.md": "a48d2bbb0cc4642db0ee9fd58125ba4c20e13e6274f8016f4d2da8b79833d278",
+    "candidate-review.json": "7e7073be5575a351ce52ca452a8c46d54fc59cbf45152baea1cb0b423107f0dd",
+    "facts.json": "1c686691e931c7efc297156df3fe5b67a012c78ec7de5a2c1d60016c583bb2ef",
+    "gap-review.json": "c2785810a792a8a6bd085c1339aa8464cae40331f783102021461081bf0bec60",
+    "impact-index.json": "a1e4f01940285ba648c26092905ba0658b4731284b3703e6c8eaa761946d7436",
+    "lifecycle/cross-store-apply.md": "0736d0dbe58d8b4ebf84d9f4227f48fa4b3339ca864db426cd3add4b153fa7e0",
+    "lifecycle/dzsy-push.md": "b0d65dc96a5f222d6920ac994144153cab07a091533fdf1a4cded5cfe3737553",
+    "lifecycle/hybrid-apply-submit.md": "a6e6cf713c466d62a15214c8a222b9fd9794af0f18b193082b93f584821dee73",
+    "lifecycle/third-apply-create.md": "e68226a0f01532bd3956435f87ae5cacb4d67c4c422055aa312209ca289d7791",
+    "lifecycle/third-apply-retry.md": "2814eafb134abfab8aa1dea632b9ce054c10feb462dbf444caedb7d3557e99f9",
+    "review.json": "f0e41c677f2d675968303e2e47acfc9867e2daa1fca24270526dd0ae7ae76f6b",
+    "risk-review.json": "2ad479abadbffcb2ec6437a0f7f87a7245dcd3a49e2fd1cda9f2ec481054dbde",
+    "rules/PA-APPLY-001.md": "46ccb93153c034a7dd239ef2f6ed8e8ab148b8686a2d81bfbbcc9dc6f9665eed",
+    "rules/PA-APPLY-002.md": "db77c7323e0ea14f460c898a4040c407e1378308de9cb2da49c695f0b97b7d87",
+    "rules/PA-APPLY-003.md": "c740e05284b13b074d961ea6b2220c32d6349717a747208aef8e8572935ec8fd",
+    "rules/PA-APPLY-004.md": "bee7d2509351f428c38db672647eff62eaacf5831c01620f02a44a27103a7e9f",
+    "rules/PA-APPLY-005.md": "aa2af97c915113cd2e0bebd6ed8e092ed34aaa72b078a7d2414b3b78a6a1523c",
+    "rules/PA-APPLY-006.md": "e64313ee0aa6cdb304452117a1eb9ce46e816d7dd0b97113c39a660993930fcc",
+    "rules/PA-APPLY-007.md": "6bdecddd8a03164b6a665719e86b6ebc587e017b38ee84bbb569e23f605cc965",
+    "rules/PA-APPLY-008.md": "2a0613e5feb9d640493e0625b544456a0cf6780c994057e3043e39cb52266f86",
+    "rules/PA-APPLY-009.md": "a7c597f9e1fb4c613f906168a114678ec87c3543fffa00bd9820dfa0487983f4",
+    "rules/PA-APPLY-010.md": "27f893db19f617fe4d7b132fd2acda3e4744e33f3a94e4d2d05ed64a58430248",
+    "verification/lifecycle-cases.md": "78d4f0a417685dff62cc008bc56146072a5aaeac9293e050befd7d5b9f2c8083"
+  }
+}

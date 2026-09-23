@@ -1,0 +1,1183 @@
+{
+  "capability": {
+    "slug": "product-pool",
+    "wiki_revision": 9
+  },
+  "gaps": {
+    "COV-062B9E3B6765": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "062B9E3B67652ED1B322E833ADF40988FF38C36597E0246FB469795338F95885",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:623: - 店铺商品池列表页面查询；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-3888F8CDA056，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-062B9E3B6765": "959c875f9ff12e5ded59ef2d8cabcb72b9092e44eb98289724c26c172052c0b2"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "959c875f9ff12e5ded59ef2d8cabcb72b9092e44eb98289724c26c172052c0b2"
+    },
+    "COV-16A42040094C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "16A42040094CDA98CA7A50B9D5B96E2036D408703DDB991ADE3BA5FE6D83A450",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：别名指向三方独立入口，当前五卡仅V1/V2普通池；保留专属入口待核验。 原始线索：aliases.md:643: | `ItemThirdStoreInfoController#findItemStoreList` | `item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdStoreInfoController.java` | 三方店铺商品池列表入口 |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-B9205302050F，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 当前 Controller 实际方法名为 thirdFindItemStoreList；方法名修正仅证明入口可定位，不补足三方专属列表全链证据。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-16A42040094C": "aeefea2d507b3c37c72c4e2f4e809c60a60c87de7e2cc29829feb912691f56ab"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "aeefea2d507b3c37c72c4e2f4e809c60a60c87de7e2cc29829feb912691f56ab"
+    },
+    "COV-30137DED11EB": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "30137DED11EB895DE13A195564022252D48B3DB3997604FC59CE82690D05B5A9",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "本项已对照规则当前源码：多次查询不是此方法声明的单一数据库快照；并发变更可能导致各计数观察时点不同。不能据上下架过滤推断首营计数的供应商隔离。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-30137DED11EB": "5c6817a00d26aa2625bc439d07565217b15fe9e550eadf2defe12467f4ab9c9e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5c6817a00d26aa2625bc439d07565217b15fe9e550eadf2defe12467f4ab9c9e"
+    },
+    "COV-5ABACD271D9E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5ABACD271D9EA90855B297C7C5F7E9A82394DF0232058DF37FB6E8516A45391B",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:618: - 众采后台商品池、众采商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-97E45E46D51F，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-5ABACD271D9E": "d6b694ce163a179938955d24c6ece67130e61d82f68be1c90782b8c63e0606e0"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d6b694ce163a179938955d24c6ece67130e61d82f68be1c90782b8c63e0606e0"
+    },
+    "COV-6E95BDF12D80": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6E95BDF12D8051AB170181A6C8E507CFEEE08440173D9C8081A960F453267363",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "本项已对照规则当前源码：独立预检不等于所有导出入口的总量硬门禁；searchAfter 参数支持也不等于内存安全或并发快照保证。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6E95BDF12D80": "0d9ef8631969e695a08a2f844c6b95eb83a2e83ae47519c2387ea0baac0c3b1f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0d9ef8631969e695a08a2f844c6b95eb83a2e83ae47519c2387ea0baac0c3b1f"
+    },
+    "COV-A0E30E0349B6": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A0E30E0349B6773AE34EB35E05059B9896ED8AD2668C30AC2B378D7E73C74073",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:621: - 商品池导出、众采后台商品池导出；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-F4BB968887B9，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-A0E30E0349B6": "df31525ae8f74e4a4469fd1d631f2c1a737052b19485cec984aa228fd4321716"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "df31525ae8f74e4a4469fd1d631f2c1a737052b19485cec984aa228fd4321716"
+    },
+    "COV-A50C2EEC241B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A50C2EEC241B29DF8C98496E0A8F00928E0B2EA6033091CE14802D1401CEB2AE",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:619: - 店铺后台商品池、店铺商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-3307531566E3，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-A50C2EEC241B": "b731f5315a7ec2c9889f150bcc4efd33ae58de737e74e69b461839d751852fab"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "b731f5315a7ec2c9889f150bcc4efd33ae58de737e74e69b461839d751852fab"
+    },
+    "COV-AD20B5EDE034": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AD20B5EDE0347EDC30321E99E43FDD008E9CCDB8074B86EF0AFAAD59FBFAA61B",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核实CC findItemPoolCount与Web代理，POOL-COUNT-001保留准确字段及不同筛选口径；接口合同导航不作为统一权限保证。 原始线索：aliases.md:644: | `ItemStoreInfoApi#findItemPoolCount` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java` | 商品池 Tab 数量统计 Dubbo 合同 |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-3666DA7C6F57，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-AD20B5EDE034": "273daf50422d18126f4ab4e4579bc93259f258da32fcccd43d2f81ac31755787"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "273daf50422d18126f4ab4e4579bc93259f258da32fcccd43d2f81ac31755787"
+    },
+    "COV-B4286E442281": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B4286E44228182457C3234FE0F18B0CC8EFA7435AD74F13359CF8EA8D23E60A7",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:617: - 商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-7E37EC2FC65B，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-B4286E442281": "73a109b13504af83c27520df1f363ed1c991a95cb914ef056adf584f75ed82db"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "73a109b13504af83c27520df1f363ed1c991a95cb914ef056adf584f75ed82db"
+    },
+    "COV-B4D49A598BF5": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B4D49A598BF5D37DD43F3895400DEB1B1653A6F3C4D7A13949C113AE4E4A0F67",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:651: 商品池 众采商品池 店铺商品池 全量商品池 自营商品池 合营商品池 ItemStoreInfoController findItemStoreList findItemPoolCount ItemStoreInfoV2Controller jzzcDownload；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-8C0CC801B83D，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 当前 Controller 实际方法名为 thirdFindItemStoreList；方法名修正仅证明入口可定位，不补足三方专属列表全链证据。 推荐词的 promoted 仅继承原 V1/V2 已核验导航范围，新增三方词由独立 deferred 条目承接。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-B4D49A598BF5": "445a1035d7276580fbe5317c9a191903acbc96e1ae0bd8c3d46e67e2f6d9da2c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "445a1035d7276580fbe5317c9a191903acbc96e1ae0bd8c3d46e67e2f6d9da2c"
+    },
+    "COV-B569F7C0ECE4": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B569F7C0ECE46DC2EEB3437546ADFF93757C0C23887FA1ED4ABA546E30317B0B",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:628: 1. **众采后台**：平台统揽视角，支持跨店铺聚合查询全量商品池、自营商品池（`businessModel=1`）、合营商品池（`businessModel=2`），并支持基于 ES V2 引擎的查询与游标导出；；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-6D38FB357F0D，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-B569F7C0ECE4": "06aebed5ea1b69a76498716cbd2dcd86ec3eb441350b3ce1e2d5f4730bc1dc8e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "06aebed5ea1b69a76498716cbd2dcd86ec3eb441350b3ce1e2d5f4730bc1dc8e"
+    },
+    "COV-BB484FCFC285": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "BB484FCFC285672686D5F86A6E24CA748BAB7E2BED9C255A48D9ADAB1F141166",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "三方独立ItemThirdStoreInfoController及其差异未在当前五张卡核验，需独立读其权限/查询/导出后补子规则；不可由V1三方分支外推。 原始线索：facts.json；责任人待指定，复查日期2026-10-19。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-BB484FCFC285": "1bbbb9d02818765b6818ece99c8140efab957c0aa2bbcb07fc13628766c37bb6"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "1bbbb9d02818765b6818ece99c8140efab957c0aa2bbcb07fc13628766c37bb6"
+    },
+    "COV-C0C850A78775": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C0C850A7877531EADF99E460B6E01037067E57DA0D168F9A47728262B669FD00",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：自营/合营普通入口已审校，但该候选包含三方独立池，不能整体提升。 原始线索：aliases.md:620: - 全量商品池、自营商品池、合营商品池、三方商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-6C0D5DAB5E5F，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 deferred；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-C0C850A78775": "0c7bba075ddd2b24e825cad25f7ad09e9b31837767d3da8881e27f63ae8805ee"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0c7bba075ddd2b24e825cad25f7ad09e9b31837767d3da8881e27f63ae8805ee"
+    },
+    "COV-C2610CC40462": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C2610CC40462B6BE4544F90C838BC19F36BFA6149B4A7D7B67694B0641D2C3B5",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "本项已对照规则当前源码：当前方法不证明可信身份绑定；不得将 supplierId 非空识别等同于授权。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C2610CC40462": "dda41193929f00d67062e48a665314dc6f41ba31c386d35e4f14178ed827d5e2"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "dda41193929f00d67062e48a665314dc6f41ba31c386d35e4f14178ed827d5e2"
+    },
+    "COV-CC096B3F6E81": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "CC096B3F6E811D770772DAACA6FDA563C60CE9BAE3C62BEBB14162EA5D42C66B",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:622: - 商品池 Tab 数量统计、商品池计数；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-60AAA53B466F，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-CC096B3F6E81": "befb07a5cf7887194f5975f69635a5d638a6bf445cbdc36fe3a6b9a0b3af37ab"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "befb07a5cf7887194f5975f69635a5d638a6bf445cbdc36fe3a6b9a0b3af37ab"
+    },
+    "COV-D80D505DDDFE": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D80D505DDDFE02EB789A21B7477BCC0CFE8268EAA7FF21DF47540743E96FD4A9",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D80D505DDDFE02EB789A21B7477BCC0CFE8268EAA7FF21DF47540743E96FD4A9",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:33: | 商品池、众采后台商品池、店铺后台商品池、全量商品池、自营商品池、合营商品池、商品池导出、商品池Tab统计 | 商品池 | 已确认导航 | `jzt-item-web`、`jzt-item-cc` |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-D80D505DDDFE": "93ac81278fc8f193ddcf11d14ca8d0ecf993c55a16aba1c383251f24edf2b796"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "93ac81278fc8f193ddcf11d14ca8d0ecf993c55a16aba1c383251f24edf2b796"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D80D505DDDFE02EB789A21B7477BCC0CFE8268EAA7FF21DF47540743E96FD4A9",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:33: | 商品池、众采后台商品池、店铺后台商品池、全量商品池、自营商品池、合营商品池、商品池导出、商品池Tab统计 | 商品池 | 已确认导航 | `jzt-item-web`、`jzt-item-cc` |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-D80D505DDDFE": "93ac81278fc8f193ddcf11d14ca8d0ecf993c55a16aba1c383251f24edf2b796"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "93ac81278fc8f193ddcf11d14ca8d0ecf993c55a16aba1c383251f24edf2b796"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D80D505DDDFE02EB789A21B7477BCC0CFE8268EAA7FF21DF47540743E96FD4A9",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:33: | 商品池、众采后台商品池、店铺后台商品池、全量商品池、自营商品池、合营商品池、商品池导出、商品池Tab统计 | 商品池 | 已确认导航 | `jzt-item-web`、`jzt-item-cc` |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-D80D505DDDFE": "93ac81278fc8f193ddcf11d14ca8d0ecf993c55a16aba1c383251f24edf2b796"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "93ac81278fc8f193ddcf11d14ca8d0ecf993c55a16aba1c383251f24edf2b796"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:33: | 商品池、众采后台商品池、店铺后台商品池、全量商品池、自营商品池、合营商品池、商品池导出、商品池Tab统计 | 商品池 | 已确认导航 | `jzt-item-web`、`jzt-item-cc` |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条导航正文与原证据/目标映射仍相符。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-D80D505DDDFE": "93ac81278fc8f193ddcf11d14ca8d0ecf993c55a16aba1c383251f24edf2b796"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "93ac81278fc8f193ddcf11d14ca8d0ecf993c55a16aba1c383251f24edf2b796"
+    },
+    "COV-E1E817904BFC": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E1E817904BFC759936F36480B07F9ED11020FFF1456126DB0CE1CB72183718B7",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:627: 商品池是门店商品（`item_store_info`）在管理后台面向运营、商户及供应商的聚合呈现与管理视图：；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-0DDD8E9C29BF，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-E1E817904BFC": "4b8579b837ddeddb63b60c6925d2cb6a0907ae49f686000475215507c0543f3e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "4b8579b837ddeddb63b60c6925d2cb6a0907ae49f686000475215507c0543f3e"
+    },
+    "COV-E1F75CDABB4C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E1F75CDABB4C4F624D04291CE92FAF13C40DFCAE2B1E98C381097FEE5C963E1B",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:613: ## 商品池（众采后台与店铺后台）；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：普通 V1/V2 商品池和 /item/store/count 的五卡范围仍成立；请求筛选不证明身份绑定，10k 为独立预检，NO_TAB 仅移除列。三方独立入口的待核验项继续开放。 本条承接旧 COV-CBA64F74C1CB，已按导航正文对应新 ID；原记录及历史保留在 retired 队列。 本次保留 promoted；未改业务源码，别名不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证。原责任及复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-E1F75CDABB4C": "8e5a946162628208abe9de1083738390c6f5f4347ac1885fcc70091151a5559a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8e5a946162628208abe9de1083738390c6f5f4347ac1885fcc70091151a5559a"
+    },
+    "COV-E793398910A4": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E793398910A457A6D064B8B216447618431435D1EA13E86812C768A86FD97863",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "本项已对照规则当前源码：“最多 2 万条”的异常文案与检查 pageIndex 的实现口径不同；不能据文案推导条数限制。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E793398910A4": "3b4acf1d5468ca2efce9576469a187e5aa0543ab146c2c7b2c78f133c6c7e1b7"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "3b4acf1d5468ca2efce9576469a187e5aa0543ab146c2c7b2c78f133c6c7e1b7"
+    },
+    "COV-FBB9EDBC1B1F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "FBB9EDBC1B1F168B7EAD625E7FA2C4ED2139B0093217D9F7293189620BDD83E2",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "本项已对照规则当前源码：串行和逐商品外调会影响耗时；辅助系统异常可能阻断当前列表响应，未进行运行压测或故障注入。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-FBB9EDBC1B1F": "4a124e7809c4e58ded28a7d0793b1450c7fcb92b4fb4b61f4182a7fb7efbef65"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "4a124e7809c4e58ded28a7d0793b1450c7fcb92b4fb4b61f4182a7fb7efbef65"
+    }
+  },
+  "retired_gaps": {
+    "COV-0DDD8E9C29BF": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "0DDD8E9C29BF901D1DEF22819F47719A5ECCD08746B33DED36EB2EA6F75C1031",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "0DDD8E9C29BF901D1DEF22819F47719A5ECCD08746B33DED36EB2EA6F75C1031",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:627: 商品池是门店商品（`item_store_info`）在管理后台面向运营、商户及供应商的聚合呈现与管理视图：；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-0DDD8E9C29BF": "79603b9906c3459a72b0ef664cf40462bdaa227097007f80e9e2e8b9e488716d"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "79603b9906c3459a72b0ef664cf40462bdaa227097007f80e9e2e8b9e488716d"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "0DDD8E9C29BF901D1DEF22819F47719A5ECCD08746B33DED36EB2EA6F75C1031",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:627: 商品池是门店商品（`item_store_info`）在管理后台面向运营、商户及供应商的聚合呈现与管理视图：；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-0DDD8E9C29BF": "79603b9906c3459a72b0ef664cf40462bdaa227097007f80e9e2e8b9e488716d"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "79603b9906c3459a72b0ef664cf40462bdaa227097007f80e9e2e8b9e488716d"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:627: 商品池是门店商品（`item_store_info`）在管理后台面向运营、商户及供应商的聚合呈现与管理视图：；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-0DDD8E9C29BF": "79603b9906c3459a72b0ef664cf40462bdaa227097007f80e9e2e8b9e488716d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "79603b9906c3459a72b0ef664cf40462bdaa227097007f80e9e2e8b9e488716d"
+    },
+    "COV-3307531566E3": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3307531566E3025E689226959C637E745383BB8449881ED252C36AB2EEAA9FBE",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3307531566E3025E689226959C637E745383BB8449881ED252C36AB2EEAA9FBE",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:619: - 店铺后台商品池、店铺商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-3307531566E3": "ac77cf9b346408b6b83c28b91a41aba21e8fccd43040135ae43d363bc282865f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "ac77cf9b346408b6b83c28b91a41aba21e8fccd43040135ae43d363bc282865f"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3307531566E3025E689226959C637E745383BB8449881ED252C36AB2EEAA9FBE",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:619: - 店铺后台商品池、店铺商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-3307531566E3": "ac77cf9b346408b6b83c28b91a41aba21e8fccd43040135ae43d363bc282865f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "ac77cf9b346408b6b83c28b91a41aba21e8fccd43040135ae43d363bc282865f"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:619: - 店铺后台商品池、店铺商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-3307531566E3": "ac77cf9b346408b6b83c28b91a41aba21e8fccd43040135ae43d363bc282865f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ac77cf9b346408b6b83c28b91a41aba21e8fccd43040135ae43d363bc282865f"
+    },
+    "COV-3666DA7C6F57": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3666DA7C6F573444A361530530C318C0AC94243B1E08C7AB80DB4C40F076E5D9",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3666DA7C6F573444A361530530C318C0AC94243B1E08C7AB80DB4C40F076E5D9",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核实CC findItemPoolCount与Web代理，POOL-COUNT-001保留准确字段及不同筛选口径；接口合同导航不作为统一权限保证。 原始线索：aliases.md:644: | `ItemStoreInfoApi#findItemPoolCount` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java` | 商品池 Tab 数量统计 Dubbo 合同 |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-3666DA7C6F57": "f5d399f5f92bc529564c37d32ca1fb1d59e91fae029b26dac84b5b4a2afdb89d"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f5d399f5f92bc529564c37d32ca1fb1d59e91fae029b26dac84b5b4a2afdb89d"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3666DA7C6F573444A361530530C318C0AC94243B1E08C7AB80DB4C40F076E5D9",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "已核实CC findItemPoolCount与Web代理，POOL-COUNT-001保留准确字段及不同筛选口径；接口合同导航不作为统一权限保证。 原始线索：aliases.md:644: | `ItemStoreInfoApi#findItemPoolCount` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java` | 商品池 Tab 数量统计 Dubbo 合同 |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-3666DA7C6F57": "f5d399f5f92bc529564c37d32ca1fb1d59e91fae029b26dac84b5b4a2afdb89d"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f5d399f5f92bc529564c37d32ca1fb1d59e91fae029b26dac84b5b4a2afdb89d"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已核实CC findItemPoolCount与Web代理，POOL-COUNT-001保留准确字段及不同筛选口径；接口合同导航不作为统一权限保证。 原始线索：aliases.md:644: | `ItemStoreInfoApi#findItemPoolCount` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java` | 商品池 Tab 数量统计 Dubbo 合同 |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-3666DA7C6F57": "f5d399f5f92bc529564c37d32ca1fb1d59e91fae029b26dac84b5b4a2afdb89d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f5d399f5f92bc529564c37d32ca1fb1d59e91fae029b26dac84b5b4a2afdb89d"
+    },
+    "COV-3888F8CDA056": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3888F8CDA056960C38D88B7DD35969B433EA8133B4FE56F7C2A51ADB00B60F5B",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3888F8CDA056960C38D88B7DD35969B433EA8133B4FE56F7C2A51ADB00B60F5B",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:623: - 店铺商品池列表页面查询；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-3888F8CDA056": "db282512a282bdbca6896ac187d591e704dd59c3a009601162aa9ffb1dcfe023"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "db282512a282bdbca6896ac187d591e704dd59c3a009601162aa9ffb1dcfe023"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3888F8CDA056960C38D88B7DD35969B433EA8133B4FE56F7C2A51ADB00B60F5B",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:623: - 店铺商品池列表页面查询；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-3888F8CDA056": "db282512a282bdbca6896ac187d591e704dd59c3a009601162aa9ffb1dcfe023"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "db282512a282bdbca6896ac187d591e704dd59c3a009601162aa9ffb1dcfe023"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:623: - 店铺商品池列表页面查询；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-3888F8CDA056": "db282512a282bdbca6896ac187d591e704dd59c3a009601162aa9ffb1dcfe023"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "db282512a282bdbca6896ac187d591e704dd59c3a009601162aa9ffb1dcfe023"
+    },
+    "COV-60AAA53B466F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "60AAA53B466F09324EBE2840BF3862CF7F0058EC3741B3420FA1FB0F093871BE",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "60AAA53B466F09324EBE2840BF3862CF7F0058EC3741B3420FA1FB0F093871BE",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:622: - 商品池 Tab 数量统计、商品池计数；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-60AAA53B466F": "a21f8b1ab7e3dfde6bbfe4f3c7076fab0a52934125df73ef92692390717e5566"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a21f8b1ab7e3dfde6bbfe4f3c7076fab0a52934125df73ef92692390717e5566"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "60AAA53B466F09324EBE2840BF3862CF7F0058EC3741B3420FA1FB0F093871BE",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:622: - 商品池 Tab 数量统计、商品池计数；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-60AAA53B466F": "a21f8b1ab7e3dfde6bbfe4f3c7076fab0a52934125df73ef92692390717e5566"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a21f8b1ab7e3dfde6bbfe4f3c7076fab0a52934125df73ef92692390717e5566"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:622: - 商品池 Tab 数量统计、商品池计数；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-60AAA53B466F": "a21f8b1ab7e3dfde6bbfe4f3c7076fab0a52934125df73ef92692390717e5566"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a21f8b1ab7e3dfde6bbfe4f3c7076fab0a52934125df73ef92692390717e5566"
+    },
+    "COV-6C0D5DAB5E5F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6C0D5DAB5E5FA55358F52BE7FDBB161DFA35BCD12037A407F0E954C4560119B1",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "6C0D5DAB5E5FA55358F52BE7FDBB161DFA35BCD12037A407F0E954C4560119B1",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "自营/合营普通入口已审校，但该候选包含三方独立池，不能整体提升。 原始线索：aliases.md:620: - 全量商品池、自营商品池、合营商品池、三方商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-6C0D5DAB5E5F": "f9699923e6deb044d0847d6c00a0753b1e751f37ed13d62defbad861657f6825"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f9699923e6deb044d0847d6c00a0753b1e751f37ed13d62defbad861657f6825"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "6C0D5DAB5E5FA55358F52BE7FDBB161DFA35BCD12037A407F0E954C4560119B1",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "自营/合营普通入口已审校，但该候选包含三方独立池，不能整体提升。 原始线索：aliases.md:620: - 全量商品池、自营商品池、合营商品池、三方商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-6C0D5DAB5E5F": "f9699923e6deb044d0847d6c00a0753b1e751f37ed13d62defbad861657f6825"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f9699923e6deb044d0847d6c00a0753b1e751f37ed13d62defbad861657f6825"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：自营/合营普通入口已审校，但该候选包含三方独立池，不能整体提升。 原始线索：aliases.md:620: - 全量商品池、自营商品池、合营商品池、三方商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-6C0D5DAB5E5F": "f9699923e6deb044d0847d6c00a0753b1e751f37ed13d62defbad861657f6825"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f9699923e6deb044d0847d6c00a0753b1e751f37ed13d62defbad861657f6825"
+    },
+    "COV-6D38FB357F0D": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6D38FB357F0D47E9B787A59050623B0BAC6CA2B3587EDAFBDD8888F56BF00E0E",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "6D38FB357F0D47E9B787A59050623B0BAC6CA2B3587EDAFBDD8888F56BF00E0E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:628: 1. **众采后台**：平台统揽视角，支持跨店铺聚合查询全量商品池、自营商品池（`businessModel=1`）、合营商品池（`businessModel=2`），并支持基于 ES V2 引擎的查询与游标导出；；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-6D38FB357F0D": "c3c3362e1057ab7a5a997dd28bc03cd2d0c1676233b0af7bceaaf03443123754"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "c3c3362e1057ab7a5a997dd28bc03cd2d0c1676233b0af7bceaaf03443123754"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "6D38FB357F0D47E9B787A59050623B0BAC6CA2B3587EDAFBDD8888F56BF00E0E",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:628: 1. **众采后台**：平台统揽视角，支持跨店铺聚合查询全量商品池、自营商品池（`businessModel=1`）、合营商品池（`businessModel=2`），并支持基于 ES V2 引擎的查询与游标导出；；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-6D38FB357F0D": "c3c3362e1057ab7a5a997dd28bc03cd2d0c1676233b0af7bceaaf03443123754"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "c3c3362e1057ab7a5a997dd28bc03cd2d0c1676233b0af7bceaaf03443123754"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:628: 1. **众采后台**：平台统揽视角，支持跨店铺聚合查询全量商品池、自营商品池（`businessModel=1`）、合营商品池（`businessModel=2`），并支持基于 ES V2 引擎的查询与游标导出；；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-6D38FB357F0D": "c3c3362e1057ab7a5a997dd28bc03cd2d0c1676233b0af7bceaaf03443123754"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "c3c3362e1057ab7a5a997dd28bc03cd2d0c1676233b0af7bceaaf03443123754"
+    },
+    "COV-727420124489": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "72742012448926D12D10A6075D6A1BCAED279704D26FF31192483F2C320F53A5",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "72742012448926D12D10A6075D6A1BCAED279704D26FF31192483F2C320F53A5",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "已读取并将['item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml']纳入该规则代码证据及当前语义assessment；旧.wiki-state尚未发布更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-727420124489": "42a2bd4093717719bb519a1f9956d57688f29a902b131cfc9bc20111f6bf9ed7",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml": "ba6d5d1408c4bf64e3556a096e93f8cef45b794da11601621da872c3dd1a80ee",
+            "rules/POOL-COUNT-001.md": "30edf8b722d7ead91f7c5fd4e6f33e9cdc4ba98c209b0db910ecba4311b7796a"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "42a2bd4093717719bb519a1f9956d57688f29a902b131cfc9bc20111f6bf9ed7"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读取并将['item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml']纳入该规则代码证据及当前语义assessment；旧.wiki-state尚未发布更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。 正式release后复查：revision 4 的 POOL-COUNT-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-727420124489": "42a2bd4093717719bb519a1f9956d57688f29a902b131cfc9bc20111f6bf9ed7",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml": "ba6d5d1408c4bf64e3556a096e93f8cef45b794da11601621da872c3dd1a80ee",
+        "rules/POOL-COUNT-001.md": "30edf8b722d7ead91f7c5fd4e6f33e9cdc4ba98c209b0db910ecba4311b7796a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "42a2bd4093717719bb519a1f9956d57688f29a902b131cfc9bc20111f6bf9ed7"
+    },
+    "COV-7E37EC2FC65B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7E37EC2FC65B92D87528140313AFF58FC32FC39128B0D17835D15AD861324827",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "7E37EC2FC65B92D87528140313AFF58FC32FC39128B0D17835D15AD861324827",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:617: - 商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-7E37EC2FC65B": "0de7d49282193a78ad079a05f970a8bfa4fbd9a375b9e6ff7fdd7cb6cc2e5c5c"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "0de7d49282193a78ad079a05f970a8bfa4fbd9a375b9e6ff7fdd7cb6cc2e5c5c"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "7E37EC2FC65B92D87528140313AFF58FC32FC39128B0D17835D15AD861324827",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:617: - 商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-7E37EC2FC65B": "0de7d49282193a78ad079a05f970a8bfa4fbd9a375b9e6ff7fdd7cb6cc2e5c5c"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "0de7d49282193a78ad079a05f970a8bfa4fbd9a375b9e6ff7fdd7cb6cc2e5c5c"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:617: - 商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-7E37EC2FC65B": "0de7d49282193a78ad079a05f970a8bfa4fbd9a375b9e6ff7fdd7cb6cc2e5c5c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0de7d49282193a78ad079a05f970a8bfa4fbd9a375b9e6ff7fdd7cb6cc2e5c5c"
+    },
+    "COV-8C0CC801B83D": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "8C0CC801B83D380AF7F445ABD459F9B7028329504712628FB9EE402274B701DB",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "8C0CC801B83D380AF7F445ABD459F9B7028329504712628FB9EE402274B701DB",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:651: 商品池 众采商品池 店铺商品池 全量商品池 自营商品池 合营商品池 ItemStoreInfoController findItemStoreList findItemPoolCount ItemStoreInfoV2Controller jzzcDownload；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-8C0CC801B83D": "22a189965a2485105a293e6d79d3e502e4e7d1af21e90a9aedc84d5118c5c246"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "22a189965a2485105a293e6d79d3e502e4e7d1af21e90a9aedc84d5118c5c246"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "8C0CC801B83D380AF7F445ABD459F9B7028329504712628FB9EE402274B701DB",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:651: 商品池 众采商品池 店铺商品池 全量商品池 自营商品池 合营商品池 ItemStoreInfoController findItemStoreList findItemPoolCount ItemStoreInfoV2Controller jzzcDownload；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-8C0CC801B83D": "22a189965a2485105a293e6d79d3e502e4e7d1af21e90a9aedc84d5118c5c246"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "22a189965a2485105a293e6d79d3e502e4e7d1af21e90a9aedc84d5118c5c246"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:651: 商品池 众采商品池 店铺商品池 全量商品池 自营商品池 合营商品池 ItemStoreInfoController findItemStoreList findItemPoolCount ItemStoreInfoV2Controller jzzcDownload；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-8C0CC801B83D": "22a189965a2485105a293e6d79d3e502e4e7d1af21e90a9aedc84d5118c5c246"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "22a189965a2485105a293e6d79d3e502e4e7d1af21e90a9aedc84d5118c5c246"
+    },
+    "COV-97E45E46D51F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "97E45E46D51F49F8EF18EB80C2F065B3E20A3919A11393DA75C5096A582FE1C1",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "97E45E46D51F49F8EF18EB80C2F065B3E20A3919A11393DA75C5096A582FE1C1",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:618: - 众采后台商品池、众采商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-97E45E46D51F": "98219143a9dac00bb9a9a8fbf68b5d01dee7640a2b865347cf23bc62a0c4f70a"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "98219143a9dac00bb9a9a8fbf68b5d01dee7640a2b865347cf23bc62a0c4f70a"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "97E45E46D51F49F8EF18EB80C2F065B3E20A3919A11393DA75C5096A582FE1C1",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:618: - 众采后台商品池、众采商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-97E45E46D51F": "98219143a9dac00bb9a9a8fbf68b5d01dee7640a2b865347cf23bc62a0c4f70a"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "98219143a9dac00bb9a9a8fbf68b5d01dee7640a2b865347cf23bc62a0c4f70a"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:618: - 众采后台商品池、众采商品池；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-97E45E46D51F": "98219143a9dac00bb9a9a8fbf68b5d01dee7640a2b865347cf23bc62a0c4f70a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "98219143a9dac00bb9a9a8fbf68b5d01dee7640a2b865347cf23bc62a0c4f70a"
+    },
+    "COV-9E043421A101": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "9E043421A101CDB274B355038D1A1FA27F1C2EC1CE941573F087BC25ACB668DB",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "9E043421A101CDB274B355038D1A1FA27F1C2EC1CE941573F087BC25ACB668DB",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "已读取并将['item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml']纳入该规则代码证据及当前语义assessment；旧.wiki-state尚未发布更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-9E043421A101": "69d9568105d5d6da96344061ec5568f1b01b722e5819668ef0abc08dddfcfb1d",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+            "rules/POOL-COUNT-001.md": "30edf8b722d7ead91f7c5fd4e6f33e9cdc4ba98c209b0db910ecba4311b7796a"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "69d9568105d5d6da96344061ec5568f1b01b722e5819668ef0abc08dddfcfb1d"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读取并将['item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml']纳入该规则代码证据及当前语义assessment；旧.wiki-state尚未发布更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。 正式release后复查：revision 4 的 POOL-COUNT-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-9E043421A101": "69d9568105d5d6da96344061ec5568f1b01b722e5819668ef0abc08dddfcfb1d",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+        "rules/POOL-COUNT-001.md": "30edf8b722d7ead91f7c5fd4e6f33e9cdc4ba98c209b0db910ecba4311b7796a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "69d9568105d5d6da96344061ec5568f1b01b722e5819668ef0abc08dddfcfb1d"
+    },
+    "COV-B9205302050F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B9205302050F1D6771C75CB00BF80FF8BFC9E08346AD918D67DA81CA0422B0FB",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "B9205302050F1D6771C75CB00BF80FF8BFC9E08346AD918D67DA81CA0422B0FB",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "别名指向三方独立入口，当前五卡仅V1/V2普通池；保留专属入口待核验。 原始线索：aliases.md:643: | `ItemThirdStoreInfoController#findItemStoreList` | `item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdStoreInfoController.java` | 三方店铺商品池列表入口 |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-B9205302050F": "eae7c3e83c37f35819d310c3c7b3336d99f43200f07371079da8cd924155deb9"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "eae7c3e83c37f35819d310c3c7b3336d99f43200f07371079da8cd924155deb9"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "B9205302050F1D6771C75CB00BF80FF8BFC9E08346AD918D67DA81CA0422B0FB",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "别名指向三方独立入口，当前五卡仅V1/V2普通池；保留专属入口待核验。 原始线索：aliases.md:643: | `ItemThirdStoreInfoController#findItemStoreList` | `item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdStoreInfoController.java` | 三方店铺商品池列表入口 |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-B9205302050F": "eae7c3e83c37f35819d310c3c7b3336d99f43200f07371079da8cd924155deb9"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "eae7c3e83c37f35819d310c3c7b3336d99f43200f07371079da8cd924155deb9"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：别名指向三方独立入口，当前五卡仅V1/V2普通池；保留专属入口待核验。 原始线索：aliases.md:643: | `ItemThirdStoreInfoController#findItemStoreList` | `item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/third/store/controller/ItemThirdStoreInfoController.java` | 三方店铺商品池列表入口 |；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 deferred。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-B9205302050F": "eae7c3e83c37f35819d310c3c7b3336d99f43200f07371079da8cd924155deb9"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "eae7c3e83c37f35819d310c3c7b3336d99f43200f07371079da8cd924155deb9"
+    },
+    "COV-CBA64F74C1CB": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "CBA64F74C1CBCDD84A7C1811A0C7B398D90C8AA70A0EE79DEA635FBD8781318C",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "CBA64F74C1CBCDD84A7C1811A0C7B398D90C8AA70A0EE79DEA635FBD8781318C",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:613: ## 商品池（众采后台与店铺后台）；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-CBA64F74C1CB": "b28e633b7e19b2216c1f5b64e49043ebf04d07e02bf02a044046361d45332e01"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b28e633b7e19b2216c1f5b64e49043ebf04d07e02bf02a044046361d45332e01"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "CBA64F74C1CBCDD84A7C1811A0C7B398D90C8AA70A0EE79DEA635FBD8781318C",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:613: ## 商品池（众采后台与店铺后台）；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-CBA64F74C1CB": "b28e633b7e19b2216c1f5b64e49043ebf04d07e02bf02a044046361d45332e01"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "b28e633b7e19b2216c1f5b64e49043ebf04d07e02bf02a044046361d45332e01"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:613: ## 商品池（众采后台与店铺后台）；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-CBA64F74C1CB": "b28e633b7e19b2216c1f5b64e49043ebf04d07e02bf02a044046361d45332e01"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "b28e633b7e19b2216c1f5b64e49043ebf04d07e02bf02a044046361d45332e01"
+    },
+    "COV-DF9F4BD285BB": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "DF9F4BD285BB5E5565B88241A9296AD7126DA4C657A4533CB1D91BD38CCB794E",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "DF9F4BD285BB5E5565B88241A9296AD7126DA4C657A4533CB1D91BD38CCB794E",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "已读取并将['item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java']纳入该规则代码证据及当前语义assessment；旧.wiki-state尚未发布更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-DF9F4BD285BB": "a01366f7c0685fb63abbe4d3472b49e8b02268a7490598123cd2b918fee2d623",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java": "00fb27cb80af600254d423d7fed08293a17ef45ec8bee0902356d41c4ff6114c",
+            "rules/POOL-TAB-001.md": "8048cf733221ffe6e484c6563ee1407c9e96138f6c27e188b0c4255cc4e4cc6c"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a01366f7c0685fb63abbe4d3472b49e8b02268a7490598123cd2b918fee2d623"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读取并将['item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java']纳入该规则代码证据及当前语义assessment；旧.wiki-state尚未发布更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。 正式release后复查：revision 4 的 POOL-TAB-001 evidence已包含 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-DF9F4BD285BB": "a01366f7c0685fb63abbe4d3472b49e8b02268a7490598123cd2b918fee2d623",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java": "00fb27cb80af600254d423d7fed08293a17ef45ec8bee0902356d41c4ff6114c",
+        "rules/POOL-TAB-001.md": "8048cf733221ffe6e484c6563ee1407c9e96138f6c27e188b0c4255cc4e4cc6c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a01366f7c0685fb63abbe4d3472b49e8b02268a7490598123cd2b918fee2d623"
+    },
+    "COV-F4BAEC38E831": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "F4BAEC38E83149A73B2D3C801F19C30F88BC34E969D68A71B29821F4F52BDFE4",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "F4BAEC38E83149A73B2D3C801F19C30F88BC34E969D68A71B29821F4F52BDFE4",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "已读取并将['item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java']纳入该规则代码证据及当前语义assessment；旧.wiki-state尚未发布更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-F4BAEC38E831": "134d1f8ccdf283126202b66b129910fa8a72724fa4161125c081f21d2ecb77a1",
+            "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java": "6b780f461078c868b5392299aba0331254a246b4ec0e9805b51ae768f0009a4a",
+            "rules/POOL-EXPORT-001.md": "e38b8ca0662e067f9ff9b3b824e8f4b42b0f047388300fd31af75827516b3a24"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "134d1f8ccdf283126202b66b129910fa8a72724fa4161125c081f21d2ecb77a1"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读取并将['item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java']纳入该规则代码证据及当前语义assessment；旧.wiki-state尚未发布更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。 正式release后复查：revision 4 的 POOL-EXPORT-001 evidence已包含 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F4BAEC38E831": "134d1f8ccdf283126202b66b129910fa8a72724fa4161125c081f21d2ecb77a1",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java": "6b780f461078c868b5392299aba0331254a246b4ec0e9805b51ae768f0009a4a",
+        "rules/POOL-EXPORT-001.md": "e38b8ca0662e067f9ff9b3b824e8f4b42b0f047388300fd31af75827516b3a24"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "134d1f8ccdf283126202b66b129910fa8a72724fa4161125c081f21d2ecb77a1"
+    },
+    "COV-F4BB968887B9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "F4BB968887B9AF5FB253DF04B50FE9BB8934796E79B0612DC6D8F84EF9DB8873",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "F4BB968887B9AF5FB253DF04B50FE9BB8934796E79B0612DC6D8F84EF9DB8873",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:621: - 商品池导出、众采后台商品池导出；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "f50d31e3ea141d548aaa27fbbb4b372a2213a7f590e3cfa7445dc4a11b9b48be",
+            "coverage.json#COV-F4BB968887B9": "eddcb84c29ae019dc94a80293eeb825f0cb7b2049e3e373bebbd88ef460ed91f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "eddcb84c29ae019dc94a80293eeb825f0cb7b2049e3e373bebbd88ef460ed91f"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "F4BB968887B9AF5FB253DF04B50FE9BB8934796E79B0612DC6D8F84EF9DB8873",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:621: - 商品池导出、众采后台商品池导出；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-F4BB968887B9": "eddcb84c29ae019dc94a80293eeb825f0cb7b2049e3e373bebbd88ef460ed91f"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "eddcb84c29ae019dc94a80293eeb825f0cb7b2049e3e373bebbd88ef460ed91f"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此导航由POOL-AUTH/TAB/COUNT/AGG/EXPORT五卡及pool-query-and-export生命周期承接；仅确认所列V1/V2源码范围，不包含可信身份或外围任务交付保证。 原始线索：aliases.md:621: - 商品池导出、众采后台商品池导出；责任人待指定，复查日期2026-10-19。 2026-09-19复查：商品池导航段当前语义不变；价格/商品详情短别名变更不扩大本候选证据范围，原处置保留。 本轮复核aliases商品池段已将强身份隔离改为请求参数筛选、10k改为独立预检、NO_TAB仅表头列；当前与五卡源码边界一致。三方专属入口尚未逐方法复核的原deferred仍保留，非运行交付保证。负责人待指定，复核日期2026-10-19。 终审：复核当前商品池段与五张卡：请求参数筛选不证明身份绑定，导出10k是独立预检，NO_TAB移除列不筛商品；本条处置维持已核验V1/V2范围，三方入口deferred继续开放。\n2026-09-20 别名局部复核：商品池导航段未变：请求参数筛选不证明身份绑定、10k 为独立预检、NO_TAB 仅移除列；普通 V1/V2 范围维持，三方独立池的 deferred 保持开放。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-F4BB968887B9": "eddcb84c29ae019dc94a80293eeb825f0cb7b2049e3e373bebbd88ef460ed91f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "eddcb84c29ae019dc94a80293eeb825f0cb7b2049e3e373bebbd88ef460ed91f"
+    }
+  },
+  "schema_version": 2,
+  "updated_at": "2026-09-20"
+}

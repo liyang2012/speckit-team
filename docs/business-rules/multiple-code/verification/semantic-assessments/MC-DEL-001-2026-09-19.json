@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-DEL-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "当前源码逐项复核并修正已发现边界；既有证据保留。",
+  "source_hashes": {
+    "rules/MC-DEL-001.md": "576ba1506668137ed9338b4519a001c227293c5b10716e75751ad4415416b919",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java": "ae96722d71b56cc6e3d412e81b3b6a5315d7e02c32ef930baa7d90ecbb2da45a",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java": "c53775053ce555e5513df7ec9f1878ae9cba6e4e9228118c59fa04430a0016fb",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java": "27ec881097d6afe93c2a1c267acf7b5c06efa3b55ff4c90be8e3c385dd9b7b2f",
+    "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml": "94ebb0ff235eb506eb5c6c57b96b5645863af6814abbd08218ba3ae9db9c4efa",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java": "801ce085225be8abd90c35c0269b60465dffb506bfb38823fa7b65170ca8fd90",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java": "a96ea9a46fda7d5860e05faa15cde6b7af98ec028d635eccc14ec687646e1131",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java": "9ea3cd16086ee1d42dfc8efda4afec014f17e7d18c6179dc6c0fa0ff226bb907",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java": "0c33a3c3bfbf03edf6743050b10aeaeb8d9b2f707a7f67d64f33d6c0ee666509"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "活动id/type查询is_delete0，500一批、info_active_id游标；设置DELETE/isDelete1/activeState2并调用handActive。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "每条独立tran；Redis SREM在事务链但不参与DB事务。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "count/500+1固定上限，末条ID推进；失败false不重试，不能承诺并发全部处理。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "创建serializer与raw双层SREM一致；反向key保留，SREM结果未核实，异常catch；修复空DB不清残留。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/self/service/impl/ItemStoreSelfCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/third/service/impl/ItemStoreThirdCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/mapper/ItemStoreInfoActiveMapper.java",
+        "jzt-item-consumer/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/redis/RedisItemStoreInfoActiveRelationHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/MultipleCodeHandleService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java"
+      ]
+    }
+  ]
+}

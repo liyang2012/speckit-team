@@ -1,0 +1,810 @@
+{
+  "capability": {
+    "slug": "product-pool",
+    "wiki_revision": 9
+  },
+  "rules": {
+    "POOL-AGG-001": {
+      "assessment": {
+        "change_summary": "商品池 V1 聚合顺序与 V2 可选比价；纠正历史范围和保证，逐项读取当前源码。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "V1 应用服务先获取三方价格/库存同步开关写入 QO，再调用 CC 列表，随后对 isDuplicate=1 的记录批量填充营销活动详情（无匹配详情时赋空 DTO）。此开关调用在方法中没有 businessModel=3 判断。\n\nV1 控制器仅在列表非空时，以 itemStoreId 集合查询状态 1/4/7/8/17/18、开始时间为当前时间向前一个日历月的订单；再取上月销量和比价。每项填充未支付、待审核、待接单/发货等库存/订单派生字段；supplierId 非空时额外逐项查上次供货价并设置 salesLastMonth（无销量时为 0）。最后填服务费率与控制器营销标签。三方模式查询导单系数的局部片段有 catch，但不覆盖其他聚合。\n\nV2 控制器查得非空列表后，只有 isLoadPriceComparison=true 才调用比价；否则仍给各项初始化空比价 DTO。不能把 V1 所有订单/销量增强套用到 V2。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList",
+              "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java#ItemStoreInfoService#findItemStoreList",
+              "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java#ItemStoreInfoService#fillActiveInfo",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller#findItemStoreList"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "这些读/参数组装入口没有建立跨服务事务或跨查询统一快照；不把正常返回等同于下游状态一致。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "V1 先同步开关、CC 列表、应用层活动信息，再控制器订单/销量/比价与逐项填充；V2 先列表后可选比价。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "V1 的订单、销量、比价、营销调用和 V2 比价没有统一局部 try/catch；只确认三方导单系数片段有保护。不承诺所有增强失败均降级返回。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "POOL-AGG-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+          "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+          "rules/POOL-AGG-001.md": "b7ce6448a4e38a05bbc28070b5d6acfab4cb9a1fbf669cba0bdd6ebbe11f1396"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验商品池列表分页结果的多源数据在途订单、销量、比价及活动品增强规则。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "列表结果查出后，跨 RPC 组装在途订单状态、供应计划上月销量、比价中心竞品价格以及营销中心一品多码活动品属性。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+                  "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "外部接口调用在主查询后于应用层多源组装，不占用数据库连接或长事务。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+                  "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先获取主商品列表，再并行/串行批量提取 ID 集合调用各外部系统并回填对象。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+                  "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "外部辅助数据源异常时局部捕获降级，保证基础商品列表正常展示。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+                  "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-16",
+            "rule_id": "POOL-AGG-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+              "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+              "rules/POOL-AGG-001.md": "93db29651767cb340086dec56e44b331070315d806fbace6bb1ba96985ddebc7"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-16",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+            "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+            "rules/POOL-AGG-001.md": "93db29651767cb340086dec56e44b331070315d806fbace6bb1ba96985ddebc7"
+          },
+          "reviewer": "Antigravity",
+          "semantic_verified_at": "2026-09-16"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+        "rules/POOL-AGG-001.md": "b7ce6448a4e38a05bbc28070b5d6acfab4cb9a1fbf669cba0bdd6ebbe11f1396"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "POOL-AUTH-001": {
+      "assessment": {
+        "change_summary": "商品池查询范围装配与身份校验边界；纠正历史范围和保证，逐项读取当前源码。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "`ItemStoreInfoController#findItemStoreList` 先要求 `tabType` 非空；当 `storeId` 为空且 `businessModel != 3` 时，使用请求中的 `permission`、`storeType`、`isActive`、`isOpen` 查询销售店铺集合并设置 `storeIds`。已指定店铺或三方模式跳过该集合装配。\n\n`isPartner` 仅由请求 `supplierId` 是否非空决定，用于后续供应信息填充。此方法的 `@FillAuth` 与从 `AuthTokenContext` 设置权限的代码均为注释，`checkItemStoreListQO` 只检查 Tab。当前证据不能证明请求的店铺/供应商已绑定可信登录身份；鉴权可能在外围完成，但必须另查实际拦截链。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#checkItemStoreListQO"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "这些读/参数组装入口没有建立跨服务事务或跨查询统一快照；不把正常返回等同于下游状态一致。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "先校验 Tab 和装配销售店铺，再判断互斥状态；互斥返回前可能已调用销售中心。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "销售中心调用无本地 try/catch；空集合的最终数据库行为未由此控制器证明。不能承诺调用异常安全降级为空。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "POOL-AUTH-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "rules/POOL-AUTH-001.md": "2b42cd61d01caffa7016fcbf801450ea7c4591ad09719158fcab892276e91461"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验众采后台与店铺后台双端数据权限与店铺/供应商隔离门禁。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "众采后台未传 storeId 时通过 saleApiClient 批量装配多店铺 ID 聚合；店铺后台强制单店铺隔离，合营供应商按 supplierId 严格行级过滤。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "只读查询不启动本地事务，依赖远程 RPC 接口保证入参范围边界。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先执行入参校验与店铺/供应商维度填充，再执行业务模式判断与排序设置，最后组装查询条件。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "未传必选参数或销售店铺服务异常时安全阻断或降级为空列表，不泄露越权数据。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-16",
+            "rule_id": "POOL-AUTH-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+              "rules/POOL-AUTH-001.md": "2fc6253cfe908e47ef60a9b06e866c6b1396ed2374617cbfb488d7a5c9982c71"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-16",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+            "rules/POOL-AUTH-001.md": "2fc6253cfe908e47ef60a9b06e866c6b1396ed2374617cbfb488d7a5c9982c71"
+          },
+          "reviewer": "Antigravity",
+          "semantic_verified_at": "2026-09-16"
+        },
+        {
+          "assessment": {
+            "change_summary": "核验众采后台与店铺后台双端数据权限与店铺/供应商隔离门禁。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "众采后台未传 storeId 时通过 saleApiClient 批量装配多店铺 ID 聚合；店铺后台强制单店铺隔离，合营供应商按 supplierId 严格行级过滤。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "只读查询不启动本地事务，依赖远程 RPC 接口保证入参范围边界。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先执行入参校验与店铺/供应商维度填充，再执行业务模式判断与排序设置，最后组装查询条件。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "未传必选参数或销售店铺服务异常时安全阻断或降级为空列表，不泄露越权数据。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-16",
+            "rule_id": "POOL-AUTH-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+              "rules/POOL-AUTH-001.md": "189449b51395d1d32c18f26495a79649c1eb2fff3cbc05fd5aced83e3f3c27c6"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-16",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+            "rules/POOL-AUTH-001.md": "189449b51395d1d32c18f26495a79649c1eb2fff3cbc05fd5aced83e3f3c27c6"
+          },
+          "reviewer": "Antigravity",
+          "semantic_verified_at": "2026-09-16"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "rules/POOL-AUTH-001.md": "2b42cd61d01caffa7016fcbf801450ea7c4591ad09719158fcab892276e91461"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "POOL-COUNT-001": {
+      "assessment": {
+        "change_summary": "复读 Web findItemPoolCount 1100–1106行以及CC 2497–2568行，标题规范为商品池V1数量统计：ERP开关装配、已上架/待上架/首营/库存预警分别计数，未动销为0；不是全部Tab或三方首页统计。 全部声明源码指纹与前次审校一致；未变化行为沿用前次范围。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "复读 Web findItemPoolCount 1100–1106行以及CC 2497–2568行，标题规范为商品池V1数量统计：ERP开关装配、已上架/待上架/首营/库存预警分别计数，未动销为0；不是全部Tab或三方首页统计。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "rule",
+            "conclusion": "沿用前次已核验结论；本次全部声明源码指纹未变，业务主题澄清不改变本项范围：Web 入口先按请求 storeId 查询 ZAD 分公司编码并传给 CC；CC 读取 ERP 开关并将 erpOpenFlag 设为字符串 1/0，然后逐项计数。\n\n- `onShelf`：shelf_status=3；storeId、businessModelRange、非空 supplierId 是条件式附加过滤，并非强制必传。\n- `toOnShelf`：shelf_status != 3；沿用上述条件，额外仅在 isDuplicate 非空时过滤。不能改写为固定 in(1,2,4)。\n- `firstMarketingReview`：按 storeId 分别统计 TO_SUBMIT、TO_EXTRACT、TO_AUDIT、AUDITING 后相加；Mapper 明确要求 is_delete=0。该计数没有复用供应商、经营模式筛选。\n- `inventoryWarning`：调用 selectWarningStoreItemCount；SQL 合并指定商品/默认策略，计算自有库存减自有专属和自有公共占用，小于 warning_value，另有上架、有效、ERP 可售、禁销排除及可选范围过滤。\n- `immovablePin`：本入口固定为 0。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemPoolCount",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "沿用前次已核验结论；本次全部声明源码指纹未变，业务主题澄清不改变本项范围：这些读/参数组装入口没有建立跨服务事务或跨查询统一快照；不把正常返回等同于下游状态一致。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "沿用前次已核验结论；本次全部声明源码指纹未变，业务主题澄清不改变本项范围：先 ERP 标记，再上下架、四个首营计数、库存预警，最终组装 CO；未动销直接赋 0。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "沿用前次已核验结论；本次全部声明源码指纹未变，业务主题澄清不改变本项范围：此方法未包裹统一兜底或事务一致性快照；缓存、RPC、Mapper 失败能否由外围处理须另查，不能承诺默认值或网关熔断。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount"
+            ],
+            "result": "confirmed"
+          }
+        ],
+        "reviewed_at": "2026-09-20",
+        "rule_id": "POOL-COUNT-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml": "ba6d5d1408c4bf64e3556a096e93f8cef45b794da11601621da872c3dd1a80ee",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "rules/POOL-COUNT-001.md": "e3fece507e3bd24fd89f30aeada9cfbd60148e7bbdeed5b698c75661e8a2b88c"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验商品池各 Tab 数量动态实时统计与 ERP 开通状态标记规则。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "findItemPoolCount 依据 storeId、businessModel、supplierId 实时 selectCount 聚合统计已上架、待上架及首营审核中数量；通过 commonCacheApi 获取 ERP 开通状态。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "数量统计为多路只读聚合统计，不开启事务。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先拉取分公司 ERP 开通标记，再按条件分别执行已上架与待上架查询包装至 ItemStoreListCountCO。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "公共缓存不可用时降级或报错，不影响商品物理主表。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-16",
+            "rule_id": "POOL-COUNT-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+              "rules/POOL-COUNT-001.md": "6df0b3971d283673e41e9eb8763fb36225d1fd274654e097b669f21584b81459"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-16",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+            "rules/POOL-COUNT-001.md": "6df0b3971d283673e41e9eb8763fb36225d1fd274654e097b669f21584b81459"
+          },
+          "reviewer": "Antigravity",
+          "semantic_verified_at": "2026-09-16"
+        },
+        {
+          "assessment": {
+            "change_summary": "商品池 V1 计数口径与 ERP 标记装配；纠正历史范围和保证，逐项读取当前源码。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "Web 入口先按请求 storeId 查询 ZAD 分公司编码并传给 CC；CC 读取 ERP 开关并将 erpOpenFlag 设为字符串 1/0，然后逐项计数。\n\n- `onShelf`：shelf_status=3；storeId、businessModelRange、非空 supplierId 是条件式附加过滤，并非强制必传。\n- `toOnShelf`：shelf_status != 3；沿用上述条件，额外仅在 isDuplicate 非空时过滤。不能改写为固定 in(1,2,4)。\n- `firstMarketingReview`：按 storeId 分别统计 TO_SUBMIT、TO_EXTRACT、TO_AUDIT、AUDITING 后相加；Mapper 明确要求 is_delete=0。该计数没有复用供应商、经营模式筛选。\n- `inventoryWarning`：调用 selectWarningStoreItemCount；SQL 合并指定商品/默认策略，计算自有库存减自有专属和自有公共占用，小于 warning_value，另有上架、有效、ERP 可售、禁销排除及可选范围过滤。\n- `immovablePin`：本入口固定为 0。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemPoolCount",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "这些读/参数组装入口没有建立跨服务事务或跨查询统一快照；不把正常返回等同于下游状态一致。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先 ERP 标记，再上下架、四个首营计数、库存预警，最终组装 CO；未动销直接赋 0。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "此方法未包裹统一兜底或事务一致性快照；缓存、RPC、Mapper 失败能否由外围处理须另查，不能承诺默认值或网关熔断。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "POOL-COUNT-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml": "ba6d5d1408c4bf64e3556a096e93f8cef45b794da11601621da872c3dd1a80ee",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+              "rules/POOL-COUNT-001.md": "30edf8b722d7ead91f7c5fd4e6f33e9cdc4ba98c209b0db910ecba4311b7796a"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml": "ba6d5d1408c4bf64e3556a096e93f8cef45b794da11601621da872c3dd1a80ee",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+            "rules/POOL-COUNT-001.md": "30edf8b722d7ead91f7c5fd4e6f33e9cdc4ba98c209b0db910ecba4311b7796a"
+          },
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "重新阅读具名入口并规范业务主题；原报告保留，运行效果未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml": "ba6d5d1408c4bf64e3556a096e93f8cef45b794da11601621da872c3dd1a80ee",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "rules/POOL-COUNT-001.md": "e3fece507e3bd24fd89f30aeada9cfbd60148e7bbdeed5b698c75661e8a2b88c"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-20"
+    },
+    "POOL-EXPORT-001": {
+      "assessment": {
+        "change_summary": "商品池导出列选择、独立预检与 V2 游标参数；纠正历史范围和保证，逐项读取当前源码。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "`getHeaders` 在 supplierId 非空时将首列标题改为“上下架状态”，否则为“状态”；NO_TAB 时不加入 distributionChannel 列，其他 Tab 加入。实现没有按“智药通”值二次过滤商品记录，列选择也不能证明所有导出表面的脱敏。\n\n`downloadCheck` 是独立预检入口：设置 pageIndex=1、pageSize=10000、补 branchId；仅枚举中列出的上架/待上架/NO_TAB/预警/未动销/效期/下架分支查数量并调用 DownLoadConfig.downLoadCheck。count=0 或 >10000 抛错，其余通过。不能由此证明每个导出请求都先调用预检。\n\n`jzzcDownload` 的 NO_TAB 分支查询数据并按模式选择普通或三方表头，返回 records/headers/页信息。V2 downloadExcel 把 echoInfo 转为 searchAfter；仅输入 pageSize=1 且 pageIndex=1 时请求总数，随后将 pageIndex 重置为 1，返回新 echoInfo 供调用方继续分页。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#getHeaders",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#jzzcDownload",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#downloadCheck",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller#downloadExcel",
+              "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "这些读/参数组装入口没有建立跨服务事务或跨查询统一快照；不把正常返回等同于下游状态一致。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#getHeaders"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "downloadCheck 与实际导出是不同入口；V2 先接收上次游标、设置总数开关、重置页码，再调用服务并返回游标。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#getHeaders"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "预检抛 ItemException；任务中心是否重试、是否始终执行预检以及文件最终生成均未在证据中保证。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#getHeaders"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "POOL-EXPORT-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+          "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java": "6b780f461078c868b5392299aba0331254a246b4ec0e9805b51ae768f0009a4a",
+          "rules/POOL-EXPORT-001.md": "e38b8ca0662e067f9ff9b3b824e8f4b42b0f047388300fd31af75827516b3a24"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验众采后台与店铺后台导出差异化字段脱敏、列头适配及数量上限流控规则。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "众采后台无 Tab 导出强制剔除销售渠道字段并屏蔽智药通渠道；供应商导出自适应展示上下架状态；单次导出强制上限 10000 条；ES V2 采用 searchAfter 游标导出。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "导出读取过程走只读游标或任务中心异步任务，无写事务。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先执行 downloadCheck 单批次 10000 条上限校验，再按身份自适应组装表头，最后流式写出或提交任务中心。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "超过 10000 条门禁时拦截并提示用户缩小筛选范围。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-16",
+            "rule_id": "POOL-EXPORT-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+              "rules/POOL-EXPORT-001.md": "0e7a6aabc0a3b211be8664c791ec9c70f76d99a28b26d93a23296fccfc86f229"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-16",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+            "rules/POOL-EXPORT-001.md": "0e7a6aabc0a3b211be8664c791ec9c70f76d99a28b26d93a23296fccfc86f229"
+          },
+          "reviewer": "Antigravity",
+          "semantic_verified_at": "2026-09-16"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java": "6b780f461078c868b5392299aba0331254a246b4ec0e9805b51ae768f0009a4a",
+        "rules/POOL-EXPORT-001.md": "e38b8ca0662e067f9ff9b3b824e8f4b42b0f047388300fd31af75827516b3a24"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "POOL-TAB-001": {
+      "assessment": {
+        "change_summary": "商品池 Tab 映射与 V1 互斥返回规则；纠正历史范围和保证，逐项读取当前源码。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "当前枚举为 PUT_ON=1、INVENTORY_WARNING=2、IMMOVABLE_PIN=3、TO_PUT_ON=4、FIRST_MARKETING_APPROVE=5、NO_TAB=6、LVALIDITY=7、SUPPLIER_LVALIDITY=8、OUT_OF_STOCK=9、READY_OPERATE=10、NEW_ITEM=11、STORE_AREA=12、NEAR_EXPIRED=13、PUT_DOWN=14。枚举存在不等于本入口都支持。\n\nV1 列表中，PUT_ON 且显式 `shelfStatus != 3`，或 TO_PUT_ON 且 `shelfStatus == 3`，返回 `PageVo(null)`，跳过后续商品列表服务调用。IMMOVABLE_PIN 分支检查的是 **pageIndex > 20000**，不是 pageIndex×pageSize 或总记录数。首营审批 Tab 单独调用 `getStroreSalesApplyList`；不在本方法受支持分支内的 Tab 返回成功空响应。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "这些读/参数组装入口没有建立跨服务事务或跨查询统一快照；不把正常返回等同于下游状态一致。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "销售范围装配早于互斥判断，branchId 查询和商品列表调用在互斥判断后。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "pageIndex 超限抛 ItemException；仅互斥正常返回不需补偿。不能断言此前没有任何 RPC/SQL，因为销售店铺集合装配在前。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "POOL-TAB-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java": "00fb27cb80af600254d423d7fed08293a17ef45ec8bee0902356d41c4ff6114c",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+          "rules/POOL-TAB-001.md": "8048cf733221ffe6e484c6563ee1407c9e96138f6c27e188b0c4255cc4e4cc6c"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验商品池各 Tab 分类映射、互斥状态短路过滤及深度分页熔断。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "支持已上架、待上架、库存预警等多 Tab；已上架 Tab 选非已上架状态或待上架 Tab 选已上架状态直接短路返回空分页；未动销 Tab 翻页超过 20000 触发熔断。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "纯内存状态判定与互斥拦截，不涉及数据库事务。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "在发起底层数据库或 ES 查询前优先执行互斥状态判定，若互斥立即 short-circuit 返回。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "未动销深度翻页抛出 ItemException，向前端友好提示数据上限。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-16",
+            "rule_id": "POOL-TAB-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+              "rules/POOL-TAB-001.md": "8378d6562b6cd9e1034311b452a93331f8bdcabe0d6bb84f23d34088d3c8d796"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-16",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+            "rules/POOL-TAB-001.md": "8378d6562b6cd9e1034311b452a93331f8bdcabe0d6bb84f23d34088d3c8d796"
+          },
+          "reviewer": "Antigravity",
+          "semantic_verified_at": "2026-09-16"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java": "00fb27cb80af600254d423d7fed08293a17ef45ec8bee0902356d41c4ff6114c",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "rules/POOL-TAB-001.md": "8048cf733221ffe6e484c6563ee1407c9e96138f6c27e188b0c4255cc4e4cc6c"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

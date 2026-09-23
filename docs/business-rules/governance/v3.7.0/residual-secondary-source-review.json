@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-09-20",
+  "reviewer": "Codex /root/finish_retrieval（只读源码抽查与已授权文档修正）",
+  "scope": [
+    "qualification-compliance",
+    "risk-control",
+    "sales-restriction",
+    "multiple-code",
+    "category-brand-tag",
+    "engineering-support",
+    "supply-procurement"
+  ],
+  "runtime_verification": "unverified",
+  "rules_or_production_code_modified": false,
+  "index_release_delegated_to": "root",
+  "changes": [
+    {
+      "path": "docs/business-rules/engineering-support/README.md",
+      "line_before": 99,
+      "before": "| XXL-Job | 3/5 配置 | front-server 和 front-web 无定时任务 |",
+      "after": "| XXL-Job | 3/5 配置 | front-server 和 front-web 未登记 XXL-Job 配置；front-server 另有 `@Scheduled` 缓存刷新声明，实际调度运行未验证 |",
+      "rule_ids": [
+        "ES-ACTUATOR-001",
+        "ES-THREADPOOL-001"
+      ],
+      "reason": "未登记XXL-Job不能推导为没有其他定时任务；只说明现有调度声明，不保证运行。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/commoncache/service/impl/CommonCacheServiceImpl.java",
+          "line_start": 263,
+          "line_end": 265,
+          "sha256": "83b8171158c94512302718352319aba4f8a038d23655e0facca5380c9c9ac2c7"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/commoncache/service/impl/CommonCacheServiceImpl.java",
+          "line_start": 1360,
+          "line_end": 1370,
+          "sha256": "83b8171158c94512302718352319aba4f8a038d23655e0facca5380c9c9ac2c7"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/category-brand-tag/README.md",
+      "line_before": 14,
+      "before": "- **字典系统（DictItem）**：统一字典类型枚举、内存/Redis双缓存",
+      "after": "- **字典系统（DictItem）**：已声明的字典类型枚举；名称到编码查询先内存后DB，编码到名称查询直接查DB。税务分类的内存/Redis可选缓存是独立路径。",
+      "rule_ids": [
+        "CB-DICT-001"
+      ],
+      "reason": "首页把税务分类的可选缓存错误外推为字典双缓存；同步已审卡片的两个查询入口边界。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/DictitemDubboApiImpl.java",
+          "line_start": 432,
+          "line_end": 461,
+          "sha256": "eee6d4a626ae1b77933eb675e4a4d1c3e2c01c260d3f4f274a4865bc8cc48536"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java",
+          "line_start": 59,
+          "line_end": 103,
+          "sha256": "41fa38b3223eeaba93c0ce3448cee26f78a226263365074e06ad9882eff027db"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/category-brand-tag/README.md",
+      "line_before": 104,
+      "before": "| CB-DICT-001 | 字典双缓存策略（内存+Redis） | [rules/CB-DICT-001.md](rules/CB-DICT-001.md) |",
+      "after": "| CB-DICT-001 | 税务分类可选缓存与字典查询差异 | [rules/CB-DICT-001.md](rules/CB-DICT-001.md) |",
+      "rule_ids": [
+        "CB-DICT-001"
+      ],
+      "reason": "规则索引沿用已撤回的双缓存标题；与当前卡片标题一致。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/DictitemDubboApiImpl.java",
+          "line_start": 432,
+          "line_end": 461,
+          "sha256": "eee6d4a626ae1b77933eb675e4a4d1c3e2c01c260d3f4f274a4865bc8cc48536"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/TaxClassifyDubboApiImpl.java",
+          "line_start": 59,
+          "line_end": 103,
+          "sha256": "41fa38b3223eeaba93c0ce3448cee26f78a226263365074e06ad9882eff027db"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/qualification-compliance/verification/lifecycle-cases.md",
+      "line_before": 7,
+      "before": "| QC-V-003 | 30天缓冲期内上传注册证 | `QC-CERT-001` | 30天缓冲期内 | 上传注册证 | is_delete=1且is_auto_banned=0 | 不合规记录被软删除，不触发禁售 |",
+      "after": "| QC-V-003 | 30天缓冲期内补证审核通过 | `QC-CERT-001` `QC-CERT-002` | 缓冲期内尚未自动禁售；补证通过且命中待清理记录 | 上传并完成审核 | 目标不合规记录删除状态及审核结果 | 清理符合条件的缺证记录；仅上传或OCR匹配不证明已清理，事务后投影另验 |",
+      "rule_ids": [
+        "QC-CERT-001",
+        "QC-CERT-002"
+      ],
+      "reason": "原前提仅上传就保证清缺证，遗漏审核与外部结果；补齐已审卡片的成功条件。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+          "line_start": 687,
+          "line_end": 754,
+          "sha256": "d1c3395b625750afdb81723699259344cc9f73f1b81b7b953e03085d98b3f7c8"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/qualification-compliance/verification/lifecycle-cases.md",
+      "line_before": 12,
+      "before": "| QC-V-008 | 自营商品上传注册证OCR匹配 | `QC-CERT-002` | 自营商品 | 上传注册证 | audit_status=1和不合规记录 | 自动审核通过，删除不合规记录 |",
+      "after": "| QC-V-008 | 自营OCR与DZSY成功分支 | `QC-CERT-002` | 自营商品OCR匹配，DZSY未明确返回flag=false，且命中待恢复缺证记录 | 上传并等待自动审核执行 | 审核记录、缺证/不可售记录及事务后通知 | 按成功分支生成或更新审核通过记录并清理符合条件的缺证/不可售；OCR匹配本身不保证通过，运行结果未验证 |",
+      "rule_ids": [
+        "QC-CERT-002"
+      ],
+      "reason": "OCR匹配后仍存在DZSY明确失败与无目标记录返回，不能单凭OCR保证审核通过。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java",
+          "line_start": 687,
+          "line_end": 729,
+          "sha256": "d1c3395b625750afdb81723699259344cc9f73f1b81b7b953e03085d98b3f7c8"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/qualification-compliance/verification/lifecycle-cases.md",
+      "line_before": 19,
+      "before": "| QC-V-015 | 自营审核通过发送MQ | `QC-CERT-003` | 自营审核通过 | Consumer处理 | signature_license_url有值 | 核对 item_store_info.item_basic_id/license_status；此 consumer 不保存 signature_license_url |",
+      "after": "| QC-V-015 | 自营审核通过发送MQ | `QC-CERT-003` | 自营审核通过 | Consumer处理 | item_store_info.item_basic_id/license_status及签章接口返回 | 核对具名字段和签章分支；此 consumer 不保存 signature_license_url，外部结果另验 |",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "reason": "观察点仍要求本Consumer不会写入的signature_license_url，与该行已修正结果矛盾。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+          "line_start": 138,
+          "line_end": 177,
+          "sha256": "0bd9b8723033d814d6d2c256951850416f4f2a3b0503060b65274e502cabd9fc"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/qualification-compliance/verification/lifecycle-cases.md",
+      "line_before": 21,
+      "before": "| QC-V-017 | DZSY商品按itemBasicId查不到 | `QC-CERT-003` | itemBasicId查不到 | 回退查询 | 日志有两次查询 | 有 itemBasicId 时空结果不回退 primaryCode |",
+      "after": "| QC-V-017 | DZSY商品按itemBasicId查不到 | `QC-CERT-003` | itemBasicId非空且按ID查询结果为空，同时提供primaryCode | Consumer获取旧资料 | 按ID查询调用和按primaryCode查询未调用 | 获取旧资料仅走按ID分支，空结果不回退primaryCode；后续证照步骤另验 |",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "reason": "动作/观察点仍写回退与两次查询，和真实互斥if/else-if及该行结果冲突。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+          "line_start": 90,
+          "line_end": 97,
+          "sha256": "0bd9b8723033d814d6d2c256951850416f4f2a3b0503060b65274e502cabd9fc"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/qualification-compliance/verification/lifecycle-cases.md",
+      "line_before": 22,
+      "before": "| QC-V-018 | 盖章失败 | `QC-CERT-003` | 盖章失败 | 处理盖章 | stamp_status字段 | 无 signatureCode 回写 CHANGE_FALSE；不由本链推断 stampStatus |",
+      "after": "| QC-V-018 | 签章流水号为空 | `QC-CERT-003` | 更新证照得到itemBasicId，但签章返回signatureCode为空 | Consumer处理签章结果 | item_store_info.license_status | 回写CHANGE_FALSE；本链不写stamp_status，抛异常与空流水号分支分别验证 |",
+      "rule_ids": [
+        "QC-CERT-003"
+      ],
+      "reason": "观察点stamp_status不由本链写入；将笼统失败限定为源码明确的空流水号分支。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+          "line_start": 139,
+          "line_end": 177,
+          "sha256": "0bd9b8723033d814d6d2c256951850416f4f2a3b0503060b65274e502cabd9fc"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/multiple-code/verification/lifecycle-cases.md",
+      "line_before": 43,
+      "before": "| MC-V-034 | 事务链中 Redis 不回滚 | `MC-SYNC-002` `MC-CONS-001` | 事务链执行到第 7 个 Handler（Redis 关系写入）后第 8 个 Handler 抛异常 | DB 事务回滚 | Redis `ITEM_ORIGINAL_ACTIVE_RELATION` 和 `ITEM_ACTIVE_ORIGINAL_RELATION` | Redis 关系已写入但不随 DB 回滚（设计如此）；DB 无对应记录时 Redis 残留，根据日志人工处理，`refreshRedisActiveRelation` 可补偿重建 |",
+      "after": "| MC-V-034 | 事务链中 Redis 不回滚 | `MC-SYNC-002` `MC-CONS-001` `MC-COMP-002` | 事务链执行到第 7 个 Handler（Redis 关系写入）后第 8 个 Handler 抛异常 | DB 事务回滚后分别检查关系与修复入口 | Redis `ITEM_ORIGINAL_ACTIVE_RELATION` 和 `ITEM_ACTIVE_ORIGINAL_RELATION`、关系查询结果 | Redis不随DB回滚。`refreshRedisActiveRelation`只对查询有结果的原品重建正向集合；DB无对应关系时不会清旧Key，反向映射也不维护。此类残留须保留证据并单独处置，不能记作该修复入口已恢复 |",
+      "rule_ids": [
+        "MC-SYNC-002",
+        "MC-CONS-001",
+        "MC-COMP-002"
+      ],
+      "reason": "原行把DB缺失后的双向Redis残留描述为可由只重建有结果正向集合的入口补偿；收窄并保留未解决处置边界。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+          "line_start": 3756,
+          "line_end": 3773,
+          "sha256": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/category-brand-tag/README.md",
+      "line_before": 11,
+      "before": "- **标签分类（Tag Classify）**：三级分类限制、名称唯一性",
+      "after": "- **标签分类（Tag Classify）**：仅新增时检查最多三级；名称唯一性。编辑分支不重跑新增层级检查。",
+      "rule_ids": [
+        "CB-TAG-001"
+      ],
+      "reason": "总览省略仅新增的适用范围，与当前卡片及editTagClassify的新增/编辑分支不符；同步为仅新增检查三级，编辑不重跑该检查。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java",
+          "line_start": 53,
+          "line_end": 62,
+          "sha256": "dcb9ab475ee69bd6fbeb8a85bd030e39b1a884631677cb41a738f8092d27a863"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/category-brand-tag/README.md",
+      "line_before": 41,
+      "before": "| 标签分类 | `item_tag_classify` | 最多3级 | 全局 | 标签归类 |",
+      "after": "| 标签分类 | `item_tag_classify` | 仅新增时检查最多3级 | 全局 | 标签归类；编辑不重跑新增层级检查 |",
+      "rule_ids": [
+        "CB-TAG-001"
+      ],
+      "reason": "总览省略仅新增的适用范围，与当前卡片及editTagClassify的新增/编辑分支不符；同步为仅新增检查三级，编辑不重跑该检查。",
+      "status": "documentation_corrected",
+      "source_verification": "current_source_read",
+      "runtime_verification": "unverified",
+      "sources": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/tagclassify/service/TagClassifyApiImpl.java",
+          "line_start": 53,
+          "line_end": 62,
+          "sha256": "dcb9ab475ee69bd6fbeb8a85bd030e39b1a884631677cb41a738f8092d27a863"
+        }
+      ]
+    }
+  ],
+  "alias_review": {
+    "path": "docs/business-rules/aliases.md",
+    "sha256": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+    "result": "对应当前别名为中性导航；未发现以上四组错误承诺残留，未修改aliases。"
+  },
+  "limitations": [
+    "抽查当前README/lifecycle/verification矩阵并对明确矛盾打开源码；不是重新完成所有规则或运行验收。",
+    "历史处置段保留；本次没有关闭代码风险、运行缺口或责任待确认项。"
+  ],
+  "supplemental_scope_correction": {
+    "path": "docs/business-rules/category-brand-tag/README.md",
+    "sha256_before": "b0f0bbabb7ec785ff3e8d5c4d58b9213688b65c8765e7386d9d98ae9489f3ffa",
+    "sha256_after": "afe13943e18531633485c2a97455d167cdb5dfbbb99626a2425d040d1fe0c32c",
+    "source_sha256": "dcb9ab475ee69bd6fbeb8a85bd030e39b1a884631677cb41a738f8092d27a863",
+    "change_count": 2,
+    "runtime_verification": "unverified"
+  }
+}

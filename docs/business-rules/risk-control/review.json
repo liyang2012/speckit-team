@@ -1,0 +1,1018 @@
+{
+  "capability": {
+    "slug": "risk-control",
+    "wiki_revision": 16
+  },
+  "rules": {
+    "RC-BLACK-001": {
+      "assessment": {
+        "change_summary": "逐段核对当前实现，修正文档条件、调用次序、事务、失败和运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "Mapper客户机构过滤有自营原品已分配条件而无storeId；TTY分支是当前商品重算不是HQ全局级联。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java",
+              "jzt-item-consumer/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "本地API删除旧自动来源后按两级标记插入再发送，不存在整体事务承诺。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java",
+              "jzt-item-consumer/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "Listener经名为DubboApiClient的本地@Resource接口调用Consumer实现；非TTY取上级客户与已分配商品后限销重算。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java",
+              "jzt-item-consumer/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "上级资料缺失直接返回；三次边界只日志，空event检查漏return；成本ES调用注释，不能承诺全部恢复。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java",
+              "jzt-item-consumer/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "RC-BLACK-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java": "60f79424860734ddbf11bdb40d7e340f7fafe32fc8500b90965a8e092628a563",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java": "ea7235b75e6b2b39c3e265d60a02a36ec40600a4c689f8584a25ac2a4ed219e0",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java": "824bb7a29bcaf1c4017e8c4342233b1b5a44f80301cc421f5ff3d217ace57ab5",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java": "acf2038b7d0104827b8b9912b186d2289a56a75d360fc53a5e409f3358373426",
+          "jzt-item-consumer/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml": "dcd5562cb55729dffa478c1c263087602baf2e957e526d2547d7de89fdfcd800",
+          "rules/RC-BLACK-001.md": "2df54f56aa07420a31dc9e55345bf81621e59037931483772744fc61f1f1b711"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "ERP销售黑名单层级传播与库存共享联动规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "ERP销售限制黑名单按门店+客户维度限制自营销售；子公司创建黑名单检查配置决定是否直接禁止库存共享或传播到母公司，联动item_no_share_stock。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/AutoForbidOrResetShareStockEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "黑名单同步在本地事务中更新黑名单表并联动写入不共享库存记录，通过MQ保证异步通知一致性。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/AutoForbidOrResetShareStockEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "ERP同步/维护黑名单 -> ItemGosSaleRestblacklistMapper写入 -> 发送MQ -> ItemBlackToNoShareStockListener消费更新不共享库存。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/AutoForbidOrResetShareStockEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "MQ消费异常重试；黑名单解除后同步恢复库存共享权限。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/AutoForbidOrResetShareStockEnum.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "RC-BLACK-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/AutoForbidOrResetShareStockEnum.java": "b3c2296e5d36f5d39d922040229963047f82bbdb92f67d903283e9a1200d6db9",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml": "a9c28c0ff7ede7f0101d3b5930338cca47dcbbc49c504b57b8e33a353f429662",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java": "60f79424860734ddbf11bdb40d7e340f7fafe32fc8500b90965a8e092628a563",
+              "rules/RC-BLACK-001.md": "880e04b11237b2544463751a86a1dafb11cdde656e51abd16dc4e48cb40e36ae"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/AutoForbidOrResetShareStockEnum.java": "b3c2296e5d36f5d39d922040229963047f82bbdb92f67d903283e9a1200d6db9",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml": "a9c28c0ff7ede7f0101d3b5930338cca47dcbbc49c504b57b8e33a353f429662",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java": "60f79424860734ddbf11bdb40d7e340f7fafe32fc8500b90965a8e092628a563",
+            "rules/RC-BLACK-001.md": "880e04b11237b2544463751a86a1dafb11cdde656e51abd16dc4e48cb40e36ae"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "v3.7.0源码审校；保留实现风险，运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java": "60f79424860734ddbf11bdb40d7e340f7fafe32fc8500b90965a8e092628a563",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemNoShareStockApiImpl.java": "ea7235b75e6b2b39c3e265d60a02a36ec40600a4c689f8584a25ac2a4ed219e0",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/service/ItemStoreLimitSaleApiImpl.java": "824bb7a29bcaf1c4017e8c4342233b1b5a44f80301cc421f5ff3d217ace57ab5",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/stockShare/remote/ItemNoShareStockDubboApiClient.java": "acf2038b7d0104827b8b9912b186d2289a56a75d360fc53a5e409f3358373426",
+        "jzt-item-consumer/src/main/resources/mapper/black/ItemGosSaleRestblacklistMapper.xml": "dcd5562cb55729dffa478c1c263087602baf2e957e526d2547d7de89fdfcd800",
+        "rules/RC-BLACK-001.md": "2df54f56aa07420a31dc9e55345bf81621e59037931483772744fc61f1f1b711"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "RC-FORBID-001": {
+      "assessment": {
+        "change_summary": "逐段核对当前实现，修正文档条件、调用次序、事务、失败和运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "记录类型1/2与维度1/2；SQL特管需原因/create_user等条件。V2当前路径/listAllV2，名称厂家原字段match_phrase；旧/listAll仍SQL。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java",
+              "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "batchReplace事务内写+日志并注册afterCommit；控销事务但内部调用不证明独立事务；V2纯读取。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java",
+              "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "afterCommit发送STORAGE_ENABLED及多码；初始化特管→质管分页消息，XXL声明非启动保证；V2服务+1判断hasNext后CC出游标。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java",
+              "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "任务异常handleFail，ES失败不降级；控销删除标品取错itemStoreId及批次使用外层列表、游标无ORDER BY为风险；无运行验证。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java",
+              "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "RC-FORBID-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java": "117249f99a2befbd2400e2c1fe39c7e3cc77af5a1b40a3c7078f557344def484",
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java": "5b43bb4dcbdb384ba5ac0b02da9d77df9c52b665ebb90fb2d86700ed51d63225",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml": "18ba8ce60be0d518da7bfc0db8d5ccb45773631cf79bc430a433b81d5a90bb08",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml": "4a355bc9008cf32d3d017fa295826eb41651e536f499025567f0a9bdc5cd033e",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java": "664d8829a1505b6b2be95a1eddfe308dff85abc70163a07e90e472b130a06169",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java": "ac6c0d0652fcbb608b24a6fbf4e85a0c57392f475fba85f623a6d34e717bb93f",
+          "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java": "e871a3c4e5fdd6616ffbe9b079a3eff2cd46c4e62f9898b4902d7968b4fdaa21",
+          "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java": "683b5949a7b6d45ac3842444b8f121a696885d4cc2b7347e101c8557c29518a9",
+          "rules/RC-FORBID-001.md": "b7ffef1f18b8377d1631a1e68e436ffb50d74a7ab28112b6f623772853892915"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "不可售管理与Redis初始化规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "不可售通过item_store_forbid_record按平台(1)或食品/注册证检测(2)管理，启动或定时初始化特管/质管不可上架标记到Redis，实时阻断上架。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchService.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "不可售记录更新在本地事务中落库，Redis缓存同步覆盖更新，支持批量读写。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchService.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "定时任务/配置变更 -> ItemStoreForbidApi更新记录 -> 同步刷新Redis不可售标记 -> 上架/前台查询实时读取校验。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchService.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "Redis未命中回查数据库不可售表；缓存刷新失败定时重试补偿。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchService.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "RC-FORBID-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java": "c4a13ef20e5babe9a2c40b61701abfb3867415331f64b087c97b3e92ec1f8f9f",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java": "117249f99a2befbd2400e2c1fe39c7e3cc77af5a1b40a3c7078f557344def484",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java": "5b43bb4dcbdb384ba5ac0b02da9d77df9c52b665ebb90fb2d86700ed51d63225",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchService.java": "ba9114710e9d128d4934c0587dba1de07e972b9a974ff0165a14aa6161fccd84",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java": "664d8829a1505b6b2be95a1eddfe308dff85abc70163a07e90e472b130a06169",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96",
+              "rules/RC-FORBID-001.md": "7dac4f9c76f5780ce8fa92b7d098debf25aad0f58e1cb704da01782fd8f009fe"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java": "c4a13ef20e5babe9a2c40b61701abfb3867415331f64b087c97b3e92ec1f8f9f",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java": "117249f99a2befbd2400e2c1fe39c7e3cc77af5a1b40a3c7078f557344def484",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java": "5b43bb4dcbdb384ba5ac0b02da9d77df9c52b665ebb90fb2d86700ed51d63225",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchService.java": "ba9114710e9d128d4934c0587dba1de07e972b9a974ff0165a14aa6161fccd84",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java": "664d8829a1505b6b2be95a1eddfe308dff85abc70163a07e90e472b130a06169",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96",
+            "rules/RC-FORBID-001.md": "7dac4f9c76f5780ce8fa92b7d098debf25aad0f58e1cb704da01782fd8f009fe"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "v3.7.0源码审校；保留实现风险，运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidRecordEnum.java": "117249f99a2befbd2400e2c1fe39c7e3cc77af5a1b40a3c7078f557344def484",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreForbidStatusEnum.java": "5b43bb4dcbdb384ba5ac0b02da9d77df9c52b665ebb90fb2d86700ed51d63225",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemStoreForbidRecordMapper.xml": "18ba8ce60be0d518da7bfc0db8d5ccb45773631cf79bc430a433b81d5a90bb08",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/special/ItemQualitySpecialGoodsMapper.xml": "4a355bc9008cf32d3d017fa295826eb41651e536f499025567f0a9bdc5cd033e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemBaseInfoEs8SearchServiceImpl.java": "664d8829a1505b6b2be95a1eddfe308dff85abc70163a07e90e472b130a06169",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/base/controller/ItemStoreForbidController.java": "ac6c0d0652fcbb608b24a6fbf4e85a0c57392f475fba85f623a6d34e717bb93f",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidService.java": "e871a3c4e5fdd6616ffbe9b079a3eff2cd46c4e62f9898b4902d7968b4fdaa21",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/base/remote/ItemStoreForbidDubboApiClient.java": "683b5949a7b6d45ac3842444b8f121a696885d4cc2b7347e101c8557c29518a9",
+        "rules/RC-FORBID-001.md": "b7ffef1f18b8377d1631a1e68e436ffb50d74a7ab28112b6f623772853892915"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "RC-INTEG-001": {
+      "assessment": {
+        "change_summary": "逐段核对当前实现，修正文档条件、调用次序、事务、失败和运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "V2/V3/写入/前台过滤不是统一四步；joinSearchEs只在部分入口使用；硬编码特药展示不等同动态策略。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "入口分别读缓存、DB、ES与发送事件，没有横跨整个风控生命周期的统一事务。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "V2先证照等后B2B质管/特管/风险再禁售；V3先缓存原因并跳过12；活动品任一2分支不跟随聚合1。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "前台填充捕获异常返回原列表，未命中不清true；异步投影和配置调度均未验证；成本V2提示/V3剔除差异保留。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "RC-INTEG-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java": "753b4ad724fa67d6a3d79b732ac12a773dc895cf0d318e94d2cb363f72e9c5e3",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab",
+          "rules/RC-INTEG-001.md": "9c7c1e4d28e7bd0f3d41f2d67fb016ec40daf5b573887627440990f67f0150e6"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "风控与前台ES/上架/限销的集成规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "风控体系通过上架阻断（特管/质管/不可售）、ES查询过滤（is_sale/is_erp_sale）、特管标记同步及Redis实时标记四层无缝集成前台业务。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/api/SpecialControlledDrugStrategyApi.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "风控判断嵌入各业务链路本地事务或前台只读查询，阻断操作直接抛出业务异常阻断事务提交。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/api/SpecialControlledDrugStrategyApi.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "商品上架/查询请求 -> 链路中按序校验不可售/特管规则 -> 命中风控则中断上架或在ES过滤列表中剔除商品。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/api/SpecialControlledDrugStrategyApi.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "各层风控策略独立容错，前台查询异常降级为默认安全策略（不可见不可买）。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/api/SpecialControlledDrugStrategyApi.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "RC-INTEG-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java": "753b4ad724fa67d6a3d79b732ac12a773dc895cf0d318e94d2cb363f72e9c5e3",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java": "c4a13ef20e5babe9a2c40b61701abfb3867415331f64b087c97b3e92ec1f8f9f",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/api/SpecialControlledDrugStrategyApi.java": "e1111b6c8e0792f7bf191042c555281260c5e9b42af52f48e9a91abf2084615e",
+              "rules/RC-INTEG-001.md": "6c9a3cfca2ea5a000f97156c399c2576562b5becddcc29e28a459243754d7260"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java": "753b4ad724fa67d6a3d79b732ac12a773dc895cf0d318e94d2cb363f72e9c5e3",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/api/ItemStoreForbidApi.java": "c4a13ef20e5babe9a2c40b61701abfb3867415331f64b087c97b3e92ec1f8f9f",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/api/SpecialControlledDrugStrategyApi.java": "e1111b6c8e0792f7bf191042c555281260c5e9b42af52f48e9a91abf2084615e",
+            "rules/RC-INTEG-001.md": "6c9a3cfca2ea5a000f97156c399c2576562b5becddcc29e28a459243754d7260"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "v3.7.0源码审校；保留实现风险，运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java": "753b4ad724fa67d6a3d79b732ac12a773dc895cf0d318e94d2cb363f72e9c5e3",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab",
+        "rules/RC-INTEG-001.md": "9c7c1e4d28e7bd0f3d41f2d67fb016ec40daf5b573887627440990f67f0150e6"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "RC-OUTBOUND-001": {
+      "assessment": {
+        "change_summary": "逐段核对当前实现，修正文档条件、调用次序、事务、失败和运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "batchSave仅新增未配置差集，Mapper未删除筛选；价格两实体只证明storeId维度的ID映射，行为归属PRICE/MED。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "保存手动事务只包batchSave，提交后发消息与多码同步；batchDel@Transactional注释。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "保存先查重取商品→事务写→提交→发出库事件→多码同步；删除先逻辑删再通知。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "数据库错误回滚并抛；提交后失败不可回滚，查询null/重复列表可异常；真实出库系统行为未核验。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "RC-OUTBOUND-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java": "44da994524ba6ede53853e2d08188db52f2ec01daf57ca6663e4ffc5e95fe3b5",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java": "0a4b87cfa984e9b3a93a81c1c290e500ddf7c3f6bc8808e97eb17e20414254a8",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml": "9fea6949562f88da6d07a0f9c2644275d8b90b7d84d3164abdded75c7207ccb0",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java": "bc14a23e75fe7674a79147e74b92c6827421ebd5466acfc8340fb3f22ecff59f",
+          "rules/RC-OUTBOUND-001.md": "33eb870478d414bef41da1de8a836b84ae73aaf7d7bd995b85b36057a152182e"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "出库限制与合营加价黑名单规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "出库限制控制门店直接出库；合营加价黑名单按商品和供应商分别排除参与合营门槛加价策略；医保黑名单排除医保功能。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/outboundlimit/entity/ItemOutboundLimitDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "黑名单与出库限制配置在各自单表事务中独立维护，读多写少。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/outboundlimit/entity/ItemOutboundLimitDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "出库/加价策略计算请求 -> 批量查询对应黑名单与限制表 -> 命中黑名单剔除加价或阻断直接出库。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/outboundlimit/entity/ItemOutboundLimitDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "黑名单读取失败或超时，默认遵循安全策略不予加价或走人工审批出库。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/outboundlimit/entity/ItemOutboundLimitDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "RC-OUTBOUND-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/outboundlimit/entity/ItemOutboundLimitDO.java": "bd6907b87692038c4c514b139e2485cf5e8f123b19dfd3b36eb8b6d1454d5a5e",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java": "44da994524ba6ede53853e2d08188db52f2ec01daf57ca6663e4ffc5e95fe3b5",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java": "0a4b87cfa984e9b3a93a81c1c290e500ddf7c3f6bc8808e97eb17e20414254a8",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml": "9fea6949562f88da6d07a0f9c2644275d8b90b7d84d3164abdded75c7207ccb0",
+              "rules/RC-OUTBOUND-001.md": "b0c33aef2c499dd0fdc771f91ac5bc91edc50595c74ca4bdf065e7e11bf53732"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/outboundlimit/entity/ItemOutboundLimitDO.java": "bd6907b87692038c4c514b139e2485cf5e8f123b19dfd3b36eb8b6d1454d5a5e",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java": "44da994524ba6ede53853e2d08188db52f2ec01daf57ca6663e4ffc5e95fe3b5",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java": "0a4b87cfa984e9b3a93a81c1c290e500ddf7c3f6bc8808e97eb17e20414254a8",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml": "9fea6949562f88da6d07a0f9c2644275d8b90b7d84d3164abdded75c7207ccb0",
+            "rules/RC-OUTBOUND-001.md": "b0c33aef2c499dd0fdc771f91ac5bc91edc50595c74ca4bdf065e7e11bf53732"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "v3.7.0源码审校；保留实现风险，运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategyItemBlacklistDO.java": "44da994524ba6ede53853e2d08188db52f2ec01daf57ca6663e4ffc5e95fe3b5",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/hy/ItemHyCustPriceStrategySupplierBlacklistDO.java": "0a4b87cfa984e9b3a93a81c1c290e500ddf7c3f6bc8808e97eb17e20414254a8",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/outboundlimit/ItemOutboundLimitMapper.xml": "9fea6949562f88da6d07a0f9c2644275d8b90b7d84d3164abdded75c7207ccb0",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/outBoundLimit/ItemOutBoundLimitApiImpl.java": "bc14a23e75fe7674a79147e74b92c6827421ebd5466acfc8340fb3f22ecff59f",
+        "rules/RC-OUTBOUND-001.md": "33eb870478d414bef41da1de8a836b84ae73aaf7d7bd995b85b36057a152182e"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "RC-RISK-001": {
+      "assessment": {
+        "change_summary": "逐段核对当前实现，修正文档条件、调用次序、事务、失败和运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "枚举为七种状态但无全局前置状态保护；SQL只查5/6，属于应用检查；storeType2含自营合营。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "创建编辑@Transactional，其他状态+消息+日志无整体事务；Consumer也分批侧效应。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "notice写2后发消息后日志，consumer写3；reviewPass写5后消费下架写6；upAck写7后仅解除原因，不执行上架。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "16次边界只日志返回；下架部分完成及并发唯一检查不可宣称保证，downAck/reject并非每次写日志。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "RC-RISK-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java": "082adcc868223f8db532ae126f47c9c6bdce61b4b304b10e63d1f46bdf77319f",
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java": "c832a9e3059b2d7bdac4386a78821aa2a3f0edd53517e656509747cc3821f8f6",
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java": "b911e4f0ea64d111872ea628cf85db348c609368b85cb0bfb209b1619a3b666d",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml": "0cee4c03ce34c0bb739f9a2a0a75fa4fc8d00dbdb4d2b90398558ca4605afe0d",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java": "0eed37f430751c61d41f224e9a72e91ae10388396c3728af6f2c58b2a1126234",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java": "a2b60b7516953ef93f85dd87cc8726bdcdcec29b91675fba2d5e372dcf9dbf90",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java": "43367330d9337727117292e34dca31385ee0db3e3986ca30bde7190fb4472ade",
+          "rules/RC-RISK-001.md": "e49e58f069befe6f0f05a7c3c9cca18f7f17531abced3e7ddcb8ed0b0c5b7440"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "风险品策略7阶段生命周期与标品唯一性约束规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "风险品策略流转7阶段（创建1->通知中2->已通知3->待审核4->下架中5->已下架6->失效7）；下架中/已下架状态下同一标品不可重复添加到新策略。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "策略状态流转在单事务内更新策略主子表，并在终态联动商品状态与发MQ广播。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "运营创建策略 -> 状态推进至下架中 -> 批量触发下架逻辑与商品更新 -> 确认完成后流转至已下架并广播通知。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "并发添加重复标品通过唯一索引与状态前置条件校验抛出异常拦截；单品下架失败重试并记录明细。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "RC-RISK-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java": "082adcc868223f8db532ae126f47c9c6bdce61b4b304b10e63d1f46bdf77319f",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java": "c832a9e3059b2d7bdac4386a78821aa2a3f0edd53517e656509747cc3821f8f6",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java": "b911e4f0ea64d111872ea628cf85db348c609368b85cb0bfb209b1619a3b666d",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java": "0eed37f430751c61d41f224e9a72e91ae10388396c3728af6f2c58b2a1126234",
+              "rules/RC-RISK-001.md": "4d005948648a3eb2b5bfee7ec1c0144492e3ef033563bb062ef75a544d549b9b"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java": "082adcc868223f8db532ae126f47c9c6bdce61b4b304b10e63d1f46bdf77319f",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java": "c832a9e3059b2d7bdac4386a78821aa2a3f0edd53517e656509747cc3821f8f6",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java": "b911e4f0ea64d111872ea628cf85db348c609368b85cb0bfb209b1619a3b666d",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java": "0eed37f430751c61d41f224e9a72e91ae10388396c3728af6f2c58b2a1126234",
+            "rules/RC-RISK-001.md": "4d005948648a3eb2b5bfee7ec1c0144492e3ef033563bb062ef75a544d549b9b"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "v3.7.0源码审校；保留实现风险，运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyLogTypeEnum.java": "082adcc868223f8db532ae126f47c9c6bdce61b4b304b10e63d1f46bdf77319f",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategySourceEnum.java": "c832a9e3059b2d7bdac4386a78821aa2a3f0edd53517e656509747cc3821f8f6",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/risk/enums/RiskStrategyStatusEnum.java": "b911e4f0ea64d111872ea628cf85db348c609368b85cb0bfb209b1619a3b666d",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/risk/ItemRiskStrategyBaseMapper.xml": "0cee4c03ce34c0bb739f9a2a0a75fa4fc8d00dbdb4d2b90398558ca4605afe0d",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/risk/ItemRiskStrategyApiImpl.java": "0eed37f430751c61d41f224e9a72e91ae10388396c3728af6f2c58b2a1126234",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java": "a2b60b7516953ef93f85dd87cc8726bdcdcec29b91675fba2d5e372dcf9dbf90",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/risk/api/impl/ItemRiskStrategyApiImpl.java": "43367330d9337727117292e34dca31385ee0db3e3986ca30bde7190fb4472ade",
+        "rules/RC-RISK-001.md": "e49e58f069befe6f0f05a7c3c9cca18f7f17531abced3e7ddcb8ed0b0c5b7440"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "RC-SPECIAL-001": {
+      "assessment": {
+        "change_summary": "逐段核对当前实现，修正文档条件、调用次序、事务、失败和运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "ERP0/1与平台质管0/1/2，平台首条命中；混合1+2聚合1但活动品加限销；旧资质可见可买表无据。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "三源方法带副作用且入口无整体事务；DB更新与Kafka不原子。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "ERP→YJJ→质管顺序执行→活动品独立事件→DB和Kafka扩展投影；新标品判断独立。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "商品缺失return；16次边界记录返回；没有MQ最终一致证明，默认索引无内联默认且缓存TTL无依据。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "RC-SPECIAL-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java": "d97410f46dd16709debbd632386d8b7529f2f5aef00e8edbd464c1b86be0e5a3",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java": "5e83d98e773faffa3a5c9adae5bd9679bac4bdd28e5e642fd734340e6d8ab037",
+          "rules/RC-SPECIAL-001.md": "1711267ec102ea29d661b23804d50af7a0f77472c363072d6a87c4e04dc165a4"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "特管药品三源匹配与不可见不可买/可见不可买规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "特管药品由ERP/平台YJJ/质管三源并行匹配（级别0/1/2）；任一源为NOT_SEE(1)则为不可见不可买，否则任一为SEE(2)则为可见不可买，阻断上架。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/SpecialControlledDrugStrategyShowRuleEnum.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "三源匹配在消息监听器或服务层无分布式事务，聚合结果后事务更新商品特管属性并发送同步消息。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/SpecialControlledDrugStrategyShowRuleEnum.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "消息触发SpecialControlProcessListener -> 并行查询三源数据 -> 优先级聚合决策 -> 更新特管字段并同步ES/Redis。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/SpecialControlledDrugStrategyShowRuleEnum.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "任一数据源调用失败触发重试；重试耗尽按最高安全级别（不可见不可买）兜底防护。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/SpecialControlledDrugStrategyShowRuleEnum.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "RC-SPECIAL-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java": "753b4ad724fa67d6a3d79b732ac12a773dc895cf0d318e94d2cb363f72e9c5e3",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/SpecialControlledDrugStrategyShowRuleEnum.java": "c9e905a5dd7ef6b903ba8a343ecdacd2c7aef473c29f5c05a3ae0715efe775d0",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java": "d97410f46dd16709debbd632386d8b7529f2f5aef00e8edbd464c1b86be0e5a3",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab",
+              "rules/RC-SPECIAL-001.md": "798fd7fe8a662ffe9242cdebd29d9d4786b0a366685ffac7dd07faa889908787"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java": "753b4ad724fa67d6a3d79b732ac12a773dc895cf0d318e94d2cb363f72e9c5e3",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/SpecialControlledDrugStrategyShowRuleEnum.java": "c9e905a5dd7ef6b903ba8a343ecdacd2c7aef473c29f5c05a3ae0715efe775d0",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java": "d97410f46dd16709debbd632386d8b7529f2f5aef00e8edbd464c1b86be0e5a3",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab",
+            "rules/RC-SPECIAL-001.md": "798fd7fe8a662ffe9242cdebd29d9d4786b0a366685ffac7dd07faa889908787"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "v3.7.0源码审校；保留实现风险，运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java": "d97410f46dd16709debbd632386d8b7529f2f5aef00e8edbd464c1b86be0e5a3",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java": "5e83d98e773faffa3a5c9adae5bd9679bac4bdd28e5e642fd734340e6d8ab037",
+        "rules/RC-SPECIAL-001.md": "1711267ec102ea29d661b23804d50af7a0f77472c363072d6a87c4e04dc165a4"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-19"
+}

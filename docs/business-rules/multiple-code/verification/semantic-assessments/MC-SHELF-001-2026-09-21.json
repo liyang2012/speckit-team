@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-SHELF-001",
+  "reviewed_at": "2026-09-21",
+  "change_summary": "纠正ShelfStatusEnum数字为待上架1/上架3/下架2；type2主表待上架，autoOnShelf直接返回。渠道克隆/ES移除状态字段/主表保留stopReason与旧完成描述冲突，用户确认记录未实现待办。 基于revision36进行增量复核，未变化的既有审校结论按源码diff及指纹复用，非全域重扫。",
+  "source_hashes": {
+    "rules/MC-SHELF-001.md": "95aa08b9b1b693a18e32b9ed7a2d782db5eb7a95249ab6b2d6bea172a29b4c2d",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java": "6b06999a9491d72e8da83033a9ddbb8a07319e80c520348901e3b3bbefcb4696",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java": "55c6a1ec035da2d6a635a21abc985f07ac9c93e3d8397d33aad830414969eb6b",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "af8f8dc5f835031509ac3fe93c48e90cd92f156c63b43b0bb126c3883d315504",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "4fc2e47e494c693f1dab259cf6b910a979b4e9ea0bfdb5827f2a0a9d64bff21d",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java": "0152860be3674f694c0940b29cdd52fef45ea407c3be5b868629d9bb8d372976",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java": "c1d5479834494ada3a4c0ada375819753dd9604823ac3e35853c09d62a584f05",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "73aac2f321ae0e947b6c3f6edd3111113ceacb422fa4175cf3aa1e2effd6b199",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java": "dcf654092cdc60dc9ab47e41179e8f4722156f4199d1b1a8c0481439f766aba7",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java": "6065380448d048be0d961dd18cdbf0a1f6da85e88cfb552cb4b365b980f37348",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java": "fdd8029cef21f372603b66a012153f2de9a95cbc16a2fdfa1eb18a43dcda3010",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java": "07ff1e20111fe46d310de07a3de557659dca99844bdd9431bb5e5b71390e8ff6"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "纠正ShelfStatusEnum数字为待上架1/上架3/下架2；type2主表待上架，autoOnShelf直接返回。渠道克隆/ES移除状态字段/主表保留stopReason与旧完成描述冲突，用户确认记录未实现待办。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java#ConcreteHandlerConfig#initHandlers"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "主表与渠道写在tran，自动上架在noTran末尾，Handler捕获异常不回滚DB；type2跳过上架不等于其他投影已一致。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java#ConcreteHandlerConfig#initHandlers"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "旧type1三方/特价门禁顺序不变；当前type2在autoOnShelf最先短路。渠道复制方法仅接commonQO，无type2分支；创建ES调用shelf=true移除字段。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java#ConcreteHandlerConfig#initHandlers"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "旧门禁bool与更新响应未检查仍需回查；type2缺失预期不能由历史测试名称确认。未修源码、未执行任何业务测试/投影联验。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java#ConcreteHandlerConfig#initHandlers"
+      ]
+    }
+  ]
+}

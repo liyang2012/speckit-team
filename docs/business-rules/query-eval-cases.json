@@ -1,0 +1,1046 @@
+{
+  "schema_version": 1,
+  "description": "查询评测按主能力、任一期望规则命中、首位、状态/拒答边界和必要规则组覆盖分别统计。expected_rule_any 仅代表替代入口，不代表完整跨域链路。案例不参与检索排序；预期调整依据见 query-eval-expectation-review.md。",
+  "cases": [
+    {
+      "id": "brand-status-cascade",
+      "question": "品牌停用后子品牌和商品会怎么级联处理？",
+      "expected_capability": "category-brand-tag",
+      "expected_rule": "CB-BRAND-001",
+      "category": "baseline"
+    },
+    {
+      "id": "dynamic-tag-rule-selection",
+      "question": "动态标签规则是怎么生成 SQL 并圈选商品的？",
+      "expected_capability": "category-brand-tag",
+      "expected_rule": "CB-ACTIVE-001",
+      "category": "baseline"
+    },
+    {
+      "id": "thread-pool-convention",
+      "question": "老项目里的线程池为什么分成三类，异步任务怎么选？",
+      "expected_capability": "engineering-support",
+      "expected_rule": "ES-THREADPOOL-001",
+      "category": "baseline"
+    },
+    {
+      "id": "redisson-lock-convention",
+      "question": "Redisson 分布式锁为什么统一用 tryLock，有什么约定？",
+      "expected_capability": "engineering-support",
+      "expected_rule": "ES-REDISLOCK-001",
+      "category": "baseline"
+    },
+    {
+      "id": "front-detail-aggregation",
+      "question": "商品详情为什么要并行加载库存价格和附加信息？",
+      "expected_capability": "front-query-operations",
+      "expected_rule": "FQ-DETAIL-001",
+      "category": "baseline"
+    },
+    {
+      "id": "front-rate-limit",
+      "question": "PC 和 APP 商品详情访问频率控制以及滑块解锁怎么走？",
+      "expected_capability": "front-query-operations",
+      "expected_rule": "FQ-RATE-001",
+      "category": "baseline"
+    },
+    {
+      "id": "transaction-after-mq",
+      "question": "为什么要在事务提交后再发送 MQ，怎么保证最终一致？",
+      "expected_capability": "integration-consistency",
+      "expected_rule": "IC-TXMQ-001",
+      "category": "baseline"
+    },
+    {
+      "id": "datax-dual-channel",
+      "question": "DataX Hermes CDC 和 JDBC 兜底为什么是双通道？",
+      "expected_capability": "integration-consistency",
+      "expected_rule": "IC-DATAX-001",
+      "category": "baseline"
+    },
+    {
+      "id": "three-level-stock",
+      "question": "本级上级上上级的三级库存展示优先级是什么？",
+      "expected_capability": "inventory",
+      "expected_rule": "INV-STOCK-002",
+      "category": "baseline"
+    },
+    {
+      "id": "presale-stock-pool",
+      "question": "预售库存为什么使用独立库存池，扣减失败怎么回退？",
+      "expected_capability": "inventory",
+      "expected_rule": "INV-STOCK-006",
+      "category": "baseline"
+    },
+    {
+      "id": "activity-delete-batch",
+      "question": "活动品逻辑删除为什么必须分批处理全部未删除活动品？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-DEL-001",
+      "category": "baseline"
+    },
+    {
+      "id": "activity-four-stage-order",
+      "question": "活动品处理为什么必须保持事务、非事务、Redis、ES 四阶段顺序？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-SYNC-002",
+      "category": "baseline"
+    },
+    {
+      "id": "final-sale-price-priority",
+      "question": "商品最终售价有哪些优先级，最终价格怎么计算？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-004",
+      "category": "baseline"
+    },
+    {
+      "id": "hosted-price-lifecycle",
+      "question": "价格托管从创建到结束的完整生命周期是什么？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-007",
+      "category": "baseline"
+    },
+    {
+      "id": "below-cost-auto-shelf-off",
+      "question": "销售价低于核算成本价为什么会自动下架？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-011",
+      "category": "baseline"
+    },
+    {
+      "id": "joint-apply-routing",
+      "question": "合营申码为什么按 applyType 分电子首营和 ERP？",
+      "expected_capability": "product-admission",
+      "expected_rule": "PA-APPLY-001",
+      "category": "baseline"
+    },
+    {
+      "id": "third-apply-duplicate",
+      "question": "三方申码为什么对 erpNo 做双重去重？",
+      "expected_capability": "product-admission",
+      "expected_rule": "PA-APPLY-004",
+      "category": "baseline"
+    },
+    {
+      "id": "audit-config-overlap",
+      "question": "变更审核配置为什么不允许经营范围重叠？",
+      "expected_capability": "product-change-audit",
+      "expected_rule": "PCA-AUDIT-003",
+      "category": "baseline"
+    },
+    {
+      "id": "image-sensitive-word-reject",
+      "question": "图片上传命中敏感词后为什么会自动驳回？",
+      "expected_capability": "product-change-audit",
+      "expected_rule": "PCA-AUDIT-004",
+      "category": "baseline"
+    },
+    {
+      "id": "base-no-update-scope",
+      "question": "标品编辑按 base_no 更新会影响哪些历史版本？",
+      "expected_capability": "product-master-data",
+      "expected_rule": "PMD-BASE-001",
+      "category": "baseline"
+    },
+    {
+      "id": "store-image-source",
+      "question": "门店商品图片的来源和解析优先级是什么？",
+      "expected_capability": "product-master-data",
+      "expected_rule": "PMD-IMG-001",
+      "category": "baseline"
+    },
+    {
+      "id": "batch-purchase-restriction",
+      "question": "批量采购为什么和普通前台使用不同的限购额度判断？",
+      "expected_capability": "purchase-restriction",
+      "expected_rule": "PR-CHANNEL-001",
+      "category": "baseline"
+    },
+    {
+      "id": "purchase-step",
+      "question": "起订量、最小可售单位和包装步长是什么关系？",
+      "expected_capability": "purchase-restriction",
+      "expected_rule": "PR-STEP-001",
+      "category": "baseline"
+    },
+    {
+      "id": "trace-code-required",
+      "question": "三方中药为什么强制要求追溯码，无码后怎么下架？",
+      "expected_capability": "qualification-compliance",
+      "expected_rule": "QC-TRACK-001",
+      "category": "baseline"
+    },
+    {
+      "id": "special-drug-visibility",
+      "question": "特管药品如何做三源匹配，不可见不可买和可见不可买有什么区别？",
+      "expected_capability": "risk-control",
+      "expected_rule": "RC-SPECIAL-001",
+      "category": "baseline"
+    },
+    {
+      "id": "sale-restriction-priority",
+      "question": "限销校验里白名单、禁销、专销的优先级是什么？",
+      "expected_capability": "sales-restriction",
+      "expected_rule": "SR-LIMIT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "daily-shelf-off-limit",
+      "question": "商品单日下架数量为什么有限制，超过上限怎么办？",
+      "expected_capability": "shelf-status",
+      "expected_rule": "SS-SHELF-003",
+      "category": "baseline"
+    },
+    {
+      "id": "supply-reviewer-split",
+      "question": "供应计划审核人如何按商品级和经营简码五级匹配拆单？",
+      "expected_capability": "supply-procurement",
+      "expected_rule": "SP-SUPPLY-001",
+      "category": "baseline"
+    },
+    {
+      "id": "identifier-front-detail-cache",
+      "question": "getItemDetailFromEs 查询为什么要走两级缓存？",
+      "expected_capability": "front-query-operations",
+      "expected_rule": "FQ-CACHE-001",
+      "expected_first_rule": "FQ-CACHE-001",
+      "category": "baseline"
+    },
+    {
+      "id": "identifier-restrict-quota-table",
+      "question": "item_restrict 里的 dayCount、weekCount 和 monthCount 分别怎么生效？",
+      "expected_capability": "purchase-restriction",
+      "expected_rule": "PR-QUOTA-001",
+      "expected_first_rule": "PR-QUOTA-001",
+      "category": "baseline"
+    },
+    {
+      "id": "identifier-active-restrict-projection",
+      "question": "syncActiveRestictInfo 为什么要执行 DB、ES、Redis 和前台 runtime 四类投影？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-RESTRICT-001",
+      "expected_first_rule": "MC-RESTRICT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "unsupported-quantum",
+      "question": "量子引力波函数坍缩在黑洞中的计算公式是什么？",
+      "expected_status": "not_found",
+      "category": "negative"
+    },
+    {
+      "id": "unsupported-payroll",
+      "question": "员工薪资绩效和加班费应该怎么核算？",
+      "expected_status": "not_found",
+      "category": "negative"
+    },
+    {
+      "id": "variant-brand-cascade",
+      "question": "把品牌停用了，挂在这个牌子下面的子品牌和商品会受牵连吗？",
+      "expected_capability": "category-brand-tag",
+      "expected_rule": "CB-BRAND-001",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-thread-pool",
+      "question": "代码里提交异步任务的时候应该丢到哪个池子里跑？",
+      "expected_capability": "engineering-support",
+      "expected_rule": "ES-THREADPOOL-001",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-tx-mq",
+      "question": "发消息为什么非要等事务提交了才发？",
+      "expected_capability": "integration-consistency",
+      "expected_rule": "IC-TXMQ-001",
+      "category": "paraphrase",
+      "expected_first_rule": "IC-TXMQ-001"
+    },
+    {
+      "id": "variant-presale-pool",
+      "question": "预售的商品下单扣库存是在哪个池子扣的，扣不完怎么办？",
+      "expected_capability": "inventory",
+      "expected_rule": "INV-STOCK-006",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-price-priority",
+      "question": "一个商品同时配了客户价和独立定价，客户最后看到的是哪个价？",
+      "expected_capability": "price",
+      "expected_rule_any": [
+        "PRICE-004",
+        "PRICE-009",
+        "PRICE-002"
+      ],
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-joint-apply",
+      "question": "合营商家要上新品，走电子首营还是走 ERP 是怎么定的？",
+      "expected_capability": "product-admission",
+      "expected_rule": "PA-APPLY-001",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-shelf-limit",
+      "question": "一天下架太多商品会被系统拦下来吗？",
+      "expected_capability": "shelf-status",
+      "expected_rule": "SS-SHELF-003",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-below-cost",
+      "question": "商品卖价定得比成本还低会怎么样？",
+      "category": "business-ambiguity",
+      "expected_status": "ambiguous",
+      "expected_requires_source_check": true,
+      "expected_capabilities_all": [
+        "price",
+        "shelf-status"
+      ],
+      "expected_rule_groups": [
+        [
+          "PRICE-011"
+        ],
+        [
+          "SS-SHELF-008"
+        ]
+      ],
+      "expectation_review": "query-eval-expectation-review.md#成本倒挂的触发时点"
+    },
+    {
+      "id": "variant-datax-fallback",
+      "question": "DataX 同步为什么不直接全靠 CDC，还要留一条 JDBC 的路？",
+      "expected_capability": "integration-consistency",
+      "expected_rule": "IC-DATAX-001",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-detail-cache",
+      "question": "前台详情页查数据为什么先查 Redis 再查 ES？",
+      "expected_capability": "front-query-operations",
+      "expected_rule": "FQ-CACHE-001",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-three-stock",
+      "question": "为什么有的商品能看到上级公司的库存？",
+      "expected_capability": "inventory",
+      "expected_rule": "INV-STOCK-002",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-sensitive-word",
+      "question": "运营上传的图片里带了违禁词会被直接打回吗？",
+      "expected_capability": "product-change-audit",
+      "expected_rule": "PCA-AUDIT-004",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-quota-config",
+      "question": "限购按天按周按月分别限多少次在哪里配？",
+      "expected_capability": "purchase-restriction",
+      "expected_rule": "PR-QUOTA-001",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-activity-delete",
+      "question": "删活动品为什么要一批一批地删？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-DEL-001",
+      "category": "paraphrase"
+    },
+    {
+      "id": "variant-special-drug",
+      "question": "特药在页面上看不见也买不了，这是怎么控制的？",
+      "expected_capability_any": [
+        "risk-control",
+        "sales-restriction"
+      ],
+      "expected_rule_any": [
+        "RC-SPECIAL-001",
+        "SR-LIMIT-003"
+      ],
+      "category": "paraphrase"
+    },
+    {
+      "id": "dict-dual-cache",
+      "question": "字典数据为什么要同时放内存和 Redis 两份？",
+      "expected_capability": "category-brand-tag",
+      "expected_rule": "CB-DICT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "tag-class-limit",
+      "question": "标签分类最多能建几级？",
+      "expected_capability": "category-brand-tag",
+      "expected_rule": "CB-TAG-001",
+      "category": "baseline"
+    },
+    {
+      "id": "jsp-classify-check",
+      "question": "经营简码的经营范围准入是怎么校验的？",
+      "expected_capability": "category-brand-tag",
+      "expected_rule": "CB-JSP-001",
+      "category": "baseline"
+    },
+    {
+      "id": "nacos-refresh",
+      "question": "Nacos 上的配置改了之后服务是怎么感知的？",
+      "expected_capability": "engineering-support",
+      "expected_rule": "ES-NACOS-001",
+      "category": "baseline"
+    },
+    {
+      "id": "tlog-trace",
+      "question": "全链路日志追踪是怎么把各服务串起来的？",
+      "expected_capability": "engineering-support",
+      "expected_rule": "ES-TLOG-001",
+      "category": "baseline"
+    },
+    {
+      "id": "actuator-metrics",
+      "question": "服务的健康检查和监控指标是怎么暴露的？",
+      "expected_capability": "engineering-support",
+      "expected_rule": "ES-ACTUATOR-001",
+      "category": "baseline"
+    },
+    {
+      "id": "classify-tree-cache",
+      "question": "销售分类树为什么要递归构建还要加多级缓存？",
+      "expected_capability": "front-query-operations",
+      "expected_rule": "FQ-CLASSIFY-001",
+      "category": "baseline"
+    },
+    {
+      "id": "front-price-margin",
+      "question": "前台价格展示时毛利率是怎么算的？",
+      "expected_capability": "front-query-operations",
+      "expected_rule": "FQ-PRICE-001",
+      "category": "baseline"
+    },
+    {
+      "id": "active-tag-discount",
+      "question": "活动标签和折扣价格是怎么组装到一起的？",
+      "expected_capability": "front-query-operations",
+      "expected_rule": "FQ-ACTIVE-001",
+      "category": "baseline"
+    },
+    {
+      "id": "mq-retry-dlq",
+      "question": "MQ 消费失败重试几次之后会进死信队列？",
+      "expected_capability": "integration-consistency",
+      "expected_rule": "IC-RETRY-001",
+      "category": "baseline"
+    },
+    {
+      "id": "xxljob-compensation",
+      "question": "补偿修复的 XXL-Job 定时任务都有哪些？",
+      "expected_capability": "integration-consistency",
+      "expected_rule": "IC-COMPEN-001",
+      "category": "baseline"
+    },
+    {
+      "id": "es-partial-update",
+      "question": "Kafka 驱动的 ES 投影部分更新是怎么做的？",
+      "expected_capability": "integration-consistency",
+      "expected_rule": "IC-ESPROJ-001",
+      "category": "baseline"
+    },
+    {
+      "id": "dzsy-integration",
+      "question": "电子首营和商品系统是怎么双向集成的？",
+      "expected_capability": "integration-consistency",
+      "expected_rule": "IC-DZSY-001",
+      "category": "baseline"
+    },
+    {
+      "id": "ams-lock-version",
+      "question": "AMS 同步库存为什么要加分布式锁和版本号？",
+      "expected_capability": "inventory",
+      "expected_rule": "INV-STOCK-001",
+      "category": "baseline"
+    },
+    {
+      "id": "stock-not-share",
+      "question": "库存不共享的原因优先级链是怎么排的？",
+      "expected_capability": "inventory",
+      "expected_rule": "INV-STOCK-003",
+      "category": "baseline"
+    },
+    {
+      "id": "stock-level-days",
+      "question": "库存等级按预计可售天数怎么分级？",
+      "expected_capability": "inventory",
+      "expected_rule": "INV-STOCK-005",
+      "category": "baseline"
+    },
+    {
+      "id": "preoccupy-clean",
+      "question": "三方预占的库存多久清理一次？",
+      "expected_capability": "inventory",
+      "expected_rule": "INV-STOCK-004",
+      "category": "baseline"
+    },
+    {
+      "id": "med-type-levels",
+      "question": "医保类型分几级，标识维度有哪些？",
+      "expected_capability": "medical-insurance",
+      "expected_rule": "MED-001",
+      "category": "baseline"
+    },
+    {
+      "id": "med-price-display",
+      "question": "前台医保价怎么展示，黑名单店铺怎么过滤？",
+      "expected_capability": "medical-insurance",
+      "expected_rule": "MED-007",
+      "category": "baseline"
+    },
+    {
+      "id": "med-cache-projection",
+      "question": "医保数据的缓存投影和读取是怎么做的？",
+      "expected_capability": "medical-insurance",
+      "expected_rule": "MED-005",
+      "category": "baseline"
+    },
+    {
+      "id": "med-blacklist-broadcast",
+      "question": "医保店铺黑名单怎么维护和广播？",
+      "expected_capability": "medical-insurance",
+      "expected_rule": "MED-008",
+      "category": "baseline"
+    },
+    {
+      "id": "med-linkage",
+      "question": "一品多码的医保配置怎么联动？",
+      "expected_capability": "medical-insurance",
+      "expected_rule": "MED-009",
+      "category": "baseline"
+    },
+    {
+      "id": "mc-limit-projection",
+      "question": "活动品的限销投影按什么维度维护？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-LIMIT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "mc-restrict-projection",
+      "question": "限购怎么投影到活动品上？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-RESTRICT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "mc-redis-rebuild",
+      "question": "Redis 里原品和活动品的关系丢了能重建吗？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-COMP-002",
+      "category": "baseline"
+    },
+    {
+      "id": "mc-shelf-inherit",
+      "question": "三方和特价活动品上架要重新走校验吗？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-SHELF-001",
+      "category": "baseline"
+    },
+    {
+      "id": "mc-soldout",
+      "question": "商品售罄和恢复的时候活动品怎么处理？",
+      "expected_capability": "multiple-code",
+      "expected_rule": "MC-SOLD-001",
+      "category": "baseline"
+    },
+    {
+      "id": "price-fallback-floor",
+      "question": "兜底价是怎么生成的，触底防御防的是什么？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-005",
+      "category": "baseline"
+    },
+    {
+      "id": "price-ring-markup",
+      "question": "合营环形加价是什么规则？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-006",
+      "category": "baseline"
+    },
+    {
+      "id": "price-strategy-mutex",
+      "question": "客户定价策略为什么是三选一互斥？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-009",
+      "category": "baseline"
+    },
+    {
+      "id": "price-cost-inherit",
+      "question": "核算成本价三级继承是怎么回事？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-010",
+      "category": "baseline"
+    },
+    {
+      "id": "price-audit-threshold",
+      "question": "价格变更什么时候需要走审核？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-012",
+      "category": "baseline"
+    },
+    {
+      "id": "price-erp-maintain",
+      "question": "ERP 维护的价格怎么同步到平台？",
+      "expected_capability": "price",
+      "expected_rule_any": [
+        "PRICE-003",
+        "PRICE-013"
+      ],
+      "category": "baseline"
+    },
+    {
+      "id": "price-report-push",
+      "question": "T+1 价格变动报表推送给谁？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-017",
+      "category": "baseline"
+    },
+    {
+      "id": "pa-scope-check",
+      "question": "合营申码要校验经营范围吗？",
+      "expected_capability": "product-admission",
+      "expected_rule": "PA-APPLY-003",
+      "category": "baseline"
+    },
+    {
+      "id": "pa-cross-store",
+      "question": "跨店申码什么情况下自动触发？",
+      "expected_capability": "product-admission",
+      "expected_rule": "PA-APPLY-006",
+      "category": "baseline"
+    },
+    {
+      "id": "pa-intercept",
+      "question": "特管药品的三方申码会被拦截吗？",
+      "expected_capability": "product-admission",
+      "expected_rule": "PA-APPLY-007",
+      "category": "baseline"
+    },
+    {
+      "id": "pa-status-lock",
+      "question": "申码审核中还能重复提交吗？",
+      "expected_capability": "product-admission",
+      "expected_rule": "PA-APPLY-009",
+      "category": "baseline",
+      "expected_first_rule": "PA-APPLY-009"
+    },
+    {
+      "id": "pa-channel-auto",
+      "question": "合营的采购渠道怎么自动分配？",
+      "expected_capability": "product-admission",
+      "expected_rule": "PA-APPLY-010",
+      "category": "baseline"
+    },
+    {
+      "id": "pca-status-lock",
+      "question": "同一商品的同类变更审核中还能再提交一次吗？",
+      "expected_capability": "product-change-audit",
+      "expected_rule": "PCA-AUDIT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pca-post-ops",
+      "question": "审核通过之后不同变更类型分别执行什么后置操作？",
+      "expected_capability": "product-change-audit",
+      "expected_rule": "PCA-AUDIT-002",
+      "category": "baseline"
+    },
+    {
+      "id": "pca-log-filter",
+      "question": "变更日志为什么要过滤三方商品？",
+      "expected_capability": "product-change-audit",
+      "expected_rule": "PCA-AUDIT-005",
+      "category": "baseline"
+    },
+    {
+      "id": "pmd-mq-cascade",
+      "question": "标品编辑完之后会发哪些 MQ 消息级联同步？",
+      "expected_capability": "product-master-data",
+      "expected_rule": "PMD-BASE-002",
+      "category": "baseline"
+    },
+    {
+      "id": "pmd-auto-classify",
+      "question": "通用名怎么按经营简码自动分类？",
+      "expected_capability": "product-master-data",
+      "expected_rule": "PMD-CLASSIFY-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pmd-manu-audit",
+      "question": "三方厂家是怎么自动审核的？",
+      "expected_capability": "product-master-data",
+      "expected_rule": "PMD-MANU-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pmd-search-dual",
+      "question": "搜索中心查标品为什么要查两张表？",
+      "expected_capability": "product-master-data",
+      "expected_rule": "PMD-SEARCH-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pool-auth",
+      "question": "商品池的数据权限怎么隔离店铺？",
+      "expected_capability": "product-pool",
+      "expected_rule": "POOL-AUTH-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pool-tab-count",
+      "question": "商品池 Tab 数量怎么统计，ERP 状态有什么影响？",
+      "expected_capability": "product-pool",
+      "expected_rule": "POOL-COUNT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pool-export-diff",
+      "question": "商品池导出为什么众采后台和店铺后台规则不一样？",
+      "expected_capability": "product-pool",
+      "expected_rule": "POOL-EXPORT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pr-audit-lock",
+      "question": "限购变更审核前为什么要先锁定配置？",
+      "expected_capability": "purchase-restriction",
+      "expected_rule": "PR-AUDIT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pr-cust-track",
+      "question": "限购客户关系变更怎么追踪？",
+      "expected_capability": "purchase-restriction",
+      "expected_rule": "PR-CUST-001",
+      "category": "baseline"
+    },
+    {
+      "id": "pr-third-diff",
+      "question": "三方限购和自营有什么差异？",
+      "expected_capability": "purchase-restriction",
+      "expected_rule": "PR-THIRD-001",
+      "category": "baseline"
+    },
+    {
+      "id": "qc-cert-30days",
+      "question": "注册证不合规 30 天自动禁售是什么逻辑？",
+      "expected_capability": "qualification-compliance",
+      "expected_rule": "QC-CERT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "qc-ocr-compare",
+      "question": "OCR 自动审核怎么和批准文号比对？",
+      "expected_capability": "qualification-compliance",
+      "expected_rule": "QC-CERT-002",
+      "category": "baseline"
+    },
+    {
+      "id": "qc-dzsy-push",
+      "question": "电子首营证照推送分哪四步？",
+      "expected_capability": "qualification-compliance",
+      "expected_rule": "QC-CERT-003",
+      "category": "baseline"
+    },
+    {
+      "id": "qc-validity-multiwarehouse",
+      "question": "效期 ERP 同步和多仓管理是什么规则？",
+      "expected_capability": "qualification-compliance",
+      "expected_rule": "QC-VALID-001",
+      "category": "baseline"
+    },
+    {
+      "id": "rc-black-propagate",
+      "question": "ERP 销售黑名单怎么逐级传播，和库存共享有什么联动？",
+      "expected_capability": "risk-control",
+      "expected_rule": "RC-BLACK-001",
+      "category": "baseline"
+    },
+    {
+      "id": "rc-forbid-redis",
+      "question": "不可售管理怎么初始化 Redis？",
+      "expected_capability": "risk-control",
+      "expected_rule": "RC-FORBID-001",
+      "category": "baseline"
+    },
+    {
+      "id": "rc-risk-lifecycle",
+      "question": "风险品策略的七个阶段生命周期是什么？",
+      "expected_capability": "risk-control",
+      "expected_rule": "RC-RISK-001",
+      "category": "baseline"
+    },
+    {
+      "id": "sr-dimensions",
+      "question": "限销有哪五种规则维度？",
+      "expected_capability": "sales-restriction",
+      "expected_rule": "SR-LIMIT-002",
+      "category": "baseline"
+    },
+    {
+      "id": "sr-erp-code",
+      "question": "集团内码限销怎么映射 ERP 编码？",
+      "expected_capability": "sales-restriction",
+      "expected_rule": "SR-LIMIT-004",
+      "category": "baseline"
+    },
+    {
+      "id": "sr-channel-split",
+      "question": "B2B 和智药通的限销为什么要分开维护？",
+      "expected_capability": "sales-restriction",
+      "expected_rule": "SR-LIMIT-005",
+      "category": "baseline",
+      "expected_first_rule": "SR-LIMIT-005"
+    },
+    {
+      "id": "ss-unified-entry",
+      "question": "上下架操作的统一最底层入口是哪个方法？",
+      "expected_capability": "shelf-status",
+      "expected_rule": "SS-SHELF-001",
+      "category": "baseline"
+    },
+    {
+      "id": "ss-channel-indep",
+      "question": "各渠道的上下架状态为什么是独立维护的？",
+      "expected_capability": "shelf-status",
+      "expected_rule": "SS-SHELF-002",
+      "category": "baseline"
+    },
+    {
+      "id": "ss-block-reason",
+      "question": "有不可上架原因的商品还能手动上架吗？",
+      "expected_capability": "shelf-status",
+      "expected_rule": "SS-SHELF-004",
+      "category": "baseline"
+    },
+    {
+      "id": "ss-store-gate",
+      "question": "店铺闭店了商品会被拦着不让上架吗？",
+      "expected_capability": "shelf-status",
+      "expected_rule": "SS-SHELF-007",
+      "category": "baseline"
+    },
+    {
+      "id": "sp-freight",
+      "question": "运费策略分哪些类型，怎么计费？",
+      "expected_capability": "supply-procurement",
+      "expected_rule": "SP-FREIGHT-001",
+      "category": "baseline"
+    },
+    {
+      "id": "sp-return-audit",
+      "question": "退库审核最多几级，24 小时自动审核是什么？",
+      "expected_capability": "supply-procurement",
+      "expected_rule": "SP-RETURN-001",
+      "category": "baseline"
+    },
+    {
+      "id": "sp-supply-warehouse",
+      "question": "供应仓库准入先看开关还是黑名单？",
+      "expected_capability": "supply-procurement",
+      "expected_rule": "SP-SUPPLY-002",
+      "category": "baseline"
+    },
+    {
+      "id": "sp-notify",
+      "question": "价格或信息变更会通知采购中心吗？",
+      "expected_capability": "supply-procurement",
+      "expected_rule": "SP-NOTIFY-001",
+      "category": "baseline"
+    },
+    {
+      "id": "cross-med-vs-normal-shelf",
+      "question": "医保商品和普通商品的上下架规则有什么不一样？",
+      "expected_status": "matched",
+      "expected_capability": "shelf-status",
+      "expected_rule": "SS-SHELF-001",
+      "expected_requires_source_check": true,
+      "category": "knowledge-boundary-navigation"
+    },
+    {
+      "id": "cross-price-shelf",
+      "question": "商品售价低于成本价，前台展示和上下架分别会发生什么？",
+      "expected_capability_any": [
+        "price",
+        "shelf-status"
+      ],
+      "expected_rule_any": [
+        "PRICE-011",
+        "SS-SHELF-008"
+      ],
+      "category": "cross-capability-entry"
+    },
+    {
+      "id": "cross-activity-restrict",
+      "question": "活动品的限购和限销是怎么投影过去的？",
+      "expected_capability_any": [
+        "multiple-code",
+        "purchase-restriction",
+        "sales-restriction"
+      ],
+      "expected_rule_any": [
+        "MC-RESTRICT-001",
+        "MC-LIMIT-001"
+      ],
+      "category": "cross-capability-entry"
+    },
+    {
+      "id": "cross-third-sync",
+      "question": "三方商品创建之后，库存和价格数据是怎么同步进来的？",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-013",
+      "expected_requires_source_check": true,
+      "category": "cross-capability-entry"
+    },
+    {
+      "id": "cross-cert-shelf",
+      "question": "证照或注册证出了问题，对商品可售状态有什么影响？",
+      "expected_capability_any": [
+        "qualification-compliance",
+        "risk-control",
+        "shelf-status"
+      ],
+      "expected_rule_any": [
+        "QC-CERT-001",
+        "QC-VALID-001",
+        "SS-SHELF-007"
+      ],
+      "category": "cross-capability-entry"
+    },
+    {
+      "id": "unsupported-weather",
+      "question": "明天北京的天气怎么样？",
+      "expected_status": "not_found",
+      "category": "negative"
+    },
+    {
+      "id": "unsupported-canteen",
+      "question": "公司食堂这周的菜单是什么？",
+      "expected_status": "not_found",
+      "category": "negative"
+    },
+    {
+      "id": "unsupported-labor-contract",
+      "question": "劳动合同解除的经济赔偿标准怎么算？",
+      "expected_status": "not_found",
+      "category": "negative"
+    },
+    {
+      "id": "unsupported-onboarding",
+      "question": "新员工入职流程和电脑领取找谁办？",
+      "expected_status": "not_found",
+      "category": "negative"
+    },
+    {
+      "id": "below-cost-after-cost-change",
+      "question": "核算成本价变更后，销售价低于成本价的商品会怎样？",
+      "category": "scenario-boundary",
+      "expected_capability": "price",
+      "expected_rule": "PRICE-011",
+      "expected_first_rule": "PRICE-011"
+    },
+    {
+      "id": "below-cost-at-put-on-check",
+      "question": "B2B 自营商品申请上架时，销售价低于核算成本价会怎样？",
+      "category": "scenario-boundary",
+      "expected_capability": "shelf-status",
+      "expected_rule": "SS-SHELF-008",
+      "expected_first_rule": "SS-SHELF-008"
+    },
+    {
+      "id": "runtime-below-cost-not-taken-down",
+      "question": "今天商品销售价低于核算成本价却没有下架，为什么？",
+      "category": "runtime-boundary",
+      "expected_status": "runtime_required",
+      "expected_requires_source_check": true
+    },
+    {
+      "id": "source-quota-day",
+      "question": "当前代码限购按天累计是什么规则？",
+      "category": "source-boundary",
+      "expected_status": "source_required",
+      "expected_requires_source_check": true
+    },
+    {
+      "id": "unsupported-daily-log-archive",
+      "question": "日志按天归档保留多久？",
+      "category": "negative-overlapping-term",
+      "expected_status": "not_found",
+      "expected_requires_source_check": true
+    },
+    {
+      "id": "unsupported-weekly-database-backup",
+      "question": "数据库备份按周轮转有什么规则？",
+      "category": "negative-overlapping-term",
+      "expected_status": "not_found",
+      "expected_requires_source_check": true
+    },
+    {
+      "id": "unsupported-monthly-payroll",
+      "question": "员工工资按月发放规则是什么？",
+      "category": "negative-overlapping-term",
+      "expected_status": "not_found",
+      "expected_requires_source_check": true
+    },
+    {
+      "id": "cross-med-price-and-shelf-short",
+      "question": "医保价怎么展示，普通商品怎么上下架？",
+      "expected_capability_any": [
+        "medical-insurance",
+        "shelf-status"
+      ],
+      "expected_rule_any": [
+        "MED-007",
+        "SS-SHELF-001"
+      ],
+      "expected_rule_groups": [
+        [
+          "MED-007"
+        ],
+        [
+          "SS-SHELF-001"
+        ]
+      ],
+      "expected_capabilities_all": [
+        "medical-insurance",
+        "shelf-status"
+      ],
+      "category": "cross-capability-complete"
+    },
+    {
+      "id": "cross-med-price-and-shelf-entry",
+      "question": "医保价格展示的选择顺序和商品上下架的校验入口分别是什么？",
+      "expected_capability_any": [
+        "medical-insurance",
+        "shelf-status"
+      ],
+      "expected_rule_any": [
+        "MED-007",
+        "SS-SHELF-001"
+      ],
+      "expected_rule_groups": [
+        [
+          "MED-007"
+        ],
+        [
+          "SS-SHELF-001"
+        ]
+      ],
+      "expected_capabilities_all": [
+        "medical-insurance",
+        "shelf-status"
+      ],
+      "category": "cross-capability-complete"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "verified_at": "2026-09-20T01:43:49.846873+00:00",
+  "index_refresh": "passed",
+  "seven_repo_status": "up-to-date",
+  "max_parallel_repositories": 2,
+  "index_mode": "index-only; Java PDG with workers=4; DataX named indexes",
+  "business_source_config_and_instructions_modified": false,
+  "repositories": [
+    {
+      "name": "datax-item-erp",
+      "old_index_commit": "3cb852d13bf43572fb6ba9a83fe11db87d3dfbd1",
+      "current_commit": "16b1992e27479d7f55e683b5622726231c91e9f5",
+      "head_changed_files": [
+        "AGENTS.md"
+      ],
+      "business_source_or_config_changed_in_head_diff": false,
+      "index_status": "up-to-date",
+      "index_commit_matches_head": true,
+      "tracked_file_count": 358,
+      "tracked_files_changed_by_refresh": [],
+      "tracked_manifest_matches": true,
+      "git_status_after_group_sync": "",
+      "index_stats_unchanged": true,
+      "storage_path": "/Users/liyang/dev/ziyws/dev2/.gitnexus/datax-item-erp-2f85886a1319",
+      "stats": {
+        "files": 349,
+        "nodes": 456,
+        "edges": 624,
+        "communities": 1,
+        "processes": 0,
+        "embeddings": 5
+      },
+      "incremental_log": [
+        "Incremental: changed=0, added=0, deleted=0 (skipping wipe + 349 unchanged file rows preserved)"
+      ]
+    },
+    {
+      "name": "datax-item-yjj",
+      "old_index_commit": "917ef2932b98c792430f48cba5e69819aefc6cf8",
+      "current_commit": "5800d279d1e00f173261dfd11ac2a97f298f78e2",
+      "head_changed_files": [
+        "AGENTS.md"
+      ],
+      "business_source_or_config_changed_in_head_diff": false,
+      "index_status": "up-to-date",
+      "index_commit_matches_head": true,
+      "tracked_file_count": 105,
+      "tracked_files_changed_by_refresh": [],
+      "tracked_manifest_matches": true,
+      "git_status_after_group_sync": "",
+      "index_stats_unchanged": true,
+      "storage_path": "/Users/liyang/dev/ziyws/dev2/.gitnexus/datax-item-yjj-b40f4f810745",
+      "stats": {
+        "files": 102,
+        "nodes": 172,
+        "edges": 339,
+        "communities": 1,
+        "processes": 0,
+        "embeddings": 5
+      },
+      "incremental_log": [
+        "Incremental: changed=0, added=0, deleted=0 (skipping wipe + 102 unchanged file rows preserved)"
+      ]
+    },
+    {
+      "name": "item-front-server",
+      "old_index_commit": "5b62c081eb6cf24ef086d155b4a2c49899197f71",
+      "current_commit": "dc63d861a71b8df24b8c31a931d2c003a887fd02",
+      "head_changed_files": [
+        ".codex/skills/INDEX.md",
+        "AGENTS.md"
+      ],
+      "business_source_or_config_changed_in_head_diff": false,
+      "index_status": "up-to-date",
+      "index_commit_matches_head": true,
+      "tracked_file_count": 941,
+      "tracked_files_changed_by_refresh": [],
+      "tracked_manifest_matches": true,
+      "git_status_after_group_sync": "",
+      "index_stats_unchanged": true,
+      "storage_path": "/Users/liyang/dev/ziyws/dev2/.gitnexus/item-front-server-7e5a4a874a79",
+      "stats": {
+        "files": 936,
+        "nodes": 44588,
+        "edges": 93439,
+        "communities": 269,
+        "processes": 480,
+        "embeddings": 25981
+      },
+      "incremental_log": [
+        "Incremental: changed=0, added=0, deleted=0 (skipping wipe + 936 unchanged file rows preserved)"
+      ]
+    },
+    {
+      "name": "item-front-web",
+      "old_index_commit": "5777e873321d47b4d8db723e8fc4068b1356b375",
+      "current_commit": "fc95c83ad36e0673fcd686690ad4c0a3da730ad9",
+      "head_changed_files": [
+        "AGENTS.md"
+      ],
+      "business_source_or_config_changed_in_head_diff": false,
+      "index_status": "up-to-date",
+      "index_commit_matches_head": true,
+      "tracked_file_count": 132,
+      "tracked_files_changed_by_refresh": [],
+      "tracked_manifest_matches": true,
+      "git_status_after_group_sync": "",
+      "index_stats_unchanged": true,
+      "storage_path": "/Users/liyang/dev/ziyws/dev2/.gitnexus/item-front-web-4aa9b810da8f",
+      "stats": {
+        "files": 128,
+        "nodes": 6741,
+        "edges": 17794,
+        "communities": 91,
+        "processes": 183,
+        "embeddings": 2602
+      },
+      "incremental_log": [
+        "Incremental: changed=0, added=0, deleted=0 (skipping wipe + 128 unchanged file rows preserved)"
+      ]
+    },
+    {
+      "name": "jzt-item-cc",
+      "old_index_commit": "104ea1274706cdc1d88fb2d5996554e5dfabde72",
+      "current_commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+      "head_changed_files": [
+        "AGENTS.md"
+      ],
+      "business_source_or_config_changed_in_head_diff": false,
+      "index_status": "up-to-date",
+      "index_commit_matches_head": true,
+      "tracked_file_count": 3294,
+      "tracked_files_changed_by_refresh": [],
+      "tracked_manifest_matches": true,
+      "git_status_after_group_sync": "",
+      "index_stats_unchanged": true,
+      "storage_path": "/Users/liyang/dev/ziyws/dev2/.gitnexus/jzt-item-cc-e44285a90f4b",
+      "stats": {
+        "files": 3288,
+        "nodes": 152552,
+        "edges": 324743,
+        "communities": 846,
+        "processes": 524,
+        "embeddings": 0
+      },
+      "incremental_log": [
+        "Incremental: changed=0, added=0, deleted=0 (skipping wipe + 3288 unchanged file rows preserved)"
+      ]
+    },
+    {
+      "name": "jzt-item-consumer",
+      "old_index_commit": "66a4ded8775860b94c18d1a6a6ed451066505a12",
+      "current_commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+      "head_changed_files": [
+        "AGENTS.md"
+      ],
+      "business_source_or_config_changed_in_head_diff": false,
+      "index_status": "up-to-date",
+      "index_commit_matches_head": true,
+      "tracked_file_count": 1388,
+      "tracked_files_changed_by_refresh": [],
+      "tracked_manifest_matches": true,
+      "git_status_after_group_sync": "",
+      "index_stats_unchanged": true,
+      "storage_path": "/Users/liyang/dev/ziyws/dev2/.gitnexus/jzt-item-consumer-50971a7719f0",
+      "stats": {
+        "files": 1383,
+        "nodes": 55747,
+        "edges": 141555,
+        "communities": 432,
+        "processes": 643,
+        "embeddings": 0
+      },
+      "incremental_log": [
+        "Incremental: changed=0, added=0, deleted=0 (skipping wipe + 1383 unchanged file rows preserved)"
+      ]
+    },
+    {
+      "name": "jzt-item-web",
+      "old_index_commit": "6aa0bc132cfa9465161e10beb4a8d8cc999ece09",
+      "current_commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+      "head_changed_files": [
+        "AGENTS.md"
+      ],
+      "business_source_or_config_changed_in_head_diff": false,
+      "index_status": "up-to-date",
+      "index_commit_matches_head": true,
+      "tracked_file_count": 1169,
+      "tracked_files_changed_by_refresh": [],
+      "tracked_manifest_matches": true,
+      "git_status_after_group_sync": "",
+      "index_stats_unchanged": true,
+      "storage_path": "/Users/liyang/dev/ziyws/dev2/.gitnexus/jzt-item-web-3694340d3959",
+      "stats": {
+        "files": 1164,
+        "nodes": 73753,
+        "edges": 166739,
+        "communities": 919,
+        "processes": 621,
+        "embeddings": 0
+      },
+      "incremental_log": [
+        "Incremental: changed=0, added=0, deleted=0 (skipping wipe + 1164 unchanged file rows preserved)"
+      ]
+    }
+  ],
+  "group": {
+    "name": "item-domain",
+    "mode": "exact-only",
+    "status": "all 7 repos OK",
+    "exit_code": 0,
+    "registry_outcome": "written",
+    "contracts": 15567,
+    "cross_links": 7916,
+    "unmatched": 4662,
+    "degraded_links": 1320,
+    "suppressed_match_stages": [
+      "wildcard"
+    ],
+    "missing_repositories": [],
+    "unreadable_repositories": [],
+    "failed_repositories": [],
+    "warnings": [],
+    "boundary": "Wildcard matching intentionally skipped; static cross-links are navigation evidence, not runtime verification."
+  },
+  "artifacts": {
+    "before": "index-final-20260920-before.json",
+    "refresh": "index-final-20260920-refresh.json",
+    "group_sync": "index-final-20260920-group-sync.json",
+    "group_status": "index-final-20260920-group-status.json"
+  }
+}

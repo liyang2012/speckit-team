@@ -1,0 +1,914 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "supply-procurement",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "供应、采购与履约（supply-procurement）",
+    "verified_at": "2026-09-10",
+    "wiki_revision": 13
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 15,
+      "processed": 24,
+      "total": 24
+    },
+    "closed_gap_count": 9,
+    "gap_counts": {
+      "candidate_not_promoted": 24,
+      "open_item": 6
+    },
+    "gap_review_summary": {
+      "closed": 9,
+      "needs_recheck": 0,
+      "open": 21,
+      "reviewed": 30
+    },
+    "open_gap_count": 21,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 6,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 30,
+    "risk_review_summary": {
+      "identified": 6,
+      "needs_recheck": 0,
+      "total": 6
+    }
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/freight-reject-flow.md",
+      "related_rules": [
+        "SP-FREIGHT-001",
+        "SP-NOTIFY-001",
+        "SP-REJECT-001"
+      ],
+      "title": "运费、拒收与采购通知导航"
+    },
+    {
+      "completion_conditions": [],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/enums/SupplyOrderStatusEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/enums/SupplyOrderStatusEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/supply-return-flow.md",
+      "related_rules": [
+        "SP-RETURN-001",
+        "SP-SUPPLY-001",
+        "SP-SUPPLY-002"
+      ],
+      "title": "供应与退库阶段导航"
+    }
+  ],
+  "open_items": [
+    "生产发送异常可向外传播；前台handler catch仅记录并正常返回，不能承诺失败自动重试。启动初始化失败可使后续监听启动未执行；init/job是可定位重刷入口，实际调度与恢复结果未验证。",
+    "普通syncSend吞发送异常/失败状态，生产者true不能确认broker接受。价格批次、渠道与品牌局部catch可能终止本次剩余通知；本卡未找到统一补偿证明，需按变更入口补交付核验。",
+    "增量SQL为ifnull(reject_quantity,0)+本次量，方法未先做业务事件去重；若数据库允许重复写入，重投可能重复累计。需真实唯一键及重复消息测试后判断，不宣称必然重试安全。多明细关联最早一条批次记录的适用性需业务确认。",
+    "批审不再校验候选条件，存在筛选后状态变化风险。建单返回失败可被忽略，Web也不检查批审返回值；任务正常返回不能证明全部退库单生成。远端库存、框架调度和退库后续交付未验证。",
+    "主体吞掉Exception并返回失败，先前写入是否回滚取决于实际事务/下层异常标记；方法前段try外异常另行传播。qry跨组复用，仅配置组setCheckUserId，未配置组没有清空该值，存在继承上组审核人风险；需混合分组测试，运行结果未验证。",
+    "缺参数会跳过相应校验；反射执行异常进入循环外catch并形成通用错误，不能等同全部校验已完成。远端调用、空数据和调用前配置读取异常需分别验证。"
+  ],
+  "rules": [
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/freight/entity/ItemStoreFreightStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/freight/entity/ItemStoreFreightStrategyDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java",
+          "symbol": null
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "SP-FREIGHT-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "写策略/关联后广播storeId；消费者再查DB替换本进程缓存。启动先初始化后启动监听；修改中的多次删除/插入发生在发送之前。",
+        "本地写入、消息发送、任务返回及外围投影分别取证；此卡不以正常返回替代业务完成。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已按规则/事务/顺序/异常四维复核具名源码；未执行业务测试及中间件操作。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "生产发送异常可向外传播；前台handler catch仅记录并正常返回，不能承诺失败自动重试。启动初始化失败可使后续监听启动未执行；init/job是可定位重刷入口，实际调度与恢复结果未验证。"
+      ],
+      "scope": [
+        "CC三种CRUD、queryFreight4ShoppingMall及一个fanout→前台内存刷新连接；未验证Rabbit投递、所有实例启动状态或前台V2最终运费。"
+      ],
+      "search_terms": [
+        "FREIGHT",
+        "FreightPayWayEnum.java",
+        "ItemStoreFreightStrategyApiImpl.java",
+        "ItemStoreFreightStrategyDO.java",
+        "ItemStoreFreightStrategyMapper.xml",
+        "ItemStoreFreightStrategyServiceImpl.java",
+        "ItemStoreFreightStrateryToRedisFanoutHandler.java",
+        "ItemStoreFreightStrateryToRedisFanoutService.java",
+        "ReadyEventListener.java",
+        "cases.md",
+        "ceil"
+      ],
+      "state_transitions": null,
+      "status": "有效（具名源码范围）",
+      "summary": "strategyType=1店铺/2商品，与shopType=1自定义商品/2冷藏/3大件/4全部商品是不同字段。实体注释中的shopType=5为保留，不是已启用的第五分支。FreightPayWayEnum的1每天首笔、2每笔是收费方式定义，本卡不据枚举证明所有订单实际计费调用。",
+      "title": "SP-FREIGHT-001 运费维度、阶梯计算与前台内存刷新",
+      "verification_case_ids": [
+        "SP-V-013",
+        "SP-V-014",
+        "SP-V-015",
+        "SP-V-016"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemChangeSendPurchaseEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/PriceChangeSendPurchaseEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/ItemPriceChangeSendPurchaseEvent.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPriceChangeSendPurchaseRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemBaseInfoSyncEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/PriceChangeSendPurchaseEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemChangeSendPurchaseEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/ItemPriceChangeSendPurchaseEvent.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPriceChangeSendPurchaseRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemBaseInfoSyncEsListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java",
+          "symbol": null
+        }
+      ],
+      "id": "SP-NOTIFY-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "价格样例同商品先3后4，成本5独立入口；品牌仅itemStoreId分支局部通知，非itemId分页分支；发送等待不证明外围应用顺序。",
+        "本地写入、消息发送、任务返回及外围投影分别取证；此卡不以正常返回替代业务完成。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已按规则/事务/顺序/异常四维复核具名源码；未执行业务测试及中间件操作。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "普通syncSend吞发送异常/失败状态，生产者true不能确认broker接受。价格批次、渠道与品牌局部catch可能终止本次剩余通知；本卡未找到统一补偿证明，需按变更入口补交付核验。"
+      ],
+      "scope": [
+        "价格/渠道/品牌具名发送样例与两个仓库普通发送工具；不宣称所有变更触发、全量消费覆盖或采购中心最终落地。"
+      ],
+      "search_terms": [
+        "Consumer",
+        "ItemBaseInfoSyncEsListener.java",
+        "ItemChangeSendPurchaseEnum.java",
+        "ItemInfoChangeSendPurchaseRocketService.java",
+        "ItemOperationThirdStoreInfoApiImpl",
+        "ItemOperationThirdStoreInfoApiImpl.java",
+        "ItemPriceChangeSendPurchaseEvent.java",
+        "ItemPriceChangeSendPurchaseRocketService.java",
+        "ItemStorePriceApiImpl",
+        "ItemStorePriceApiImpl.java",
+        "MqSendMsgUtil.java",
+        "NOTIFY",
+        "Outbox",
+        "PriceChangeSendPurchaseEnum.java",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效（具名源码范围）",
+      "summary": "PriceChangeSendPurchaseEnum定义3药店价、4诊所价、5核算成本价；ItemChangeSendPurchaseEnum定义1品牌、2渠道。事件DTO含branchId/ioId/erpProdId/itemStoreId/type/price，这些类型不能证明所有变更入口均发消息。",
+      "title": "SP-NOTIFY-001 采购价格/信息事件类型与发送结果边界",
+      "verification_case_ids": [
+        "SP-V-020",
+        "SP-V-021",
+        "SP-V-022"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/vo/PurchaseRkRejectBillMessage.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/vo/PurchaseRkRejectBillMessage.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "SP-REJECT-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "拒收主/明细→匹配已有入库或构造补充→累计已有入库拒收量并插补充→订单明细→订单汇总；handler根据方法结果决定ACCEPT/RETRY。",
+        "本地写入、消息发送、任务返回及外围投影分别取证；此卡不以正常返回替代业务完成。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已按规则/事务/顺序/异常四维复核具名源码；未执行业务测试及中间件操作。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "增量SQL为ifnull(reject_quantity,0)+本次量，方法未先做业务事件去重；若数据库允许重复写入，重投可能重复累计。需真实唯一键及重复消息测试后判断，不宣称必然重试安全。多明细关联最早一条批次记录的适用性需业务确认。"
+      ],
+      "scope": [
+        "上述两个本地DB实现及Consumer Rabbit处理器；生产者来源、真实表约束和ERP重投策略未验证。"
+      ],
+      "search_terms": [
+        "Consumer",
+        "PurchaseRkRejectBillMessage.java",
+        "REJECT",
+        "RETRY",
+        "SupplyOrderMapper.xml",
+        "SupplyRejectApiImpl.java",
+        "SupplyRejectFromEcErpHandler.java",
+        "SupplyStockDetailMapper.xml",
+        "Transactional",
+        "cases.md",
+        "reject_quantity"
+      ],
+      "state_transitions": null,
+      "status": "有效（具名源码范围）",
+      "summary": "CC SupplyRejectApiImpl和Consumer本地同名实现均有putSupplyRejectInfoFromEcErp：写拒收主记录，非空明细批量写入，再关联/补充入库明细，最后增量累计入库明细、供应订单明细及供应订单拒收量。实际表为item_supply_stock_detail，不是item_supply_put_storage_detail；不能依据所在服务就把CC分支命名为流通ERP。",
+      "title": "SP-REJECT-001 拒收入库数据与增量级联更新",
+      "verification_case_ids": [
+        "SP-V-017",
+        "SP-V-018",
+        "SP-V-019"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ReturnTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/returnOrder/api/ItemReturnPlanApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemReturnPlanAuditEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ReturnTypeEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/returnOrder/api/ItemReturnPlanApi.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+          "symbol": null
+        }
+      ],
+      "id": "SP-RETURN-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "先筛选符合超时条件的候选，再Web补信息，再CC批更新并逐计划建单；筛选到执行之间条件可变化。人工1/2均可直接处理成3。",
+        "本地写入、消息发送、任务返回及外围投影分别取证；此卡不以正常返回替代业务完成。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已按规则/事务/顺序/异常四维复核具名源码；未执行业务测试及中间件操作。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "批审不再校验候选条件，存在筛选后状态变化风险。建单返回失败可被忽略，Web也不检查批审返回值；任务正常返回不能证明全部退库单生成。远端库存、框架调度和退库后续交付未验证。"
+      ],
+      "scope": [
+        "CC计划创建/人工审核/超时批审、两个明细数量样例、Web任务适配；出库、签收及所有ERP投影仍需独立核验。"
+      ],
+      "search_terms": [
+        "ItemReturnDetailApiImpl.java",
+        "ItemReturnPlanApi.java",
+        "ItemReturnPlanApiImpl.java",
+        "ItemReturnPlanAuditEnum.java",
+        "ItemReturnPlanService.java",
+        "NULL",
+        "RETURN",
+        "ReturnTypeEnum.java",
+        "SupplyOrderMapper.xml",
+        "XxlJobHandler.java",
+        "cases.md",
+        "check_user_id"
+      ],
+      "state_transitions": null,
+      "status": "有效（具名源码范围）",
+      "summary": "ItemReturnPlanAuditEnum的1=待商户审核、2=待运营审核是待审类别，不能推导每单必经1→2。addItemReturnPlan按auditorType=2拆审核人组，配置审核人组设置checkUserId和status=2；未配置组沿用入参状态。checkItemReturnPlan允许当前1或2进入处理，按dto状态更新；dto=3时尝试生成退库单，源码没有强制先后两级。",
+      "title": "SP-RETURN-001 退库审核角色、超时筛选与可退数量边界",
+      "verification_case_ids": [
+        "SP-V-008",
+        "SP-V-009",
+        "SP-V-010",
+        "SP-V-011",
+        "SP-V-012"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "优先级/条件",
+          "源码动作",
+          "边界"
+        ],
+        "rows": [
+          {
+            "优先级/条件": "商品级配置匹配",
+            "源码动作": "归对应审核人",
+            "边界": "SQL按店铺查询，Java匹配未再次比较storeId"
+          },
+          {
+            "优先级/条件": "商品级未匹配，简码符合长度",
+            "源码动作": "依次尝试10/8/6/4/2",
+            "边界": "命中即停止该商品后续匹配"
+          },
+          {
+            "优先级/条件": "所有配置未匹配",
+            "源码动作": "归key=1L组",
+            "边界": "表示无配置，不宣称员工1"
+          },
+          {
+            "优先级/条件": "key=1且addSource=2或storeAutoAudit",
+            "源码动作": "加入noCheckList",
+            "边界": "是计划审单分类，不证明后续ERP交付"
+          },
+          {
+            "优先级/条件": "其他组",
+            "源码动作": "加入checkList并尝试通知",
+            "边界": "通知及跨系统结果另验"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/api/SupplyOrderGenerateApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/supplyplanmanage/entity/SupplyAuditorDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyAuditorApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/supplyplanmanage/entity/SupplyAuditorDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/supplyplanmanage/api/SupplyOrderGenerateApi.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "SP-SUPPLY-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "先读取购物车/商品并校验，匹配分组后逐组写计划及明细、删除购物车、区分checkList/noCheckList；最终供货订单另建。",
+        "本地写入、消息发送、任务返回及外围投影分别取证；此卡不以正常返回替代业务完成。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已按规则/事务/顺序/异常四维复核具名源码；未执行业务测试及中间件操作。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "主体吞掉Exception并返回失败，先前写入是否回滚取决于实际事务/下层异常标记；方法前段try外异常另行传播。qry跨组复用，仅配置组setCheckUserId，未配置组没有清空该值，存在继承上组审核人风险；需混合分组测试，运行结果未验证。"
+      ],
+      "scope": [
+        "仅供货审核配置与saveSupplyPlan；采退使用auditorType=2另见SP-RETURN-001，ERP订单交付不在本卡已证范围。"
+      ],
+      "search_terms": [
+        "Exception.class",
+        "RETURN",
+        "SUPPLY",
+        "SupplyAuditorApiImpl.java",
+        "SupplyAuditorDO.java",
+        "SupplyAuditorMapper.xml",
+        "SupplyOrderGenerateApi.java",
+        "SupplyOrderGenerateApiImpl.java",
+        "Transactional",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效（具名源码范围）",
+      "summary": "splitCheckUser按auditorType=1查询未删除配置，商品itemStoreId精确匹配优先，再按经营简码10/8/6/4/2位逐级匹配。10位仅在原码长度等于10时参与，其余层级要求长度足够；不是分类、供应商等另外五类维度。查询包含storeId，Java匹配仅比较configType/configCode，跨店混合输入的隔离不能仅靠后续匹配推断。未匹配放入key=1L的“未配置审核人”组，它不是已确认的员工ID。",
+      "title": "SP-SUPPLY-001 审核人匹配与供货计划拆分",
+      "verification_case_ids": [
+        "SP-V-001",
+        "SP-V-002",
+        "SP-V-003",
+        "SP-V-004"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyWarehouseApiImpl.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/OrderValidMethodEnum.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidInvokeService.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/supplyplanmanage/remote/SupplyValidApiClient.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyWarehouseApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/OrderValidMethodEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidInvokeService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/supplyplanmanage/remote/SupplyValidApiClient.java",
+          "symbol": null
+        }
+      ],
+      "id": "SP-SUPPLY-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "HashSet中的两个校验器无固定先后，局部CC先开关后供应商；标品查询独立。循环收集失败，外层catch可中断剩余方法。",
+        "本地写入、消息发送、任务返回及外围投影分别取证；此卡不以正常返回替代业务完成。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已按规则/事务/顺序/异常四维复核具名源码；未执行业务测试及中间件操作。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "缺参数会跳过相应校验；反射执行异常进入循环外catch并形成通用错误，不能等同全部校验已完成。远端调用、空数据和调用前配置读取异常需分别验证。"
+      ],
+      "scope": [
+        "具名供应计划Web校验器、反射调度和CC查询；不宣称所有供应入口均完成这两项校验。"
+      ],
+      "search_terms": [
+        "OrderValidMethodEnum.java",
+        "SUPPLY",
+        "SupplyValidApiClient.java",
+        "SupplyValidInvokeService.java",
+        "SupplyValidService.java",
+        "SupplyWarehouseApiImpl.java",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效（具名源码范围）",
+      "summary": "CC querySupplyWarehouseIsOpen依次检查仓库开关和非空supplierId的供应商黑名单；无配置按OPEN处理。标品黑名单由getWarehouseBaseNoBlackList独立查询，不能写成CC同一方法固定三级门禁。",
+      "title": "SP-SUPPLY-002 仓库开关、供应商与标品黑名单的独立校验",
+      "verification_case_ids": [
+        "SP-V-005",
+        "SP-V-006",
+        "SP-V-007"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "950308cb80358bd5dd54c52a50f560cec8550385ce1edd5c771fed9fc80ae8f3",
+    "lifecycle/freight-reject-flow.md": "29122e2837b36c11b47d9c8673092d52575a4a0dfe8f1f9f23f000d1d68c5803",
+    "lifecycle/supply-return-flow.md": "38c133161ad071333780790a50b1ef22f5e91a965ff008e8eff912ac34e4f693",
+    "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca",
+    "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3",
+    "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30",
+    "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b",
+    "rules/SP-SUPPLY-001.md": "d615b36c005c142b21e1c752b0eecfb0eac87c8ed35049142c4ee9abee991aef",
+    "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac",
+    "verification/lifecycle-cases.md": "a843869f98d6bf1df07ee9d28af2c585eaf78be73893057a85d2899a7d74b6e4"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "商品级优先，其后10/8/6/4/2；10位要求恰为10字符；未执行",
+      "id": "SP-V-001",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-SUPPLY-001"
+      ],
+      "scenario": "商品级与多层简码同时命中"
+    },
+    {
+      "expected_result": "计划拆分；检查共享qry.checkUserId是否污染未配置组；未执行",
+      "id": "SP-V-002",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-SUPPLY-001"
+      ],
+      "scenario": "配置/未配置混合组，换组顺序"
+    },
+    {
+      "expected_result": "catch返回失败；观测实际事务是否已rollback-only，不预言必回滚；未执行",
+      "id": "SP-V-003",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-SUPPLY-001"
+      ],
+      "scenario": "计划部分写入后抛异常"
+    },
+    {
+      "expected_result": "只有满足条件入noCheckList；其他入checkList；未执行",
+      "id": "SP-V-004",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-SUPPLY-001"
+      ],
+      "scenario": "key1组addSource/storeAutoAudit组合"
+    },
+    {
+      "expected_result": "局部先开关后供应商；两个Web校验器无固定相对顺序；未执行",
+      "id": "SP-V-005",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-SUPPLY-002"
+      ],
+      "scenario": "关仓/供应商黑名单/标品黑名单各组合"
+    },
+    {
+      "expected_result": "对应校验器可能跳过，不视为已校验通过；未执行",
+      "id": "SP-V-006",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-SUPPLY-002"
+      ],
+      "scenario": "缺warehouse/supplier/addSource/商品列表"
+    },
+    {
+      "expected_result": "外层catch通用错误，剩余校验可能不执行；未执行",
+      "id": "SP-V-007",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-SUPPLY-002"
+      ],
+      "scenario": "首个反射校验异常"
+    },
+    {
+      "expected_result": "两者均可处理成3，不要求1→2；未执行",
+      "id": "SP-V-008",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-RETURN-001"
+      ],
+      "scenario": "状态1与2分别人工审核通过"
+    },
+    {
+      "expected_result": "只有严格早于一天且未删status1无审核人入候选；未执行",
+      "id": "SP-V-009",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-RETURN-001"
+      ],
+      "scenario": "刚好一天/更早/指定审核人/已删除"
+    },
+    {
+      "expected_result": "批执行未复查，观察覆盖风险；未执行",
+      "id": "SP-V-010",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-RETURN-001"
+      ],
+      "scenario": "筛选后并发取消/分配审核人"
+    },
+    {
+      "expected_result": "计划状态更新不自动撤销，Web/任务成功不证明建单；未执行",
+      "id": "SP-V-011",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-RETURN-001"
+      ],
+      "scenario": "生成退库单返回失败但不抛异常"
+    },
+    {
+      "expected_result": "按具体入口算法取值；缺映射可能保留原值，重复批次扣已申请量；未执行",
+      "id": "SP-V-012",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-RETURN-001"
+      ],
+      "scenario": "流通/电商、批次库存缺失、共享批次"
+    },
+    {
+      "expected_result": "两个阈值必须同时满足；未执行",
+      "id": "SP-V-013",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-FREIGHT-001"
+      ],
+      "scenario": "包邮区域命中但金额或数量不足"
+    },
+    {
+      "expected_result": "首段内firstCost，超出按ceil续段，验证0/异常配置；未执行",
+      "id": "SP-V-014",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-FREIGHT-001"
+      ],
+      "scenario": "firstNum/continueNum非1及临界超出"
+    },
+    {
+      "expected_result": "单次CRUD没有统一事务保证，核对残留与缓存；未执行",
+      "id": "SP-V-015",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-FREIGHT-001"
+      ],
+      "scenario": "多表修改中断/广播失败"
+    },
+    {
+      "expected_result": "handler吞错；监听可能未启动；init/job后分别核验各进程内存；未执行",
+      "id": "SP-V-016",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-FREIGHT-001"
+      ],
+      "scenario": "前台刷新异常/启动初始化失败"
+    },
+    {
+      "expected_result": "按最早记录匹配，必要时创建noBatchNo/noStockNo/erpSource2；未执行",
+      "id": "SP-V-017",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-REJECT-001"
+      ],
+      "scenario": "精确批次缺失/noBatch命中/两者均缺"
+    },
+    {
+      "expected_result": "结合真实唯一约束验证是否重复累计，不假定幂等；未执行",
+      "id": "SP-V-018",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-REJECT-001"
+      ],
+      "scenario": "相同拒收消息重复投递"
+    },
+    {
+      "expected_result": "本地事务的异常回滚与未检查返回值分开验证；未执行",
+      "id": "SP-V-019",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-REJECT-001"
+      ],
+      "scenario": "mapper返回0与抛异常分别注入"
+    },
+    {
+      "expected_result": "3/4/5和1/2编码正确；品牌只在具名itemStoreId分支，三方/重复品过滤；未执行",
+      "id": "SP-V-020",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-NOTIFY-001"
+      ],
+      "scenario": "药店/诊所/成本/品牌/渠道入口"
+    },
+    {
+      "expected_result": "普通发送吞broker失败，但构建异常可传播；true不代表交付；未执行",
+      "id": "SP-V-021",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-NOTIFY-001"
+      ],
+      "scenario": "broker异常/非SEND_OK/构建消息异常"
+    },
+    {
+      "expected_result": "按局部catch确认剩余是否跳过，另核补发与采购落地；未执行",
+      "id": "SP-V-022",
+      "observation": "本地返回及对应投影",
+      "rule_ids": [
+        "SP-NOTIFY-001"
+      ],
+      "scenario": "批次中途数据组装异常及采购端未处理"
+    }
+  ]
+}

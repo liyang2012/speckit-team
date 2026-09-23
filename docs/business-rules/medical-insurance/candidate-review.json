@@ -1,0 +1,1781 @@
+{
+  "candidates": {
+    "CAND-06AF52F9BF46": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-008.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-06AF52F9BF46": "06af52f9bf4682c54976560bbb39b861cd42d8a50f1cdc694093124d9a53d665",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `ItemMedicalStoreBlackSettingApiImpl` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java` | 医保店铺黑名单保存与 FANOUT 广播 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-06AF52F9BF46": "06af52f9bf4682c54976560bbb39b861cd42d8a50f1cdc694093124d9a53d665",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| `ItemMedicalStoreBlackSettingApiImpl` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java` | 医保店铺黑名单保存与 FANOUT 广播 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-06AF52F9BF46": "06af52f9bf4682c54976560bbb39b861cd42d8a50f1cdc694093124d9a53d665",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `ItemMedicalStoreBlackSettingApiImpl` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java` | 医保店铺黑名单保存与 FANOUT 广播 |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-008"
+      ]
+    },
+    "CAND-077C21D00BFB": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-005.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-005.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-077C21D00BFB": "077c21d00bfbfb366aafe718c1fc4dfa651700d1747d2bfab4af49b3e829d59a",
+            "rules/MED-005.md": "b87c680fe757a16064fba0b225ec818275fa64be86c02e96dd159b3c9175882c"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `MEDICAL_INSURANCE_SETTING_CACHE` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java` | 医保配置缓存 key 前缀 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-005"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-005.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-077C21D00BFB": "077c21d00bfbfb366aafe718c1fc4dfa651700d1747d2bfab4af49b3e829d59a",
+            "rules/MED-005.md": "b87c680fe757a16064fba0b225ec818275fa64be86c02e96dd159b3c9175882c"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| `MEDICAL_INSURANCE_SETTING_CACHE` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java` | 医保配置缓存 key 前缀 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-005"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-077C21D00BFB": "077c21d00bfbfb366aafe718c1fc4dfa651700d1747d2bfab4af49b3e829d59a",
+        "rules/MED-005.md": "b87c680fe757a16064fba0b225ec818275fa64be86c02e96dd159b3c9175882c"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `MEDICAL_INSURANCE_SETTING_CACHE` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java` | 医保配置缓存 key 前缀 |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-005"
+      ]
+    },
+    "CAND-113ABE7B11DB": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-010.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 CAND-C054D5CA0BBD；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原duplicate处置保持。 任务声明拆开后，只将已定位的消息入口视为已有规则的重复导航；不会关闭任务启用、分组遗漏或最终补偿的运行验证缺口。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-113ABE7B11DB": "113abe7b11db0103e9a13d64609af4a0425e6e3b6952a0093064b33d65ec6d8d",
+        "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `batchSendMedicalInsuranceByTimeJobHandler` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java` | 按时间范围重发医保缓存/区域事件；分组完整性、消息交付和实际投影结果另行核验（MED-005、MED-006） |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-010"
+      ]
+    },
+    "CAND-1B9C557386D0": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-007.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-1B9C557386D0": "1b9c557386d013cf88a8f74ce77f3dbc391708181fbff312ed12a6bfe1937748",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `ItemStoreInfoMergeServerImpl#fillMedicalInsurancePrice` | `item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java` | 前台医保价展示与黑名单过滤 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-007.md"
+          ],
+          "needs_recheck": false,
+          "notes": "此别名精确指向fillMedicalInsurancePrice，已审MED-007覆盖优先级、精确地区匹配、黑名单读取及DTO旧值边界；仅归并导航。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-1B9C557386D0": "1b9c557386d013cf88a8f74ce77f3dbc391708181fbff312ed12a6bfe1937748",
+            "rules/MED-007.md": "a5c092979468d7b5cdf829a1aa068173df6c19279aea37e5b526f26f1bb0c082"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `ItemStoreInfoMergeServerImpl#fillMedicalInsurancePrice` | `item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java` | 前台医保价展示与黑名单过滤 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-007"
+          ]
+        },
+        {
+          "basis": "code",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-007.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：此别名精确指向fillMedicalInsurancePrice，已审MED-007覆盖优先级、精确地区匹配、黑名单读取及DTO旧值边界；仅归并导航。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-1B9C557386D0": "1b9c557386d013cf88a8f74ce77f3dbc391708181fbff312ed12a6bfe1937748",
+            "rules/MED-007.md": "a5c092979468d7b5cdf829a1aa068173df6c19279aea37e5b526f26f1bb0c082"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| `ItemStoreInfoMergeServerImpl#fillMedicalInsurancePrice` | `item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java` | 前台医保价展示与黑名单过滤 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-007"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：此别名精确指向fillMedicalInsurancePrice，已审MED-007覆盖优先级、精确地区匹配、黑名单读取及DTO旧值边界；仅归并导航。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-1B9C557386D0": "1b9c557386d013cf88a8f74ce77f3dbc391708181fbff312ed12a6bfe1937748",
+        "rules/MED-007.md": "57c0cdee63f3eeb13ba80eee032758dc8fc5047202e1c07402e3b86dd88f8094"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `ItemStoreInfoMergeServerImpl#fillMedicalInsurancePrice` | `item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java` | 前台医保价展示与黑名单过滤 |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-007"
+      ]
+    },
+    "CAND-1CDA5125B66B": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-008.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-1CDA5125B66B": "1cda5125b66b7c9d44b0003a3ff1b42854bea112fa3895a429cf5bc7aad5e1e8",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "- 医保店铺黑名单"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-1CDA5125B66B": "1cda5125b66b7c9d44b0003a3ff1b42854bea112fa3895a429cf5bc7aad5e1e8",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "- 医保店铺黑名单"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-1CDA5125B66B": "1cda5125b66b7c9d44b0003a3ff1b42854bea112fa3895a429cf5bc7aad5e1e8",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "- 医保店铺黑名单"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-008"
+      ]
+    },
+    "CAND-308808989FA1": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-006.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-006.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-308808989FA1": "308808989fa16bf9b655cc2943ea32f6fa7e4da6ddfdf628c78b1d4b5e3b68c9",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `item-cc_medical_area_to_es` | RocketMQ topic | 医保区域同步至 ES |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-006"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-006.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-308808989FA1": "308808989fa16bf9b655cc2943ea32f6fa7e4da6ddfdf628c78b1d4b5e3b68c9",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| `item-cc_medical_area_to_es` | RocketMQ topic | 医保区域同步至 ES |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-006"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-308808989FA1": "308808989fa16bf9b655cc2943ea32f6fa7e4da6ddfdf628c78b1d4b5e3b68c9",
+        "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `item-cc_medical_area_to_es` | RocketMQ topic | 医保区域同步至 ES |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-006"
+      ]
+    },
+    "CAND-43CFBD44626E": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-001.md",
+        "rules/MED-002.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-43CFBD44626E": "43cfbd44626ef03f9b5b7b07394e1f6bc08ad967aefed6e7f4470fff84236c8c",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "- 国家医保、平台地方医保、店铺地方医保"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-43CFBD44626E": "43cfbd44626ef03f9b5b7b07394e1f6bc08ad967aefed6e7f4470fff84236c8c",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "- 国家医保、平台地方医保、店铺地方医保"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-43CFBD44626E": "43cfbd44626ef03f9b5b7b07394e1f6bc08ad967aefed6e7f4470fff84236c8c",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "- 国家医保、平台地方医保、店铺地方医保"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-001",
+        "MED-002"
+      ]
+    },
+    "CAND-448C36F425BD": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-006.md",
+        "rules/MED-009.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [
+            "rules/MED-009.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-006.md",
+            "rules/MED-009.md"
+          ],
+          "needs_recheck": true,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前页5文件含生成bin映射；本轮已读实际src的区域聚合SQL及活动品删除，类型4查询1/2不能套用CC删除2/3。其他Mapper列表接口未完整审，保留下一步逐接口核验。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/license-compliance-medical-insurance.md": "5dd64bd60f8e0307a80c33255f7fd917765bfcd4ffa5a23a8081c5a2b635bb7c",
+            "coverage.json#CAND-448C36F425BD": "a7c975bac203a43f64ecf2d743c3727a17d89c9086719bba0e47aa5f8045414a",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021",
+            "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "bin/main/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "src/main/java/com/jzt/zhcai/item/batch/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "src/main/java/com/jzt/zhcai/item/batch/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+              "src/main/java/com/jzt/zhcai/item/batch/medicalInsurance/mapper/ItemMedicalInsuranceSettingMapper.java",
+              "src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "kind": "gitnexus",
+            "module_path": "资质证照与合规 / 医保配置",
+            "page": "license-compliance-medical-insurance.md",
+            "repository": "jzt-item-consumer"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-006",
+            "MED-009"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已比对当前候选页面或别名与实际源码范围。当前页5文件含生成bin映射；本轮已读实际src的区域聚合SQL及活动品删除，类型4查询1/2不能套用CC删除2/3。其他Mapper列表接口未完整审，保留下一步逐接口核验。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-consumer-50971a7719f0/wiki/license-compliance-medical-insurance.md": "5dd64bd60f8e0307a80c33255f7fd917765bfcd4ffa5a23a8081c5a2b635bb7c",
+        "coverage.json#CAND-448C36F425BD": "a7c975bac203a43f64ecf2d743c3727a17d89c9086719bba0e47aa5f8045414a",
+        "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021",
+        "rules/MED-009.md": "f0f007e3d5e770ae033293fa8c45164001772cc879ab553dce3c5bb4d50879b5"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "bin/main/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+          "src/main/java/com/jzt/zhcai/item/batch/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+          "src/main/java/com/jzt/zhcai/item/batch/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+          "src/main/java/com/jzt/zhcai/item/batch/medicalInsurance/mapper/ItemMedicalInsuranceSettingMapper.java",
+          "src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+        ],
+        "kind": "gitnexus",
+        "module_path": "资质证照与合规 / 医保配置",
+        "page": "license-compliance-medical-insurance.md",
+        "repository": "jzt-item-consumer"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-006",
+        "MED-009"
+      ]
+    },
+    "CAND-4790696CFB9A": {
+      "basis": "mixed",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-001.md",
+        "rules/MED-002.md",
+        "rules/MED-003.md",
+        "rules/MED-004.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已比对当前候选页面或别名与实际源码范围。Web22文件还含导出、批量删除Excel和全部服务转发；本轮只确认列明导入/页面核心门禁，下一步独立审导出和批量删除，不能把模块概述提升为全链事实。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-web-3694340d3959/wiki/license-compliance-medical-insurance.md": "75fa6ee36ad9608e453cd77b5013a71b5e541c8134d01706372f5782fce18368",
+        "coverage.json#CAND-4790696CFB9A": "5df2d2d9a90ca4b91b215a1e2c2397f941999e785c7da4f31af69628e7347e02",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9",
+        "rules/MED-003.md": "471dae2ae2f0faa65607548bb6eae987349b22ec7bb25ed7668769dd24d09776",
+        "rules/MED-004.md": "607c224b6ff80044ad21fa733d793e7045d6dccca665eb72a806a51d7167195a"
+      },
+      "reviewer": "codex-source-review",
+      "source": {
+        "files": [
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalStoreBlackSettingController.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/DelItemMedicalInsuranceSettingExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/DelItemMedicalInsuranceSettingFailExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/DelItemStoreMedicalInsuranceSettingFailExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/DelItemThirdstoreMedicalInsuranceSettingExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/DelItemstoreMedicalInsuranceSettingExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/DelMedicalInsuranceResult.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/DelStoreMedicalInsuranceResult.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/ItemMedicalInsuranceSettingExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/ItemMedicalInsuranceSettingFailExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/ItemStoreMedicalInsuranceSettingExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/ItemStoreMedicalInsuranceSettingFailExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/ItemStoreMedicalInsuranceSettingModleRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/ItemThirdStoreMedicalInsuranceSettingExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/ItemThirdStoreMedicalInsuranceSettingFailExcelRes.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/MedicalInsuranceResult.java",
+          "jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/vo/StoreMedicalInsuranceResult.java",
+          "jzt-item-app/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingService.java",
+          "jzt-item-app/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingService.java",
+          "jzt-item-infras/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingDubboApiClient.java",
+          "jzt-item-infras/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiClient.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "资质证照与合规 / 医保配置",
+        "page": "license-compliance-medical-insurance.md",
+        "repository": "item2/jzt-item-web"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-001",
+        "MED-002",
+        "MED-003",
+        "MED-004"
+      ]
+    },
+    "CAND-4EAD2F58C041": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-008.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-4EAD2F58C041": "4ead2f58c0411fb2320a824eb8c77a1bad9290212dacd91fc284884b1983f3e7",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `item_medical_store_black_setting` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalStoreBlackSettingMapper.xml` | 医保店铺黑名单表 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-4EAD2F58C041": "4ead2f58c0411fb2320a824eb8c77a1bad9290212dacd91fc284884b1983f3e7",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| `item_medical_store_black_setting` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalStoreBlackSettingMapper.xml` | 医保店铺黑名单表 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-4EAD2F58C041": "4ead2f58c0411fb2320a824eb8c77a1bad9290212dacd91fc284884b1983f3e7",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `item_medical_store_black_setting` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalStoreBlackSettingMapper.xml` | 医保店铺黑名单表 |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-008"
+      ]
+    },
+    "CAND-515CE7705AC8": {
+      "basis": "code",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-007.md",
+        "rules/MED-008.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "gitnexus_module",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-007.md",
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。前台10文件含独立医保查询Mapper与合同；本轮已审展示和黑名单加载，剩余查询接口及合同需单独审，列表为空惰性加载的旧说法已纠正。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            ".gitnexus/item-front-server-7e5a4a874a79/wiki/license-compliance-medical-insurance.md": "8852908c5c4626d223da9ed5a6c37162575bd65603b6dfaf651489638ddd1d15",
+            "coverage.json#CAND-515CE7705AC8": "63b0c454f212270547743a0300999facf3d6635fa5b0ca94db80581d76b46b21",
+            "rules/MED-007.md": "a5c092979468d7b5cdf829a1aa068173df6c19279aea37e5b526f26f1bb0c082",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "files": [
+              "item-front-client/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/ItemMedicalStoreBlackSettingDubbo.java",
+              "item-front-client/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/dto/ItemMedicalStoreBlackSettingDTO.java",
+              "item-front-client/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/dto/QueryItemMedicalTypeDTO.java",
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java",
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/mapper/ItemMedicalInsuranceSettingMapper.java",
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/mapper/ItemMedicalStoreBlackSettingMapper.java",
+              "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java",
+              "item-front-service/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item-front-service/src/main/resources/mapper/medicalInsurance/ItemMedicalStoreBlackSettingMapper.xml"
+            ],
+            "kind": "gitnexus",
+            "module_path": "资质证照与合规 / 医保配置",
+            "page": "license-compliance-medical-insurance.md",
+            "repository": "item-front/item-front-server"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-007",
+            "MED-008"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已比对当前候选页面或别名与实际源码范围。前台10文件含独立医保查询Mapper与合同；本轮已审展示和黑名单加载，剩余查询接口及合同需单独审，列表为空惰性加载的旧说法已纠正。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留deferred。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        ".gitnexus/item-front-server-7e5a4a874a79/wiki/license-compliance-medical-insurance.md": "8852908c5c4626d223da9ed5a6c37162575bd65603b6dfaf651489638ddd1d15",
+        "coverage.json#CAND-515CE7705AC8": "63b0c454f212270547743a0300999facf3d6635fa5b0ca94db80581d76b46b21",
+        "rules/MED-007.md": "57c0cdee63f3eeb13ba80eee032758dc8fc5047202e1c07402e3b86dd88f8094",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "files": [
+          "item-front-client/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/ItemMedicalStoreBlackSettingDubbo.java",
+          "item-front-client/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/dto/ItemMedicalStoreBlackSettingDTO.java",
+          "item-front-client/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/dto/QueryItemMedicalTypeDTO.java",
+          "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+          "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java",
+          "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/mapper/ItemMedicalInsuranceSettingMapper.java",
+          "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/mapper/ItemMedicalStoreBlackSettingMapper.java",
+          "item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java",
+          "item-front-service/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+          "item-front-service/src/main/resources/mapper/medicalInsurance/ItemMedicalStoreBlackSettingMapper.xml"
+        ],
+        "kind": "gitnexus",
+        "module_path": "资质证照与合规 / 医保配置",
+        "page": "license-compliance-medical-insurance.md",
+        "repository": "item-front/item-front-server"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-007",
+        "MED-008"
+      ]
+    },
+    "CAND-7B56352D5E99": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-001.md",
+        "rules/MED-002.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-7B56352D5E99": "7b56352d5e99769f70fe87a221d535b7cbc9d3ceffc467a417e90ea080ee1516",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "- 医保配置"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-7B56352D5E99": "7b56352d5e99769f70fe87a221d535b7cbc9d3ceffc467a417e90ea080ee1516",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "- 医保配置"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-7B56352D5E99": "7b56352d5e99769f70fe87a221d535b7cbc9d3ceffc467a417e90ea080ee1516",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "- 医保配置"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-001",
+        "MED-002"
+      ]
+    },
+    "CAND-833E3344DE33": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-001.md",
+        "rules/MED-002.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-833E3344DE33": "833e3344de33dd930a8832766efa12c2ca89ba5137372461d5e08dc62e08c071",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `item_medical_insurance_setting` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml` | 医保配置表（三级类型、医保价、分类、生效地区） |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-833E3344DE33": "833e3344de33dd930a8832766efa12c2ca89ba5137372461d5e08dc62e08c071",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| `item_medical_insurance_setting` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml` | 医保配置表（三级类型、医保价、分类、生效地区） |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-833E3344DE33": "833e3344de33dd930a8832766efa12c2ca89ba5137372461d5e08dc62e08c071",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `item_medical_insurance_setting` | `item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml` | 医保配置表（三级类型、医保价、分类、生效地区） |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-001",
+        "MED-002"
+      ]
+    },
+    "CAND-8A08EAF850BC": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-008.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-8A08EAF850BC": "8a08eaf850bc4ba48580953ed26329df4392276bab2f3858e41448d934aa0f0e",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "## 医保配置与黑名单"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-8A08EAF850BC": "8a08eaf850bc4ba48580953ed26329df4392276bab2f3858e41448d934aa0f0e",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "## 医保配置与黑名单"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-8A08EAF850BC": "8a08eaf850bc4ba48580953ed26329df4392276bab2f3858e41448d934aa0f0e",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "## 医保配置与黑名单"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-008"
+      ]
+    },
+    "CAND-8C8409775421": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-001.md",
+        "rules/MED-002.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-8C8409775421": "8c8409775421122fc2873acbd8dfddf2f61a98510d0da9c7bb8bb3f20e6bb33c",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "- 医保区域、生效地区"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-8C8409775421": "8c8409775421122fc2873acbd8dfddf2f61a98510d0da9c7bb8bb3f20e6bb33c",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "- 医保区域、生效地区"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-8C8409775421": "8c8409775421122fc2873acbd8dfddf2f61a98510d0da9c7bb8bb3f20e6bb33c",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "- 医保区域、生效地区"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-001",
+        "MED-002"
+      ]
+    },
+    "CAND-8D3E7CB268CC": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-006.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-006.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-8D3E7CB268CC": "8d3e7cb268ccaa2ca9efdce2de72c207acce2e56e39c065693aea283b51244c6",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `KafkaTopic.JZZC_ITEM_YIBAO` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java` | 医保区域字段写入商品搜索 ES 的 Kafka topic |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-006"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-006.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-8D3E7CB268CC": "8d3e7cb268ccaa2ca9efdce2de72c207acce2e56e39c065693aea283b51244c6",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| `KafkaTopic.JZZC_ITEM_YIBAO` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java` | 医保区域字段写入商品搜索 ES 的 Kafka topic |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-006"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-8D3E7CB268CC": "8d3e7cb268ccaa2ca9efdce2de72c207acce2e56e39c065693aea283b51244c6",
+        "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `KafkaTopic.JZZC_ITEM_YIBAO` | `jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java` | 医保区域字段写入商品搜索 ES 的 Kafka topic |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-006"
+      ]
+    },
+    "CAND-97BFC2810CBE": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-001.md",
+        "rules/MED-002.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-97BFC2810CBE": "97bfc2810cbe715943478aaa692c4db3386741c0592222d2015342817fe95cf6",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "- 医保价、医保分类（甲类/乙类）"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-001.md",
+            "rules/MED-002.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-97BFC2810CBE": "97bfc2810cbe715943478aaa692c4db3386741c0592222d2015342817fe95cf6",
+            "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+            "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "- 医保价、医保分类（甲类/乙类）"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-001",
+            "MED-002"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-97BFC2810CBE": "97bfc2810cbe715943478aaa692c4db3386741c0592222d2015342817fe95cf6",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "- 医保价、医保分类（甲类/乙类）"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-001",
+        "MED-002"
+      ]
+    },
+    "CAND-A9B7AD39775E": {
+      "basis": "mixed",
+      "candidate_type": "gitnexus_module",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-001.md",
+        "rules/MED-003.md",
+        "rules/MED-004.md",
+        "rules/MED-005.md",
+        "rules/MED-008.md",
+        "rules/MED-010.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已比对当前候选页面或别名与实际源码范围。CC32文件还含所有分页/导出/统计查询；本轮审维护与投影/任务，其他查询范围保留待审，不把导航模块全量提升。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        ".gitnexus/jzt-item-cc-e44285a90f4b/wiki/license-compliance-medical-insurance.md": "e9df16af0b0c078b844df3d64216fd7eb3c07fc0d80233d899e5985c040af022",
+        "coverage.json#CAND-A9B7AD39775E": "2c14f2dd9aafe462bbf948ca79d8cba0e45f3e08ebfbff9bcdbe1c90dc18f6cd",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005",
+        "rules/MED-003.md": "471dae2ae2f0faa65607548bb6eae987349b22ec7bb25ed7668769dd24d09776",
+        "rules/MED-004.md": "607c224b6ff80044ad21fa733d793e7045d6dccca665eb72a806a51d7167195a",
+        "rules/MED-005.md": "b87c680fe757a16064fba0b225ec818275fa64be86c02e96dd159b3c9175882c",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4",
+        "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+      },
+      "reviewer": "codex-source-review",
+      "source": {
+        "files": [
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceClassEnum.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/api/ItemMedicalInsuranceSettingApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/api/ItemMedicalStoreBlackSettingApi.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/ItemMedicalInsuranceSettingDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/ItemMedicalStoreBlackSettingDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/MedicalInsuranceDetailsDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/QueryItemMedicalInsuranceCountDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/QueryItemMedicalInsuranceDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/QueryItemMedicalInsuranceDetailsDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/QueryItemMedicalInsuranceGroupDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/QueryItemMedicalInsuranceListDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/QueryItemMedicalInsuranceStoreInfoDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/dto/SaveItemMedicalStoreBlackSettingDTO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/DelItemMedicalInsuranceQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/QueryItemMedicalInsuranceAreaQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/QueryItemMedicalInsuranceGroupQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/QueryItemMedicalInsuranceListQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/QueryItemMedicalInsuranceQO.java",
+          "jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/mapper/ItemMedicalInsuranceSettingMapper.java",
+          "jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/mapper/ItemMedicalStoreBlackSettingMapper.java",
+          "jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+          "jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalStoreBlackSettingMapper.xml",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingService.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingServiceImpl.java",
+          "jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java"
+        ],
+        "kind": "gitnexus",
+        "module_path": "资质证照与合规 / 医保配置",
+        "page": "license-compliance-medical-insurance.md",
+        "repository": "item2/jzt-item-cc"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-001",
+        "MED-003",
+        "MED-004",
+        "MED-005",
+        "MED-008",
+        "MED-010"
+      ]
+    },
+    "CAND-C39EEFF079DC": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-008.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 CAND-F45B146AECF7；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原duplicate处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-C39EEFF079DC": "c39eeff079dc71ace1c20b7582ec4d595be9c594686e66ff2703f5d588694896",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| 医保配置、医保价、医保价格、医保分类、医保区域、医保店铺黑名单 | 医保 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer`、`item-front-server` |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-008"
+      ]
+    },
+    "CAND-F11CB34FE025": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-008.md"
+      ],
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 当前条目承接旧 CAND-AD98147FF2B3；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原duplicate处置保持。 任务声明拆开后，只将已定位的消息入口视为已有规则的重复导航；不会关闭任务启用、分组遗漏或最终补偿的运行验证缺口。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-F11CB34FE025": "f11cb34fe02593a5e598e92c82d1ec23ff0f0330dd46fa754da2f8a12f8954ba",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "医保配置 医保价 甲类 乙类 医保区域 item_medical_insurance_setting 医保黑名单 item_medical_store_black_setting initMedicalInsuranceCacheJobHandler batchSendMedicalInsuranceByTimeJobHandler"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-008"
+      ]
+    },
+    "CAND-F4FEFBEE5CFC": {
+      "basis": "code",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-006.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-006.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-F4FEFBEE5CFC": "f4fefbee5cfc7dc38052c459b1e4cb670dae3683336875cd8ece6573ade6a7c0",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `item-cc_medical_info_to_redis_and_es` | RocketMQ topic | 医保信息写入缓存和 ES |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-006"
+          ]
+        },
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "evidence_paths": [
+            "rules/MED-006.md"
+          ],
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#CAND-F4FEFBEE5CFC": "f4fefbee5cfc7dc38052c459b1e4cb670dae3683336875cd8ece6573ade6a7c0",
+            "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+          },
+          "reviewer": "Codex",
+          "source": {
+            "kind": "alias",
+            "text": "| `item-cc_medical_info_to_redis_and_es` | RocketMQ topic | 医保信息写入缓存和 ES |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-006"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 MED-005/006/007/009/010：完整业务名医保价格指向展示选择；两个任务拆分全量区域消息与按时间缓存/区域消息，调度、批次覆盖、投影交付仍未验证；MED009补齐一品多码对象名，MED007补显示选择的业务首段，全部声明源码未变。当前类型/配置/区域/黑名单导航仍只归并具名规则，不证明医保商品与普通商品上下架差异。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#CAND-F4FEFBEE5CFC": "f4fefbee5cfc7dc38052c459b1e4cb670dae3683336875cd8ece6573ade6a7c0",
+        "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `item-cc_medical_info_to_redis_and_es` | RocketMQ topic | 医保信息写入缓存和 ES |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-006"
+      ]
+    }
+  },
+  "capability": {
+    "slug": "medical-insurance",
+    "wiki_revision": 11
+  },
+  "retired_candidates": {
+    "CAND-AD98147FF2B3": {
+      "basis": "mixed",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-008.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-AD98147FF2B3": "ad98147ff2b3cf344fee4ade933999166ed68b7230e5f48c9901c20b1896c878",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "医保配置 医保价 甲类 乙类 医保区域 item_medical_insurance_setting 医保黑名单 item_medical_store_black_setting"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#CAND-AD98147FF2B3": "ad98147ff2b3cf344fee4ade933999166ed68b7230e5f48c9901c20b1896c878",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "医保配置 医保价 甲类 乙类 医保区域 item_medical_insurance_setting 医保黑名单 item_medical_store_black_setting"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-008"
+      ]
+    },
+    "CAND-C054D5CA0BBD": {
+      "basis": "mixed",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-010.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-010.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-C054D5CA0BBD": "c054d5ca0bbda2a7a36f908a53597f8a7ce9b3ae69a62cf16cf870f976f24e10",
+            "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| `initMedicalInsuranceCacheJobHandler`、`batchSendMedicalInsuranceByTimeJobHandler` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java` | 医保缓存/ES 定时补偿任务 |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-010"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#CAND-C054D5CA0BBD": "c054d5ca0bbda2a7a36f908a53597f8a7ce9b3ae69a62cf16cf870f976f24e10",
+        "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| `initMedicalInsuranceCacheJobHandler`、`batchSendMedicalInsuranceByTimeJobHandler` | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java` | 医保缓存/ES 定时补偿任务 |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-010"
+      ]
+    },
+    "CAND-F45B146AECF7": {
+      "basis": "mixed",
+      "candidate_type": "alias_navigation",
+      "drift_sources": [],
+      "evidence_paths": [
+        "rules/MED-008.md"
+      ],
+      "history": [
+        {
+          "basis": "mixed",
+          "candidate_type": "alias_navigation",
+          "drift_sources": [],
+          "evidence_paths": [
+            "rules/MED-008.md"
+          ],
+          "needs_recheck": false,
+          "notes": "已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。",
+          "review_status": "duplicate",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#CAND-F45B146AECF7": "f45b146aecf72a17ee2ec75c922e38cb61ed86939266237330c9c7147ac7f78c",
+            "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+          },
+          "reviewer": "codex-source-review",
+          "source": {
+            "kind": "alias",
+            "text": "| 医保配置、医保价、医保分类、医保区域、医保店铺黑名单 | 医保 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer`、`item-front-server` |"
+          },
+          "target_lifecycle_files": [],
+          "target_rules": [
+            "MED-008"
+          ]
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：已比对当前候选页面或别名与实际源码范围。当前别名对应已有类型/校验/缓存/区域/黑名单规则，仅合并导航；实际调用条件、异常与运行未验证边界以已审卡片为准。\n2026-09-20 别名局部复核：既有医保类型、配置/区域缓存、展示、黑名单及补偿入口映射維持；前台价格/详情导航不新增医保上下架差异，也不证明缓存或 ES 投影已生效。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "duplicate",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#CAND-F45B146AECF7": "f45b146aecf72a17ee2ec75c922e38cb61ed86939266237330c9c7147ac7f78c",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "Codex",
+      "source": {
+        "kind": "alias",
+        "text": "| 医保配置、医保价、医保分类、医保区域、医保店铺黑名单 | 医保 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer`、`item-front-server` |"
+      },
+      "target_lifecycle_files": [],
+      "target_rules": [
+        "MED-008"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

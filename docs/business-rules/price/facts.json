@@ -1,0 +1,3729 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "price",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "价格业务规则",
+    "verified_at": "2026-09-10",
+    "wiki_revision": 25
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 57,
+      "processed": 62,
+      "total": 62
+    },
+    "closed_gap_count": 3,
+    "gap_counts": {
+      "candidate_not_promoted": 60,
+      "open_item": 34
+    },
+    "gap_review_summary": {
+      "closed": 3,
+      "needs_recheck": 0,
+      "open": 91,
+      "reviewed": 94
+    },
+    "open_gap_count": 91,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 23,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 94,
+    "risk_review_summary": {
+      "identified": 27,
+      "needs_recheck": 0,
+      "total": 27
+    }
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "init消息 | 游标覆盖和已发送change批次",
+        "change消息 | 源维护价/Redis值、缺配置跳过、非自营缺价0",
+        "DB | 每50条写入与重复事件结果；物理唯一约束未查库确认"
+      ],
+      "entrypoints": [
+        "ComparisonPriceInitListener / ComparisonPriceChangeListener。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ComparisonPriceInitListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ComparisonPriceChangeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ComparisonPriceChangeService.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemComparisonPriceMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ComparisonPriceInitListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ComparisonPriceChangeListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ComparisonPriceChangeService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/store/ItemComparisonPriceMapper.xml",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/comparison-price-pipeline.md",
+      "related_rules": [
+        "PRICE-012",
+        "PRICE-013",
+        "PRICE-019"
+      ],
+      "title": "比价中间表的初始化与增量"
+    },
+    {
+      "completion_conditions": [
+        "成本返回 | 开关与模式的实际选取分支",
+        "成本DB与日志 | 初始化结果与事件记录分别核对",
+        "下架/通知 | API返回、最终状态和人员投递分别观察"
+      ],
+      "entrypoints": [
+        "成本选取、真实成本初始化、COST_ACCOUNT_PRICE_SEND日志消息、COSTACCOUNTINGPRICE_REAL_CHANGE_TOPIC下架消息是不同入口。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountPriceSendListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountPriceSendListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/cost-accounting-price.md",
+      "related_rules": [
+        "PRICE-010",
+        "PRICE-011",
+        "PRICE-022"
+      ],
+      "title": "核算成本选取、记账与倒挂检查"
+    },
+    {
+      "completion_conditions": [
+        "DB | 重叠/自主校验及实际insert/update",
+        "MQ/ES | 另行同步入口和消费投影；规则PRICE-016"
+      ],
+      "entrypoints": [
+        "CustPriceStrategyApiImpl.addCustPriceStrategy / modifyCustPriceStrategy。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/CustPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/CustPriceStrategyMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/CustPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/CustPriceStrategyMapper.xml",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/cust-price-strategy.md",
+      "related_rules": [
+        "PRICE-002",
+        "PRICE-008",
+        "PRICE-016"
+      ],
+      "title": "客户定价策略管理"
+    },
+    {
+      "completion_conditions": [
+        "ERP新价表 | 价格、补贴、有效期、状态、删除标记",
+        "白名单 | 按店铺替换结果",
+        "ES | 策略索引与商品标记分开观察"
+      ],
+      "entrypoints": [
+        "DataX realtime NewPriceSchema/NewPriceRepo → item_erp_new_price；策略投影入口另见PRICE-016。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "datax-item-erp/product/jzzc-prod-ali/realtime/item/erpNewPrice/newPrice/NewPriceSchema.yml",
+        "datax-item-erp/product/jzzc-prod-ali/realtime/item/erpNewPrice/newPrice/NewPriceRepo.yml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ErpNewPriceApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "datax-item-erp/product/jzzc-prod-ali/realtime/item/erpNewPrice/newPrice/NewPriceSchema.yml",
+          "symbol": null
+        },
+        {
+          "path": "datax-item-erp/product/jzzc-prod-ali/realtime/item/erpNewPrice/newPrice/NewPriceRepo.yml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ErpNewPriceApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/erp-new-price.md",
+      "related_rules": [
+        "PRICE-003",
+        "PRICE-004",
+        "PRICE-016"
+      ],
+      "title": "ERP 新维护价同步与治理"
+    },
+    {
+      "completion_conditions": [
+        "返回值 | 参数空/关闭/开启存在/开启不存在四分支",
+        "调用方 | 客户策略、商品策略、开放平台保存的独立门禁"
+      ],
+      "entrypoints": [
+        "ItemIndependentPricingApiImpl 查询允许类型及checkIndependentPricingTypeCode。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/independent-pricing.md",
+      "related_rules": [
+        "PRICE-002",
+        "PRICE-008",
+        "PRICE-009",
+        "PRICE-015"
+      ],
+      "title": "店铺自主定价类型校验"
+    },
+    {
+      "completion_conditions": [
+        "配置DB | 主表、关系的实际提交及有序读取",
+        "查询 | 版本、配置顺序、已非零跳过和开票价配置",
+        "下游读取 | V5或ERP新维护价ES命中范围、分页上限"
+      ],
+      "entrypoints": [
+        "ItemOpenPriceStrategyApiImpl 保存/启用；OpenPlatformPriceImpl 按平台店铺查询。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/open/service/OpenPlatformPriceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceSourceService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/open/service/OpenPlatformPriceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceSourceService.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/open-platform-price.md",
+      "related_rules": [
+        "PRICE-002",
+        "PRICE-004",
+        "PRICE-015",
+        "PRICE-023"
+      ],
+      "title": "开放平台价格配置与查询"
+    },
+    {
+      "completion_conditions": [
+        "finalPrice | 策略顺序、首可用值、fallback和商品/店铺加价区别",
+        "审核 | 计算阈值与PENDING_REVIEW/直接执行",
+        "区间 | price_type1/2、缺失软删除与多码同步"
+      ],
+      "entrypoints": [
+        "V5查询、价格变更审核、区间聚合是独立操作。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。",
+        "2026-09-20 局部复核 PRICE-014：修正区间聚合筛选及事务、发送边界；其余规则审校日期沿用原记录。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/EsCommonOptionServiceImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/EsCommonOptionServiceImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/price-decision.md",
+      "related_rules": [
+        "PRICE-004",
+        "PRICE-005",
+        "PRICE-006",
+        "PRICE-012",
+        "PRICE-014",
+        "PRICE-017",
+        "PRICE-018",
+        "PRICE-019",
+        "PRICE-020"
+      ],
+      "title": "售价计算、审核与价格区间"
+    },
+    {
+      "completion_conditions": [
+        "CREATE/UPDATE | 托管有效记录、对应价格行或自营策略",
+        "END | 软删范围、三方推价请求",
+        "再次CREATE | 旧策略已删时是否恢复；当前update不恢复"
+      ],
+      "entrypoints": [
+        "ItemPriceTrustListener 的 CREATE / UPDATE / END。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/price-hosting.md",
+      "related_rules": [
+        "PRICE-001",
+        "PRICE-007"
+      ],
+      "title": "价格托管生命周期"
+    },
+    {
+      "completion_conditions": [
+        "报表 | itemdb_erp_sale_price_adjust_record实收、店铺隔离、窗口覆盖",
+        "监控 | 时间覆盖、涨跌条件、库存、effectNumber、原始price最小值"
+      ],
+      "entrypoints": [
+        "T+1价格发送Job和成本变动queryList是独立入口。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/ItemPriceJobDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemCostAccountPriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemPriceJobMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/ItemPriceJobDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemCostAccountPriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemPriceJobMapper.xml",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/price-reporting.md",
+      "related_rules": [
+        "PRICE-017",
+        "PRICE-022"
+      ],
+      "title": "价格报表与成本变动查询"
+    },
+    {
+      "completion_conditions": [
+        "Kafka策略 | jzzc-item-erpnewprice的动作/ID与真实落地",
+        "Kafka商品 | jzzc-item-ext的原品/活动品旗标与真实落地",
+        "Rabbit | 店铺广播及节点刷新结果",
+        "重推 | 候选覆盖、发送中断点及历史孤儿记录"
+      ],
+      "entrypoints": [
+        "两个CC初始化入口及Consumer三个独立监听；保存入口是否主动发送见PRICE-008/009，不能默认保存后全部投影。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustPriceStrategyListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustProdPriceStrategyListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ErpNewPriceStrategyListener.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/InitPriceStrategyApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustPriceStrategyListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustProdPriceStrategyListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ErpNewPriceStrategyListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/InitPriceStrategyApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/price-strategy.md",
+      "related_rules": [
+        "PRICE-003",
+        "PRICE-008",
+        "PRICE-009",
+        "PRICE-016"
+      ],
+      "title": "价格策略消息投影与重推"
+    },
+    {
+      "completion_conditions": [
+        "标识MQ | 身份数据及目标topic，随后是否真实收到价格回复",
+        "价格写入 | 各入口实际DB、Redis、多码、日志、比价消息分别对账",
+        "审核 | PENDING_REVIEW 与实际价格生效分开确认"
+      ],
+      "entrypoints": [
+        "价格变更、托管结束及三方 ERP 入站是不同触发；标识请求不等于价格值已落库。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdPriceSyncListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/impl/ItemStorePriceApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdPriceSyncListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/impl/ItemStorePriceApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/price-sync.md",
+      "related_rules": [
+        "PRICE-001",
+        "PRICE-003",
+        "PRICE-012",
+        "PRICE-013"
+      ],
+      "title": "价格同步入口与完成边界"
+    },
+    {
+      "completion_conditions": [
+        "主/明细DB | 保存、差异删除/增加/更新与明确null字段",
+        "返回值 | 删除0行仍success；托管结束拒绝",
+        "ES | 独立消费后的策略与商品标记"
+      ],
+      "entrypoints": [
+        "ProdPriceStrategyApiImpl 主/明细保存编辑与结束；主表管理另见 PRICE-021。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/prod-price-strategy.md",
+      "related_rules": [
+        "PRICE-007",
+        "PRICE-009",
+        "PRICE-016",
+        "PRICE-021"
+      ],
+      "title": "商品客户策略管理"
+    },
+    {
+      "completion_conditions": [
+        "DB | 价/成本/零售各自接受或拒绝结果",
+        "Redis | Hash其他价格类型是否被删，失败后是否恢复",
+        "上架 | 候选发送及最终门禁结果分开观察",
+        "多码/消息 | 每个副作用完成情况及重试补齐"
+      ],
+      "entrypoints": [
+        "ThirdPriceSyncListener 消费三方 ERP 推价。",
+        "本页为 2026-09-19 当前源码审校结论，实际审校者 Codex。运行状态、配置值和投递结果未验证；Owner / Reviewer 待指定。"
+      ],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdPriceSyncListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/remote/ItemStorePriceDubboApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/impl/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdPriceSyncListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/remote/ItemStorePriceDubboApiClient.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/impl/ItemStorePriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/third-price-sync.md",
+      "related_rules": [
+        "PRICE-001",
+        "PRICE-013"
+      ],
+      "title": "三方 ERP 价格入站生命周期"
+    }
+  ],
+  "open_items": [
+    "价格区间混合自主/非自营商品遗漏及全入口覆盖（PRICE-014）；源码缺陷推导尚未运行复现。",
+    "B2B成本倒挂下架只是所审入口范围，不证明其他渠道全系统豁免（PRICE-011）。",
+    "客户策略batchReplace空实现、自营托管重新创建旧策略不恢复、普通失败Response可能部分提交（PRICE-007/008/015/019）。",
+    "三方推价副作用重试可能被同价过滤、策略Kafka异步失败未被监听重试捕获、ERP新增策略独立投影完整性（PRICE-013/016）。",
+    "T+1全量缺店铺过滤、增量单次LIMIT；开放平台V1键类型不匹配及V5异常后空指针（PRICE-017/023）。",
+    "本轮全部运行案例与实际配置未验证；Owner/Reviewer待指定。具体当前Gap与原始处置见coverage.json、gap-review.json和verification目录。",
+    "申码成功到该 topic 的通用触发约定没有在当前实际调用证据中建立，保留导航/确认待办。托管 END 消息在 DB 事务内发送，外部价格返回、补偿与 DataX 投影均未验证。V2/V3 不是全系统统一价格同步入口。",
+    "空参数放行不等于参数合法，外围入口仍需自己的必填校验。当前文件不足以证明“独立价最高优先级”；旧文档的写表与覆盖价格承诺已移除。",
+    "只审查本地生产配置与Java源码，未连接生产或其他环境。Cursor、队列清理与外部 Hermes 实现不构成已验证补偿；全量过滤已失效记录无法证明清理已有目标行。白名单 catch 事务边界保留风险。",
+    "混合不同品牌终端/客户区域的查询批次使用首条参数，调用方需保证批次语义一致。输入对象会被改写。ES 每页 10000，满页且分页开关开启时递归，没有此处可见的总页数硬上限。缺价、跨层异常与输出完整性仍需测试。",
+    "成本非正的分支没有本层拦截。未获得业务口径，不能把 fallback 与 floor 的差别本身宣判为业务冲突。最终无价的外围处理需调用方证据。",
+    "商品黑名单最终以商品 ID 集合判断；跨店铺混合批次隔离需核验。商品级日期只在两端均存在时判断，店铺级日期访问没有相同空值保护。缓存/Redis 错误不等于自动保留原价。",
+    "5 秒锁无续约且 finally 无所有者令牌比较直接 delete，超时重入可能删除他人锁。DB 事务不包含 Redis/MQ 原子提交；事务内 Redis 与三方 END 消息可能先于提交。自营重新托管命中已删除策略不恢复，END 缺策略还会解引用空记录。比价通知失败被吞，不能宣称重试必补偿。",
+    "重叠检测是先查后写，未看到该入口显式互斥锁，不能据此证明并发排他。区域字符串 null 或长度不足可能导致异常。add 虽声明事务但 catch 后返回 false，不保证所有异常触发回滚；modify 无事务注解。",
+    "固定价互斥清空分支位置不覆盖正常非空商品列表；群体客户列表 null 时数量检查可空指针；编辑时间段未统一重验起止。锁 5 秒无续约不证明长事务互斥。DB/ES 同步和策略生效仍需运行证据。",
+    "日志查重 SQL 用 普通等号条件（例如 itself_before_cost_account 与 qry.itselfBeforeCostAccount 参数比较） 比较本级和上级四个金额；事件通常只赋其中一组，另一组 null，SQL null 等值不能匹配，防重效果不能保证。锁含新价，不同新价不互斥。calculateChange 相等时先设 0、随后又可能覆写幅度 null。落库和日志链 catch 吞异常，不能声称每次变更已完整记账。",
+    "比较器合营分支传给 COMMON-PRICE helper 的是当时全部候选 tempItemStoreIdList，而非仅合营子集，混合输入可能扩大比较。该监听器检查源维护价而非真实客户最终售价；下架结果不校验、消息无原子提交，通知不证明下架成功。",
+    "单商品合营参数来源、缺失均价/成本跳过比较、辅助展示上限计算在毛利比例100%时分母为0及批量无整体事务均应专项验证；固定20%和白名单描述是文档误写已纠正，业务实现未修改。",
+    "两份 V2 均没有方法事务；DB、Redis、消息分阶段执行。失败后重试因数据库价格已相同，可能跳过此前未完成的缓存/多码/通知，不能视为可靠补偿。pipeline 不提供事务原子性且删除整个 hash 可能移除其他类型。dto 在空判断前已解引用；商品同步标志非0非1时可能绕过托管查询；输入 branchId 取最后商品。",
+    "混合自主定价/非自营批次遗漏结果会被删除分支放大。普通自营 level 0 未按价格类型/删除状态筛选，非自营及自主分支允许零价/负价且未过滤删除状态；这些当前实现是否符合业务意图待确认。事务内先发 MQ 后返回，可能存在消息先于提交可见、DB 回滚后消息已发出或发送吞错后 DB 提交等不一致窗口；发生情况、补偿效果、批量 SQL 大小和环境配置均待运行验证，不宣称已运行定时任务。",
+    "ERP客户级缺三级名称/编码时，insertRelationship 返回失败对象而非抛异常；可能在主表已写或旧关系已删后正常提交。启用查重未见锁，不能保证并发唯一。",
+    "DB | 主表与有序关系按上述分支更新；实际提交结果未验证",
+    "Kafka send未等待future；发送顺序不证明跨Topic/系统到达顺序。删除后查不到原商品时旗标可能不刷新。ERP活动品消息沿用原商品key但payload为活动品ID。固定校验字符串不构成已验证的外部访问控制。",
+    "全量getAllStoreItemList缺store_id条件，起点后会扫描其他店铺自营原品；增量单次LIMIT无游标和排序，超过上限或失败窗口移出后不能保证补发。全量无商品时minItemStoreId-1可能空指针。",
+    "Kafka | 200条/批发出调用；投递和报表消费未验证",
+    "黑名单DB锁在提交前释放且固定租期，缓存锁失败直接跳过；删Set后加成员不原子。特殊策略只限制请求size。afterCommit发送失败不能回滚已提交DB；门槛监听autoStartup=false且catch吞异常，日志失败Response未检查。",
+    "Redis | 特殊策略区域Hash，黑名单Set；真实缓存与消费未验证",
+    "savePriceType的写入catch返回失败而不重新抛出/标记rollback，可能提交部分修改；DataX接收分批无整体事务，删除只按erp_pk影响多个展开分支。Web丢弃下游Response再返回成功，不能将HTTP成功等同写入完整。",
+    "DB | 两配置表按source/level分支写入，真实提交未验证",
+    "单价pipeline跳过null商品ID发命令，但按原partition长度取返回，可能错位或越界；Redis/解析异常无本层降级。多价DB分支使用原始类型而单价用actual codeKey，映射到非ERP别名时结果可能不同。",
+    "删除忽略受影响行数，成功Response不代表选中记录均已删除；详情会因ES缺失省略商品；仅查主/子记录不证明操作人所属店铺权限，外部权限边界未验证。",
+    "投影 | 本方法未直接发送MQ/刷新ES，后续投影未验证",
+    "页面字段名minSalePrice可能被误当实际最低挂网价；时间筛选会覆盖用户请求，缺少客户命中条件。外部BaseDO逻辑删除注入与实际SQL未运行验证，不宣称全量“有效策略”已证明。",
+    "V1按erpNo读取Long itemStoreId键；V5异常捕获后使用 data!=null || !data.isEmpty()，data为null仍会空指针。Redis读取在入参校验前，故不能声称参数错误或Redis异常均安全降级。",
+    "运行边界 | Redis版本值、ES命中完整性和实际返回未验证"
+  ],
+  "rules": [
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/Topics.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/Topics.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "三方有效托管 END，isThirdErpPrice=1 | 请求开放平台重新推价",
+        "合营 END 或三方同步标识非1 | 此 END 分支不发送",
+        "CC V2/V3 三方同步标识1且进入审核 | 此方法仍可发送标识请求，非审核成功后统一门禁",
+        "标识发送调用成功 | 只能证明本地发送调用完成；价格落库见独立消费链",
+        "任意申码成功 | 已列证据不足以证明必发送"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "申码成功到该 topic 的通用触发约定没有在当前实际调用证据中建立，保留导航/确认待办。托管 END 消息在 DB 事务内发送，外部价格返回、补偿与 DataX 投影均未验证。V2/V3 不是全系统统一价格同步入口。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "Consumer",
+        "DataX",
+        "ItemApplySendOpenPriceRocketService.java",
+        "ItemPriceTrustListener.doEnd",
+        "ItemPriceTrustListener.java",
+        "ItemPriceTrustListener.onMessage",
+        "ItemStorePriceApiImpl.java",
+        "OpenPrice",
+        "Owner",
+        "PRICE",
+        "Reviewer",
+        "Topics.java",
+        "batchReplaceItemStorePriceV2",
+        "cases.md",
+        "cc_third",
+        "core_item",
+        "core_item-cc_third-item-open-price-flag"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "价格同步标识消息请求开放平台重新推送商品价格，不能当作“价格值已完成同步”。本轮实际确认以下调用：",
+      "title": "PRICE-001 三方价格同步标识的已确认触发",
+      "verification_case_ids": [
+        "PRICE-V-001",
+        "PRICE-V-002",
+        "PRICE-V-003"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/dictitem/ItemIndependentPricingConfigMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "storeId 或 priceTypeCode 为空 | 校验 true",
+        "店铺自主定价未开启 | 校验 true",
+        "已开启且有效配置有该 code | true",
+        "已开启但 code 未配置或已逻辑删除 | false",
+        "类型列表且未开启 | 空列表"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "空参数放行不等于参数合法，外围入口仍需自己的必填校验。当前文件不足以证明“独立价最高优先级”；旧文档的写表与覆盖价格承诺已移除。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "ItemIndependentPricingApiImpl.java",
+        "ItemIndependentPricingConfigMapper.xml",
+        "Owner",
+        "PRICE",
+        "Reviewer",
+        "cases.md",
+        "checkIndependentPricingTypeCode",
+        "is_delete",
+        "is_delete=0",
+        "item_independent_pricing_config"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`checkIndependentPricingTypeCode` 是允许类型校验，不创建商品独立价格，也不证明独立价格必定覆盖其他策略。storeId 或 priceTypeCode 为空时直接返回 true；店铺未开启自主定价时返回 true。仅当店铺开启时，查询 `item_independent_pricing_config` 中同 code 且 `is_delete=0` 的记录，未找到返回 false。",
+      "title": "PRICE-002 店铺自主定价允许的价格类型校验",
+      "verification_case_ids": [
+        "PRICE-V-004",
+        "PRICE-V-005"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "datax-item-erp/product/jzzc-prod-ali/realtime/item/erpNewPrice/newPrice/NewPriceRepo.yml",
+        "datax-item-erp/product/jzzc-prod-ali/realtime/item/erpNewPrice/newPrice/NewPriceSchema.yml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ErpNewPriceMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ErpNewPriceApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "datax-item-erp/product/jzzc-prod-ali/realtime/item/erpNewPrice/newPrice/NewPriceSchema.yml",
+          "symbol": null
+        },
+        {
+          "path": "datax-item-erp/product/jzzc-prod-ali/realtime/item/erpNewPrice/newPrice/NewPriceRepo.yml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ErpNewPriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ErpNewPriceMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-003",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "商品比例 > 0 | 价格/补贴乘比例并 ceil 到 5 位",
+        "物理删除 Hermes 事件 | 配置 ignore_delete=true，不自动证明目标清理",
+        "白名单先删后插发生异常 | catch 返回失败，存在已删未补的提交风险",
+        "ES 标记 storeId 或 itemStoreId 缺失 | 返回 true，但不同步",
+        "V2 商品 > 2000 或起止缺失 | 返回失败"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "只审查本地生产配置与Java源码，未连接生产或其他环境。Cursor、队列清理与外部 Hermes 实现不构成已验证补偿；全量过滤已失效记录无法证明清理已有目标行。白名单 catch 事务边界保留风险。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "Cursor",
+        "DISPLAY_UNIT",
+        "ErpNewPriceApiImpl.java",
+        "ErpNewPriceMapper.xml",
+        "Hermes",
+        "INSERT",
+        "ITEM_RATIO",
+        "ITEM_STORE_ID",
+        "JDBC",
+        "JZZC_ITEM_EXT",
+        "MANAGETYPE",
+        "NewPriceRepo.yml",
+        "NewPriceSchema.yml",
+        "Owner",
+        "PRICE",
+        "Repo",
+        "Reviewer",
+        "UPDATE",
+        "cases.md",
+        "ignore_delete",
+        "item_erp_new_price",
+        "saveErpNewPriceItemWhite",
+        "syncErpNewPriceFlagToItemES",
+        "syncErpNewPriceStrategyToEs"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "生产 realtime 配置 `NewPriceSchema.yml` 声明 JDBC cursor 调度，以及单位维护价表、其他类型维护价表、商品开放表的 Hermes 监听。商品表仅 INSERT/UPDATE，care 为 ITEM_STORE_ID、DISPLAY_UNIT、ITEM_RATIO；三个 Hermes 均 ignore_delete=true。Repo 按比例 > 0 时把维护价和补贴乘 ITEM_RATIO 并向上取到 5 位小数，最终 `replace into item_erp_new_price`。",
+      "title": "PRICE-003 ERP 新维护价同步与白名单管理",
+      "verification_case_ids": [
+        "PRICE-V-006",
+        "PRICE-V-007"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceSourceHighLevelApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceSourceHighLevelApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-004",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "首个查询标记品牌终端 | 整批走品牌终端短路并还原活动品 ID",
+        "首个可用策略为固定正价 | 采用该价格，不再尝试后续策略",
+        "引用价格的负加点低于成本 | 使用引用基础价；不设置统一成本下限",
+        "策略之后仍无正价 | 尝试自营兜底；符合条件再走合营加价",
+        "ES 搜索调用抛异常 | 本层没有 catch 保证转为全体兜底"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "混合不同品牌终端/客户区域的查询批次使用首条参数，调用方需保证批次语义一致。输入对象会被改写。ES 每页 10000，满页且分页开关开启时递归，没有此处可见的总页数硬上限。缺价、跨层异常与输出完整性仍需测试。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "Owner",
+        "PRICE",
+        "PriceSourceHighLevelApiImpl.java",
+        "Reviewer",
+        "SalePriceDubboApiImpl.java",
+        "UP",
+        "cases.md",
+        "fillFinalStrategyPrice",
+        "getSalePriceListV5",
+        "restoreActiveSalePriceMap",
+        "sorterPriceStrategyEsBOList"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`getSalePriceListV5` 先把活动品输入 ID 替换为原品，且会改写传入的 itemTypeVO 与共享成本 Map；返回前 `restoreActiveSalePriceMap` 映射回输入商品。它准备经营模式、店铺客户信息及成本，再查询 ES 策略并合并内存客户策略，经客户过滤、排序、价格类型解析和维护价取值后，依次计算策略价、兜底价及合营环形加价。",
+      "title": "PRICE-004 最终售价查询 V5 的策略选择与活动品还原",
+      "verification_case_ids": [
+        "PRICE-V-008",
+        "PRICE-V-009"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-005",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "已有正策略价，即使比兜底计算值低 | 跳过兜底，保留策略价",
+        "合营/三方 | 跳过",
+        "成本 null 或店铺比例缺失 | 保留原结果，不填兜底",
+        "其他商品且成本 0/负数 | 仍进入公式，结果可能非正"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "成本非正的分支没有本层拦截。未获得业务口径，不能把 fallback 与 floor 的差别本身宣判为业务冲突。最终无价的外围处理需调用方证据。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "DEFAULT_PRICE",
+        "Owner",
+        "PRICE",
+        "Reviewer",
+        "SalePriceDubboApiImpl.java",
+        "UP",
+        "cases.md",
+        "getMultiBottonPriceMap",
+        "strategyHitId=-1"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`getMultiBottonPriceMap` 跳过已有 `finalPrice > 0` 的商品，再排除合营和三方。其余商品只要求核算成本非 null、店铺兜底比例非空：`成本 × (1 + 比例/100)`，按两位小数 `UP`，设置 `DEFAULT_PRICE` 和 `strategyHitId=-1`。",
+      "title": "PRICE-005 自营无正价时的兜底价",
+      "verification_case_ids": [
+        "PRICE-V-010",
+        "PRICE-V-011"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "客户类型匹配",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "选择单体加价值",
+          "key": "hyRoundAddPrice.individualCompanyTypes",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "3,5,6"
+        },
+        {
+          "activation_condition": "客户类型匹配",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "选择连锁加价值",
+          "key": "hyRoundAddPrice.chainCompanyTypes",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "2,4,7"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-006",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "自营/三方、非正价、卖方 branch ERP 未开启 | 不进入候选",
+        "商品级策略命中且商品在黑名单 | 商品级加价保留，黑名单不回退它",
+        "无商品级命中且命中任一黑名单 | 跳过店铺级加价",
+        "原价等于区间下限/上限 | 下限不命中，上限命中",
+        "商品级策略过期 | 可继续尝试店铺级策略"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "商品黑名单最终以商品 ID 集合判断；跨店铺混合批次隔离需核验。商品级日期只在两端均存在时判断，店铺级日期访问没有相同空值保护。缓存/Redis 错误不等于自动保留原价。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "01",
+        "Codex",
+        "Owner",
+        "PRICE",
+        "Redis",
+        "Reviewer",
+        "SalePriceDubboApiImpl.java",
+        "UP",
+        "cases.md",
+        "getHyRoundAddPriceMap",
+        "hyRoundAddPrice.chainCompanyTypes",
+        "hyRoundAddPrice.individualCompanyTypes"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`getHyRoundAddPriceMap` 要求客户类型、区域非空，从已有正最终价、合营商品及**卖方商品 branchId 已开启电商 ERP**中选候选；不检查买方店铺的 ERP 开关。区域候选为全国 `01` 及输入区域的 2/4/8 位前缀。",
+      "title": "PRICE-006 合营商品级与店铺级环形加价",
+      "verification_case_ids": [
+        "PRICE-V-012",
+        "PRICE-V-078"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "合营/三方托管价格写入",
+          "evidence_refs": [
+            {
+              "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java",
+              "symbol": null
+            }
+          ],
+          "impact": "指定更新的价格类型",
+          "key": "third.memberPriceType",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "未声明"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPriceTrustListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemApplySendOpenPriceRocketService.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-007",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "CREATE 已有有效托管 / UPDATE 无有效托管 | 返回 false，消费不抛错重试",
+        "自营正成本且托管价低于成本 | 拒绝写入",
+        "合营低于成本 / 自营合营查不到正成本 | 前者 warn 后继续，后者直接放行",
+        "合营三方无对应价格行 | update 可能 0 行，不新建价格行",
+        "三方 END 且 ERP 同步标识为 1 | 事务内发送价格同步标识 MQ",
+        "异常且重消费次数 >= 4 | 只记放弃日志，不继续抛出"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "5 秒锁无续约且 finally 无所有者令牌比较直接 delete，超时重入可能删除他人锁。DB 事务不包含 Redis/MQ 原子提交；事务内 Redis 与三方 END 消息可能先于提交。自营重新托管命中已删除策略不恢复，END 缺策略还会解引用空记录。比价通知失败被吞，不能宣称重试必补偿。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "COMMON",
+        "CREATE",
+        "Codex",
+        "ItemApplySendOpenPriceRocketService.java",
+        "ItemPriceTrustListener.java",
+        "LOCKED",
+        "Owner",
+        "PRICE",
+        "Redis",
+        "Reviewer",
+        "UPDATE",
+        "cases.md",
+        "is_delete",
+        "setIfAbsent",
+        "third.memberPriceType"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "监听器校验事件与商品 ID，按商品取 Redis `setIfAbsent` 锁（值固定 LOCKED、5 秒），事务模板内先检查状态顺序，再读商品及经营模式。CREATE 要求没有有效托管、UPDATE/END 要求已有有效托管；CREATE/UPDATE 价格必须 > 0。自营低于正成本时拒绝，合营仅 warn，成本缺失/非正放行，三方跳过成本比较。",
+      "title": "PRICE-007 价格托管 CREATE / UPDATE / END",
+      "verification_case_ids": [
+        "PRICE-V-013",
+        "PRICE-V-014",
+        "PRICE-V-015",
+        "PRICE-V-016",
+        "PRICE-V-017"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/CustPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/CustPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/CustPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/CustPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemIndependentPricingApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-008",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "修改时查询遇到自身记录 | 跳过自身",
+        "客户类型交集且任一全国 | 拒绝",
+        "类型交集、同省且区域编码包含 | 拒绝",
+        "自主定价开启而 code 无有效配置 | 拒绝",
+        "add 内部出现异常 | catch 后返回 data=false",
+        "modify 内部出现异常 | 本方法不 catch"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "重叠检测是先查后写，未看到该入口显式互斥锁，不能据此证明并发排他。区域字符串 null 或长度不足可能导致异常。add 虽声明事务但 catch 后返回 false，不保证所有异常触发回滚；modify 无事务注解。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "CustPriceStrategyApiImpl.java",
+        "CustPriceStrategyMapper.xml",
+        "ItemIndependentPricingApiImpl.java",
+        "Owner",
+        "PRICE",
+        "RabbitMQ",
+        "Reviewer",
+        "cases.md",
+        "checkEditFlag",
+        "syncCustPriceStrategyToEs"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "新增/修改先 `checkEditFlag`：查询同店铺、商品类型、价格规则且未删除记录，编辑时跳过自己；客户类型有交集时再看区域。任一方含全国 01 则冲突；否则区域相同，或同省前两位且其中一个编码包含另一个编码，判冲突。通过后调用 PRICE-002 的自主定价类型校验，最后 insert/update。",
+      "title": "PRICE-008 客户定价策略的区域重叠与自主类型校验",
+      "verification_case_ids": [
+        "PRICE-V-018",
+        "PRICE-V-019",
+        "PRICE-V-020"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/CustPriceStrategyEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/CustPriceStrategyEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-009",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "固定价+残留 priceTypeCode/pricePercentage，商品列表非空 | 固定价合法可通过，本分支未清理两字段",
+        "source=10 人工保存/编辑/提前结束 | 返回失败",
+        "删除进行中或长期明细 | SQL 不更新该行，但入口仍返回成功",
+        "主策略编辑 | 差异删除使用 batchDeleteV2，不采用旧 batchDelete 进行中条件",
+        "明细实体互斥字段显式 null | IGNORED 注解允许 null 更新；不代表入口已置 null"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "固定价互斥清空分支位置不覆盖正常非空商品列表；群体客户列表 null 时数量检查可空指针；编辑时间段未统一重验起止。锁 5 秒无续约不证明长事务互斥。DB/ES 同步和策略生效仍需运行证据。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "CustPriceStrategyEnum.java",
+        "IGNORED",
+        "ItemCustProdPriceStrategyDO.java",
+        "ItemCustProdPriceStrategyMapper.xml",
+        "Owner",
+        "PRICE",
+        "ProdPriceStrategyApiImpl.java",
+        "ProdPriceStrategyService",
+        "ProdPriceStrategyService.java",
+        "Reviewer",
+        "cases.md",
+        "onlinePriceType",
+        "validStrategy"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`validStrategy` 按 `onlinePriceType` 校验价格类型、固定价或核算成本加点。引用价格类型必须非空，加点允许 0~1000，并清空供货加点和商品固定价；核算成本加点允许 0~平台返回的上限，清空类型和商品固定价。**固定价分支在商品列表非空时只验证价格 > 0，并没有执行位于 else 内的类型/供货加点清空**，仅清空 priceTypePercentage，不能宣称三选一始终被强制。",
+      "title": "PRICE-009 商品客户策略定价方式、有效期与编辑边界",
+      "verification_case_ids": [
+        "PRICE-V-021",
+        "PRICE-V-022",
+        "PRICE-V-023"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountPriceSendListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemCostAccountPriceConsumerApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/pricestrategy/ItemRealCostAccountPriceRecordMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountPriceSendListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemCostAccountPriceConsumerApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/pricestrategy/ItemRealCostAccountPriceRecordMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-010",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "合营且电商 ERP 开启 | 取 jzzcerp 成本，不进行非空逐级回退",
+        "自营满足共享开关/标记/正共享价 | 选共享价；冷藏另需冷藏共享",
+        "ES real 成本非正且非赠品 | 初始化 DB 跳过",
+        "旧成本 0、现价非 0 | 涨/降类型可有值，幅度 null",
+        "日志锁失败或锁内异常 | 记录日志返回，不保证触发 MQ 重试"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "日志查重 SQL 用 普通等号条件（例如 itself_before_cost_account 与 qry.itselfBeforeCostAccount 参数比较） 比较本级和上级四个金额；事件通常只赋其中一组，另一组 null，SQL null 等值不能匹配，防重效果不能保证。锁含新价，不同新价不互斥。calculateChange 相等时先设 0、随后又可能覆写幅度 null。落库和日志链 catch 吞异常，不能声称每次变更已完整记账。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "CostAccountPriceSendListener",
+        "CostAccountPriceSendListener.java",
+        "ItemCostAccountPriceConsumerApiImpl.java",
+        "ItemPriceCostaccountingRealServiceImpl.java",
+        "ItemRealCostAccountPriceRecordMapper.xml",
+        "Owner",
+        "PRICE",
+        "Reviewer",
+        "SalePriceDubboApiImpl.java",
+        "XxlJobHandler.java",
+        "calRealShareCostAccountingPrice",
+        "cases.md",
+        "costAccountPriceSendJobHandler",
+        "getCostAccountingPriceMap",
+        "getCostAccountingPriceMap(Map)",
+        "getRealShareCostAccountingPriceMap",
+        "initRealCostAccountingPriceToDB",
+        "itself_before_cost_account",
+        "qry.itselfBeforeCostAccount"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "当前 `calRealShareCostAccountingPrice` 不是“本级缺失依次上级、上上级、ERP”算法。合营按分公司电商 ERP 开关，直接取 jzzcerpCostAccountingPrice 或 costAccountingPrice。自营只有共享库存、共享成本开关均开、商品共享标记为真且共享成本 > 0 时才取共享价；冷藏还要求冷藏共享开关，否则取本级；其他情况取本级。共享价选取不要求本级缺失。",
+      "title": "PRICE-010 核算成本选取、落库与变更记录",
+      "verification_case_ids": [
+        "PRICE-V-024",
+        "PRICE-V-025"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-011",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "无真实成本、赠品或成本非正 | 此比较不返回倒挂",
+        "比较价等于成本 | 不倒挂",
+        "成本大于候选维护价/固定价 | 返回候选，下发 B2B 下架",
+        "下架接口返回业务失败但不抛异常 | 本监听器仍继续通知流程",
+        "采购人员缺 HR 映射 | 不发该人员消息",
+        "异常重消费次数恰为 5 | 记最大重试日志而不再抛出"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "比较器合营分支传给 COMMON-PRICE helper 的是当时全部候选 tempItemStoreIdList，而非仅合营子集，混合输入可能扩大比较。该监听器检查源维护价而非真实客户最终售价；下架结果不校验、消息无原子提交，通知不证明下架成功。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "COMMON",
+        "Codex",
+        "CostAccountingPriceRealChangeListener",
+        "CostAccountingPriceRealChangeListener.java",
+        "ItemPriceCostaccountingRealServiceImpl.java",
+        "Owner",
+        "PRICE",
+        "PUT_ON",
+        "Reviewer",
+        "SALES_PRICE_IS_LOWER_THAN_ACCOUNTING_COST_PRICE",
+        "SHELF",
+        "TAKE_DOWN",
+        "cases.md",
+        "distribution_channel",
+        "getCompareCostAccountAndSalePriceMap"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`CostAccountingPriceRealChangeListener` 实际调用 `getCompareCostAccountAndSalePriceMap(storeId, ids, true)`，不调用扩展的 merge 方法。比较先读取真实成本表，排除赠品和非正成本，再查询自营/合营商品；isFilterDown=true 用 `distribution_channel like 'btwob%'` 筛候选。",
+      "title": "PRICE-011 打平成本变更触发的 B2B 倒挂下架",
+      "verification_case_ids": [
+        "PRICE-V-026",
+        "PRICE-V-027"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "价格变更类型、需审核=true、模式匹配；取最近更新",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "启动自营审核或合营门槛判断",
+          "key": "item_change_audit_cfg.is_need_audit/application_scope",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "无硬编码开启默认；按查询是否命中"
+        },
+        {
+          "activation_condition": "合营需审且均价有效",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "严格大于均价比例上限时审核",
+          "key": "item_change_audit_cfg.average_ratio",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "未设置；无固定20%"
+        },
+        {
+          "activation_condition": "合营需审且成本有值",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "新价毛利率严格大于配置比例时审核",
+          "key": "item_change_audit_cfg.gross_profit_ratio",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "未设置；无固定20%"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "场景",
+          "当前条件",
+          "结果"
+        ],
+        "rows": [
+          {
+            "场景": "自营命中需审配置",
+            "当前条件": "isAudit=true",
+            "结果": "记录PENDING_REVIEW，updateStatus=1"
+          },
+          {
+            "场景": "自营未命中需审配置",
+            "当前条件": "isAudit=false",
+            "结果": "写变更日志并examinePrice，updateStatus=0"
+          },
+          {
+            "场景": "合营需审配置且两比例均未设置",
+            "当前条件": "新价非空且>0",
+            "结果": "helper返回true，进入待审核"
+          },
+          {
+            "场景": "合营均价比例有值",
+            "当前条件": "均价>0且新价 > 均价×(1+averageRatio/100)",
+            "结果": "进入待审核；等于上限不命中此项"
+          },
+          {
+            "场景": "合营毛利比例有值",
+            "当前条件": "成本字符串有值且(新价−成本)/新价 > grossProfitRatio/100",
+            "结果": "进入待审核；比较按4位HALF_UP计算"
+          },
+          {
+            "场景": "合营两项同时设置",
+            "当前条件": "任一条件超出",
+            "结果": "进入待审核；否则直接修改"
+          },
+          {
+            "场景": "合营新价null或<=0",
+            "当前条件": "helper的前置分支",
+            "结果": "返回false；不等于整个外层入口允许非法价，Web另做校验"
+          },
+          {
+            "场景": "三方模式调用本入口",
+            "当前条件": "非自营且非合营",
+            "结果": "返回更改错误；三方独立入口不由本卡概括免审"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-012",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "需审记录PENDING_REVIEW、updateStatus=1，不在该分支立即examinePrice；免审分支记录日志并执行价格写入。Web单商品入口在调用前检查已有待审数据；不能把它推定为所有直连Dubbo入口的并发防重保证。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "单商品合营参数来源、缺失均价/成本跳过比较、辅助展示上限计算在毛利比例100%时分母为0及批量无整体事务均应专项验证；固定20%和白名单描述是文档误写已纠正，业务实现未修改。"
+      ],
+      "scope": [
+        "自营/合营单商品调价及已核实的合营批量分支；不概括所有三方、ERP同步和其他调价入口。"
+      ],
+      "search_terms": [
+        "ItemChangeAuditCfgApiImpl.isExaminePriceChangeJoin",
+        "ItemChangeAuditCfgApiImpl.java",
+        "ItemStorePriceApiImpl.java",
+        "ItemStorePriceController.java",
+        "PRICE",
+        "PRICE-006",
+        "application_scope",
+        "batchReplaceItemStorePrice",
+        "item_change_audit_cfg.average_ratio",
+        "item_change_audit_cfg.gross_profit_ratio",
+        "item_change_audit_cfg.is_need_audit"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`batchReplaceItemStorePrice` 读取价格变更审核配置：isNeedAudit=true、application_scope包含经营模式，按updateTime倒序取一条。自营在需要审核配置命中时直接进入待审核；合营再调用 `ItemChangeAuditCfgApiImpl.isExaminePriceChangeJoin` 判断。没有源码支持统一“绝对调价幅度20%”、免审白名单或此入口处理三方直接生效。",
+      "title": "PRICE-012 价格变更审核配置与均价、毛利率门槛",
+      "verification_case_ids": [
+        "PRICE-V-028",
+        "PRICE-V-029",
+        "PRICE-V-067",
+        "PRICE-V-068"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdPriceSyncListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/impl/ItemStorePriceApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/remote/ItemStorePriceDubboApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStorePriceService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdPriceSyncListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStorePriceService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/remote/ItemStorePriceDubboApiClient.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/impl/ItemStorePriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-013",
+      "last_verified": "2026-09-20",
+      "necessary_results": [
+        "开放平台开关查询异常 | 返回 false，监听器按未开启终止",
+        "商品标记1且存在有效托管 | 跳过三方 ERP 入站价格",
+        "销售价非法但成本/零售价合法 | 销售价报异常，其他合法维度仍可入更新集合",
+        "销售价与旧值相同 | 跳过该价写入及相关销售价变化事件",
+        "中途缓存/同步失败 | 前面DB可能已写；方法返回失败，监听器抛出触发重试",
+        "异常重消费次数恰为16 | 记录最大重试日志，不继续抛出"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "重新阅读具名入口并规范业务主题；原报告保留，运行效果未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-20"
+      },
+      "risks": [
+        "两份 V2 均没有方法事务；DB、Redis、消息分阶段执行。失败后重试因数据库价格已相同，可能跳过此前未完成的缓存/多码/通知，不能视为可靠补偿。pipeline 不提供事务原子性且删除整个 hash 可能移除其他类型。dto 在空判断前已解引用；商品同步标志非0非1时可能绕过托管查询；输入 branchId 取最后商品。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "Consumer",
+        "Dubbo",
+        "ItemStorePriceApi",
+        "ItemStorePriceApiImpl",
+        "ItemStorePriceApiImpl.java",
+        "ItemStorePriceDubboApiClient",
+        "ItemStorePriceDubboApiClient.java",
+        "ItemStorePriceService",
+        "ItemStorePriceService.java",
+        "Owner",
+        "PRICE",
+        "Redis",
+        "Reviewer",
+        "ThirdPriceSyncListener",
+        "ThirdPriceSyncListener.java",
+        "ThirdPriceSyncListener.syncThirdPriceV2",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "三方店铺商品的 ERP 价格入站同步由 `ThirdPriceSyncListener.syncThirdPriceV2` 处理，分别尝试未完成申码的原始资料价格和已申码商品价格更新。这不是库存入站入口，也不证明商品创建完成会自动触发同步。",
+      "title": "PRICE-013 三方 ERP 入站价格同步与部分完成边界",
+      "verification_case_ids": [
+        "PRICE-V-030",
+        "PRICE-V-031",
+        "PRICE-V-032",
+        "PRICE-V-041",
+        "PRICE-V-042",
+        "PRICE-V-061",
+        "PRICE-V-062",
+        "PRICE-V-063",
+        "PRICE-V-064",
+        "PRICE-V-065",
+        "PRICE-V-066",
+        "PRICE-V-077"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "自营分公司自主定价开启",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+              "symbol": null
+            }
+          ],
+          "impact": "作为诊所价类型参与自主区间 SQL",
+          "key": "store.pricetype.zzdj.zzdjzsj",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "字段未初始化，Java 默认 null"
+        },
+        {
+          "activation_condition": "自营分公司自主定价开启",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+              "symbol": null
+            }
+          ],
+          "impact": "作为连锁价类型参与自主区间 SQL",
+          "key": "store.pricetype.zzdj.zzdjlsj",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "字段未初始化，Java 默认 null"
+        },
+        {
+          "activation_condition": "自营分公司自主定价开启",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+              "symbol": null
+            }
+          ],
+          "impact": "作为药店价类型参与自主区间 SQL",
+          "key": "store.pricetype.zzdj.zzdjydj",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "字段未初始化，Java 默认 null"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemDailyPriceRangeMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/CustPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStorePriceMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonCacheApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/EsCommonOptionServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/EsCommonOptionServiceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStorePriceMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/base/ItemDailyPriceRangeMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/CustPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonCacheApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-014",
+      "last_verified": "2026-09-20",
+      "necessary_results": [
+        "普通自营类型价+有效固定价+有效ERP新价 | Java 仅聚合正价的 min/max；零价、负价不参与",
+        "非自营单独请求 | COMMON-PRICE 非 null 值可形成区间，包含零价和负价",
+        "自主定价自营 | 诊所/连锁/药店配置类型的 SQL MIN/MAX；未限制正价或未删除记录",
+        "仅自主定价自营+非自营混合 | 当前分支可能漏非自营区间",
+        "旧有区间而新计算无结果 | 删除旧区间并发多码同步调用",
+        "新旧数值相同 | 不执行区间写入",
+        "无对应活动品 | 原品区间照常按比较结果写入，发送器跳过 MQ",
+        "发送阶段异常或非 SEND_OK | 发送工具只记日志，不能据此认定本地事务回滚或已完成补偿"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-20"
+      },
+      "risks": [
+        "混合自主定价/非自营批次遗漏结果会被删除分支放大。普通自营 level 0 未按价格类型/删除状态筛选，非自营及自主分支允许零价/负价且未过滤删除状态；这些当前实现是否符合业务意图待确认。事务内先发 MQ 后返回，可能存在消息先于提交可见、DB 回滚后消息已发出或发送吞错后 DB 提交等不一致窗口；发生情况、补偿效果、批量 SQL 大小和环境配置均待运行验证，不宣称已运行定时任务。"
+      ],
+      "scope": [
+        "`store.pricetype.zzdj.zzdjzsj` | 字段未初始化，Java 默认 null | 自营分公司自主定价开启 | 作为诊所价类型参与自主区间 SQL | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java`",
+        "`store.pricetype.zzdj.zzdjlsj` | 字段未初始化，Java 默认 null | 自营分公司自主定价开启 | 作为连锁价类型参与自主区间 SQL | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java`",
+        "`store.pricetype.zzdj.zzdjydj` | 字段未初始化，Java 默认 null | 自营分公司自主定价开启 | 作为药店价类型参与自主区间 SQL | `item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java`"
+      ],
+      "search_terms": [
+        "@Transactional",
+        "AggMultiPleCodeRocketService.java",
+        "COMMON",
+        "COMMON-PRICE",
+        "Codex",
+        "CommonCacheApiImpl.getIsIndependentPricing",
+        "CommonCacheApiImpl.java",
+        "Conv.NDec",
+        "Conv.NDec(price)>0",
+        "CustPriceStrategyMapper.xml",
+        "EsCommonOptionServiceImpl.getItemDailyPriceRangeDTO",
+        "EsCommonOptionServiceImpl.java",
+        "ItemCustProdPriceStrategyMapper.xml",
+        "ItemDailyPriceRangeMapper.xml",
+        "ItemStorePriceApiImpl.java",
+        "ItemStorePriceMapper.xml",
+        "Java",
+        "MP_001",
+        "Mapper",
+        "MqSendMsgUtil.java",
+        "MqSendMsgUtil.syncSend",
+        "MultipleCodeSyncApiImpl.java",
+        "Owner",
+        "PRICE",
+        "Reviewer",
+        "SEND_OK",
+        "Spring",
+        "StorePriceTypeZzdjProperties.java",
+        "Transactional",
+        "UPDATE_DB_ITEM_DAILY_PRICE_RANGE",
+        "calculusPrice",
+        "cases.md",
+        "getPriceRangeDTOList",
+        "is_delete",
+        "price_type",
+        "selectRangePrice",
+        "store.pricetype",
+        "store.pricetype.zzdj.zzdjlsj",
+        "store.pricetype.zzdj.zzdjydj",
+        "store.pricetype.zzdj.zzdjzsj",
+        "zzdj.zzdjlsj",
+        "zzdj.zzdjydj",
+        "zzdj.zzdjzsj"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`calculusPrice` 实际委托 `EsCommonOptionServiceImpl.getItemDailyPriceRangeDTO` 计算区间，而非同类中同名方法。实现包含非自营 COMMON-PRICE 区间，并非排除合营/三方；自营按分公司自主定价开关分两路。",
+      "title": "PRICE-014 价格区间聚合与删除同步",
+      "verification_case_ids": [
+        "PRICE-V-033",
+        "PRICE-V-069",
+        "PRICE-V-079",
+        "PRICE-V-080",
+        "PRICE-V-081",
+        "PRICE-V-082",
+        "PRICE-V-083",
+        "PRICE-V-084",
+        "PRICE-V-085"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyRelationshipMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/openprice/controller/OpenPriceController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/openPrice/ItemOpenPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyRelationshipMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/openprice/controller/OpenPriceController.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-015",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "DB | 主表与有序关系按上述分支更新；实际提交结果未验证",
+        "自主定价门禁 | ERP2/3拒绝；大类1还校验子类型",
+        "查询 | 按平台、店铺及启用状态读取关系"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "ERP客户级缺三级名称/编码时，insertRelationship 返回失败对象而非抛异常；可能在主表已写或旧关系已删后正常提交。启用查重未见锁，不能保证并发唯一。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "ERP2",
+        "ItemOpenPriceStrategyApiImpl.java",
+        "ItemOpenPriceStrategyMapper.xml",
+        "ItemOpenPriceStrategyRelationshipMapper.xml",
+        "OpenPriceController.java",
+        "Owner",
+        "PRICE",
+        "PriceTypeEnum.java",
+        "Reviewer",
+        "cases.md",
+        "insertOrUpdate"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`insertOrUpdate` 要求恰好一个店铺。自定义策略（1）必须提供关系；九州众采策略（2）不保存自定义关系。新增默认启用；新增/从禁用改启用均查询同店铺同平台的未删除启用记录，属于应用层查重，未验证数据库唯一约束或并发互斥。",
+      "title": "PRICE-015 开放平台价格策略",
+      "verification_case_ids": [
+        "PRICE-V-034",
+        "PRICE-V-035",
+        "PRICE-V-070"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "策略消息组装",
+          "evidence_refs": [
+            {
+              "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustPriceStrategyListener.java",
+              "symbol": null
+            }
+          ],
+          "impact": "目标策略索引",
+          "key": "es.itemPriceStrategy.index",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "无内联默认值"
+        },
+        {
+          "activation_condition": "商品及活动品旗标消息",
+          "evidence_refs": [
+            {
+              "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "目标商品索引",
+          "key": "es.itemStoreSearch.index",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "无内联默认值"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/CustPriceStrategyRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/CustProdPriceStrategyRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/InitPriceStrategyApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemCustPriceStrategyToMemoryFanoutService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustPriceStrategyListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustProdPriceStrategyListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ErpNewPriceStrategyListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ErpNewPriceApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/pricestrategy/ErpNewPriceMapper.xml",
+        "jzt-item-consumer/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustPriceStrategyListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CustProdPriceStrategyListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ErpNewPriceStrategyListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ErpNewPriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemCustPriceStrategyToMemoryFanoutService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/pricestrategy/ErpNewPriceMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/InitPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/CustPriceStrategyRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/CustProdPriceStrategyRocketService.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-016",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "策略消息 | 客户/商品新增更新及三类删除的准确ID与动作；ERP新增更新本监听无策略写入",
+        "商品旗标 | 当前SQL存在性及活动品逐条消息；不等于当前已生效策略",
+        "客户缓存 | 客户策略消息后Rabbit广播店铺ID，消费刷新结果单独验证",
+        "重推 | 两类候选ID的INSERT发送及后续实际落地；不宣称完整重建"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "Kafka send未等待future；发送顺序不证明跨Topic/系统到达顺序。删除后查不到原商品时旗标可能不刷新。ERP活动品消息沿用原商品key但payload为活动品ID。固定校验字符串不构成已验证的外部访问控制。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "CUSTPROD_",
+        "Codex",
+        "CustPriceStrategyListener.java",
+        "CustPriceStrategyRocketService.java",
+        "CustProdPriceStrategyListener.java",
+        "CustProdPriceStrategyRocketService.java",
+        "DELETE",
+        "ErpNewPriceApiImpl.java",
+        "ErpNewPriceMapper.xml",
+        "ErpNewPriceStrategyListener.java",
+        "Fanout",
+        "INSERT",
+        "InitPriceStrategyApiImpl.java",
+        "ItemCustPriceStrategyToMemoryFanoutService.java",
+        "ItemCustProdPriceStrategyMapper.xml",
+        "Kafka",
+        "KafkaTopic.java",
+        "Owner",
+        "PRICE",
+        "ProdPriceStrategyApiImpl.java",
+        "Rabbit",
+        "Reviewer",
+        "UPDATE",
+        "cases.md",
+        "end_time",
+        "es.itemPriceStrategy",
+        "es.itemStoreSearch"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "三个单线程监听器按事件分别处理：客户策略 INSERT/UPDATE 查当前记录并发送策略 Kafka，ID 为普通数字、strategyBgType=3，随后发送店铺 Rabbit Fanout；商品客户策略 ID 为 CUSTPROD_+明细ID、背景2、itemType固定1，strategyType=1映射31、其他33，随后重算商品旗标。记录不存在时转DELETE。",
+      "title": "PRICE-016 价格策略消息投影与重推边界",
+      "verification_case_ids": [
+        "PRICE-V-036",
+        "PRICE-V-037",
+        "PRICE-V-038",
+        "PRICE-V-071"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "自主定价开关非false",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+              "symbol": null
+            }
+          ],
+          "impact": "报表使用的自主定价药店价类型",
+          "key": "store.pricetype.zzdj.zzdjydj",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "null（字段未初始化）"
+        },
+        {
+          "activation_condition": "Job执行；整数解析成功覆盖",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+              "symbol": "XxlJobHandler#sendChangePricePageToReportHandler"
+            }
+          ],
+          "impact": "全量最大页数或增量行上限",
+          "key": "sendChangePricePageToReportHandler.jobParam",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "100000"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/PriceTypeMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemPriceJobMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/KafkaTopic.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/ItemPriceJobDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/ItemPriceJobDubboApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+          "symbol": "XxlJobHandler#sendChangePricePageToReportHandler"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemPriceJobMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/PriceTypeMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/KafkaTopic.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-017",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "窗口 | 昨天00:00到调用now，服务器时区",
+        "分页 | 全量1000/页且有最大页数；增量单次LIMIT",
+        "Kafka | 200条/批发出调用；投递和报表消费未验证"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "全量getAllStoreItemList缺store_id条件，起点后会扫描其他店铺自营原品；增量单次LIMIT无游标和排序，超过上限或失败窗口移出后不能保证补发。全量无商品时minItemStoreId-1可能空指针。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "ItemPriceJobDubboApiImpl",
+        "ItemPriceJobDubboApiImpl.java",
+        "ItemPriceJobMapper.xml",
+        "Kafka",
+        "KafkaTopic.java",
+        "Owner",
+        "PRICE",
+        "PriceTypeMapper.xml",
+        "Reviewer",
+        "StorePriceTypeZzdjProperties.java",
+        "XxlJobHandler.java#XxlJobHandler",
+        "cases.md",
+        "pricetype.zzdj",
+        "sendChangePricePageToReportHandler",
+        "sendChangePricePageToReportHandler.jobParam",
+        "store.pricetype",
+        "zzdj.zzdjydj"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "`sendChangePricePageToReportHandler` 枚举自营店铺，调用 ItemPriceJobDubboApiImpl 新入口；默认参数100000，解析失败仍用该值。窗口从服务器时区昨天00:00到本次调用now，不是仅昨天全天，也未读取调度平台证明每日执行。",
+      "title": "PRICE-017 T+1 价格变动推送报表",
+      "verification_case_ids": [
+        "PRICE-V-039",
+        "PRICE-V-040",
+        "PRICE-V-072"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "保存特殊加价策略",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "限制本次DTO列表数量",
+          "key": "cache:ITEM:HY_CUST_PROD_PRICE_STRATEGY_COUNT",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "2000"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToMemoryFanoutService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToRedisService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyChangeCustPriceStrategyLogApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemJoinRoundAddPriceToRedisHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyChangeCustPriceStrategyLogApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "symbol": "SalePriceDubboApiImpl#getItemJoinRoundAddPriceMemoryDTOByPrice"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToRedisService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToMemoryFanoutService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java",
+          "symbol": "RabbitmqConfiguration#itemJoinRoundAddPriceToRedisService"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemJoinRoundAddPriceToRedisHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-018",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "DB | 两类策略变化/删除及日志写入调用；返回值边界见风险",
+        "RabbitMQ | 提交后发送门槛广播或商品级事件，不是RocketMQ",
+        "Redis | 特殊策略区域Hash，黑名单Set；真实缓存与消费未验证",
+        "初始化 | CC按100条游标、有计数上限；不替代运行补偿验收"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "黑名单DB锁在提交前释放且固定租期，缓存锁失败直接跳过；删Set后加成员不原子。特殊策略只限制请求size。afterCommit发送失败不能回滚已提交DB；门槛监听autoStartup=false且catch吞异常，日志失败Response未检查。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "Consumer",
+        "Fanout",
+        "HY_CUST_PROD_PRICE_STRATEGY_COUNT",
+        "ITEM",
+        "ItemHyChangeCustPriceStrategyLogApiImpl.java",
+        "ItemHyCustPriceStrategyApiImpl.java",
+        "ItemHyCustProdPriceStrategyApiImpl.java",
+        "ItemHyCustProdPriceStrategyMapper.xml",
+        "ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "ItemJoinRoundAddPriceToMemoryFanoutService.java",
+        "ItemJoinRoundAddPriceToRedisHandler.java",
+        "ItemJoinRoundAddPriceToRedisService.java",
+        "Owner",
+        "PRICE",
+        "RabbitMQ",
+        "RabbitmqConfiguration.java#RabbitmqConfiguration",
+        "Redis",
+        "Reviewer",
+        "SalePriceDubboApiImpl.java#SalePriceDubboApiImpl",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "门槛策略按店铺/区域/价格区间管理；价格匹配为minPrice < 原价 <= maxPrice，priceType=1固定、2百分比，按客户类型区分单体/连锁。商品特殊加价按itemStoreId/区域管理。两种save入口的operateType=0均在店铺已存在策略时拒绝新增；时间统一成开始日00:00:00到结束日23:59:59，新增/变化记录分500条保存并记录差异日志，再执行显式删除列表。",
+      "title": "PRICE-018 合营门槛加价与特殊加价规则",
+      "verification_case_ids": [
+        "PRICE-V-043",
+        "PRICE-V-044",
+        "PRICE-V-045",
+        "PRICE-V-046"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/PriceTypeDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemErpCustPriceTypeMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/PriceTypeMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemDefaultWarehouseMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceTypeApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/schedule/controller/ScheduleController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceTypeService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/pricestrategy/remote/PriceTypeDubboApiClient.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceTypeApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/PriceTypeMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/PriceTypeDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemErpCustPriceTypeMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemDefaultWarehouseMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+          "symbol": "ItemStorePriceApiImpl#comparisonPriceInit"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/schedule/controller/ScheduleController.java",
+          "symbol": "ScheduleController#syncErpCustPriceType"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/schedule/controller/ScheduleController.java",
+          "symbol": "ScheduleController#syncDeleteErpCustPriceType"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceTypeService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/pricestrategy/remote/PriceTypeDubboApiClient.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-019",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "DB | 两配置表按source/level分支写入，真实提交未验证",
+        "比价通知 | 有比较价配置时afterCommit调用发送入口",
+        "完整性补齐 | 沿用ERP已有层级，否则3，仅补缺项",
+        "接收同步 | 空/ZDA展开；单分支无STORE_ID跳过；200条批次"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "savePriceType的写入catch返回失败而不重新抛出/标记rollback，可能提交部分修改；DataX接收分批无整体事务，删除只按erp_pk影响多个展开分支。Web丢弃下游Response再返回成功，不能将HTTP成功等同写入完整。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "ItemDefaultWarehouseMapper.xml",
+        "ItemErpCustPriceTypeMapper.xml",
+        "ItemStorePriceApiImpl.java#ItemStorePriceApiImpl",
+        "Owner",
+        "PRICE",
+        "PriceTypeApiImpl.java",
+        "PriceTypeDO.java",
+        "PriceTypeDubboApiClient.java",
+        "PriceTypeMapper.xml",
+        "PriceTypeService.java",
+        "Reviewer",
+        "ScheduleController.java#ScheduleController",
+        "cases.md",
+        "item_erp_cust_price_type",
+        "item_erp_price_type_config",
+        "item_sale_store_price_type",
+        "item_sale_store_price_type_config"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "实际表为 `item_erp_price_type_config`（ERP映射）和 `item_sale_store_price_type_config`（全层级），不是旧卡中的item_price_type/item_sale_store_price_type。savePriceType先比较source/level/erpPriceCode/erpCustPriceCode；ERP表无记录且请求店铺维护价也视为无变化并拒绝。",
+      "title": "PRICE-019 价格类型配置管理",
+      "verification_case_ids": [
+        "PRICE-V-047",
+        "PRICE-V-048",
+        "PRICE-V-049",
+        "PRICE-V-073"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "selectItemYDJERPPriceList",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStorePriceV2ApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "传入独立价格查询的药店ERP类型",
+          "key": "store.pricetype.ydjerp",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "无内联默认值"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/PriceTypeMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonCacheApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStorePriceV2ApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/service/ItemStorePriceV2ApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonCacheApiImpl.java",
+          "symbol": "CommonCacheApiImpl#getPriceTypeByRedis"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/PriceTypeMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-020",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "路由 | MP_/CP_→Redis，其他DB；不同入口映射细节不同",
+        "分批 | Redis每批500商品；DB无本地拆批",
+        "DTO | 保持输入顺序、跳过无价格、保留原始与实际类型",
+        "缓存 | 价格类型缓存未命中时会回填Redis；不写价格业务表"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "单价pipeline跳过null商品ID发命令，但按原partition长度取返回，可能错位或越界；Redis/解析异常无本层降级。多价DB分支使用原始类型而单价用actual codeKey，映射到非ERP别名时结果可能不同。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "CommonCacheApiImpl.java#CommonCacheApiImpl",
+        "Hash",
+        "ItemStorePriceV2ApiImpl.java",
+        "Owner",
+        "PRICE",
+        "PriceTypeMapper.xml",
+        "Redis",
+        "Reviewer",
+        "cases.md",
+        "store.pricetype"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "getPrice先解析店铺价格类型映射，实际codeKey以MP_/CP_开头读ERP Redis Hash，否则DB按转换后的code查询。配置通过CommonCacheApi.getPriceTypeByRedis读取，实际是Redis读穿：未命中从DB加载并缓存10小时，并非纯本地内存；空配置/缺codeKey回退原始类型，读取或JSON解析异常不在本层兜底。",
+      "title": "PRICE-020 V2 批量价格查询双源路由",
+      "verification_case_ids": [
+        "PRICE-V-050",
+        "PRICE-V-051",
+        "PRICE-V-052",
+        "PRICE-V-074"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/constants/ItemPriceStrategySourceConstants.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMainMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyMainApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyMainApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMainMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/constants/ItemPriceStrategySourceConstants.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-021",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "删除 | 仅SQL满足非进行中/非长期条件的主子记录置删除",
+        "结束 | 托管子记录整批拦截；先结束子表再按条件结束主表",
+        "详情 | ES缺失商品跳过；成本仅自营且有返回时填充",
+        "投影 | 本方法未直接发送MQ/刷新ES，后续投影未验证"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "删除忽略受影响行数，成功Response不代表选中记录均已删除；详情会因ES缺失省略商品；仅查主/子记录不证明操作人所属店铺权限，外部权限边界未验证。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "ItemCustProdPriceStrategyMainMapper.xml",
+        "ItemCustProdPriceStrategyMapper.xml",
+        "ItemPriceStrategySourceConstants.java",
+        "Owner",
+        "PRICE",
+        "ProdPriceStrategyMainApiImpl.java",
+        "Reviewer",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "列表使用strategySourceList：清除null/ALL/未知值并去重，只有ALL或未知值时不过滤；同时有具体值则按具体值过滤。旧strategyType仅在列表为空时转换，随后清空。筛选1个体/2群体/3托管；托管实际source=10，手工source=20，不能把筛选3当存储source3。SQL单独筛1/2时排除source10，和托管混选时OR组合。",
+      "title": "PRICE-021 客户商品价格策略主表管理",
+      "verification_case_ids": [
+        "PRICE-V-053",
+        "PRICE-V-054",
+        "PRICE-V-055"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemRealCostAccountPriceRecordDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemRealCostAccountPriceRecordMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemCostAccountPriceApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ItemCostAccountPriceApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemRealCostAccountPriceRecordMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemRealCostAccountPriceRecordDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java",
+          "symbol": "ItemStorageApiImpl#selectItemStorageMap"
+        }
+      ],
+      "id": "PRICE-022",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "记录 | 固定最近7天；changeType请求条件决定涨跌过滤",
+        "库存 | 有返回条目时填充，缺失不伪造0",
+        "策略计数 | 时间/长期条件内记录数，不等于某客户实际命中数",
+        "最低价 | 非null原始price的最小值，不是重算挂网价"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "页面字段名minSalePrice可能被误当实际最低挂网价；时间筛选会覆盖用户请求，缺少客户命中条件。外部BaseDO逻辑删除注入与实际SQL未运行验证，不宣称全量“有效策略”已证明。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "ItemCostAccountPriceApiImpl.java",
+        "ItemCustProdPriceStrategyDO.java",
+        "ItemRealCostAccountPriceRecordDO.java",
+        "ItemRealCostAccountPriceRecordMapper.xml",
+        "ItemStorageApiImpl.java#ItemStorageApiImpl",
+        "Owner",
+        "PRICE",
+        "Reviewer",
+        "cases.md"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "queryList每次覆盖请求的sendStartTime/sendEndTime为now往前7天到now，并非只在未传参时设置默认。Mapper按send_time、未删除及可选商品/店铺条件分页，id倒序；仅当请求changeType非空时过滤本级或上级变动类型。1为涨价、2降价、0不变，不能认为方法固定只查涨价。",
+      "title": "PRICE-022 核算成本价涨价监控",
+      "verification_case_ids": [
+        "PRICE-V-056",
+        "PRICE-V-057"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "自定义策略；严格等于V2启用新分支",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/open/service/OpenPlatformPriceImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "价格填充与ERP新维护价算法",
+          "key": "ITEM_OPEN_ERPNEWPRICE_PRICE_STRATERY_VERSION",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "V1（读取为空时）"
+        },
+        {
+          "activation_condition": "ERP新维护价ES查询",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceSourceService.java",
+              "symbol": null
+            }
+          ],
+          "impact": "读取价格策略索引",
+          "key": "es.itemPriceStrategy.index",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "无内联默认值"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/open/service/OpenPlatformPriceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceSourceService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/open/service/OpenPlatformPriceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/PriceSourceService.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/openPrice/ItemOpenPriceStrategyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/dictitem/service/enums/PriceTypeEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "PRICE-023",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "路由 | type2走V5；其他按sort关系填价",
+        "价格 | 已有非零价跳过；开票价仅在配置项中参与",
+        "新维护价V2 | 每客户每商品首正价，再跨客户取最大",
+        "运行边界 | Redis版本值、ES命中完整性和实际返回未验证"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后读取当前源码；四维结论见assessment，运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "V1按erpNo读取Long itemStoreId键；V5异常捕获后使用 data!=null || !data.isEmpty()，data为null仍会空指针。Redis读取在入参校验前，故不能声称参数错误或Redis异常均安全降级。"
+      ],
+      "scope": [
+        "当前列明入口与当前源码；数据库、缓存、消息和下游投影的运行结果未验证。"
+      ],
+      "search_terms": [
+        "Codex",
+        "ITEM_OPEN_ERPNEWPRICE_PRICE_STRATERY_VERSION",
+        "ItemOpenPriceStrategyMapper.xml",
+        "OpenPlatformPriceImpl.java",
+        "Owner",
+        "PRICE",
+        "PriceSourceService.java",
+        "PriceTypeEnum.java",
+        "Redis",
+        "Reviewer",
+        "cases.md",
+        "data.isEmpty",
+        "es.itemPriceStrategy",
+        "getSalePriceListV5"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "先读取 Redis 版本开关，再校验请求；按平台、店铺查询未删除且启用的策略，SQL按关系sort升序。没有策略返回410。首条strategyType=2走 `getSalePriceListV5`，只返回其map命中的商品；其他类型依关系配置顺序填价，并非五种类型的固定优先级。",
+      "title": "PRICE-023 开放平台价格查询多版本逻辑",
+      "verification_case_ids": [
+        "PRICE-V-058",
+        "PRICE-V-059",
+        "PRICE-V-060",
+        "PRICE-V-075",
+        "PRICE-V-076"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "c46ed29d55de208209838cfd4fac53c9c0b12b408eee126052b29dd87c2ef898",
+    "lifecycle/comparison-price-pipeline.md": "8d7c074daf502557f8ebafd272766cc5e6a0e323b5ea207757586c4aaa3c3ce0",
+    "lifecycle/cost-accounting-price.md": "70f06d72520d28af0b02c16c9ce0dc7a36c18dbee5a062aed3fa80059bf0bd2f",
+    "lifecycle/cust-price-strategy.md": "83e5d19abc6e0179ebf607f6680a580a2e9de706b5fa0da3e56be935b06ee716",
+    "lifecycle/erp-new-price.md": "4fe394173d1d31abd37b1f895885391539eb1a2172b5fc7180f6545af3a6d55a",
+    "lifecycle/independent-pricing.md": "c27793196586418f0069b4a14312495396476d0330d65c6927768d9443177c58",
+    "lifecycle/open-platform-price.md": "0dee48409a342713c16caf6b3cb12346873eeb4c4acd412c27eab2a59004629e",
+    "lifecycle/price-decision.md": "fd62f9e0fb38ad0d03cc7042eb6d689ec976a1dcc9e834c53b882f417dd55d9f",
+    "lifecycle/price-hosting.md": "d598f6d30cb18c4629da0a9833b944c414d00e008046de6427fd1d0a78302b14",
+    "lifecycle/price-reporting.md": "447f70461d43e578e1b0844a5f8d907e7b8fe92027119fd42138bba5793fbf82",
+    "lifecycle/price-strategy.md": "05abb1804c655904eb335585252ce8bd6ec8c0e7ef5b43e68820f49ef55d371f",
+    "lifecycle/price-sync.md": "60ef3313315f2fd6596a1e1c7ca7ce14f14d2c0928a5078a5df13727bd829df8",
+    "lifecycle/prod-price-strategy.md": "9ada65d428e2e7fd814585dbbe7c63f4850ecbfac7e984a28038b2d505f1cf9c",
+    "lifecycle/third-price-sync.md": "1058ce4891e4e018c3966a997d12d7815aeeac446386a3284bfb6989f90a6f26",
+    "rules/PRICE-001.md": "b7123422bd9d9815b8e9d05fefbe85e608d8991c2abbb054196360edaf9d51cb",
+    "rules/PRICE-002.md": "384c433aa78215578ccb4214ffad315d4cae606f68087b8818b9788ad0b37f2f",
+    "rules/PRICE-003.md": "e1efa63d2b6f6a2f9d5a05e67db8b239038da65d8366310ae7def0e9561f79d7",
+    "rules/PRICE-004.md": "582a8b4d4f80aadd7f88ccb5b943506259e37592da1d5cecfb990ebb60e19c78",
+    "rules/PRICE-005.md": "ba0ab9dd31b46db42548d05d03dfe4067306a38deaad7e6eab66155f8f341639",
+    "rules/PRICE-006.md": "0c19c45d280c02be9f8664a0c3408a291bd7aa20216125ce00d7d011c0586832",
+    "rules/PRICE-007.md": "a6489850f7da3f4131758391c682387190b25ef34723fd0410e07655ef7fcf3d",
+    "rules/PRICE-008.md": "ec87ea2c36dd19c30ea66536db3a342d9c002d774368b52e8e4eb29276c98c72",
+    "rules/PRICE-009.md": "1bd3663012bc50d1b99bcb00d4f9437cc0dd584a0bbd5634c7f1ea9f714d9d78",
+    "rules/PRICE-010.md": "91f788cc8383c3a0c8bbc8bbcb858e36d8baff80c46a3d6831d15618ade06a71",
+    "rules/PRICE-011.md": "dfbdc5b6c636e87bec786b7c0673161be665226e09c2ccb33a89b636227376b8",
+    "rules/PRICE-012.md": "f2098fd5c24e4523b32a7dcb386219fbec2403f7d967991570cfed1c4b037638",
+    "rules/PRICE-013.md": "92d7a62bd359293118248e267813f1f2571e4a061f46ee647580afca80badfa2",
+    "rules/PRICE-014.md": "90fed61f7e6155362ff027198936e6f2242947a8e63d17d8267a3c9e5cb7e13d",
+    "rules/PRICE-015.md": "1c7361c3c7aec5e2c58cc2be601f74b8ba5162a0301611519d85054aa2fa7aef",
+    "rules/PRICE-016.md": "e077838d72a095ebaf3dc702b83f1a38e4a793f82fdd1580db72697ab08ed727",
+    "rules/PRICE-017.md": "80786cdbe29cc1b945fb971e08e2029c06b34f545d70be8a498272f8b2bff464",
+    "rules/PRICE-018.md": "4121e8c44134b8a0d97013b03e02b3e3d373295ce75d4e9cbae4491da5e9c36e",
+    "rules/PRICE-019.md": "6da47d7e429c9d788546dcc9ad66836aae26c0aa1bec76e931c9eb9fa216abb2",
+    "rules/PRICE-020.md": "9d20c72d18be30d49a7f46ebeb21cbb71111a639b46fa6a6d46c4c073ab3cb9a",
+    "rules/PRICE-021.md": "4bd5e7380c883c203c87a8ee289dada35efd12992e0071c5d14e67134fcdf187",
+    "rules/PRICE-022.md": "bfbbf1a3532f56fad11383333d97ca19f676b2e5e52349672a4a438afe4f1066",
+    "rules/PRICE-023.md": "4a4c3e1981267af6e2c1430702bfa0dd2a4c9af202c9af789f98752918c51c2c",
+    "verification/lifecycle-cases.md": "18229bf70935a4d09988c3d70254f8bf6f05a6f8e0d3a077904475ef4ebc0a5e"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "在事务内发身份标识；非价格值落地",
+      "id": "PRICE-V-001",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-001"
+      ],
+      "scenario": "三方托管END"
+    },
+    {
+      "expected_result": "itemStoreId/erpNo/storeId，等待独立价格回复验证",
+      "id": "PRICE-V-002",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-001"
+      ],
+      "scenario": "请求不等于价格更新"
+    },
+    {
+      "expected_result": "按监听异常路径，不能推断外围回复或补偿完成",
+      "id": "PRICE-V-003",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-001"
+      ],
+      "scenario": "发送失败"
+    },
+    {
+      "expected_result": "true，仅校验返回不写价格",
+      "id": "PRICE-V-004",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-002"
+      ],
+      "scenario": "关闭自主开关"
+    },
+    {
+      "expected_result": "false；空参另分支true",
+      "id": "PRICE-V-005",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-002"
+      ],
+      "scenario": "开启且非法类型"
+    },
+    {
+      "expected_result": "按比例向上5位replace目标表；运行未验",
+      "id": "PRICE-V-006",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-003"
+      ],
+      "scenario": "ERP增量新价"
+    },
+    {
+      "expected_result": "开放商品更新参与；ignore-delete不保证旧目标清理",
+      "id": "PRICE-V-007",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-003"
+      ],
+      "scenario": "比例与删除边界"
+    },
+    {
+      "expected_result": "稳定时间排序后背景/类型排序，取首可用正价",
+      "id": "PRICE-V-008",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-004"
+      ],
+      "scenario": "排序首可用价"
+    },
+    {
+      "expected_result": "可能整批短路；不保证逐商品独立判定",
+      "id": "PRICE-V-009",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-004"
+      ],
+      "scenario": "首条品牌终端"
+    },
+    {
+      "expected_result": "成本加成UP2；零负成本不被此条件排除",
+      "id": "PRICE-V-010",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-005"
+      ],
+      "scenario": "自营兜底"
+    },
+    {
+      "expected_result": "保留策略价；不按Floor拦截",
+      "id": "PRICE-V-011",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-005"
+      ],
+      "scenario": "非最低保护"
+    },
+    {
+      "expected_result": "先商品后店铺；黑名单仅拦店铺段",
+      "id": "PRICE-V-012",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-006"
+      ],
+      "scenario": "合营加价"
+    },
+    {
+      "expected_result": "托管与策略写入；旧已删策略update不保证恢复",
+      "id": "PRICE-V-013",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-007"
+      ],
+      "scenario": "托管自营创建"
+    },
+    {
+      "expected_result": "只warn仍更新配置类型；无价格行不insert",
+      "id": "PRICE-V-014",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-007"
+      ],
+      "scenario": "托管合营创建"
+    },
+    {
+      "expected_result": "软删托管并事务内发送推价身份",
+      "id": "PRICE-V-015",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-007"
+      ],
+      "scenario": "结束重新推价"
+    },
+    {
+      "expected_result": "自营拒绝；合营警告；三方不做该比较",
+      "id": "PRICE-V-016",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-007"
+      ],
+      "scenario": "成本门禁按模式"
+    },
+    {
+      "expected_result": "无续约/token检查，不能断言唯一处理者",
+      "id": "PRICE-V-017",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-007"
+      ],
+      "scenario": "短锁并发"
+    },
+    {
+      "expected_result": "全国01或同省包含重叠时失败",
+      "id": "PRICE-V-018",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-008"
+      ],
+      "scenario": "重叠区域"
+    },
+    {
+      "expected_result": "保存校验失败；参数必填需调用方保证",
+      "id": "PRICE-V-019",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-008"
+      ],
+      "scenario": "自主定价类型"
+    },
+    {
+      "expected_result": "本入口未见强制互斥清空及100/1000限制",
+      "id": "PRICE-V-020",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-008"
+      ],
+      "scenario": "互斥与数量边界"
+    },
+    {
+      "expected_result": "正常分支未清残留，不能预期其余自动null",
+      "id": "PRICE-V-021",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-009"
+      ],
+      "scenario": "固定价残留"
+    },
+    {
+      "expected_result": "SQL不删仍可success，不是错误Response",
+      "id": "PRICE-V-022",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-009"
+      ],
+      "scenario": "进行中删除"
+    },
+    {
+      "expected_result": "新增/编辑/结束按实际门禁拒绝",
+      "id": "PRICE-V-023",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-009"
+      ],
+      "scenario": "托管不可编辑"
+    },
+    {
+      "expected_result": "可覆盖已存在本级；不是缺值三级继承",
+      "id": "PRICE-V-024",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-010"
+      ],
+      "scenario": "共享成本"
+    },
+    {
+      "expected_result": "changeType涨价；空另一层等值SQL可能影响查重",
+      "id": "PRICE-V-025",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-010"
+      ],
+      "scenario": "成本记录"
+    },
+    {
+      "expected_result": "请求B2B下架，最终状态与人员通知分别验",
+      "id": "PRICE-V-026",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-011"
+      ],
+      "scenario": "成本倒挂候选"
+    },
+    {
+      "expected_result": "比较无命中则不发送本次下架",
+      "id": "PRICE-V-027",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-011"
+      ],
+      "scenario": "未倒挂"
+    },
+    {
+      "expected_result": "触发审核；110相等不触发此项",
+      "id": "PRICE-V-028",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-012"
+      ],
+      "scenario": "均价严格超过"
+    },
+    {
+      "expected_result": "按(new-cost)/new四位HALF_UP比较，触发",
+      "id": "PRICE-V-029",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-012"
+      ],
+      "scenario": "毛利率严格超过"
+    },
+    {
+      "expected_result": "销售/零售变价才写，成本独立upsert；各副作用另验",
+      "id": "PRICE-V-030",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "三维入站"
+    },
+    {
+      "expected_result": "销售维度拒绝；成本/零售仍可分别更新",
+      "id": "PRICE-V-031",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "无效销售价"
+    },
+    {
+      "expected_result": "发送候选事件；最终渠道门禁不由发送证明",
+      "id": "PRICE-V-032",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "候选自动上架"
+    },
+    {
+      "expected_result": "仅聚合 min/max，比较旧值后写或软删；三路筛选条件分别核验",
+      "id": "PRICE-V-033",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "价格区间"
+    },
+    {
+      "expected_result": "应用查询拒绝；并发唯一约束未验证",
+      "id": "PRICE-V-034",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-015"
+      ],
+      "scenario": "启用查重"
+    },
+    {
+      "expected_result": "拒绝相应配置",
+      "id": "PRICE-V-035",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-015"
+      ],
+      "scenario": "自主冲突"
+    },
+    {
+      "expected_result": "发背景3/数字ID策略Kafka后Rabbit调用；落地另验",
+      "id": "PRICE-V-036",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-016"
+      ],
+      "scenario": "客户策略"
+    },
+    {
+      "expected_result": "发CUSTPROD_后旗标；开始时间未纳入旗标SQL",
+      "id": "PRICE-V-037",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-016"
+      ],
+      "scenario": "商品策略"
+    },
+    {
+      "expected_result": "重发当前候选INSERT，不是清索引全量重建",
+      "id": "PRICE-V-038",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-016"
+      ],
+      "scenario": "初始化范围"
+    },
+    {
+      "expected_result": "一次LIMIT后200条发送；窗口昨天00至now",
+      "id": "PRICE-V-039",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-017"
+      ],
+      "scenario": "增量窗口"
+    },
+    {
+      "expected_result": "1000分页；SQL缺store_id需检查跨店",
+      "id": "PRICE-V-040",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-017"
+      ],
+      "scenario": "全量窗口"
+    },
+    {
+      "expected_result": "销售DB后同步多码；其他副作用不在统一事务",
+      "id": "PRICE-V-041",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "多码联动"
+    },
+    {
+      "expected_result": "直接顺序发比价消息，非afterCommit保证",
+      "id": "PRICE-V-042",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "比价通知时序"
+    },
+    {
+      "expected_result": "DB后afterCommit发Rabbit Fanout；监听autoStartup=false",
+      "id": "PRICE-V-043",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-018"
+      ],
+      "scenario": "门槛配置"
+    },
+    {
+      "expected_result": "失败返回，不按同一区域才拒绝",
+      "id": "PRICE-V-044",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-018"
+      ],
+      "scenario": "拒绝重复新增"
+    },
+    {
+      "expected_result": "拒绝本次请求；不是现存加新增累计上限",
+      "id": "PRICE-V-045",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-018"
+      ],
+      "scenario": "特殊价数量"
+    },
+    {
+      "expected_result": "DB锁10/10，finally早于提交；缓存锁失败跳过",
+      "id": "PRICE-V-046",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-018"
+      ],
+      "scenario": "黑名单并发"
+    },
+    {
+      "expected_result": "erpPriceCode存两张真实配置表",
+      "id": "PRICE-V-047",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-019"
+      ],
+      "scenario": "ERP商品级映射"
+    },
+    {
+      "expected_result": "按实际允许检查拒绝；异常失败可能部分提交",
+      "id": "PRICE-V-048",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-019"
+      ],
+      "scenario": "自主冲突"
+    },
+    {
+      "expected_result": "ERP已有层级沿用，无ERP配置才默认3",
+      "id": "PRICE-V-049",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-019"
+      ],
+      "scenario": "补全层级"
+    },
+    {
+      "expected_result": "Redis HGET/HMGET；类型缓存读穿会回填10小时",
+      "id": "PRICE-V-050",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-020"
+      ],
+      "scenario": "ERP读取"
+    },
+    {
+      "expected_result": "单类型用actual code，多类型DB用原始类型",
+      "id": "PRICE-V-051",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-020"
+      ],
+      "scenario": "DB读取"
+    },
+    {
+      "expected_result": "Redis每500商品pipeline；DB不分批；不限制总请求500",
+      "id": "PRICE-V-052",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-020"
+      ],
+      "scenario": "多类型批量"
+    },
+    {
+      "expected_result": "忽略ALL、source实际10；不是存储source3",
+      "id": "PRICE-V-053",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-021"
+      ],
+      "scenario": "来源筛选"
+    },
+    {
+      "expected_result": "整批拒绝；通过时子表先结束再主表",
+      "id": "PRICE-V-054",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-021"
+      ],
+      "scenario": "结束托管"
+    },
+    {
+      "expected_result": "缺失商品跳过；自营才补成本，非完整列表保证",
+      "id": "PRICE-V-055",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-021"
+      ],
+      "scenario": "详情缺失"
+    },
+    {
+      "expected_result": "强制最近7天，不固定涨价；库存另读",
+      "id": "PRICE-V-056",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-022"
+      ],
+      "scenario": "查询时间涨跌"
+    },
+    {
+      "expected_result": "effectNumber2；min为非null原始price，不重算",
+      "id": "PRICE-V-057",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-022"
+      ],
+      "scenario": "策略计数"
+    },
+    {
+      "expected_result": "独立走V5只返回命中；异常后可能NPE",
+      "id": "PRICE-V-058",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-023"
+      ],
+      "scenario": "平台type2"
+    },
+    {
+      "expected_result": "每客户每商品先排序首正，再跨客户max",
+      "id": "PRICE-V-059",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-023"
+      ],
+      "scenario": "ERP新价V2"
+    },
+    {
+      "expected_result": "不会无条件使用invoicePrice",
+      "id": "PRICE-V-060",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-023"
+      ],
+      "scenario": "开票价条件"
+    },
+    {
+      "expected_result": "100条发change；中途异常终止余页并吞掉",
+      "id": "PRICE-V-061",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "比价初始化"
+    },
+    {
+      "expected_result": "从item_store_price读，50条upsert",
+      "id": "PRICE-V-062",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "比价自营DB"
+    },
+    {
+      "expected_result": "Redis读取；缺配置/codeKey跳过",
+      "id": "PRICE-V-063",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "比价自营Redis"
+    },
+    {
+      "expected_result": "按third.memberPriceType查维护价",
+      "id": "PRICE-V-064",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "比价非自营"
+    },
+    {
+      "expected_result": "写0为源码预期，不代表合理业务价格",
+      "id": "PRICE-V-065",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "比价非自营缺价"
+    },
+    {
+      "expected_result": "外层抛出重试，恰16次只日志；DB批次不整体原子",
+      "id": "PRICE-V-066",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "比价增量重试"
+    },
+    {
+      "expected_result": "需要审核；新价空/非正false",
+      "id": "PRICE-V-067",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-012"
+      ],
+      "scenario": "无阈值"
+    },
+    {
+      "expected_result": "辅助显示公式除0风险，非执行阈值公式",
+      "id": "PRICE-V-068",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-012"
+      ],
+      "scenario": "毛利上限显示"
+    },
+    {
+      "expected_result": "helper提前empty可能遗漏非自营并软删旧区间",
+      "id": "PRICE-V-069",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "混合自主与非自营"
+    },
+    {
+      "expected_result": "正常失败Response不触发事务回滚",
+      "id": "PRICE-V-070",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-015"
+      ],
+      "scenario": "失败对象提交"
+    },
+    {
+      "expected_result": "只更新商品旗标，本监听不发策略写入",
+      "id": "PRICE-V-071",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-016"
+      ],
+      "scenario": "ERP新增"
+    },
+    {
+      "expected_result": "未见游标检查点或补发保证",
+      "id": "PRICE-V-072",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-017"
+      ],
+      "scenario": "大于增量上限"
+    },
+    {
+      "expected_result": "可能部分提交；Web还可能丢弃失败Response",
+      "id": "PRICE-V-073",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-019"
+      ],
+      "scenario": "写第二表失败"
+    },
+    {
+      "expected_result": "发命令数和原索引可能错位/越界",
+      "id": "PRICE-V-074",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-020"
+      ],
+      "scenario": "null商品ID"
+    },
+    {
+      "expected_result": "erpNo字符串取值可能始终漏填",
+      "id": "PRICE-V-075",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-023"
+      ],
+      "scenario": "V1键不匹配"
+    },
+    {
+      "expected_result": "后续 OR 条件仍调用 null data 的 isEmpty()，抛出 NPE",
+      "id": "PRICE-V-076",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-023"
+      ],
+      "scenario": "V5异常空data"
+    },
+    {
+      "expected_result": "重试同价过滤可能阻止缺副作用恢复",
+      "id": "PRICE-V-077",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-013"
+      ],
+      "scenario": "副作用重试"
+    },
+    {
+      "expected_result": "商品加价先发生；黑名单不撤销该结果",
+      "id": "PRICE-V-078",
+      "observation": "当前规则所列返回、DB、缓存、消息或查询结果",
+      "rule_ids": [
+        "PRICE-006"
+      ],
+      "scenario": "黑名单与商品加价"
+    },
+    {
+      "expected_result": "只以正价计算 min/max；全部非正时该商品无新结果，旧区间可软删",
+      "id": "PRICE-V-079",
+      "observation": "Java 聚合结果、price_type 1/2",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "普通自营区间排除非正价"
+    },
+    {
+      "expected_result": "这些值可形成 min/max，不因非正自动删除旧区间",
+      "id": "PRICE-V-080",
+      "observation": "区间查询与写入",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "非自营零价与负价"
+    },
+    {
+      "expected_result": "SQL 未按正价或 is_delete 过滤；是否符合业务意图另行确认",
+      "id": "PRICE-V-081",
+      "observation": "getMaxPriceAndMinPriceByItemStoreIdAndPriceTypeCode",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "自主定价及删除标记"
+    },
+    {
+      "expected_result": "按比较结果更新 DB，发送器直接返回、不发 MQ",
+      "id": "PRICE-V-082",
+      "observation": "原品区间 DB、发送器",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "区间 MQ 无活动品"
+    },
+    {
+      "expected_result": "工具捕获或记日志而不返回失败，不能以调用成功证明投影完成",
+      "id": "PRICE-V-083",
+      "observation": "事务结果、发送日志、活动品区间",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "区间 MQ 发送阶段失败"
+    },
+    {
+      "expected_result": "没有 afterCommit 或跨资源原子保证，需分别核验 DB 与消息结果",
+      "id": "PRICE-V-084",
+      "observation": "本地事务提交/回滚、MQ 与活动品区间",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "区间发送后事务失败"
+    },
+    {
+      "expected_result": "SQL 仅按商品 ID 筛选，未按策略价格类型或 is_delete 限制；业务意图待确认",
+      "id": "PRICE-V-085",
+      "observation": "selectTypeLevelZero、Java 正价聚合",
+      "rule_ids": [
+        "PRICE-014"
+      ],
+      "scenario": "普通自营 level 0 查询范围"
+    }
+  ]
+}

@@ -1,0 +1,1088 @@
+{
+  "candidate_review_summary": {
+    "needs_recheck": 0,
+    "open": 7,
+    "processed": 11,
+    "total": 11
+  },
+  "candidate_sources": {
+    "aliases": {
+      "available": true,
+      "matches": [
+        {
+          "line": 32,
+          "text": "| 上下架、下架、申请上架、上架前校验、自动上架、自动下架、不可上架原因、单日下架上限、核算成本价上架校验 | 上下架与可售状态 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+        },
+        {
+          "line": 584,
+          "text": "## 上下架与可售状态"
+        }
+      ]
+    },
+    "facts_open_items": [
+      "**SS-TODO-001** `open` P1 — 核验定时上下架计划（item_sales_time_task/relation/detail）是否有除 ES 同步外的实际上下架执行逻辑。**下一步**：确认销售时间窗口是否仅作为 ES 查询时过滤条件，还是有独立定时任务触发实际上下架操作。历史线索：ItemSalesTaskToEsListener发送salesTime投影。该线索不足证明不存在独立定时执行入口；待沿当前销售时间消费者、查询过滤器与调度注册逐段核验，运行行为未验证。",
+      "**SS-TODO-004** `open` P2 — 核验 putOnCheckCommon（L6884-6967）按 storeId_supplierId 分组后调用三方/自营校验的完整差异。**下一步**：对比三方 thirdPutOnCheckV3 vs 自营 putOnCheckV3 的校验条件差异（三方缺少毛利率/指定人员/终端零售价/追溯码/中药导单系数校验）。",
+      "**SS-TODO-005** `open` P2 — 核验自动上下架 DataX 定时任务（ScheduleController）完整调用链。**下一步**：逐一跟踪 itemStopSaleApiService 的 autoUpOrDownShelvesOfB2B / updateStatusByStorageZerodays / specialControlledDrugsNoDisplay 方法实现。",
+      "入口迁移未证明全部完成；V2成本提示与V3拦截有差异。新建ZYT污染共享QO及写入部分成功须运行核验。",
+      "调用顺序和后置消息失败可能造成渠道/主表短时或持续不一致，需对账；未从源码证明所有入口最终汇聚。",
+      "聚合被实际调用后，主表字段应与此算法相符；无渠道记录的商品会跳过。运行一致性未验证。",
+      "先校验后去重可误拒绝；并发读计数再写和跨店铺请求只取首商品店铺均需验证，不声明严格全局限额。",
+      "DB写成功后Redis失败、消息达阈值结束，以及写入JSON字符串与读取逗号转换的兼容性须运行核验；未擅自修改业务代码。",
+      "需核对源消息、原品/活动品原因DB和Redis、目标校验入口；源码治理未验证投递及缓存序列化实际效果。",
+      "未知非空changeLogType未命中分支时type/content可未设；QO被ZYT修改可改变后续日志和操作时间。",
+      "共享QO改变后续日志/时间/消息，形成同请求状态不一致风险；保留待验证，不改业务实现。",
+      "`ItemSalesApplyApiImpl.isShelfByChannal` 阻断日志直接读取可能为null的storeLicenseStatus；RPC异常可能形成空指针而非正常待上架回退。CC V2/V3也并非一个检查调用覆盖所有店铺，调用方须正确分组。本轮不据此推断部署或运行成功。",
+      "V2/V3语义不同；失败ID解析依赖固定文案；putOnCheckCommon未传入渠道且空data分支构造对象不return，null仍可能后续stream异常。保留源码风险与运行缺口。"
+    ],
+    "gitnexus_wiki": {
+      "available": true,
+      "repositories": [
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "上下架与可售状态",
+              "module_path": "上下架与可售状态",
+              "page": "listing-availability.md",
+              "score": 9
+            },
+            {
+              "files": [
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/autoshelfstore/api/ItemAutoShelfStoreApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/autoshelfstore/dto/ItemAutoShelfStoreDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/autoshelfstore/qo/ItemAutoShelfStoreQo.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/QueryTypeInOnShelfEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/shelfwhite/api/ItemStoreShelfWhiteApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/shelfwhite/co/ItemStoreShelfWhiteCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/shelfwhite/co/ItemStoreShelfWhiteImport.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/shelfwhite/qry/ItemStoreShelfWhitePageQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/shelfwhite/qry/ItemStoreShelfWhiteSaveQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/shelfwhite/whiteEnum/ShelfWhiteEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemPutOnCheckCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemPutOnCheckDetailCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/ItemPutOnCheckExplainCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/co/es/ItemStoreInfoForEsShelfStatusCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemAllTakeDownDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoNonPutOnReasonDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/dto/ItemTakeDownDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/NonPutOnReasonEnum.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/qo/ItemPutOnCheckPO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/vo/ItemShelfStatusEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/vo/ItemStoreNonPutOnReason.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/third/store/co/ItemThirdStoreAutoPutOnConfigCO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/autoshelfstore/entity/ItemAutoShelfStoreDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/autoshelfstore/mapper/ItemAutoShelfStoreMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/shelfwhite/entity/ItemStoreShelfWhiteDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/shelfwhite/mapper/ItemStoreShelfWhiteMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemOnOffShelfInfoDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemTakeDownDetailLogDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemTakeDownLogDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemOnOffShelfInfoMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemTakeDownDetailLogMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemTakeDownLogMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/service/IItemOnOffShelfInfoService.java",
+                "jzt-item-infra/src/main/resources/mapper/autoshelfstore/ItemShelfStoreMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/shelfwhite/ItemStoreShelfWhiteMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/store/ItemOnOffShelfInfoMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/store/ItemTakeDownDetailLogMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/store/ItemTakeDownLogMapper.xml",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/autoshelfstore/service/ItemAutoShelfStoreApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreInfoPutOnService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AssignpersonAutoShelfStatusRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemShelfStatusToBeaconService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/dto/ItemStoreInfoForEsShelfStatusMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/shelfwhite/service/ItemStoreShelfWhiteApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/data/OnOffShelfDataFetcher.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+              ],
+              "module": "上下架生命周期",
+              "module_path": "上下架与可售状态 / 上下架生命周期",
+              "page": "listing-availability-shelf-lifecycle.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/api/ItemSalesTimeDetailApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/api/ItemSalesTimeRelationApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/api/ItemSalesTimeTaskApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/dto/DelItemSalesTimeDetailDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/dto/ItemSalesTimeDetailDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/dto/ItemSalesTimeInfoDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/dto/ItemSalesTimeRelationDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/dto/ItemSalesTimeTaskDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/dto/QueryItemSalesTimeDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/dto/SaveItemSalesTimeDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/qo/DelItemSalesTimeRelationQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/qo/ItemSalesTimeDetailQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/qo/ItemSalesTimeRelationSendQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/qo/ItemSalesTimeTaskQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/qo/QueryItemSalesTimeDetailQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/qo/SalesTimeItemStoreInfoQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/salesTime/qo/SaveItemSalesTimeRelationQO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesTime/entity/ItemSalesTimeDetailDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesTime/entity/ItemSalesTimeRelationDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesTime/entity/ItemSalesTimeTaskDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesTime/mapper/ItemSalesTimeDetailMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesTime/mapper/ItemSalesTimeRelationMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/salesTime/mapper/ItemSalesTimeTaskMapper.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStopsaleLogDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/mapper/ItemStoreInfoChannelStopsaleLogMapper.java",
+                "jzt-item-infra/src/main/resources/mapper/salesTime/ItemSalesTimeDetailMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesTime/ItemSalesTimeRelationMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/salesTime/ItemSalesTimeTaskMapper.xml",
+                "jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoChannelStopsaleLogMapper.xml",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesTime/service/ItemSalesTimeDetailServiceImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesTime/service/ItemSalesTimeRelationServiceImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/salesTime/service/ItemSalesTimeTaskServiceImpl.java"
+              ],
+              "module": "销售时间与停售状态",
+              "module_path": "上下架与可售状态 / 销售时间与停售状态",
+              "page": "listing-availability-sale-status.md",
+              "score": 4
+            }
+          ],
+          "current_commit": "dcb9ecfedbd0340a2c75931f672a360acbd25b15",
+          "dirty": true,
+          "from_commit": "80c880c660b8beb5ecfc5f5a2a160f4bb23b8811",
+          "generated_at": "2026-07-11T07:07:19.683Z",
+          "repository": "item2/jzt-item-cc",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "上下架与可售状态",
+              "module_path": "上下架与可售状态",
+              "page": "listing-availability.md",
+              "score": 9
+            },
+            {
+              "files": [
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/autoshelfstore/controller/ItemAutoShelfStoreController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/shelfwhite/controller/ItemStoreShelfWhiteController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/shelfwhite/req/ItemStoreShelfWhitePageReq.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/shelfwhite/req/ItemStoreShelfWhiteSaveReq.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/shelfwhite/res/ItemStoreShelfWhiteRes.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreInfoTrackingShelfExportVO.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/dto/ItemStoreNonPutOnReasonDownLoad.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/po/ItemPutOnCheckPO.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/vo/ItemPutOnCheckExcel.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/vo/ItemTakeDownExcelForStoreRes.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/store/vo/ItemTakeDownExcelRes.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/autoshelfstore/service/ItemAutoShelfStoreService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/MarketUpdateShelfStatusListener.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/PutOnByThirdStorageRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/excelimport/vo/ExcelImportCommonShelfReq.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/shelfwhite/service/ItemStoreShelfWhiteService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/bean/ItemStoreInfoNonPutOnReasonShelfReq.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/bean/ItemStoreInfoTrackingShelfReq.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/bean/ItemTakeDownExcelResQo.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/autoshelfstore/remote/ItemAutoShelfStoreDubboApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/shelfwhite/remote/ItemStoreShelfWhiteDubboApiClient.java"
+              ],
+              "module": "上下架生命周期",
+              "module_path": "上下架与可售状态 / 上下架生命周期",
+              "page": "listing-availability-shelf-lifecycle.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/salesTime/controller/ItemSalesTimeController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/salesTime/controller/ItemTimedShelfController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/salesTime/vo/ExcelTimedShelfHeader.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/salesTime/vo/ItemSalesTimeRelationExcelRes.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/third/salestime/controller/ItemThirdSalesTimeController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/third/salestime/controller/ItemThirdSalesTimeRelationController.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/salesTime/dto/ImportItemSetSalesTimeDTO.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/salesTime/service/ItemSalesTimeService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/salesTime/service/ItemTimedShelfService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/salesTime/vo/ItemSaleTimeRelationHeader.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/third/salestime/service/ItemThirdSalesTimeRelationService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/third/salestime/service/ItemThirdSalesTimeService.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/salesTime/remote/ItemSalesTimeApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/salesTime/remote/ItemTimedShelfApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/salestime/remote/ItemThirdSalesTimeApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/salestime/remote/ItemThirdSalesTimeRelationApiClient.java"
+              ],
+              "module": "销售时间与停售状态",
+              "module_path": "上下架与可售状态 / 销售时间与停售状态",
+              "page": "listing-availability-sale-status.md",
+              "score": 4
+            }
+          ],
+          "current_commit": "a05288ad3163461cb54673a60479eea54743db99",
+          "dirty": true,
+          "from_commit": "5e05725606f53a7d50ad3a4d7682ed6589c461fd",
+          "generated_at": "2026-06-17T10:43:39.230Z",
+          "repository": "item2/jzt-item-web",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "上下架与可售状态",
+              "module_path": "上下架与可售状态",
+              "page": "listing-availability.md",
+              "score": 9
+            },
+            {
+              "files": [
+                "bin/main/mapper/shelfstatuscheck/ItemShelfStatusCheckMapper.xml",
+                "bin/main/mapper/shelfwhite/ItemStoreShelfWhiteMapper.xml",
+                "bin/main/mapper/store/ItemOnOffShelfInfoMapper.xml",
+                "bin/main/mapper/store/ItemTakeDownDetailLogMapper.xml",
+                "bin/main/mapper/store/ItemTakeDownLogMapper.xml",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ItemStoreInfoPutOnHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemStoreInfoPutOnService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/PutOnByThridStorageListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemShelfStatusToBeaconService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/shelfstatuscheck/api/ItemShelfStatusCheckApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/shelfstatuscheck/api/impl/ItemShelfStatusCheckApiImpl.java",
+                "src/main/java/com/jzt/zhcai/item/batch/shelfstatuscheck/dto/ItemShelfStatusCheckVO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/shelfstatuscheck/entity/ItemShelfStatusCheckDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/shelfstatuscheck/mapper/ItemShelfStatusCheckMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/shelfwhite/entity/ItemStoreShelfWhiteDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/shelfwhite/mapper/ItemStoreShelfWhiteMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/dto/ItemTakeDownDTO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/entity/ItemOnOffShelfInfoDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/entity/ItemTakeDownDetailLogDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/entity/ItemTakeDownLogDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemOnOffShelfInfoMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemTakeDownDetailLogMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemTakeDownLogMapper.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemShelfStatusToEsMessage.java",
+                "src/main/resources/mapper/shelfstatuscheck/ItemShelfStatusCheckMapper.xml",
+                "src/main/resources/mapper/shelfwhite/ItemStoreShelfWhiteMapper.xml",
+                "src/main/resources/mapper/store/ItemOnOffShelfInfoMapper.xml",
+                "src/main/resources/mapper/store/ItemTakeDownDetailLogMapper.xml",
+                "src/main/resources/mapper/store/ItemTakeDownLogMapper.xml"
+              ],
+              "module": "上下架生命周期",
+              "module_path": "上下架与可售状态 / 上下架生命周期",
+              "page": "listing-availability-shelf-lifecycle.md",
+              "score": 4
+            },
+            {
+              "files": [
+                "bin/main/mapper/salesTime/ItemSalesTimeDetailMapper.xml",
+                "bin/main/mapper/salesTime/ItemSalesTimeRelationMapper.xml",
+                "bin/main/mapper/store/ItemStoreInfoChannelStopsaleLogMapper.xml",
+                "src/main/java/com/jzt/zhcai/item/batch/salesTime/entity/ItemSalesTimeDetailDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesTime/entity/ItemSalesTimeRelationDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesTime/mapper/ItemSalesTimeDetailMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/salesTime/mapper/ItemSalesTimeRelationMapper.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/entity/ItemStoreInfoChannelStopsaleLogDO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/store/mapper/ItemStoreInfoChannelStopsaleLogMapper.java",
+                "src/main/resources/mapper/salesTime/ItemSalesTimeDetailMapper.xml",
+                "src/main/resources/mapper/salesTime/ItemSalesTimeRelationMapper.xml",
+                "src/main/resources/mapper/store/ItemStoreInfoChannelStopsaleLogMapper.xml"
+              ],
+              "module": "销售时间与停售状态",
+              "module_path": "上下架与可售状态 / 销售时间与停售状态",
+              "page": "listing-availability-sale-status.md",
+              "score": 4
+            }
+          ],
+          "current_commit": "055d0f7f7027c1c241b81302efe2a1501da3d80a",
+          "dirty": true,
+          "from_commit": "9b8d0cb4536e37f7d6b94b5f8681a27104389ec2",
+          "generated_at": "2026-07-10T02:44:13.954Z",
+          "repository": "jzt-item-consumer",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        }
+      ],
+      "terms": [
+        "shelf-status",
+        "上下架与可售状态"
+      ]
+    },
+    "impact_unmapped_signals": []
+  },
+  "capability": {
+    "slug": "shelf-status",
+    "wiki_revision": 18
+  },
+  "documented": {
+    "entrypoint_snippets": [],
+    "evidence_paths": [
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+      "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StopReasonEnum.java",
+      "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+      "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+      "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/shelfstatuscheck/api/impl/ItemShelfStatusCheckApiImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+      "jzt-item-consumer/src/main/resources/mapper/shelfstatuscheck/ItemShelfStatusCheckMapper.xml"
+    ],
+    "lifecycle_files": [
+      "lifecycle/auto-shelf-operations.md",
+      "lifecycle/shelf-status-consistency.md",
+      "lifecycle/shelf-status-flow.md"
+    ],
+    "rules": [
+      "SS-SHELF-001",
+      "SS-SHELF-002",
+      "SS-SHELF-003",
+      "SS-SHELF-004",
+      "SS-SHELF-005",
+      "SS-SHELF-006",
+      "SS-SHELF-007",
+      "SS-SHELF-008"
+    ],
+    "verification_cases": [
+      "SS-V-001",
+      "SS-V-002",
+      "SS-V-003",
+      "SS-V-004",
+      "SS-V-005",
+      "SS-V-006",
+      "SS-V-007",
+      "SS-V-008",
+      "SS-V-009",
+      "SS-V-010",
+      "SS-V-011",
+      "SS-V-012",
+      "SS-V-013",
+      "SS-V-014",
+      "SS-V-015",
+      "SS-V-016",
+      "SS-V-017",
+      "SS-V-018",
+      "SS-V-019",
+      "SS-V-020",
+      "SS-V-021",
+      "SS-V-022",
+      "SS-V-023",
+      "SS-V-024",
+      "SS-V-025",
+      "SS-V-026",
+      "SS-V-027",
+      "SS-V-028",
+      "SS-V-029",
+      "SS-V-030",
+      "SS-V-031",
+      "SS-V-032",
+      "SS-V-033",
+      "SS-V-034",
+      "SS-V-035",
+      "SS-V-036",
+      "SS-V-037",
+      "SS-V-038"
+    ]
+  },
+  "gap_review_summary": {
+    "closed": 4,
+    "needs_recheck": 0,
+    "open": 20,
+    "reviewed": 24
+  },
+  "gaps": [
+    {
+      "description": "聚合被实际调用后，主表字段应与此算法相符；无渠道记录的商品会跳过。运行一致性未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "057610D65D56C9C9DDCFDE376EC132D24A9FBE12FD987C71D54A35A364BDC147",
+      "id": "COV-057610D65D56",
+      "legacy_id": "COV-022",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS002独立聚合算法已校正，但全调用覆盖与运行主表/渠道一致性未验。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-ED98739FF866",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "销售时间/停售主题包含定时窗口与调度，8卡仅覆盖状态与若干恢复入口；待ItemSalesTaskToEsListener及查询过滤/调度关联确认。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:上下架与可售状态 / 销售时间与停售状态"
+      ],
+      "gap_key": "0824FD7C2E45E1CE3A31BEC05BFE75C380D66D89373F5924BB5FF97516B7C188",
+      "id": "COV-0824FD7C2E45",
+      "legacy_id": "COV-003",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "销售时间/停售主题包含定时窗口与调度，8卡仅覆盖状态与若干恢复入口；待ItemSalesTaskToEsListener及查询过滤/调度关联确认。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "共享QO改变后续日志/时间/消息，形成同请求状态不一致风险；保留待验证，不改业务实现。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "0F57E0B7236E9E253BDDBF1E9A0806AAE4B96E55334C7D8D21AF084866D2FB21",
+      "id": "COV-0F57E0B7236E",
+      "legacy_id": "COV-020",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS006新ZYT使共享QO=1且不恢复，状态来源不同影响消息/日志/时间；待混合批次验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-FFE78436CAE0",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已在三个生命周期文档写明CC V2/V3、无整体事务writer、独立聚合及B2B集合检查；本主题导航提升不代表所有业务运行通过。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。\n2026-09-20 最终导航复核：已核对 SS-SHELF-001/007/008：updateShelfStatus是Deprecated兼容委派，目标写入事务注释，推荐checkAndUpdateShelfStatus也只按B2B上架走V2；失败日志路径发Kafka不写item_change_log。纠正导航旧保证，SS001/003补入口/单日上限的首段概述，源码指纹未变，不扩大8张卡或推广V2/V3一致。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "duplicate",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:上下架与可售状态 / 上下架生命周期"
+      ],
+      "gap_key": "1AAFC7BD49C786C4778640462D83F510D0B84A3C65ACB372DE8606C808BAF391",
+      "id": "COV-1AAFC7BD49C7",
+      "legacy_id": "COV-002",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已在三个生命周期文档写明CC V2/V3、无整体事务writer、独立聚合及B2B集合检查；本主题导航提升不代表所有业务运行通过。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "**SS-TODO-005** `open` P2 — 核验自动上下架 DataX 定时任务（ScheduleController）完整调用链。**下一步**：逐一跟踪 itemStopSaleApiService 的 autoUpOrDownShelvesOfB2B / updateStatusByStorageZerodays / specialControlledDrugsNoDisplay 方法实现。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "20B15E334EDAD312BA15FD645A33C081B545DC6405C827FA9C6F96C74A9E9835",
+      "id": "COV-20B15E334EDA",
+      "legacy_id": "COV-014",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本轮已确认updateStatusByStopReason恢复校验，但ScheduleController各DataX入口完整调用链仍独立待取证，不以公共方法覆盖替代。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-17CF625E67F1",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已读ItemCannotPutonReasonListener、AssignpersonAutoShelfStatusListener及一致性检查实现并纳入生命周期；移除旧DB失败日志与无限补偿夸大。 原始证据：jzt-item-consumer:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。\n2026-09-20 最终导航复核：已核对 SS-SHELF-001/007/008：updateShelfStatus是Deprecated兼容委派，目标写入事务注释，推荐checkAndUpdateShelfStatus也只按B2B上架走V2；失败日志路径发Kafka不写item_change_log。纠正导航旧保证，SS001/003补入口/单日上限的首段概述，源码指纹未变，不扩大8张卡或推广V2/V3一致。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "duplicate",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:上下架与可售状态 / 上下架生命周期"
+      ],
+      "gap_key": "276318AE07FA8819A7FA6B965CD7BF87233B0ED32CB29961B49966B4BC6825AA",
+      "id": "COV-276318AE07FA",
+      "legacy_id": "COV-008",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已读ItemCannotPutonReasonListener、AssignpersonAutoShelfStatusListener及一致性检查实现并纳入生命周期；移除旧DB失败日志与无限补偿夸大。 原始证据：jzt-item-consumer:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-47895EA3B26F",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前Web候选页把销售时段绑定直接称自动上架，未建立由ItemTimedShelfController/Service/Client到执行器的状态写入证据；需沿绑定接口、CC保存、Consumer和前台过滤分别核验，不把候选生成图当定时执行事实。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:上下架与可售状态 / 销售时间与停售状态"
+      ],
+      "gap_key": "28CCD91190608D0E89DB03C920399F84C1E462C8D6589A505BB820B462392974",
+      "id": "COV-28CCD9119060",
+      "legacy_id": "COV-006",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前Web候选页把销售时段绑定直接称自动上架，未建立由ItemTimedShelfController/Service/Client到执行器的状态写入证据；需沿绑定接口、CC保存、Consumer和前台过滤分别核验，不把候选生成图当定时执行事实。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-FA005BEEBF7B",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "原处置说明（保留供追溯）：该aliases章节作为上下架导航，已由8规则与三个生命周期承接，导航可用不等于子主题已全覆盖。 原始证据：aliases.md:577: ## 上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。\n2026-09-20 别名局部复核：上下架总导航增加“下架”，对应已审 SS-SHELF-003 及相关状态入口；未统一 V2/V3 门禁，也未改变 SS001/007/008 的入口、前置筛选与成本范围。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 SS-SHELF-001/007/008：updateShelfStatus是Deprecated兼容委派，目标写入事务注释，推荐checkAndUpdateShelfStatus也只按B2B上架走V2；失败日志路径发Kafka不写item_change_log。纠正导航旧保证，SS001/003补入口/单日上限的首段概述，源码指纹未变，不扩大8张卡或推广V2/V3一致。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "duplicate",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+      "evidence": [
+        "aliases.md:584: ## 上下架与可售状态"
+      ],
+      "gap_key": "2C1E0C2DD94B6FD4D3C3D81B6B1456E7B8D6A993544D7882E899B7C11CC05718",
+      "id": "COV-2C1E0C2DD94B",
+      "legacy_id": "COV-011",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "原处置说明（保留供追溯）：该aliases章节作为上下架导航，已由8规则与三个生命周期承接，导航可用不等于子主题已全覆盖。 原始证据：aliases.md:577: ## 上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。\n2026-09-20 别名局部复核：上下架总导航增加“下架”，对应已审 SS-SHELF-003 及相关状态入口；未统一 V2/V3 门禁，也未改变 SS001/007/008 的入口、前置筛选与成本范围。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 SS-SHELF-001/007/008：updateShelfStatus是Deprecated兼容委派，目标写入事务注释，推荐checkAndUpdateShelfStatus也只按B2B上架走V2；失败日志路径发Kafka不写item_change_log。纠正导航旧保证，SS001/003补入口/单日上限的首段概述，源码指纹未变，不扩大8张卡或推广V2/V3一致。 当前条目承接旧 COV-65582FFC237F；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原promoted处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "需核对源消息、原品/活动品原因DB和Redis、目标校验入口；源码治理未验证投递及缓存序列化实际效果。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "363CEE9508B13E0FB4152D47D6BBEA5DE1BC54803041F14FD0758B604DB3561B",
+      "id": "COV-363CEE9508B1",
+      "legacy_id": "COV-024",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS004已核实原品/活动品扩展及DB后Redis写，生产消费及序列化运行未验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "`ItemSalesApplyApiImpl.isShelfByChannal` 阻断日志直接读取可能为null的storeLicenseStatus；RPC异常可能形成空指针而非正常待上架回退。CC V2/V3也并非一个检查调用覆盖所有店铺，调用方须正确分组。本轮不据此推断部署或运行成功。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "3975B4C12EF9A6A116D3CC3FCC5EA7BA8EDBCF59259A560DB39856997016F282",
+      "id": "COV-3975B4C12EF9",
+      "legacy_id": "COV-017",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS007新品isShelfByChannal失败日志解引用可能为null的DTO；保留NPE与分店调用边界风险。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "先校验后去重可误拒绝；并发读计数再写和跨店铺请求只取首商品店铺均需验证，不声明严格全局限额。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "44C6534E16BEE4B211867850DDBC4F39612EA3D6317237051FD403802791DDD7",
+      "id": "COV-44C6534E16BE",
+      "legacy_id": "COV-018",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS003限额前未去重、无锁且首商品取storeId，均是源码边界，需重复/并发/混店验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "调用顺序和后置消息失败可能造成渠道/主表短时或持续不一致，需对账；未从源码证明所有入口最终汇聚。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "48FAC8EEEAAA20DB149DCA0DCEB7C1170506DA963A33DE6C5821DB62C9EDBAE1",
+      "id": "COV-48FAC8EEEAAA",
+      "legacy_id": "COV-023",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS002聚合与writer分离且无整体事务声明，触发缺失与下游失败可能不一致，需对账。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-34BC2627E02E",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Web上下架总页把时间与状态串成统一流水线，本轮SS八卡已确认CC各校验/写入差异；销售时间实际触发尚无证据，继续按两个子域具体接口拆开核验，不能整体提升。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:上下架与可售状态"
+      ],
+      "gap_key": "58290CFC6EA859C97C0011B5ECC985B8682BDE49DFDAA0DE6FDE4E9F778E6399",
+      "id": "COV-58290CFC6EA8",
+      "legacy_id": "COV-004",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Web上下架总页把时间与状态串成统一流水线，本轮SS八卡已确认CC各校验/写入差异；销售时间实际触发尚无证据，继续按两个子域具体接口拆开核验，不能整体提升。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "**SS-TODO-004** `open` P2 — 核验 putOnCheckCommon（L6884-6967）按 storeId_supplierId 分组后调用三方/自营校验的完整差异。**下一步**：对比三方 thirdPutOnCheckV3 vs 自营 putOnCheckV3 的校验条件差异（三方缺少毛利率/指定人员/终端零售价/追溯码/中药导单系数校验）。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "6231BD8E53A0A5C62A33DADCFC895991533E74E5614BAD8D10A891CD1AD3C100",
+      "id": "COV-6231BD8E53A0",
+      "legacy_id": "COV-013",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "已确认Common按店铺/供应商分组且未复制渠道、V3成本实际移除；三方/自营25余条件完整差异表仍未完成，保留入口ItemCheckThirdStoreInfoApiImpl.thirdPutOnCheckV3逐条件核对。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-A413F79FC59A",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "CC主题聚合不等于全量入口覆盖；已核实8卡及具体方法，销售计划等其余入口保留候选，按ItemStoreInfoApiImpl与ScheduleController继续核实。 原始证据：item2/jzt-item-cc:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:上下架与可售状态"
+      ],
+      "gap_key": "6614F5B9636759FE622EB043BF1301D06845DB550715A90BE0997E023FB9777E",
+      "id": "COV-6614F5B96367",
+      "legacy_id": "COV-001",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "CC主题聚合不等于全量入口覆盖；已核实8卡及具体方法，销售计划等其余入口保留候选，按ItemStoreInfoApiImpl与ScheduleController继续核实。 原始证据：item2/jzt-item-cc:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "DB写成功后Redis失败、消息达阈值结束，以及写入JSON字符串与读取逗号转换的兼容性须运行核验；未擅自修改业务代码。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "6A4E7C9D1F830B98530859DD50DA942459FE57237FAE9C41BD87C1C8BC62670F",
+      "id": "COV-6A4E7C9D1F83",
+      "legacy_id": "COV-015",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS004 Consumer先DB后Redis、等16次异常停止，写JSON字符串与读逗号转换兼容需真实序列化验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "V2/V3语义不同；失败ID解析依赖固定文案；putOnCheckCommon未传入渠道且空data分支构造对象不return，null仍可能后续stream异常。保留源码风险与运行缺口。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "82574EC742D8052D7F12B5F4B71E22B3F9A39ACA91A854051B2E4CC3D0D9AE5B",
+      "id": "COV-82574EC742D8",
+      "legacy_id": "COV-016",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS008已核实V2提示/V3拦截、固定文案解析、Common漏传渠道及null分支不return，源码风险仍在。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-3AD72180E5B9",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Web候选包含自动上架店铺和开票白名单CRUD、营销/三方库存触发；CC八卡已给实际门禁，候选未证明各独立Web入口都汇聚。待分别从ItemAutoShelfStoreController/ItemStoreShelfWhiteController及两个监听追踪，不扩张已验证范围。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:上下架与可售状态 / 上下架生命周期"
+      ],
+      "gap_key": "8C911CCE489B9CA8F13DA8E1EC987D2D6BA8A0AB10A3C1E09E939F57891E03FF",
+      "id": "COV-8C911CCE489B",
+      "legacy_id": "COV-005",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Web候选包含自动上架店铺和开票白名单CRUD、营销/三方库存触发；CC八卡已给实际门禁，候选未证明各独立Web入口都汇聚。待分别从ItemAutoShelfStoreController/ItemStoreShelfWhiteController及两个监听追踪，不扩张已验证范围。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "入口迁移未证明全部完成；V2成本提示与V3拦截有差异。新建ZYT污染共享QO及写入部分成功须运行核验。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "BCD92503AB6E27A6558BBE23B179EB5847D9F483F64D90AD4B5FA30174D76020",
+      "id": "COV-BCD92503AB6E",
+      "legacy_id": "COV-019",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS001入口迁移未证明完整，V2低成本不移除valid、writer无整体事务、新ZYT副作用保留。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-E99A934E71FE",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Consumer销售时间消息本轮未沿ES salesTime查询完整链确认，不声明存在或不存在独立调度；保留入口ItemSalesTaskToEsListener。 原始证据：jzt-item-consumer:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:上下架与可售状态 / 销售时间与停售状态"
+      ],
+      "gap_key": "E9C0A3F43B25BDBE53B71AB1AF088C2E998D70935259CE699233012245F2E092",
+      "id": "COV-E9C0A3F43B25",
+      "legacy_id": "COV-009",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Consumer销售时间消息本轮未沿ES salesTime查询完整链确认，不声明存在或不存在独立调度；保留入口ItemSalesTaskToEsListener。 原始证据：jzt-item-consumer:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-81D9DA6D8043",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "原处置说明（保留供追溯）：aliases新增申请上架/上架前校验词对应SS001/007/008；V2/V3差异已写明，原COV-CFEDF78A60E0处置保留原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。\n2026-09-20 别名局部复核：上下架总导航增加“下架”，对应已审 SS-SHELF-003 及相关状态入口；未统一 V2/V3 门禁，也未改变 SS001/007/008 的入口、前置筛选与成本范围。 本条承接旧 CAND-FF44FFC5CB87 的导航行；新增词只改善检索入口，原记录及历史保存在 retired 队列，处置状态仍为 duplicate。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 SS-SHELF-001/007/008：updateShelfStatus是Deprecated兼容委派，目标写入事务注释，推荐checkAndUpdateShelfStatus也只按B2B上架走V2；失败日志路径发Kafka不写item_change_log。纠正导航旧保证，SS001/003补入口/单日上限的首段概述，源码指纹未变，不扩大8张卡或推广V2/V3一致。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留duplicate。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "duplicate",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "description": "aliases.md 中存在未提升为规则证据的候选导航。",
+      "evidence": [
+        "aliases.md:32: | 上下架、下架、申请上架、上架前校验、自动上架、自动下架、不可上架原因、单日下架上限、核算成本价上架校验 | 上下架与可售状态 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+      ],
+      "gap_key": "ECA3D790E238017C764C95B53AE6CA5E3FB592A59A8856F54CD21BFF3C0520F3",
+      "id": "COV-ECA3D790E238",
+      "legacy_id": "COV-010",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "原处置说明（保留供追溯）：aliases新增申请上架/上架前校验词对应SS001/007/008；V2/V3差异已写明，原COV-CFEDF78A60E0处置保留原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。\n2026-09-20 别名局部复核：上下架总导航增加“下架”，对应已审 SS-SHELF-003 及相关状态入口；未统一 V2/V3 门禁，也未改变 SS001/007/008 的入口、前置筛选与成本范围。 本条承接旧 COV-7374E01B42AE 的导航行；新增词只改善检索入口，原记录及历史保存在 retired 队列，处置状态仍为 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 SS-SHELF-001/007/008：updateShelfStatus是Deprecated兼容委派，目标写入事务注释，推荐checkAndUpdateShelfStatus也只按B2B上架走V2；失败日志路径发Kafka不写item_change_log。纠正导航旧保证，SS001/003补入口/单日上限的首段概述，源码指纹未变，不扩大8张卡或推广V2/V3一致。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留promoted。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-D1A3FF6C44F4",
+      "candidate_review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Consumer主题覆盖多类消息；已核实原因/指定开票/一致性检查，不把全部消费者目录视为已完成。待按各topic扩展。 原始证据：jzt-item-consumer:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。 候选内容与当前Gap原始导航逐项对应；GitNexus生成页/aliases只用于定位，未证明的独立接口或写端继续deferred，非依据目录名补造规则。已有规则的重复导航指向本轮实际源码审校。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:上下架与可售状态"
+      ],
+      "gap_key": "F16D35E5462889F75B2A450807B94E80F827183EBFD4AB2463EF7AD5549AE205",
+      "id": "COV-F16D35E54628",
+      "legacy_id": "COV-007",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Consumer主题覆盖多类消息；已核实原因/指定开票/一致性检查，不把全部消费者目录视为已完成。待按各topic扩展。 原始证据：jzt-item-consumer:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "**SS-TODO-001** `open` P1 — 核验定时上下架计划（item_sales_time_task/relation/detail）是否有除 ES 同步外的实际上下架执行逻辑。**下一步**：确认销售时间窗口是否仅作为 ES 查询时过滤条件，还是有独立定时任务触发实际上下架操作。历史线索：ItemSalesTaskToEsListener发送salesTime投影。该线索不足证明不存在独立定时执行入口；待沿当前销售时间消费者、查询过滤器与调度注册逐段核验，运行行为未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "F5A46539EFAD8018FA412B01B4DDC728C2ACA06132C1F083A68212878827AD0C",
+      "id": "COV-F5A46539EFAD",
+      "legacy_id": "COV-012",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "历史销售时间ES投影不是不存在调度的证据。README已纠正，待沿ItemTimedShelfService与CC关系绑定、Consumer投影、前台过滤/调度注册核对真实执行；维护人需确认验收范围。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "description": "未知非空changeLogType未命中分支时type/content可未设；QO被ZYT修改可改变后续日志和操作时间。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "F5F09EB99A78F9857FEE128F86929B55FB6AFBAC523A958E31084E322FF6AB45",
+      "id": "COV-F5F09EB99A78",
+      "legacy_id": "COV-021",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "SS005未知非空类型无匹配分支与ZYT改变QO均影响日志组装；运行行为待验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    }
+  ],
+  "review_summary": {
+    "needs_recheck": 0,
+    "reviewed": 8,
+    "unreviewed": 0
+  },
+  "risk_review_summary": {
+    "identified": 10,
+    "needs_recheck": 0,
+    "total": 10
+  },
+  "schema_version": 2,
+  "source_hashes": {
+    "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+    "README.md": "542d4592ab9e38f0f210c370b7e689e340d8f2ea5804f7aa7ea872dd093236c5",
+    "candidate-review.json": "8ad54f030447c6c66da7c263212fed558a07f70ebdfad8b809dda76c43bbaf77",
+    "facts.json": "e14ea5e744cac63c4846cddaac6c2da7feecc1717c939b2c0e9d9e31222efc17",
+    "gap-review.json": "5d8df7a503115946318292a85f8654e15e5dc4dacaf70dee32389c5d91d16b52",
+    "impact-index.json": "71eeb90405ab0c4548792d288b62f659b4cd991d95e2e3723a3fffaa0d059d34",
+    "lifecycle/auto-shelf-operations.md": "7325f5ea601d3cd36b5d93b01f3c86aa1b8a070bc4a0201c33ed55004a8e466c",
+    "lifecycle/shelf-status-consistency.md": "d6e4919a5f51dd9d08fbf55a6e84a2db08fe0065c9702f0fe91c861b38239369",
+    "lifecycle/shelf-status-flow.md": "ec498c88130bf14ef33e3fea6e87309e5dab14d4fb0714080bcc8581abbd12bf",
+    "review.json": "68861de835610b2bfb3536c01804a03ce58d15a238958d4426f2a46fc5730936",
+    "risk-review.json": "b3efff06723b9ce8acadb4180ce6853146140d0d39bb72f9564f7990b66eee43",
+    "rules/SS-SHELF-001.md": "8ea54952360b2dba5e1d3952a1f0cae8dc9456e6e99885a8f6dc7c15a0d64132",
+    "rules/SS-SHELF-002.md": "66e7bef25a368ea9f8320cd1c05eeb54a570108840140a42c1a9bf3152f83779",
+    "rules/SS-SHELF-003.md": "01905ecb3c43ee0b3e97460a94bbf8527837902d81018796434a9ce161de81ca",
+    "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160",
+    "rules/SS-SHELF-005.md": "d5f2102a812080535cb79b9fd8127a8f5b58c006f14fda83684593486d47befb",
+    "rules/SS-SHELF-006.md": "150f18e7f6d1889e6239b35791538411c92ecdd952adf0f45993a6610953d46f",
+    "rules/SS-SHELF-007.md": "88eed5438e4a20cb0b39408566b16369b2a604abfc1ddeb1a76ac5b0525b8304",
+    "rules/SS-SHELF-008.md": "22a562aacf1103c4fa0d391bbe52398755998e87dbfb5815bcff2b0eece01322",
+    "verification/lifecycle-cases.md": "9f29b1240173addf992636957ff43dac267e3b11b84f50ff477e9735fee85621"
+  }
+}

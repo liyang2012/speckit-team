@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-20",
+  "workers": 4,
+  "total_cases": 136,
+  "elapsed_seconds": 235.944,
+  "input_files": 1214,
+  "inputs_changed": [],
+  "input_manifest_sha256": "36d0f2ea11ba1663e405da177d36ef885c5444fa12bc7f83ef2d83b2d39b95f0",
+  "default_thresholds": {
+    "passed": true,
+    "error": null
+  }
+}

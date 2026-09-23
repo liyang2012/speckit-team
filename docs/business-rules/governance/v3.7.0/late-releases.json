@@ -1,0 +1,40 @@
+{
+  "date": "2026-09-20",
+  "releases": [
+    {
+      "capability": "front-query-operations",
+      "before_revision": 13,
+      "final_revision": 14,
+      "formal_release_command": "wiki_cli.py release --capability front-query-operations",
+      "exit_code": 0,
+      "snapshot_date": "2026-09-20",
+      "rule_review_date": "2026-09-20",
+      "reason": "局部源码复核后的文档遗漏或错误更正，旧审校保留"
+    },
+    {
+      "capability": "integration-consistency",
+      "before_revision": 14,
+      "final_revision": 15,
+      "formal_release_command": "wiki_cli.py release --capability integration-consistency",
+      "exit_code": 0,
+      "snapshot_date": "2026-09-20",
+      "rule_review_date": "2026-09-20",
+      "reason": "局部源码复核后的文档遗漏或错误更正，旧审校保留"
+    },
+    {
+      "capability": "purchase-restriction",
+      "before_revision": 35,
+      "first_release_revision": 36,
+      "final_revision": 37,
+      "formal_release_command": "wiki_cli.py release --capability purchase-restriction",
+      "exit_code": 0,
+      "mapping_gaps_verified_and_closed": [
+        "COV-2AE5945AB39B",
+        "COV-6F9B898F2132",
+        "COV-83C1A9748B6A",
+        "COV-8916C1C511F6"
+      ],
+      "reason": "字段证据补齐并经实际发布基线逐项核验后关闭4项映射Gap，保留历史"
+    }
+  ]
+}

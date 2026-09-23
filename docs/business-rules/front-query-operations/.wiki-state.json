@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "wiki_revision": 17,
+  "verified_at": "2026-09-10",
+  "snapshot_generated_at": "2026-09-20",
+  "repositories": {
+    "item-front/item-front-server": {
+      "commit": "dc63d861a71b8df24b8c31a931d2c003a887fd02",
+      "changes": {}
+    },
+    "item-front/item-front-web": {
+      "commit": "fc95c83ad36e0673fcd686690ad4c0a3da730ad9",
+      "changes": {}
+    },
+    "item2/jzt-item-cc": {
+      "commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+      "changes": {}
+    }
+  },
+  "unversioned_evidence": [],
+  "documents": {
+    "README.md": "3177bf9f3ebf99f21acc9fd92036b5134ec7f44e2724db68342b406618675eae",
+    "coverage-report.md": "4cd6aadd359953fc7288120ebc6bebd50d5df83b1b68ba3050a7112104fef2eb",
+    "deep-scan-conflicts.md": "012120aaa488870a34b7977bb16e268e31dbdd4e89fab09529b69d325ded472a",
+    "impact-report.md": "b9ae37344fbf4dba3e88a7b2c714bfe23154ca454a34c04829ec2072aa8388a5",
+    "lifecycle/item-detail-assembly.md": "cc9522183b89149f0bd403e724baa07c658c3b806dd2f6f9a04bc57f9ff8121a",
+    "lifecycle/query-cache-strategy.md": "94cd38ac42d4fdf3a3177c33ce6a6d2b27544c6cd9e6e42469baf1ecf24641ed",
+    "regeneration-diff.md": "8c75f0f39df871fbbee01f4b9f70d8a94c6196b5a07ed83adcc56c164a8a473b",
+    "rules/FQ-ACTIVE-001.md": "49572a8485d10d0da90bf2f69fffc3bf8a086dac22c0225a40b785fd32bade2c",
+    "rules/FQ-CACHE-001.md": "f14b9aafb77de117b3e1f8c48ccaddb925ab844accf9b6a3e33fbae28148bd69",
+    "rules/FQ-CLASSIFY-001.md": "621ebcecc0d2c457e05526384e84f89460d7cdf0b8dcf9abb688c2796ba5bb94",
+    "rules/FQ-DETAIL-001.md": "0213f1cb0ac0c5030862fa5ca96c47e12cb575fcfc4faa679cdc97fd421a1298",
+    "rules/FQ-PRICE-001.md": "0e9105aa75ba2b1a4a7d0fc23e90a1303ccd520a0dee40a08ceb4ee416bdf094",
+    "rules/FQ-RATE-001.md": "44d5ceb0d1d8c1bcc759538bcc9227637037e19ae5b554047aad3b4139fe17fb",
+    "verification/lifecycle-cases.md": "01931b08ee4f1259a2e6927b6bfcec11e315b30050ef3ed99b59e4d98150b002",
+    "facts.json": "639086bd44ece03bb0bb2f9a80e932ca8fb1273084b0aed1bf8e9be44838aeba",
+    "review.json": "bd646c08cd0ce3952eba1077453d46fd9b9e6627ce21a9bc6a0bd02a4537c379",
+    "coverage.json": "ce8365cfff8dfb802e80bd2acf18fdaa57811228e796485c58795840467be7ef",
+    "gap-review.json": "d898e9252c8e32f967a9ff0af0202296fd51968923e89968d68cce2fd053fb99",
+    "risk-review.json": "6934dbb04461ff00697133da261f9fbe6171e6d8131f75da572f78da53cc72c5"
+  },
+  "rules": {
+    "FQ-ACTIVE-001": {
+      "evidence": [
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java",
+          "sha256": "1ec50a1e6a969713821e24999d2559b6985f5a5917dffda4bfda0e73d597100f"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java",
+          "sha256": "b73ee80fbbb415189ee8d2b3c109dc28c26b0bb03affc72c84dce83cb9e874ca"
+        }
+      ]
+    },
+    "FQ-CACHE-001": {
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+          "sha256": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+          "sha256": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+          "sha256": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java",
+          "sha256": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8"
+        }
+      ]
+    },
+    "FQ-CLASSIFY-001": {
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java",
+          "sha256": "2526d074b7df30449188c37924a0190a903c24c7b4f18e8ab526c5f5ac3435c5"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+          "sha256": "9fe7d021f93bc7e0c9c4aecdf81593f7166a8670c9a53a830ba91aaabc756bb4"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java",
+          "sha256": "c100573b5203fd5b15fac14272d478ae294754b92609df16e413eed3c5a681d3"
+        }
+      ]
+    },
+    "FQ-DETAIL-001": {
+      "evidence": [
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        }
+      ]
+    },
+    "FQ-PRICE-001": {
+      "evidence": [
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+          "sha256": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+          "sha256": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+          "sha256": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93"
+        }
+      ]
+    },
+    "FQ-RATE-001": {
+      "evidence": [
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+          "sha256": "90c38ac2426fa9e15a83cd427cfb60ec856db8e1fe926d470616099cba539fa2"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+          "sha256": "bbcd92652fcf4aa656404e2dcb01562c28bd214d16505b805a4c14a999278c04"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java",
+          "sha256": "d50dec81410b1e30dc6b67fe4e9fcace0334c9d3bbec3b64f70c664470c69a1b"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java",
+          "sha256": "c4cd03f460badabad9823c7e652cd5cb378337f9ebba5c5f8e8b29a1b68feb96"
+        }
+      ]
+    }
+  }
+}

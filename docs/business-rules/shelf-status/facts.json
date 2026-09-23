@@ -1,0 +1,1394 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "shelf-status",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "上下架与可售状态业务规则",
+    "verified_at": "2026-09-10",
+    "wiki_revision": 18
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 7,
+      "processed": 11,
+      "total": 11
+    },
+    "closed_gap_count": 4,
+    "gap_counts": {
+      "candidate_not_promoted": 11,
+      "open_item": 13
+    },
+    "gap_review_summary": {
+      "closed": 4,
+      "needs_recheck": 0,
+      "open": 20,
+      "reviewed": 24
+    },
+    "open_gap_count": 20,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 8,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 24,
+    "risk_review_summary": {
+      "identified": 10,
+      "needs_recheck": 0,
+      "total": 10
+    }
+  },
+  "impact_summary": {
+    "entrypoint_count": 0,
+    "external_rule_count": 0,
+    "path_count": 31,
+    "symbol_count": 0,
+    "table_count": 2,
+    "topic_count": 0,
+    "unmapped_signal_count": 0
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "候选通过对应入口实际生效的门禁、状态正确写入，日志及外部投影独立取得证据。并未完成20余种原因所有触发/恢复路径的运行验收；其他来源保留Gap导航，不由枚举推导已覆盖。"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StopReasonEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StopReasonEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/auto-shelf-operations.md",
+      "related_rules": [
+        "SS-SHELF-004",
+        "SS-SHELF-005",
+        "SS-SHELF-007",
+        "SS-SHELF-008"
+      ],
+      "title": "自动上下架与原因维护"
+    },
+    {
+      "completion_conditions": [
+        "查询返回true或检查记录被置删除不等于修复完成。须在消息投递/消费后再次读取DB与ES确认B2B集合一致；其他渠道、日志和完整状态值不属于此检查保证。"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/shelfstatuscheck/api/impl/ItemShelfStatusCheckApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/shelfstatuscheck/ItemShelfStatusCheckMapper.xml"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/shelfstatuscheck/api/impl/ItemShelfStatusCheckApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/mapper/shelfstatuscheck/ItemShelfStatusCheckMapper.xml",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/shelf-status-consistency.md",
+      "related_rules": [
+        "SS-SHELF-001",
+        "SS-SHELF-002"
+      ],
+      "title": "B2B 上架集合一致性检查"
+    },
+    {
+      "completion_conditions": [
+        "按具体入口核对目标渠道、主表聚合、操作记录和各下游投影。正常变更写DB日志，成本拒绝自动恢复的失败日志当前只发Kafka/ES；两者不能混淆。本轮仅源码与治理，业务运行未验证。"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/shelf-status-flow.md",
+      "related_rules": [
+        "SS-SHELF-001",
+        "SS-SHELF-002",
+        "SS-SHELF-003",
+        "SS-SHELF-006",
+        "SS-SHELF-007",
+        "SS-SHELF-008"
+      ],
+      "title": "上下架状态流转"
+    }
+  ],
+  "open_items": [
+    "**SS-TODO-001** `open` P1 — 核验定时上下架计划（item_sales_time_task/relation/detail）是否有除 ES 同步外的实际上下架执行逻辑。**下一步**：确认销售时间窗口是否仅作为 ES 查询时过滤条件，还是有独立定时任务触发实际上下架操作。历史线索：ItemSalesTaskToEsListener发送salesTime投影。该线索不足证明不存在独立定时执行入口；待沿当前销售时间消费者、查询过滤器与调度注册逐段核验，运行行为未验证。",
+    "**SS-TODO-004** `open` P2 — 核验 putOnCheckCommon（L6884-6967）按 storeId_supplierId 分组后调用三方/自营校验的完整差异。**下一步**：对比三方 thirdPutOnCheckV3 vs 自营 putOnCheckV3 的校验条件差异（三方缺少毛利率/指定人员/终端零售价/追溯码/中药导单系数校验）。",
+    "**SS-TODO-005** `open` P2 — 核验自动上下架 DataX 定时任务（ScheduleController）完整调用链。**下一步**：逐一跟踪 itemStopSaleApiService 的 autoUpOrDownShelvesOfB2B / updateStatusByStorageZerodays / specialControlledDrugsNoDisplay 方法实现。",
+    "入口迁移未证明全部完成；V2成本提示与V3拦截有差异。新建ZYT污染共享QO及写入部分成功须运行核验。",
+    "调用顺序和后置消息失败可能造成渠道/主表短时或持续不一致，需对账；未从源码证明所有入口最终汇聚。",
+    "聚合被实际调用后，主表字段应与此算法相符；无渠道记录的商品会跳过。运行一致性未验证。",
+    "先校验后去重可误拒绝；并发读计数再写和跨店铺请求只取首商品店铺均需验证，不声明严格全局限额。",
+    "DB写成功后Redis失败、消息达阈值结束，以及写入JSON字符串与读取逗号转换的兼容性须运行核验；未擅自修改业务代码。",
+    "需核对源消息、原品/活动品原因DB和Redis、目标校验入口；源码治理未验证投递及缓存序列化实际效果。",
+    "未知非空changeLogType未命中分支时type/content可未设；QO被ZYT修改可改变后续日志和操作时间。",
+    "共享QO改变后续日志/时间/消息，形成同请求状态不一致风险；保留待验证，不改业务实现。",
+    "`ItemSalesApplyApiImpl.isShelfByChannal` 阻断日志直接读取可能为null的storeLicenseStatus；RPC异常可能形成空指针而非正常待上架回退。CC V2/V3也并非一个检查调用覆盖所有店铺，调用方须正确分组。本轮不据此推断部署或运行成功。",
+    "V2/V3语义不同；失败ID解析依赖固定文案；putOnCheckCommon未传入渠道且空data分支构造对象不return，null仍可能后续stream异常。保留源码风险与运行缺口。"
+  ],
+  "rules": [
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "V2、B2B、自营",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "核算成本为0/缺失及店铺兜底策略缺失时加入阻断集合；不是低于成本比较的总开关",
+          "key": "versionFlag.putOnItemStoreFlag",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "true"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "场景",
+          "入口判定",
+          "当前结果"
+        ],
+        "rows": [
+          {
+            "入口判定": "putOnCheckV2 返回非空 validIds",
+            "场景": "B2B PUT_ON",
+            "当前结果": "用过滤后 IDs 委托写入，写入端再排除特管不可见/指定人员开票"
+          },
+          {
+            "入口判定": "validIds 为空",
+            "场景": "B2B PUT_ON 全部无效",
+            "当前结果": "返回成功，无上架写入"
+          },
+          {
+            "入口判定": "返回提示，移出 valid 的调用已注释",
+            "场景": "V2 自营售价低于成本",
+            "当前结果": "单靠该项不拦截；V3/自动恢复行为见 SS008"
+          },
+          {
+            "入口判定": "不调用该前置 V2",
+            "场景": "非 B2B 或非 PUT_ON",
+            "当前结果": "委托写入，不代表绕过所有其他调用方条件"
+          },
+          {
+            "入口判定": "写入端覆写待上架",
+            "场景": "新建 ZYT 渠道",
+            "当前结果": "见 SS006，请求对象也被修改"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "SS-SHELF-001",
+      "last_verified": "2026-09-20",
+      "necessary_results": [
+        "按实际路径核对渠道表、日志及操作信息；ES/MQ调用表示尝试发送，不能直接认定消费成功或所有投影已一致。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前源码业务概述局部复核，不改行为范围与运行结论。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-20"
+      },
+      "risks": [
+        "入口迁移未证明全部完成；V2成本提示与V3拦截有差异。新建ZYT污染共享QO及写入部分成功须运行核验。"
+      ],
+      "scope": [
+        "包含推荐校验与状态写入的当前调用边界；全量调用者覆盖、审核链、异步投影和运行完成度不由本卡保证。"
+      ],
+      "search_terms": [
+        "@Transactional",
+        "Deprecated",
+        "ItemChangeLogApiImpl.java",
+        "ItemOperationThirdStoreInfoApiImpl.java",
+        "ItemOperationThirdStoreInfoApiImpl.updateShelfStatus",
+        "ItemStoreInfoApi.java",
+        "ItemStoreInfoApi.updateShelfStatus",
+        "ItemStoreInfoApiImpl.java",
+        "PUT_ON",
+        "RuntimeException",
+        "SHELF",
+        "SS-SHELF-002",
+        "SS-SHELF-005",
+        "SS-SHELF-007",
+        "SS-SHELF-008",
+        "SS006",
+        "SS008",
+        "Transactional",
+        "checkAndUpdateShelfStatus",
+        "putOnCheckV2",
+        "true",
+        "versionFlag.putOnItemStoreFlag"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "商品上下架要区分兼容委派入口、上架校验入口和渠道状态写入入口；不能把这些入口视为同一个事务或同一套门禁。",
+      "title": "SS-SHELF-001 上下架校验入口与渠道状态写入边界",
+      "verification_case_ids": [
+        "SS-V-002",
+        "SS-V-003",
+        "SS-V-007",
+        "SS-V-013",
+        "SS-V-015",
+        "SS-V-016",
+        "SS-V-017",
+        "SS-V-018",
+        "SS-V-033"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java",
+          "symbol": null
+        }
+      ],
+      "id": "SS-SHELF-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "聚合被实际调用后，主表字段应与此算法相符；无渠道记录的商品会跳过。运行一致性未验证。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "调用顺序和后置消息失败可能造成渠道/主表短时或持续不一致，需对账；未从源码证明所有入口最终汇聚。"
+      ],
+      "scope": [
+        "渠道实体/枚举、状态写入和独立聚合算法；前台全链和各调用方是否及时触发聚合另验。"
+      ],
+      "search_terms": [
+        "DistributionChannelEnum.java",
+        "ItemOperationThirdStoreInfoApiImpl.java",
+        "ItemStoreInfoChannelStatusDO.java",
+        "OnOffShelfRule",
+        "OnOffShelfRule.java",
+        "PUT_ON",
+        "SHELF",
+        "SS-SHELF-001",
+        "SS-SHELF-006",
+        "TAKE_DOWN",
+        "WAIT_PUT_ON",
+        "batchUpdateUpOrDownStoreInfo",
+        "item_store_info_channel_status"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "渠道记录在 item_store_info_channel_status 按商品和 distributionChannel 维护。`batchUpdateUpOrDownStoreInfo` 是独立聚合方法：读取商品全部渠道行，对请求渠道在内存中应用目标状态，再计算主表字段。",
+      "title": "SS-SHELF-002 渠道独立状态及主表聚合优先级",
+      "verification_case_ids": [
+        "SS-V-002",
+        "SS-V-006",
+        "SS-V-013",
+        "SS-V-019"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "isTakeDown=1、takeDownLimit>0、supplierId为空",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+              "symbol": null
+            },
+            {
+              "path": "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java",
+              "symbol": null
+            },
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "单日数量限制；缺值/获取失败可不执行限额检查",
+          "key": "item_take_down_num",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "未声明固定正数默认；未填入按 Conv.NI 判断"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java",
+          "symbol": null
+        }
+      ],
+      "id": "SS-SHELF-003",
+      "last_verified": "2026-09-20",
+      "necessary_results": [
+        "顺序按先拒绝检查后去重写日志核验；限额失败不写本步骤日志，但不保证整条调用先前副作用已回滚。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前源码业务概述局部复核，不改行为范围与运行结论。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-20"
+      },
+      "risks": [
+        "先校验后去重可误拒绝；并发读计数再写和跨店铺请求只取首商品店铺均需验证，不声明严格全局限额。"
+      ],
+      "scope": [
+        "仅满足参数条件的此下架计数入口；自动/手动标签自身不是门禁，不能概括所有自动下架天然豁免。"
+      ],
+      "search_terms": [
+        "Conv.NI",
+        "Dubbo",
+        "ItemOperationThirdStoreInfoApiImpl.java",
+        "ItemStoreInfoDubboApiClient.java",
+        "ItemThirdStoreInfoDubboApiClient.java",
+        "SHELF",
+        "SS-SHELF-001",
+        "checkTakeDownLog",
+        "item_take_down_num",
+        "qo.takeDownLimit"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "单日商品下架有数量上限控制：供应商标识为空、请求开启下架计数且配置限额为正时，旧数量加本次请求数量超过上限就拒绝；该判断发生在商品去重之前。",
+      "title": "SS-SHELF-003 单日下架限额及先校验后去重的边界",
+      "verification_case_ids": [
+        "SS-V-003",
+        "SS-V-008",
+        "SS-V-009",
+        "SS-V-012",
+        "SS-V-036"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "场景",
+          "当前处理",
+          "边界"
+        ],
+        "rows": [
+          {
+            "场景": "INSERT有效原因",
+            "当前处理": "写DB后刷新原品/活动品Redis",
+            "边界": "不证明DB与Redis原子一致"
+          },
+          {
+            "场景": "非INSERT有效操作",
+            "当前处理": "删除指定原因，再刷新剩余原因",
+            "边界": "不清除其他仍有效原因"
+          },
+          {
+            "场景": "V2证照原因2/9且合营",
+            "当前处理": "该历史原因分支豁免",
+            "边界": "核心证照实时注销仍另行阻断"
+          },
+          {
+            "场景": "V3原因12",
+            "当前处理": "Redis原因汇总跳过",
+            "边界": "改由指定人员开票实时查询判断"
+          },
+          {
+            "场景": "售价低于成本",
+            "当前处理": "不属于下列原因枚举",
+            "边界": "V2提示/V3阻断见SS008，不写虚构PRICE_LOWER_COST"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "SS-SHELF-004",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "需核对源消息、原品/活动品原因DB和Redis、目标校验入口；源码治理未验证投递及缓存序列化实际效果。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "DB写成功后Redis失败、消息达阈值结束，以及写入JSON字符串与读取逗号转换的兼容性须运行核验；未擅自修改业务代码。"
+      ],
+      "scope": [
+        "消息维护、Redis读取和已核实的CC V2/V3消费差异；各触发源以及所有第三方入口完整原因集合另验。"
+      ],
+      "search_terms": [
+        "Consumer",
+        "ITEM_CAN_NOT_PUT_ON_REASON_TOPIC_V2",
+        "ItemCannotPutonReasonListener",
+        "ItemCannotPutonReasonListener.java",
+        "ItemCannotPutonReasonRocketService.java",
+        "ItemStoreCannotPutOnReasonApiImpl",
+        "ItemStoreCannotPutOnReasonApiImpl.java",
+        "ItemStoreCannotPutonReasonEnum.java",
+        "ItemStoreInfoApiImpl.java",
+        "PRICE_LOWER_COST",
+        "Redis",
+        "SHELF",
+        "SS-SHELF-001",
+        "SS-SHELF-008"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "CC producer 按每个 itemStoreId 向 ITEM_CAN_NOT_PUT_ON_REASON_TOPIC_V2 发送有序消息，以商品ID作为顺序键。Consumer `ItemCannotPutonReasonListener` 将原品与活动品ID扩展，INSERT按200条写原因，其他非空操作按该原因删除，再查询全部剩余原因回写 Redis；无原因则删除键。",
+      "title": "SS-SHELF-004 不可上架原因的消息维护与入口差异",
+      "verification_case_ids": [
+        "SS-V-010",
+        "SS-V-037"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "SS-SHELF-005",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "已实际调用builder的日志type/changeCreateUser/name符合对应分支；DB及ES最终结果待运行。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "未知非空changeLogType未命中分支时type/content可未设；QO被ZYT修改可改变后续日志和操作时间。"
+      ],
+      "scope": [
+        "正常渠道变更的日志组装与分类；失败提示日志单独按SS008核验。"
+      ],
+      "search_terms": [
+        "ChangeAuditCfgEnum.java",
+        "ItemOperationThirdStoreInfoApiImpl.java",
+        "SHELF",
+        "SS-SHELF-001",
+        "SS-SHELF-008",
+        "buildItemChangeLogDO"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "写入入口在非手动/初始化/平台或店铺风险下架原因时可能先把非空 changeLogType 清为null。`buildItemChangeLogDO` 对新品/非新品上架和手动下架按传入类型构建文案；对null且PUT_ON使用AUTO_PUT_ON(19)，对null且TAKE_DOWN使用AUTO_PUT_DOWN(29)，并把changeCreateUser改0、名称改“系统”。createUser等其他字段仍按QO设置，不能说所有操作者字段均为0。",
+      "title": "SS-SHELF-005 changeLogType 为空时的系统操作日志",
+      "verification_case_ids": [
+        "SS-V-004",
+        "SS-V-005",
+        "SS-V-029",
+        "SS-V-030",
+        "SS-V-031"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "SS-SHELF-006",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "新ZYT状态应为1；同时对所有副作用分别核验原目标状态与被修改QO状态。未运行验证。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "共享QO改变后续日志/时间/消息，形成同请求状态不一致风险；保留待验证，不改业务实现。"
+      ],
+      "scope": [
+        "仅渠道状态不存在时的ZYT初始化路径；已有ZYT及B2B使用各自分支。"
+      ],
+      "search_terms": [
+        "ItemOperationThirdStoreInfoApiImpl.java",
+        "SHELF",
+        "SS-SHELF-001",
+        "SS-SHELF-002",
+        "WAIT_PUT_ON",
+        "setShelfStatus"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "updateShelfStatus 对不存在的ZYT记录强制channelShelfStatus=WAIT_PUT_ON(1)，同时调用qo.setShelfStatus(1)。已有渠道行仍使用函数开头缓存的原shelfStatus。新建B2B行也先取原shelfStatus。",
+      "title": "SS-SHELF-006 智药通新建渠道强制待上架及请求对象副作用",
+      "verification_case_ids": [
+        "SS-V-001",
+        "SS-V-011",
+        "SS-V-025",
+        "SS-V-035"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "SS-SHELF-007",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "阻断时 `ItemPutOnCheckCO.checkExplain/validIds` 返回对应原因；新品自动路径正常获得阻断DTO时将自动上架候选改为待上架；但RPC返回null时，isShelfByChannal的阻断日志解引用status，可能先抛空指针，不能承诺创建待上架记录。该路径只对缺少的渠道创建，未改写已有渠道。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "`ItemSalesApplyApiImpl.isShelfByChannal` 阻断日志直接读取可能为null的storeLicenseStatus；RPC异常可能形成空指针而非正常待上架回退。CC V2/V3也并非一个检查调用覆盖所有店铺，调用方须正确分组。本轮不据此推断部署或运行成功。"
+      ],
+      "scope": [
+        "仅约束新的上架尝试，不扫描、不下架历史在架商品。",
+        "不写入商品不可上架原因 DB/Redis。",
+        "不替换旧 Web 店铺状态接口及其他 `getStoreCloseAndCanalStatus` 用途。"
+      ],
+      "search_terms": [
+        "Consumer",
+        "Dubbo",
+        "Given",
+        "ItemCheckThirdStoreInfoApiImpl.java",
+        "ItemOperationThirdStoreInfoApiImpl.java",
+        "ItemOperationThirdStoreInfoApiImpl.thirdPutOnItemStore",
+        "ItemPutOnCheckCO.checkExplain",
+        "ItemSalesApplyApiImpl.isShelfByChannal",
+        "ItemSalesApplyApiImpl.java",
+        "ItemStopSaleApiImpl.java",
+        "ItemStopSaleApiImpl.updateStatusByStopReason",
+        "ItemStoreInfoApiImpl.java",
+        "MC-SHELF-001",
+        "PUT_ON",
+        "Redis",
+        "SHELF",
+        "SS-SHELF-001",
+        "SS-SHELF-004",
+        "SS-SHELF-005",
+        "SS-SHELF-006",
+        "SS-SHELF-008",
+        "STORE_INFO_ERROR_MSG",
+        "SaleApiClient",
+        "SaleApiClient.java",
+        "SaleApiClient.verifyStoreOpenAndCoreLicenseMissing",
+        "SaleFacade",
+        "SaleFacade.java",
+        "SaleFacade.verifyStoreOpenAndCoreLicenseMissing",
+        "SaleStoreInfoExternalDubboApi#verifyStoreOpenAndCoreLicenseMissing",
+        "SaleStoreInfoExternalDubboApi#verifyStoreOpenAndCoreLicenseMissing(storeId)",
+        "StoreOpenAndCoreLicenseValidator.isStoreInfoError",
+        "StoreOpenAndCoreLicenseValidator.isStoreInfoError(status)",
+        "StoreOpenAndCoreLicenseValidator.java",
+        "Then",
+        "When",
+        "checkAndUpdateShelfStatus",
+        "getStoreCloseAndCanalStatus",
+        "isShelfAllowed",
+        "isStoreInfoError",
+        "licenseStatus=1",
+        "licenseStatus=2",
+        "limit",
+        "limit(2)",
+        "null",
+        "putOnCheckCommon",
+        "putOnCheckV2",
+        "qo.getStoreId",
+        "qo.setStoreId",
+        "qo.setStoreId(qo.getStoreId())",
+        "qry",
+        "qry.getStoreId",
+        "qry.setStoreId",
+        "qry.setStoreId(qo.getStoreId())",
+        "status.getStoreCloseStatus",
+        "storeCloseStatus=1",
+        "storeCloseStatus=2",
+        "storeId",
+        "storeInfoErrorSet",
+        "thirdPutOnCheckV2",
+        "thirdPutOnCheckV3",
+        "thirdPutOnItemStore",
+        "true",
+        "verifyStoreOpenAndCoreLicenseMissing",
+        "verifyStoreOpenAndCoreLicenseMissing(null)"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "新的上架尝试必须实时调用商户中心 `SaleStoreInfoExternalDubboApi#verifyStoreOpenAndCoreLicenseMissing(storeId)`，同一店铺在一次校验中只调用一次：",
+      "title": "SS-SHELF-007 店铺开闭店及核心证照实时上架门禁",
+      "verification_case_ids": [
+        "SS-V-020",
+        "SS-V-021",
+        "SS-V-022",
+        "SS-V-023",
+        "SS-V-024",
+        "SS-V-025",
+        "SS-V-032",
+        "SS-V-033",
+        "SS-V-034"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "入口",
+          "自营B2B低于本级或上级成本",
+          "结果"
+        ],
+        "rows": [
+          {
+            "入口": "CC putOnCheckV2 / checkAndUpdateShelfStatus",
+            "结果": "validProcessor已注释，仅提示，不因该项移除valid",
+            "自营B2B低于本级或上级成本": "收集风险ID并加checkExplain"
+          },
+          {
+            "入口": "CC putOnCheckV3",
+            "结果": "从valid移除，自动校验阻断",
+            "自营B2B低于本级或上级成本": "收集风险ID后validProcessor"
+          },
+          {
+            "入口": "putOnCheckCommon",
+            "结果": "聚合通过IDs；它构造PO时未复制传入渠道，V3缺渠道会默认全部渠道",
+            "自营B2B低于本级或上级成本": "按storeId/supplierId组织调用V3"
+          },
+          {
+            "入口": "Consumer putOnCheckV2",
+            "结果": "不由该块提供成本拦截",
+            "自营B2B低于本级或上级成本": "成本比较块已注释"
+          },
+          {
+            "入口": "AssignpersonAutoShelfStatusListener",
+            "结果": "先按成本结果移除，再调用checkAndUpdateShelfStatus",
+            "自营B2B低于本级或上级成本": "开启自动恢复且有候选"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "id": "SS-SHELF-008",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "按具体入口核对是否移出valid、是否调用状态写入，以及失败Kafka/ES日志；DB失败日志不是该源码已提供的必要结果。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "V2/V3语义不同；失败ID解析依赖固定文案；putOnCheckCommon未传入渠道且空data分支构造对象不return，null仍可能后续stream异常。保留源码风险与运行缺口。"
+      ],
+      "scope": [
+        "已核实的CC V2/V3、公共自动校验、缺货恢复及指定人员开票Listener；低于成本比较本身不等于店铺证照完整校验。"
+      ],
+      "search_terms": [
+        "AssignpersonAutoShelfStatusListener",
+        "AssignpersonAutoShelfStatusListener.java",
+        "Consumer",
+        "ItemChangeLogApiImpl.java",
+        "ItemPriceCostaccountingRealApi.java",
+        "ItemPriceCostaccountingRealService.java",
+        "ItemPriceCostaccountingRealServiceImpl.java",
+        "ItemStopSaleApiImpl.java",
+        "ItemStopSaleApiImpl.updateStatusByStopReason",
+        "ItemStoreInfoApiImpl.java",
+        "Mapper",
+        "SHELF",
+        "SS-SHELF-001",
+        "SS-SHELF-004",
+        "SS-SHELF-005",
+        "SS-SHELF-007",
+        "item_change_log"
+      ],
+      "state_transitions": null,
+      "status": "有效",
+      "summary": "CC成本比较入口按店铺分组自营商品，每批500调用getMergeCompareOwnOrSupsCostAccountingWithSalePriceMap(false,true)。合并结果先本级、未命中再上级，并将活动品映射原品计算后映射回去。",
+      "title": "SS-SHELF-008 V2成本提示、V3自动上架拦截及失败日志边界",
+      "verification_case_ids": [
+        "SS-V-026",
+        "SS-V-027",
+        "SS-V-028",
+        "SS-V-029",
+        "SS-V-030",
+        "SS-V-038"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "542d4592ab9e38f0f210c370b7e689e340d8f2ea5804f7aa7ea872dd093236c5",
+    "lifecycle/auto-shelf-operations.md": "7325f5ea601d3cd36b5d93b01f3c86aa1b8a070bc4a0201c33ed55004a8e466c",
+    "lifecycle/shelf-status-consistency.md": "d6e4919a5f51dd9d08fbf55a6e84a2db08fe0065c9702f0fe91c861b38239369",
+    "lifecycle/shelf-status-flow.md": "ec498c88130bf14ef33e3fea6e87309e5dab14d4fb0714080bcc8581abbd12bf",
+    "rules/SS-SHELF-001.md": "8ea54952360b2dba5e1d3952a1f0cae8dc9456e6e99885a8f6dc7c15a0d64132",
+    "rules/SS-SHELF-002.md": "66e7bef25a368ea9f8320cd1c05eeb54a570108840140a42c1a9bf3152f83779",
+    "rules/SS-SHELF-003.md": "01905ecb3c43ee0b3e97460a94bbf8527837902d81018796434a9ce161de81ca",
+    "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160",
+    "rules/SS-SHELF-005.md": "d5f2102a812080535cb79b9fd8127a8f5b58c006f14fda83684593486d47befb",
+    "rules/SS-SHELF-006.md": "150f18e7f6d1889e6239b35791538411c92ecdd952adf0f45993a6610953d46f",
+    "rules/SS-SHELF-007.md": "88eed5438e4a20cb0b39408566b16369b2a604abfc1ddeb1a76ac5b0525b8304",
+    "rules/SS-SHELF-008.md": "22a562aacf1103c4fa0d391bbe52398755998e87dbfb5815bcff2b0eece01322",
+    "verification/lifecycle-cases.md": "9f29b1240173addf992636957ff43dac267e3b11b84f50ff477e9735fee85621"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "按渠道新建记录，channelShelfStatus = 1(待上架)",
+      "id": "SS-V-001",
+      "observation": "item_store_info_channel_status",
+      "rule_ids": [
+        "SS-SHELF-006"
+      ],
+      "scenario": "新品创建后检查渠道状态"
+    },
+    {
+      "expected_result": "渠道表 channelShelfStatus = 3，主表聚合更新，item_change_log.changeType = 4 或 5，B2B 推送诊所/比价中心/灯塔",
+      "id": "SS-V-002",
+      "observation": "渠道表和变更日志",
+      "rule_ids": [
+        "SS-SHELF-001",
+        "SS-SHELF-002"
+      ],
+      "scenario": "手动上架（B2B 渠道，无审核配置）"
+    },
+    {
+      "expected_result": "渠道表 channelShelfStatus = 2，stopReason 写入，单日下架计数 +1",
+      "id": "SS-V-003",
+      "observation": "stopReason 和单日计数",
+      "rule_ids": [
+        "SS-SHELF-001",
+        "SS-SHELF-003"
+      ],
+      "scenario": "手动下架（指定渠道，含下架原因）"
+    },
+    {
+      "expected_result": "stopReason = 2，changeType = 29(AUTO_PUT_DOWN)，操作人 = \"系统\"",
+      "id": "SS-V-004",
+      "observation": "stopReason 和 changeType",
+      "rule_ids": [
+        "SS-SHELF-005"
+      ],
+      "scenario": "自动下架（90日无库存）"
+    },
+    {
+      "expected_result": "渠道表 channelShelfStatus = 3，changeType = 19(AUTO_PUT_ON)，操作人 = \"系统\"",
+      "id": "SS-V-005",
+      "observation": "changeType",
+      "rule_ids": [
+        "SS-SHELF-005"
+      ],
+      "scenario": "自动上架（库存恢复）"
+    },
+    {
+      "expected_result": "B2B 已上架 + 智药通已下架 -> 主表 shelfStatus = 3（任一渠道已上架）",
+      "id": "SS-V-006",
+      "observation": "shelfStatus = 3",
+      "rule_ids": [
+        "SS-SHELF-002"
+      ],
+      "scenario": "多渠道部分上架"
+    },
+    {
+      "expected_result": "updateShelfStatus(PUT_ON) 被调用，changeLogType 由审核流程传入",
+      "id": "SS-V-007",
+      "observation": "changeLogType",
+      "rule_ids": [
+        "SS-SHELF-001"
+      ],
+      "scenario": "上架审核通过后执行"
+    },
+    {
+      "expected_result": "抛出 ItemException(\"单日下架数量已达上限<limit>\")，拒绝下架",
+      "id": "SS-V-008",
+      "observation": "ItemException",
+      "rule_ids": [
+        "SS-SHELF-003"
+      ],
+      "scenario": "单日下架达到上限"
+    },
+    {
+      "expected_result": "跳过单日下架上限校验",
+      "id": "SS-V-009",
+      "observation": "跳过上限校验",
+      "rule_ids": [
+        "SS-SHELF-003"
+      ],
+      "scenario": "合营商品（supplierId 非空）下架"
+    },
+    {
+      "expected_result": "按V2/V3和经营模式逐原因核验；并非所有原因一概阻断",
+      "id": "SS-V-010",
+      "observation": "putOnCheck 不通过",
+      "rule_ids": [
+        "SS-SHELF-004"
+      ],
+      "scenario": "存在不可上架原因时尝试上架"
+    },
+    {
+      "expected_result": "新建渠道记录 channelShelfStatus = 1(待上架)，而非目标状态",
+      "id": "SS-V-011",
+      "observation": "channelShelfStatus = 1",
+      "rule_ids": [
+        "SS-SHELF-006"
+      ],
+      "scenario": "智药通渠道首次操作"
+    },
+    {
+      "expected_result": "限额检查先用旧计数+请求长度，过关后才去重；重复请求可能被提前拒绝",
+      "id": "SS-V-012",
+      "observation": "item_take_down_detail_log",
+      "rule_ids": [
+        "SS-SHELF-003"
+      ],
+      "scenario": "同一商品当天重复下架"
+    },
+    {
+      "expected_result": "只比较B2B上架集合；修复递增渠道version后删检查记录，实际重同步待验证",
+      "id": "SS-V-013",
+      "observation": "multiUpdateChannelStatusVersion",
+      "rule_ids": [
+        "SS-SHELF-001",
+        "SS-SHELF-002"
+      ],
+      "scenario": "主表与渠道表状态不一致"
+    },
+    {
+      "expected_result": "发Kafka状态事件后即删检查记录；ES异常回空/2000上限风险须验证",
+      "id": "SS-V-014",
+      "observation": "Kafka jzzc-item-shelfstatus",
+      "rule_ids": [],
+      "scenario": "主表与 ES 状态不一致"
+    },
+    {
+      "expected_result": "入口事务注解已注释；并发及部分写入风险待验证，不以version字段存在证明乐观锁",
+      "id": "SS-V-015",
+      "observation": "version 字段",
+      "rule_ids": [
+        "SS-SHELF-001"
+      ],
+      "scenario": "并发上下架同一商品"
+    },
+    {
+      "expected_result": "发送 itemChangeSendMqToClinicService，消息类型 ITEM_SHELF_STATUS",
+      "id": "SS-V-016",
+      "observation": "itemChangeSendMqToClinicService",
+      "rule_ids": [
+        "SS-SHELF-001"
+      ],
+      "scenario": "B2B 上架后诊所系统同步"
+    },
+    {
+      "expected_result": "发送 comparisonPushService，包含 baseNo、itemStoreId、saleStatus",
+      "id": "SS-V-017",
+      "observation": "comparisonPushService",
+      "rule_ids": [
+        "SS-SHELF-001"
+      ],
+      "scenario": "B2B 上架后比价中心同步"
+    },
+    {
+      "expected_result": "发送 itemShelfStatusToBeaconService，包含 itemStoreIds 和 shelfStatus",
+      "id": "SS-V-018",
+      "observation": "itemShelfStatusToBeaconService",
+      "rule_ids": [
+        "SS-SHELF-001"
+      ],
+      "scenario": "B2B 上架后灯塔同步"
+    },
+    {
+      "expected_result": "仅 B2B 渠道且上架/下架状态时发送，智药通不触发",
+      "id": "SS-V-019",
+      "observation": "无诊所/灯塔消息",
+      "rule_ids": [
+        "SS-SHELF-002"
+      ],
+      "scenario": "智药通渠道操作不触发诊所/灯塔"
+    },
+    {
+      "expected_result": "全部经营模式阻断并返回“店铺已关店，无法上架”",
+      "id": "SS-V-020",
+      "observation": "checkExplain、validIds",
+      "rule_ids": [
+        "SS-SHELF-007"
+      ],
+      "scenario": "店铺关店阻断上架"
+    },
+    {
+      "expected_result": "自营和三方阻断；合营放行",
+      "id": "SS-V-021",
+      "observation": "checkExplain、validIds",
+      "rule_ids": [
+        "SS-SHELF-007"
+      ],
+      "scenario": "核心证照缺失经营模式矩阵"
+    },
+    {
+      "expected_result": "全经营模式阻断；组合状态分别返回关店和证照注销原因；多个有效名称对前端仍返回字符串并以 `、` 连接；名称列表为空或全空白时使用通用文案并告警",
+      "id": "SS-V-022",
+      "observation": "失败原因数量和文案",
+      "rule_ids": [
+        "SS-SHELF-007"
+      ],
+      "scenario": "核心证照注销与组合状态"
+    },
+    {
+      "expected_result": "阻断上架，商品进入 storeInfoErrorSet，返回“店铺信息获取异常”，错误日志包含 storeId",
+      "id": "SS-V-023",
+      "observation": "商品被移出可上架集合，响应包含 STORE_INFO_ERROR_MSG",
+      "rule_ids": [
+        "SS-SHELF-007"
+      ],
+      "scenario": "商户中心调用失败"
+    },
+    {
+      "expected_result": "不上架，不写动态不可上架原因",
+      "id": "SS-V-024",
+      "observation": "渠道状态",
+      "rule_ids": [
+        "SS-SHELF-007"
+      ],
+      "scenario": "自动恢复固定执行完整上架校验"
+    },
+    {
+      "expected_result": "非null阻断DTO使新渠道待上架；RPC null时日志有空指针风险。已有渠道不在此新建分支改写",
+      "id": "SS-V-025",
+      "observation": "两个新渠道状态、历史记录",
+      "rule_ids": [
+        "SS-SHELF-006",
+        "SS-SHELF-007"
+      ],
+      "scenario": "新品双渠道自动上架门禁"
+    },
+    {
+      "expected_result": "V2只提示；V3移出valid并返回本级成本提示",
+      "id": "SS-V-026",
+      "observation": "validIds、checkExplain",
+      "rule_ids": [
+        "SS-SHELF-008"
+      ],
+      "scenario": "自营商品销售价低于本级核算成本价上架拦截"
+    },
+    {
+      "expected_result": "V2只提示；V3移出valid并返回上级成本提示",
+      "id": "SS-V-027",
+      "observation": "validIds、checkExplain",
+      "rule_ids": [
+        "SS-SHELF-008"
+      ],
+      "scenario": "自营商品销售价低于上级核算成本价上架拦截"
+    },
+    {
+      "expected_result": "跳过成本价核算比对，不因成本价被阻断",
+      "id": "SS-V-028",
+      "observation": "validIds、checkExplain",
+      "rule_ids": [
+        "SS-SHELF-008"
+      ],
+      "scenario": "合营/三方商品跳过核算成本价校验"
+    },
+    {
+      "expected_result": "不上架；构造changeType=19系统失败日志事件发Kafka→ES；该路径未调用DB日志Mapper",
+      "id": "SS-V-029",
+      "observation": "channelStatusDOListOn、item_change_log、ES",
+      "rule_ids": [
+        "SS-SHELF-005",
+        "SS-SHELF-008"
+      ],
+      "scenario": "缺货商品自动恢复上架核算成本价拦截与日志"
+    },
+    {
+      "expected_result": "移出待上架集合，不上架；写入 changeType=19、操作人为系统的失败日志并同步至 ES",
+      "id": "SS-V-030",
+      "observation": "upItemStoreIdList、item_change_log、ES",
+      "rule_ids": [
+        "SS-SHELF-005",
+        "SS-SHELF-008"
+      ],
+      "scenario": "取消指定开票员 MQ 自动上架成本价前置过滤与日志"
+    },
+    {
+      "expected_result": "code 6 为“套餐开始自动上架”，code 19 为“特价开始自动上架”",
+      "id": "SS-V-031",
+      "observation": "autoPutOndesc",
+      "rule_ids": [
+        "SS-SHELF-005"
+      ],
+      "scenario": "套餐/特价活动自动上架描述枚举"
+    },
+    {
+      "expected_result": "storeId 从商品记录自动推断并填充，门禁正常执行",
+      "id": "SS-V-032",
+      "observation": "verifyStoreOpenAndCoreLicenseMissing 调用参数 storeId 被自动填充",
+      "rule_ids": [
+        "SS-SHELF-007"
+      ],
+      "scenario": "storeId 自动填充"
+    },
+    {
+      "expected_result": "仅有效商品被上架，无效商品被过滤，updateShelfStatus 收到过滤后的 ID 列表",
+      "id": "SS-V-033",
+      "observation": "putOnCheckV2 被调用过滤有效 ID",
+      "rule_ids": [
+        "SS-SHELF-001",
+        "SS-SHELF-007"
+      ],
+      "scenario": "checkAndUpdateShelfStatus B2B 前置过滤"
+    },
+    {
+      "expected_result": "阻断上架，返回“店铺信息获取异常”，不判定为关店",
+      "id": "SS-V-034",
+      "observation": "isStoreInfoError 返回 true，商品进入 storeInfoErrorSet",
+      "rule_ids": [
+        "SS-SHELF-007"
+      ],
+      "scenario": "isStoreInfoError 空 storeCloseStatus"
+    },
+    {
+      "expected_result": "QO变1未恢复，核对局部原目标与QO目标差异，待运行",
+      "id": "SS-V-035",
+      "observation": "QO/日志/时间/MQ",
+      "rule_ids": [
+        "SS-SHELF-006"
+      ],
+      "scenario": "新ZYT混合渠道副作用"
+    },
+    {
+      "expected_result": "异常后继续，正阈值缺失可跳过门禁，待运行",
+      "id": "SS-V-036",
+      "observation": "是否执行计数",
+      "rule_ids": [
+        "SS-SHELF-003"
+      ],
+      "scenario": "限额配置异常"
+    },
+    {
+      "expected_result": "不承诺原子一致或无限重试，待运行",
+      "id": "SS-V-037",
+      "observation": "DB与缓存",
+      "rule_ids": [
+        "SS-SHELF-004"
+      ],
+      "scenario": "原因DB/Redis失败边界"
+    },
+    {
+      "expected_result": "PO未传渠道；null可能stream异常，待运行",
+      "id": "SS-V-038",
+      "observation": "PO渠道与返回",
+      "rule_ids": [
+        "SS-SHELF-008"
+      ],
+      "scenario": "公共校验渠道与空结果"
+    }
+  ]
+}

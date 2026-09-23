@@ -1,0 +1,248 @@
+{
+  "capability_count": 18,
+  "journey_count": 3,
+  "capabilities": [
+    {
+      "capability": "category-brand-tag",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "engineering-support",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "front-query-operations",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "integration-consistency",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "inventory",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "medical-insurance",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "multiple-code",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "price",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "product-admission",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "product-change-audit",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "product-master-data",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "product-pool",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "purchase-restriction",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "qualification-compliance",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "risk-control",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "sales-restriction",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "shelf-status",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    },
+    {
+      "capability": "supply-procurement",
+      "as_of": "2026-09-20",
+      "policy": {
+        "cadence_days": 30,
+        "sample_size": 5
+      },
+      "pending_count": 0,
+      "selected": [],
+      "remaining_count": 0,
+      "note": "只生成抽查队列；执行或重复执行不更新核验日期。完成逐项审校后用 review mark 记录。"
+    }
+  ],
+  "journeys": [
+    {
+      "asset_type": "journey",
+      "slug": "journey-order-pre-validation",
+      "total_edges": 4,
+      "pending_count": 0,
+      "pending": [],
+      "errors": []
+    },
+    {
+      "asset_type": "journey",
+      "slug": "journey-price-inventory-sync",
+      "total_edges": 4,
+      "pending_count": 0,
+      "pending": [],
+      "errors": []
+    },
+    {
+      "asset_type": "journey",
+      "slug": "journey-product-admission",
+      "total_edges": 2,
+      "pending_count": 0,
+      "pending": [],
+      "errors": []
+    }
+  ]
+}

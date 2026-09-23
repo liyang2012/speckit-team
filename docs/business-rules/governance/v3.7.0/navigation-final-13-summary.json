@@ -1,0 +1,467 @@
+{
+  "aliases_sha256": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+  "reviewed_at": "2026-09-20",
+  "capabilities": [
+    "engineering-support",
+    "product-change-audit",
+    "category-brand-tag",
+    "integration-consistency",
+    "risk-control",
+    "qualification-compliance",
+    "sales-restriction",
+    "purchase-restriction",
+    "price",
+    "supply-procurement",
+    "inventory",
+    "product-pool",
+    "multiple-code"
+  ],
+  "formal_marks": 168,
+  "by_kind": {
+    "gaps": 90,
+    "candidates": 78
+  },
+  "new_records": [
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "id": "COV-161E88A24BA6",
+      "status": "dismissed",
+      "notes": "新增“医保价格”是医保能力的完整主题词。已对照 MED-001/004/005/006/007/008 及 fillMedicalInsurancePrice 当前源码：类型/配置、分组缓存、区域事件、3→2→1地区命中与黑名单展示条件由医保规则承担，不是普通 PRICE 售价策略新增规则。关闭跨能力重复导航，不宣称缓存集合、MQ/ES交付或实时医保价已验证。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "id": "COV-3A76652AEBA2",
+      "status": "deferred",
+      "notes": "新增前台范围说明已对照 FQ-DETAIL/CACHE/PRICE 和 loadItemInfo 当前源码：PC 详情具名加载入口已定位；本段同时列出列表、APP、搜索、下单、取消等尚需分别核验场景，不能把局部入口提升为本能力完整调用链。按实际请求继续追踪连接与运行结果，保留 deferred。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "id": "COV-7D523BED1BB9",
+      "status": "dismissed",
+      "notes": "新增推荐检索词均为 FQ-DETAIL/CACHE/PRICE 已维护的 PC 详情、V1/V2基础详情缓存和价格/库存加载入口；对照 loadItemInfo 及其 getItemDetailFromEs 调用，属于跨能力重复导航，没有新增独立价格/库存规则。关闭的是重复导航，不是完整链或运行验证缺口。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "price",
+      "kind": "candidates",
+      "id": "CAND-16445F8B9BDA",
+      "status": "duplicate",
+      "notes": "新增推荐检索词均为 FQ-DETAIL/CACHE/PRICE 已维护的 PC 详情、V1/V2基础详情缓存和价格/库存加载入口；对照 loadItemInfo 及其 getItemDetailFromEs 调用，属于跨能力重复导航，没有新增独立价格/库存规则。关闭的是重复导航，不是完整链或运行验证缺口。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "price",
+      "kind": "candidates",
+      "id": "CAND-4D20FA35D352",
+      "status": "deferred",
+      "notes": "新增前台范围说明已对照 FQ-DETAIL/CACHE/PRICE 和 loadItemInfo 当前源码：PC 详情具名加载入口已定位；本段同时列出列表、APP、搜索、下单、取消等尚需分别核验场景，不能把局部入口提升为本能力完整调用链。按实际请求继续追踪连接与运行结果，保留 deferred。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "price",
+      "kind": "candidates",
+      "id": "CAND-C39EEFF079DC",
+      "status": "duplicate",
+      "notes": "新增“医保价格”是医保能力的完整主题词。已对照 MED-001/004/005/006/007/008 及 fillMedicalInsurancePrice 当前源码：类型/配置、分组缓存、区域事件、3→2→1地区命中与黑名单展示条件由医保规则承担，不是普通 PRICE 售价策略新增规则。关闭跨能力重复导航，不宣称缓存集合、MQ/ES交付或实时医保价已验证。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "id": "COV-3A76652AEBA2",
+      "status": "deferred",
+      "notes": "新增前台范围说明已对照 FQ-DETAIL/CACHE/PRICE 和 loadItemInfo 当前源码：PC 详情具名加载入口已定位；本段同时列出列表、APP、搜索、下单、取消等尚需分别核验场景，不能把局部入口提升为本能力完整调用链。按实际请求继续追踪连接与运行结果，保留 deferred。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "id": "COV-7D523BED1BB9",
+      "status": "dismissed",
+      "notes": "新增推荐检索词均为 FQ-DETAIL/CACHE/PRICE 已维护的 PC 详情、V1/V2基础详情缓存和价格/库存加载入口；对照 loadItemInfo 及其 getItemDetailFromEs 调用，属于跨能力重复导航，没有新增独立价格/库存规则。关闭的是重复导航，不是完整链或运行验证缺口。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "inventory",
+      "kind": "candidates",
+      "id": "CAND-16445F8B9BDA",
+      "status": "duplicate",
+      "notes": "新增推荐检索词均为 FQ-DETAIL/CACHE/PRICE 已维护的 PC 详情、V1/V2基础详情缓存和价格/库存加载入口；对照 loadItemInfo 及其 getItemDetailFromEs 调用，属于跨能力重复导航，没有新增独立价格/库存规则。关闭的是重复导航，不是完整链或运行验证缺口。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    },
+    {
+      "capability": "inventory",
+      "kind": "candidates",
+      "id": "CAND-4D20FA35D352",
+      "status": "deferred",
+      "notes": "新增前台范围说明已对照 FQ-DETAIL/CACHE/PRICE 和 loadItemInfo 当前源码：PC 详情具名加载入口已定位；本段同时列出列表、APP、搜索、下单、取消等尚需分别核验场景，不能把局部入口提升为本能力完整调用链。按实际请求继续追踪连接与运行结果，保留 deferred。 本次未改业务源码；维护责任待指定，后续完整链或运行核验以具体请求、配置、消息及投影证据为条件，复核日期沿治理计划为2026-10-19。"
+    }
+  ],
+  "id_migrations": [
+    {
+      "capability": "purchase-restriction",
+      "kind": "gaps",
+      "old_id": "COV-B39982615A86",
+      "id": "COV-C305B5DCEA52",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-1F6DFD30DCDA",
+      "id": "COV-3EE743BE2D1F",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-20DF8D88082F",
+      "id": "COV-A47402C5C56F",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-3D4C97CC07BB",
+      "id": "COV-6965E6F3F249",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-46809C8E01D6",
+      "id": "COV-23CD668A64A4",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-665C4CFE6B9C",
+      "id": "COV-3482AF11601E",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-704219C3E28A",
+      "id": "COV-6169B7228097",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-8C2A4911BB1C",
+      "id": "COV-6EA5030CD793",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-9D7BFD6C971D",
+      "id": "COV-BDF4A6846A23",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-AC0699C284EA",
+      "id": "COV-230BB6CAE5C1",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-BE6DB5B86B67",
+      "id": "COV-964E95A1BAB1",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-C05A683BCC24",
+      "id": "COV-83B4D8E64DAE",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-CFB72793D3F0",
+      "id": "COV-A349790D5C0B",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-DA0BB6CAA0D5",
+      "id": "COV-4995A337F83F",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-DAE9A7444708",
+      "id": "COV-B9CD82CF417C",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-E63751D0DF2E",
+      "id": "COV-6990F89E738F",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "gaps",
+      "old_id": "COV-FB2BC4DFD4CD",
+      "id": "COV-D46ADFAAF865",
+      "status": "deferred"
+    },
+    {
+      "capability": "price",
+      "kind": "candidates",
+      "old_id": "CAND-ECA07D1F8775",
+      "id": "CAND-732DF3902D95",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-417B064A6039",
+      "id": "COV-5942D58D9E4C",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-4AD463C440AC",
+      "id": "COV-FCF004F9C816",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-4EC3573D8B7A",
+      "id": "COV-5A48DEF3747C",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-503790955321",
+      "id": "COV-CA6CF783DF53",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-524FE04EA18E",
+      "id": "COV-7CBEB7C83E74",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-67A984AE4060",
+      "id": "COV-3191D1DD810F",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-704219C3E28A",
+      "id": "COV-6169B7228097",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-A4E8A5DE98E3",
+      "id": "COV-B512C4F0E66B",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-AAE455C8BE65",
+      "id": "COV-82BF8D1258DE",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-AC0699C284EA",
+      "id": "COV-230BB6CAE5C1",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-BE6DB5B86B67",
+      "id": "COV-964E95A1BAB1",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-C238BD3887EF",
+      "id": "COV-6DA3ED22D129",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-D0E55C62860C",
+      "id": "COV-46FF7DCF1E96",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-D2DD5D0E7608",
+      "id": "COV-FBA0EA18F40E",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-E0CBBF8DC61B",
+      "id": "COV-3E4F4C014046",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-E3FD25E1DD47",
+      "id": "COV-25A609E48C3F",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "gaps",
+      "old_id": "COV-EC78B337BBB6",
+      "id": "COV-EC726498A0AC",
+      "status": "deferred"
+    },
+    {
+      "capability": "inventory",
+      "kind": "candidates",
+      "old_id": "CAND-CB19163ED4DA",
+      "id": "CAND-28B859C8B53B",
+      "status": "deferred"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-0DDD8E9C29BF",
+      "id": "COV-E1E817904BFC",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-3307531566E3",
+      "id": "COV-A50C2EEC241B",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-3666DA7C6F57",
+      "id": "COV-AD20B5EDE034",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-3888F8CDA056",
+      "id": "COV-062B9E3B6765",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-60AAA53B466F",
+      "id": "COV-CC096B3F6E81",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-6C0D5DAB5E5F",
+      "id": "COV-C0C850A78775",
+      "status": "deferred"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-6D38FB357F0D",
+      "id": "COV-B569F7C0ECE4",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-7E37EC2FC65B",
+      "id": "COV-B4286E442281",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-8C0CC801B83D",
+      "id": "COV-B4D49A598BF5",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-97E45E46D51F",
+      "id": "COV-5ABACD271D9E",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-B9205302050F",
+      "id": "COV-16A42040094C",
+      "status": "deferred"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-CBA64F74C1CB",
+      "id": "COV-E1F75CDABB4C",
+      "status": "promoted"
+    },
+    {
+      "capability": "product-pool",
+      "kind": "gaps",
+      "old_id": "COV-F4BB968887B9",
+      "id": "COV-A0E30E0349B6",
+      "status": "promoted"
+    }
+  ],
+  "preserved_old_deferred": 108,
+  "validation_errors": [],
+  "history_and_state_invariants": "passed; same-ID previous record appended to history, retired old IDs unchanged, unaffected records unchanged, all old dispositions preserved",
+  "current_queue_totals": {
+    "gaps": {
+      "total": 325,
+      "statuses": {
+        "deferred": 172,
+        "confirmed": 82,
+        "resolved": 3,
+        "promoted": 62,
+        "dismissed": 6
+      },
+      "pending": 0
+    },
+    "candidates": {
+      "total": 160,
+      "statuses": {
+        "duplicate": 31,
+        "deferred": 115,
+        "promoted": 10,
+        "out_of_scope": 4
+      },
+      "pending": 0
+    }
+  }
+}

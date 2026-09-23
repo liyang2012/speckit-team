@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "rule_id": "PA-APPLY-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "补齐 authType 签署分流、先落库及 ERP 捕获异常边界。",
+  "source_hashes": {
+    "rules/PA-APPLY-001.md": "46ccb93153c034a7dd239ef2f6ed8e8ab148b8686a2d81bfbbcc9dc6f9665eed",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java": "13767d7aeb15716f62d708d2de564c8dbab9f243b5475445e2c4ccacccfb2e84",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/impl/ItemOldSales2ApplyServiceImpl.java": "6ce2b89cfb12de8418a3349efc6c6a633af91a8c2e6775e08c1fcb660d1ba930"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "当前 saveSalesApply 新品 authType 空置 TO_SUBMIT，0/1 MQ，2 同步手签；普通 ERP 回写 billId/erpNo，共享审核回写 erpNo 与审核记录。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/impl/ItemOldSales2ApplyServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "saveSalesApply 事务注释，先申码/证照写库再外调；ItemOldSales2ApplyServiceImpl 事务同样注释，分布式锁不提供跨系统回滚。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/impl/ItemOldSales2ApplyServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "历史消息先补 branchId 再分共享/普通；普通分支 ERP billId 成功后才调用非新品主数据；手签失败提前返回，尾部清洗不执行。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/impl/ItemOldSales2ApplyServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "普通 handle 内 catch 记录失败而不重抛，finally 更新；共享异常可逃逸到16次计数边界，获取锁失败直接返回。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/salesapply/service/impl/ItemOldSales2ApplyServiceImpl.java"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-09-20",
+  "reviewer": "Codex",
+  "scope": "仅 integration-consistency/README.md 与 product-pool/README.md 当前导航事实；不修改规则卡、审校状态、历史或生产源码",
+  "basis": "复用当前已审规则并局部打开必要源码/配置核验导航，不代表重新全源码审计",
+  "runtime_verified": false,
+  "files": [
+    {
+      "path": "docs/business-rules/integration-consistency/README.md",
+      "before_sha256": "9f7f75e172adf7782c3330c4701356832155ce17f07c40ca4463abb2bca9bebb",
+      "after_sha256": "50ab429c964421ac8d9bc19907fe9bd4a204cb86427a87d0d665df1701e1086a",
+      "changes": [
+        {
+          "before_line": 5,
+          "before_end_line": 5,
+          "after_line": 5,
+          "after_end_line": 5,
+          "before": "本能力覆盖商品域中跨系统数据同步、投影维护、补偿修复和集成基础设施的全部业务规则。包括：",
+          "after": "本能力记录六张规则卡中具名入口的源码与配置事实，覆盖事务后回调、Kafka 发送与 Redis 消费、DataX 样例、重试、电子首营和任务适配。它不是全部消费者、同步表或补偿任务的完整清单。"
+        },
+        {
+          "before_line": 7,
+          "before_end_line": 16,
+          "after_line": 7,
+          "after_end_line": 12,
+          "before": "- **MQ投影管道**：128个RocketMQ消费者 + 40个RabbitMQ队列 + Kafka ES同步，将DB变更投影到ES/Redis/外围系统\n- **事务后MQ发送**：`TransactionSynchronizationManager.afterCommit()` 模式确保DB事务成功后才发MQ\n- **Kafka→ES投影**：16+Kafka topic驱动ES索引部分更新，通过 `EsCommonOptionServiceImpl` 统一发送\n- **DataX数据同步**：37+表通过Hermes CDC增量 + JDBC定时全量从Oracle ERP同步到MySQL/ES/Redis\n- **ERP集成**：流通ERP HTTP调用、电商ERP MQ回调、AMS库存变更接口\n- **电子首营(DZSY)**：双向集成——推送申码/证照，拉回效期/盖章文件/驳回通知\n- **补偿修复任务**：67+XXL-Job定时任务 + 4个@Scheduled刷新 + 21种通用批处理handleType\n- **重试与死信**：RocketMQ最多16次重试、RabbitMQ同队列重试、特殊死信队列模式\n- **Redis投影**：库存Lua原子操作、Kafka驱动部分更新、全量ES→Redis同步\n- **跨系统事件源**：消费来自商户中心、订单中心、营销中心、开放平台等10+外部域的事件",
+          "after": "- **事务后回调**：核验价格、库存、活动标签和证照样例的注册条件及发送边界；回调可以发送 MQ 或调用 RPC，提交后失败不回滚已提交 DB。\n- **投影维护**：核验 Kafka 更新事件生产与本地 Redis 合并消费；ES 消费器、Logstash 落盘和实际监听状态未验证。\n- **DataX 配置**：核验 ERP realtime 的 FDG 库存双通道和药九九商品级价格 Service 两个样例；它们属于独立链路。\n- **重试与死信**：按消费者区分精确次数分支、吞错和框架配置，不设统一“最多 16 次”保证。\n- **电子首营**：核验具名申请、证照与回传入口的分流，外部服务返回及实际交付另行确认。\n- **补偿与刷新**：核验具名 XXL-Job 适配方法、处理类型枚举和定时缓存刷新；任务声明或成功返回不证明补偿完成。"
+        },
+        {
+          "before_line": 20,
+          "before_end_line": 22,
+          "after_line": 16,
+          "after_end_line": 18,
+          "before": "- 各业务能力内部的DB操作逻辑属于各自能力域（如价格策略计算属于 `price`）\n- 前台查询的缓存读取属于 `front-query-operations`（本能力仅负责缓存的写入和维护）\n- 各能力域内部的Dubbo API业务逻辑不属于集成范畴",
+          "after": "- 各业务能力内部的 DB 和 Dubbo 业务逻辑由对应能力维护；前台缓存读取属于 `front-query-operations`。\n- 其他消费者、DataX 表、定时任务和外部域调用只作为后续定位候选，不由样例审校推定已覆盖。\n- 本轮不连接中间件、不执行同步或补偿；环境实际值、并发、投递、调度、延迟和最终一致性均未运行验证。"
+        },
+        {
+          "before_line": 35,
+          "before_end_line": 34,
+          "after_line": 31,
+          "after_end_line": 44,
+          "before": "",
+          "after": "下列是相互独立的源码/配置样例，不表示统一执行顺序或全域交付保证。\n\n```text\n具名事务入口 -> 按各自条件注册 afterCommit -> MQ 或 RPC 调用\n                                                -> 外围处理未验证\n\nKafka 更新事件生产 -> 外部 ES 消费/落盘（未验证）\nKafkaToRedisConsumer -> 索引/版本门禁 -> RedisConsumerSave 局部合并或删除\n\nERP FDG 库存：Hermes 或 JDBC 定时触发 -> Repo 回查 -> item_warehouse_storage\n药九九商品级价格：独立 schema/Service -> ScheduleController -> PriceSyncToRedisService\n\n具名 XXL-Job/定时刷新 -> 参数与初始化门禁 -> 业务委托或清空再加载\n                                            -> 实际调度与恢复效果未验证"
+        },
+        {
+          "before_line": 36,
+          "before_end_line": 48,
+          "after_line": 46,
+          "after_end_line": 45,
+          "before": "Oracle ERP (ERPDATA.*)\n    │\n    ├── Hermes CDC (增量) ──→ datax-item-erp / datax-item-yjj\n    │                              │\n    │                              ├── JDBC write → MySQL (itemdb/purchasedb)\n    │                              ├── JDBC write → Oracle OPENDB\n    │                              └── Service HTTP → jzt-item-web ScheduleController\n    │                                                     │\n    │                                                     ├── ES/Kafka writes\n    │                                                     ├── Redis writes\n    │                                                     └── RocketMQ → jzt-item-consumer\n    │\n    └── JDBC cron (8min) ──→ datax-item-erp (全量兜底)",
+          "after": ""
+        },
+        {
+          "before_line": 50,
+          "before_end_line": 74,
+          "after_line": 47,
+          "after_end_line": 47,
+          "before": "jzt-item-cc (核心服务)\n    │\n    ├── DB事务 + afterCommit MQ → jzt-item-consumer (128 listeners)\n    ├── Kafka produce (16+ topics) → ES sync pipeline\n    ├── Redis direct write → 库存/价格/标签缓存\n    └── Dubbo API (80+) → 营销/交易/物流/ERP/合规\n\njzt-item-consumer (异步投影)\n    │\n    ├── RocketMQ 消费 (128 listeners: core 25 + nocore 103)\n    ├── RabbitMQ 消费 (40 queues)\n    ├── Kafka 消费 (HYS限销增量)\n    ├── XXL-Job (17+ 定时补偿)\n    └── 投影目标: MySQL / Redis / ES / DZSY / ERP\n\n外部系统事件源:\n    商户中心 ──→ 证照注销/开关店/上下架\n    订单中心 ──→ 订单驱动状态变更\n    营销中心 ──→ 一品多码活动品创建\n    开放平台 ──→ 三方商品/价格/库存同步\n    电商ERP  ──→ 退库/供应/拒收回调\n    DZSY     ──→ 效期变更/驳回/盖章报告\n    LMIS     ──→ 库存效期增量\n    比价中心 ──→ 价格对比/推荐标签\n```",
+          "after": "FDG 样例声明 JDBC cron 为 `1 */8 * * * * *`；调度间隔不是执行完成时限，不保证 Hermes 延迟后 8 分钟内完成兜底。两条 DataX 链路的具体证据见 IC-DATAX-001。"
+        },
+        {
+          "before_line": 78,
+          "before_end_line": 78,
+          "after_line": 51,
+          "after_end_line": 51,
+          "before": "| 类型 | 入口 | 位置 |",
+          "after": "| 类型 | 当前具名入口 | 规则与范围 |"
+        },
+        {
+          "before_line": 80,
+          "before_end_line": 89,
+          "after_line": 53,
+          "after_end_line": 58,
+          "before": "| RocketMQ | 128 listeners (core+nocore) | jzt-item-consumer |\n| RabbitMQ | 40 queues (event + fanout) | jzt-item-consumer |\n| Kafka | HysKafkaConsumer | jzt-item-consumer |\n| XXL-Job | 17+ handlers | jzt-item-consumer |\n| XXL-Job | 67+ handlers | jzt-item-cc |\n| HTTP Controller | ScheduleController (DataX服务入口) | jzt-item-web |\n| HTTP Controller | OutApiController (ERP AMS回调) | jzt-item-web |\n| MQ Producer | 95+ RocketMQ producers | jzt-item-cc |\n| Kafka Producer | EsCommonOptionServiceImpl (16+ topics) | jzt-item-cc |\n| DataX | initdata + realtime (Hermes CDC + JDBC) | datax-item-erp / datax-item-yjj |",
+          "after": "| MQ 生产 | CC `MqSendMsgUtil` 及规则列出的事务调用方 | IC-TXMQ-001；发送器不统一注册事务回调 |\n| Kafka / Redis | `EsCommonOptionServiceImpl`、`KafkaToRedisConsumer`、`RedisConsumerSave` | IC-ESPROJ-001；发送和本地消费边界 |\n| 重试 / 死信 | `AutoCrossStoreApplyListener`、`ItemValidityIncrementRetryHandler`、`HysKafkaConsumer` | IC-RETRY-001；按入口核验 |\n| DataX / HTTP | FDG schema/Repo、商品级价格 schema、`ScheduleController` | IC-DATAX-001；两个独立样例 |\n| 电子首营 | `ItemSalesApplyApiImpl`、`JzzcLicenseValidityListener` 及具名回传消费者 | IC-DZSY-001；分流与外部边界 |\n| 任务 / 缓存 | Consumer `XxlJobHandler#itemCommonJobHandler`、CC 医保初始化适配、`CommonMemoryCacheApiImpl#jobTaxClassifyMemoryList` | IC-COMPEN-001；不据入口存在认定恢复完成 |"
+        },
+        {
+          "before_line": 93,
+          "before_end_line": 93,
+          "after_line": 62,
+          "after_end_line": 62,
+          "before": "### core vs nocore 分离",
+          "after": "CC `MqSendMsgUtil#getRocketMqTemplate` 按 Topic 的 `core_` 前缀选择注入的 `coreBizRocketMQTemplate`，其余选择 `rocketMQTemplate`。这是生产端模板选择；实际 NameServer、监听启用和集群投递须核验部署配置，不能由消费者包名推断。"
+        },
+        {
+          "before_line": 95,
+          "before_end_line": 97,
+          "after_line": 64,
+          "after_end_line": 64,
+          "before": "RocketMQ listener分为两个包：\n- **core**（25个）：关键路径，使用独立NameServer（`coreBizRocketMQTemplate`），topic以`core_`前缀\n- **nocore**（103个）：标准路径，使用默认NameServer（`rocketMQTemplate`）",
+          "after": "普通 `syncSend` 捕获发送异常并记录；`syncSendStrict` 有独立的失败处理。该工具不负责统一注册 `afterCommit`，更不能保证消息与 DB 最终一致。"
+        },
+        {
+          "before_line": 99,
+          "before_end_line": 106,
+          "after_line": 66,
+          "after_end_line": 66,
+          "before": "### MQ发送路由（CC侧）\n\n```\nMqSendMsgUtil.send()\n  │\n  ├── topic.startsWith(\"core_\") → coreBizRocketMQTemplate (独立集群)\n  └── 其他 → rocketMQTemplate (默认集群)\n```",
+          "after": "消费者重试以具体实现为准：AutoCrossStoreApplyListener 的异常分支在次数恰为 3 时返回，JzzcLicenseValidityListener 为 4，SalesApplyRejectedFromDzsyListener 为 16；其他次数仍可能抛出。RabbitMQ SAME 配置和死信 TTL 也不构成无限重试或固定完成时限的证明。"
+        },
+        {
+          "before_line": 112,
+          "before_end_line": 113,
+          "after_line": 72,
+          "after_end_line": 73,
+          "before": "| [datax-erp-dzsy-integration.md](lifecycle/datax-erp-dzsy-integration.md) | DataX双通道同步、ERP集成、DZSY双向集成的完整数据流 |\n| [mq-projection-pipeline.md](lifecycle/mq-projection-pipeline.md) | MQ投影管道：事务后MQ发送、128个Consumer listener、Kafka->ES投影、Redis同步 |",
+          "after": "| [datax-erp-dzsy-integration.md](lifecycle/datax-erp-dzsy-integration.md) | FDG 库存、商品级价格和电子首营具名入口导航；独立链路分别核验 |\n| [mq-projection-pipeline.md](lifecycle/mq-projection-pipeline.md) | 局部事务回调、Kafka/Redis 投影、重试与任务边界 |"
+        },
+        {
+          "before_line": 119,
+          "before_end_line": 119,
+          "after_line": 79,
+          "after_end_line": 79,
+          "before": "| IC-TXMQ-001 | 事务后MQ发送保证最终一致 | [rules/IC-TXMQ-001.md](rules/IC-TXMQ-001.md) |",
+          "after": "| IC-TXMQ-001 | 局部事务后回调与发送失败边界 | [rules/IC-TXMQ-001.md](rules/IC-TXMQ-001.md) |"
+        },
+        {
+          "before_line": 121,
+          "before_end_line": 123,
+          "after_line": 81,
+          "after_end_line": 83,
+          "before": "| IC-DATAX-001 | DataX Hermes CDC + JDBC兜底双通道同步 | [rules/IC-DATAX-001.md](rules/IC-DATAX-001.md) |\n| IC-RETRY-001 | MQ重试策略与死信处理 | [rules/IC-RETRY-001.md](rules/IC-RETRY-001.md) |\n| IC-DZSY-001 | 电子首营双向集成 | [rules/IC-DZSY-001.md](rules/IC-DZSY-001.md) |",
+          "after": "| IC-DATAX-001 | FDG库存双通道配置、SCN字段保护与Service样例 | [rules/IC-DATAX-001.md](rules/IC-DATAX-001.md) |\n| IC-RETRY-001 | 按消费者区分重试、阈值吞错与死信配置 | [rules/IC-RETRY-001.md](rules/IC-RETRY-001.md) |\n| IC-DZSY-001 | 电子首营按入口分流与双向回传边界 | [rules/IC-DZSY-001.md](rules/IC-DZSY-001.md) |"
+        },
+        {
+          "before_line": 126,
+          "before_end_line": 126,
+          "after_line": 86,
+          "after_end_line": 88,
+          "before": "## Kafka Topic 清单（ES投影）",
+          "after": "## Kafka Topic 候选导航（未逐项审校）\n\n下表保留既有检索线索，不计作本轮完整 Topic 覆盖；生产者、目标字段、配置加载和实际投影需逐项打开源码确认。已审范围以 IC-ESPROJ-001 及相应业务能力规则为准。"
+        },
+        {
+          "before_line": 147,
+          "before_end_line": 147,
+          "after_line": 109,
+          "after_end_line": 109,
+          "before": "## DataX同步表（主要）",
+          "after": "## DataX 已审样例"
+        },
+        {
+          "before_line": 149,
+          "before_end_line": 149,
+          "after_line": 111,
+          "after_end_line": 111,
+          "before": "| 同步方向 | 表/域 | 同步方式 |",
+          "after": "| 链路 | 配置与目标 | 当前边界 |"
+        },
+        {
+          "before_line": 151,
+          "before_end_line": 157,
+          "after_line": 113,
+          "after_end_line": 123,
+          "before": "| ERP→MySQL | item_store_info | Hermes + JDBC(8min) |\n| ERP→MySQL | item_storage (per-warehouse) | Hermes + JDBC(8min) |\n| ERP→MySQL | supply_order / purchase_order | Hermes + JDBC(8min) |\n| ERP→Redis | 库存/价格 | Service HTTP |\n| ERP→ES | 价格策略/限销/分类 | Kafka + Service |\n| MySQL→Oracle | OPENDB.JZZC_STORE_ITEM | Hermes + JDBC(8min) |\n| MySQL→ES | 全量初始化 | initdata batch |",
+          "after": "| ERP FDG 库存 | `merchandiseStorageWarehouseSchemaFDG.yml` 经 `merchandiseStorageRepo.yml` 写 `item_warehouse_storage` | Hermes/JDBC 触发；SQL 的 SCN 条件只保护列出的三个更新字段，物理键与并发未验证 |\n| 药九九商品级价格 | `SyncMerchandiseLevelPriceToRedisSchema.yml` 经 Service HTTP 调用 `/job/jzt/item/merchandiseLevel/toRedis` | 独立价格链路；配置存在不证明线上加载或 Redis 已更新 |\n\n其他同步表、initdata、Oracle 回写或外围数据流另行定位，不把上述样例扩展为全部 DataX 范围。\n\n## 当前证据与完成边界\n\n2026-09-20 仅按现有已审规则与必要当前源码修正本页导航；规则审校日期分别保留在规则卡和 review.json。版本基线见 [.wiki-state.json](.wiki-state.json)，待执行业务场景见 [生命周期验证矩阵](verification/lifecycle-cases.md)。\n\n源码调用、配置声明、任务返回、消息发送和最终交付分别核验。跨系统完成须取得各投影及外围系统的实际证据；本页不认定运行验收通过。\n"
+        }
+      ]
+    },
+    {
+      "path": "docs/business-rules/product-pool/README.md",
+      "before_sha256": "52d2e4f57866a111f8f22adb565b17217a2dafb85898fccd101ac073289dd61d",
+      "after_sha256": "5eaf00e5d18d8716ae1b9610477526fd2c48d7bdce47363f652df7169f705049",
+      "changes": [
+        {
+          "before_line": 10,
+          "before_end_line": 10,
+          "after_line": 10,
+          "after_end_line": 10,
+          "before": "- 店铺后台（商户/门店/供应商视角）：单店商品池隔离、合营商户行级权限隔离、三方店铺商品池",
+          "after": "- 店铺后台（商户/门店/供应商视角）：按请求店铺、商户和经营模式装配查询范围；可信身份绑定及三方独立入口的完整权限边界另行核验"
+        },
+        {
+          "before_line": 12,
+          "before_end_line": 12,
+          "after_line": 12,
+          "after_end_line": 12,
+          "before": "- 列表查询互斥状态短路拦截与深度分页熔断",
+          "after": "- V1 列表互斥状态短路与未动销 pageIndex 上限；不推广到全部入口"
+        },
+        {
+          "before_line": 14,
+          "before_end_line": 14,
+          "after_line": 14,
+          "after_end_line": 14,
+          "before": "- 众采后台与店铺后台导出差异化字段脱敏、列头自适应与上限控制",
+          "after": "- 声明导出入口的表头选择、独立数量预检与 V2 游标参数；文件生成、任务重试和全面脱敏未验证"
+        },
+        {
+          "before_line": 48,
+          "before_end_line": 50,
+          "after_line": 48,
+          "after_end_line": 50,
+          "before": "| 店铺后台 | 商家/门店后台，严格限定单一店铺与商户身份的数据隔离管理端 | 入驻商户、单店运营、合营供应商 |\n| Tab 类型 (ItemStoreListTabEnum) | 已上架(1)、待上架(2)、库存预警(3)、全部无Tab(4)、未动销(5)、首营审核中(6)等分类 | 商品池页面导航 |\n| 在途订单提示 | 统计近一个月内处于待支付、待接单、待发货状态的订单，提示商品存在锁库或履约在途 | 商品池列表行对象 |",
+          "after": "| 店铺后台 | 商家/门店后台；请求店铺和商户参数参与查询，当前列明入口不证明与可信身份强制绑定 | 入驻商户、单店运营、合营供应商 |\n| Tab 类型 (ItemStoreListTabEnum) | 已上架(1)、库存预警(2)、未动销(3)、待上架(4)、首营审核中(5)、无Tab(6)等；枚举存在不代表每个入口均支持 | 商品池页面导航 |\n| 在途订单提示 | V1 对非空结果查询状态1/4/7/8/17/18、起始时间为当前时间向前一个日历月的订单并填充；外部状态含义和实时性另验 | 商品池列表行对象 |"
+        },
+        {
+          "before_line": 54,
+          "before_end_line": 53,
+          "after_line": 54,
+          "after_end_line": 55,
+          "before": "",
+          "after": "以下分支属于不同入口，数量统计与导出不是每次列表查询的必经后续。\n"
+        },
+        {
+          "before_line": 55,
+          "before_end_line": 60,
+          "after_line": 57,
+          "after_end_line": 61,
+          "before": "发起查询请求 (众采端 / 店铺端)\n  -> 权限与店铺范围装配 (POOL-AUTH-001)\n  -> Tab 状态与互斥门禁判定 (POOL-TAB-001)\n  -> 底层 DB / ES 存储检索 & Tab 数量统计 (POOL-COUNT-001)\n  -> 多源在途订单、销量、比价、活动品数据后置组装 (POOL-AGG-001)\n  -> 列表格式化输出 / 差异化脱敏导出 (POOL-EXPORT-001)",
+          "after": "V1 列表 -> 请求范围装配 -> Tab 互斥/分支 -> 列表服务 -> 非空结果的订单/销量/比价等组装\nV1 数量 -> ZAD/ERP 标记装配 -> 各计数按自身过滤条件查询\nV1 导出 -> 按方法与 Tab 查询 -> 选择表头与响应；downloadCheck 是独立预检入口\nV2 列表 -> 查询 -> 按 isLoadPriceComparison 选择是否加载比价\nV2 导出 -> echoInfo/searchAfter 参数续传 -> 返回数据与下一游标"
+        },
+        {
+          "before_line": 62,
+          "before_end_line": 61,
+          "after_line": 63,
+          "after_end_line": 64,
+          "before": "",
+          "after": "\nV1 范围装配不能证明可信身份绑定；互斥返回之前可能已查询销售店铺。身份隔离、外调失败处理及导出调度分别核验。"
+        },
+        {
+          "before_line": 67,
+          "before_end_line": 70,
+          "after_line": 70,
+          "after_end_line": 73,
+          "before": "| Web Controller | `item2/jzt-item-web` | `ItemStoreInfoController` | 众采/店铺端商品池列表、数量统计、导出入口与权限聚合 |\n| Web Controller | `item2/jzt-item-web` | `ItemStoreInfoV2Controller` | 基于 ES V2 引擎的高性能商品池列表与游标导出 |\n| Web Controller | `item2/jzt-item-web` | `ItemThirdStoreInfoController` | 三方店铺商品池列表、Tab 统计与操作入口 |\n| Dubbo Service | `item2/jzt-item-cc` | `ItemStoreInfoApiImpl` | 底层门店商品 DB/ES 持久化检索、Tab 数量实时聚合统计 |",
+          "after": "| Web Controller | `item2/jzt-item-web` | `ItemStoreInfoController` | V1 列表参数装配、数量统计、导出及独立预检；不以参数装配证明授权 |\n| Web Controller | `item2/jzt-item-web` | `ItemStoreInfoV2Controller` | V2 商品池列表、可选比价和游标导出；性能未运行验证 |\n| Web Controller | `item2/jzt-item-web` | `ItemThirdStoreInfoController` | `thirdFindItemStoreList` 为已定位的三方列表入口；其完整统计/权限差异另行核验 |\n| Dubbo Service | `item2/jzt-item-cc` | `ItemStoreInfoApiImpl` | `findItemPoolCount` 返回各自过滤口径的 V1 计数；多次查询不构成一致快照 |"
+        },
+        {
+          "before_line": 80,
+          "before_end_line": 81,
+          "after_line": 83,
+          "after_end_line": 84,
+          "before": "| [POOL-AUTH-001](rules/POOL-AUTH-001.md) | 商品池双端数据权限与店铺隔离门禁 | 有效 |\n| [POOL-TAB-001](rules/POOL-TAB-001.md) | 商品池Tab分类与互斥状态过滤门禁 | 有效 |",
+          "after": "| [POOL-AUTH-001](rules/POOL-AUTH-001.md) | 商品池查询范围装配与身份校验边界 | 有效 |\n| [POOL-TAB-001](rules/POOL-TAB-001.md) | 商品池 Tab 映射与 V1 互斥返回规则 | 有效 |"
+        },
+        {
+          "before_line": 83,
+          "before_end_line": 84,
+          "after_line": 86,
+          "after_end_line": 87,
+          "before": "| [POOL-AGG-001](rules/POOL-AGG-001.md) | 商品池多源数据聚合与后置填充规则 | 有效 |\n| [POOL-EXPORT-001](rules/POOL-EXPORT-001.md) | 众采后台与店铺后台导出差异化脱敏与限流规则 | 有效 |",
+          "after": "| [POOL-AGG-001](rules/POOL-AGG-001.md) | 商品池 V1 聚合顺序与 V2 可选比价 | 有效 |\n| [POOL-EXPORT-001](rules/POOL-EXPORT-001.md) | 商品池导出列选择、独立预检与 V2 游标参数 | 有效 |"
+        },
+        {
+          "before_line": 88,
+          "before_end_line": 91,
+          "after_line": 91,
+          "after_end_line": 95,
+          "before": "- 众采后台与店铺后台在列表查询与统计时严格执行对应权限判定（跨店聚合 vs 单店单商户隔离）；\n- 互斥状态组合下可靠短路返回空列表，不产生多余底层查询；\n- 辅助外部数据调用失败时安全降级，不阻断主列表展现；\n- 众采后台无 Tab 导出可靠屏蔽销售渠道与智药通渠道。",
+          "after": "- V1 列表按当前请求条件装配店铺范围；可信登录身份与店铺/供应商绑定须另查外围拦截链，不认定租户隔离已验证。\n- V1 命中两类互斥条件时返回空分页并跳过后续列表服务；此前的店铺集合查询不被撤回。未动销限制的是 pageIndex > 20000。\n- 数量统计分别观察各字段过滤条件，不要求当前方法已提供统一事务快照或供应商隔离。\n- V1 订单、销量、比价等外调及 V2 比价异常没有统一局部降级保证；逐项取得实际返回或异常证据。\n- NO_TAB 的 `getHeaders` 不加入销售渠道列，不过滤智药通商品行。独立 `downloadCheck` 命中分支才检查 0/10000 边界；所有导出是否必经预检、文件生成与任务重试仍未验证。"
+        },
+        {
+          "before_line": 98,
+          "before_end_line": 98,
+          "after_line": 102,
+          "after_end_line": 102,
+          "before": "业务范围维度：众采后台（平台跨店统揽） vs 店铺后台（单店单商户隔离）",
+          "after": "业务范围维度：V1列表、V1数量、V1导出/独立预检、V2列表/导出；店铺和供应商参数不等于身份隔离"
+        },
+        {
+          "before_line": 102,
+          "before_end_line": 106,
+          "after_line": 106,
+          "after_end_line": 110,
+          "before": "必要结果：多租户隔离、互斥短路、数据丰富、导出脱敏与限流\n必须保持的不变量：供应商绝不可跨商户查合营品；已上架Tab选待上架必返回空；导出超10000必拦截\n失败与补偿入口：降级日志记录、任务中心重试\n验证案例：POOL-V-001 ~ POOL-V-008\n来源冲突检查：无冲突",
+          "after": "必要结果：按对应入口核对范围装配、互斥返回、独立计数、增强字段、表头和游标；可信身份与外部交付单独验证\n当前源码约束：V1已上架Tab配非上架状态、待上架Tab配上架状态返回空；命中downloadCheck分支时count为0或超过10000拒绝；不推导所有导出必经预检\n失败与补偿入口：逐个外调确认异常；仅三方导单系数局部catch已定位，任务中心重试及文件生成未验证\n验证案例：以 verification/lifecycle-cases.md 的当前源码预期为准，业务测试未执行\n来源冲突检查：旧隔离、降级和导出保证已按当前规则收窄；外围鉴权与交付仍待运行证据"
+        },
+        {
+          "before_line": 112,
+          "before_end_line": 113,
+          "after_line": 116,
+          "after_end_line": 117,
+          "before": "- 核心符号：`ItemStoreInfoController`、`ItemStoreInfoV2Controller`、`ItemStoreInfoApiImpl`、`ItemStoreListTabEnum`\n- 精确数据或合同：`/item/store/list`、`/item/store/count`、`/item/store/v2/list`、`findItemPoolCount`",
+          "after": "- 核心符号：`ItemStoreInfoController`、`ItemStoreInfoV2Controller`、`ItemThirdStoreInfoController#thirdFindItemStoreList`、`ItemStoreInfoApiImpl`、`ItemStoreListTabEnum`\n- 精确数据或合同：`/item/store/list`、`/item/store/count`、`/item/store/v2/list`、`findItemPoolCount`、`downloadCheck`、`getHeaders`"
+        },
+        {
+          "before_line": 121,
+          "before_end_line": 120,
+          "after_line": 125,
+          "after_end_line": 126,
+          "before": "",
+          "after": "2026-09-20 本页按现有已审规则与必要当前源码修正导航，规则分别保留实际审校日期。本轮未执行业务请求；外围鉴权、外部调用、实际性能、导出文件与投影交付未运行验证。\n"
+        }
+      ]
+    }
+  ],
+  "evidence_status": "complete",
+  "correction_groups": [
+    {
+      "id": "ic-coverage-and-callback",
+      "document": "integration-consistency/README.md",
+      "sections": [
+        "能力边界",
+        "数据流架构",
+        "系统入口",
+        "规则索引"
+      ],
+      "rules": [
+        "IC-TXMQ-001",
+        "IC-ESPROJ-001",
+        "IC-COMPEN-001"
+      ],
+      "conclusion": "已审卡仅具名入口/样例，撤回全域覆盖和统一事务后发送保证；保留外部交付与调度未验证。旧数量统计不作为当前审校覆盖。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+          "line_start": 85,
+          "line_end": 91,
+          "source_sha256": "c56d2cef99f5e04fd7f368438d04dbb5ed69cf1c829bbd4411fb899af62e84d8"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+          "line_start": 112,
+          "line_end": 151,
+          "source_sha256": "c56d2cef99f5e04fd7f368438d04dbb5ed69cf1c829bbd4411fb899af62e84d8"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+          "line_start": 268,
+          "line_end": 293,
+          "source_sha256": "025d4f27ea6241157fb3586b070b5e5754427164f68956987fe46089d42c652b"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java",
+          "line_start": 186,
+          "line_end": 197,
+          "source_sha256": "5e8978f2115c8a9ff7adbaf4ad765baa6ba18545c1a028fd2ccee6a34ef873b7"
+        }
+      ],
+      "readme_sections": [
+        {
+          "heading": "能力边界",
+          "line": 3
+        },
+        {
+          "heading": "数据流架构",
+          "line": 29
+        },
+        {
+          "heading": "系统入口",
+          "line": 49
+        },
+        {
+          "heading": "规则索引",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "id": "ic-retry-and-routing",
+      "document": "integration-consistency/README.md",
+      "sections": [
+        "MQ消息路由"
+      ],
+      "rules": [
+        "IC-TXMQ-001",
+        "IC-RETRY-001",
+        "IC-DZSY-001"
+      ],
+      "conclusion": "模板由topic前缀选取，不由包名证明运行集群；消费者分别在精确3/4/16计数返回，不宣称统一最多16次。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/Topics.java",
+          "line_start": 14,
+          "line_end": 17,
+          "source_sha256": "ce8fc2be53fd336337beff38c1f0e00dbe54029b4934139185d94a23ef1ef8c9"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+          "line_start": 85,
+          "line_end": 91,
+          "source_sha256": "c56d2cef99f5e04fd7f368438d04dbb5ed69cf1c829bbd4411fb899af62e84d8"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/AutoCrossStoreApplyListener.java",
+          "line_start": 31,
+          "line_end": 55,
+          "source_sha256": "d86391cf78c88dd1e3dcdb2ef005c21397905aed2c9b09ebba7c850576ecbb4a"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/JzzcLicenseValidityListener.java",
+          "line_start": 30,
+          "line_end": 52,
+          "source_sha256": "5ec68e1727c330a04cab52ee0be955ce12082f0c8d59bf67c7163bbdd8687991"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SalesApplyRejectedFromDzsyListener.java",
+          "line_start": 33,
+          "line_end": 56,
+          "source_sha256": "e3abd9e0a1bba29272701e0d5e055c042dfb73898c45b895e3c43ab1b1a05f13"
+        }
+      ],
+      "readme_sections": [
+        {
+          "heading": "MQ消息路由",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "ic-datax-independent-paths",
+      "document": "integration-consistency/README.md",
+      "sections": [
+        "数据流架构",
+        "DataX 已审样例",
+        "生命周期索引"
+      ],
+      "rules": [
+        "IC-DATAX-001"
+      ],
+      "conclusion": "FDG Repo写item_warehouse_storage且SCN只条件更新三字段；商品级价格Service另链。8分钟是cron声明不是兜底完成时限；不外推全表/全仓。",
+      "evidence": [
+        {
+          "path": "datax-item-erp/product/jzzc-prod-ali/realtime/item/storage/merchandiseStorageWarehouseSchemaFDG.yml",
+          "line_start": 124,
+          "line_end": 139,
+          "source_sha256": "852acefaea4d9614846afec60b79589ecd4ed1e4d3bdf03fdadec6036d7f9d03"
+        },
+        {
+          "path": "datax-item-erp/product/jzzc-prod-ali/realtime/item/storage/merchandiseStorageRepo.yml",
+          "line_start": 139,
+          "line_end": 144,
+          "source_sha256": "56729993c43db1729ee10cfc980b15438fc3b92b216d3148cf6e399d7ee8329f"
+        },
+        {
+          "path": "datax-item-yjj/product/jzzc-prod-ali/realtime/item/node-item-product.yml",
+          "line_start": 9,
+          "line_end": 14,
+          "source_sha256": "bf4ca5e785fe0f6b0567bfb724fdeb63c1aa546face970ce636852c4bc9eb9d7"
+        },
+        {
+          "path": "datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/merchandiseLevelPrice/SyncMerchandiseLevelPriceToRedisSchema.yml",
+          "line_start": 1,
+          "line_end": 27,
+          "source_sha256": "e0eb02339ea1da98cfca94f4af3256d4f55e626e34abcbf98dcf31b63f771f47"
+        },
+        {
+          "path": "datax-item-yjj/product/jzzc-prod-ali/realtime/DataSource-public-product.yml",
+          "line_start": 233,
+          "line_end": 240,
+          "source_sha256": "c8e0a58ff7a89364acf89e5b127156072cd53639d40b66fa5dbcf2c2844d3915"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/schedule/controller/ScheduleController.java",
+          "line_start": 456,
+          "line_end": 465,
+          "source_sha256": "73360bde914277d1f22db15072dae2041e14373185068813df4320d9d01cd160"
+        }
+      ],
+      "readme_sections": [
+        {
+          "heading": "数据流架构",
+          "line": 29
+        },
+        {
+          "heading": "DataX 已审样例",
+          "line": 109
+        },
+        {
+          "heading": "生命周期索引",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "id": "ic-candidate-navigation",
+      "document": "integration-consistency/README.md",
+      "sections": [
+        "Kafka Topic 候选导航（未逐项审校）"
+      ],
+      "rules": [
+        "IC-ESPROJ-001"
+      ],
+      "conclusion": "既有Topic检索线索保留为显式未逐项审校候选，不把生产者/目标字段或实际投影认定本轮已核实。",
+      "evidence": [],
+      "readme_sections": [
+        {
+          "heading": "Kafka Topic 候选导航（未逐项审校）",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "id": "pool-auth-tab-and-flow",
+      "document": "product-pool/README.md",
+      "sections": [
+        "能力边界",
+        "术语与对象",
+        "生命周期地图",
+        "完成条件",
+        "任务理解卡"
+      ],
+      "rules": [
+        "POOL-AUTH-001",
+        "POOL-TAB-001"
+      ],
+      "conclusion": "请求范围装配不证明可信身份；Tab实际编号纠正；V1互斥前可能已有销售查询；列表、数量、导出是独立入口，未动销限制pageIndex而非2万条记录。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "line_start": 1106,
+          "line_end": 1189,
+          "source_sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java",
+          "line_start": 15,
+          "line_end": 47,
+          "source_sha256": "00fb27cb80af600254d423d7fed08293a17ef45ec8bee0902356d41c4ff6114c"
+        }
+      ],
+      "readme_sections": [
+        {
+          "heading": "能力边界",
+          "line": 5
+        },
+        {
+          "heading": "术语与对象",
+          "line": 42
+        },
+        {
+          "heading": "生命周期地图",
+          "line": 52
+        },
+        {
+          "heading": "完成条件",
+          "line": 89
+        },
+        {
+          "heading": "任务理解卡",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "id": "pool-count-and-enrichment",
+      "document": "product-pool/README.md",
+      "sections": [
+        "系统入口与职责",
+        "术语与对象",
+        "完成条件",
+        "任务理解卡"
+      ],
+      "rules": [
+        "POOL-COUNT-001",
+        "POOL-AGG-001"
+      ],
+      "conclusion": "数量口径彼此独立；V1非空列表后查询订单/销量/比价，V2按开关比价，不能统一安全降级。保留现有已审计数结论，不扩大统计或性能覆盖。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "line_start": 1179,
+          "line_end": 1215,
+          "source_sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "line_start": 77,
+          "line_end": 102,
+          "source_sha256": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a"
+        }
+      ],
+      "readme_sections": [
+        {
+          "heading": "系统入口与职责",
+          "line": 66
+        },
+        {
+          "heading": "术语与对象",
+          "line": 42
+        },
+        {
+          "heading": "完成条件",
+          "line": 89
+        },
+        {
+          "heading": "任务理解卡",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "id": "pool-export-boundary",
+      "document": "product-pool/README.md",
+      "sections": [
+        "生命周期地图",
+        "完成条件",
+        "任务理解卡",
+        "查询建议"
+      ],
+      "rules": [
+        "POOL-EXPORT-001"
+      ],
+      "conclusion": "NO_TAB去销售渠道列不删智药通商品行；downloadCheck独立且分支条件化，不能保证所有导出必经0/10000预检；文件生成与任务重试未验证。",
+      "evidence": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "line_start": 1491,
+          "line_end": 1511,
+          "source_sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "line_start": 2115,
+          "line_end": 2129,
+          "source_sha256": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java",
+          "line_start": 14,
+          "line_end": 50,
+          "source_sha256": "6b780f461078c868b5392299aba0331254a246b4ec0e9805b51ae768f0009a4a"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "line_start": 113,
+          "line_end": 140,
+          "source_sha256": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a"
+        }
+      ],
+      "readme_sections": [
+        {
+          "heading": "生命周期地图",
+          "line": 52
+        },
+        {
+          "heading": "完成条件",
+          "line": 89
+        },
+        {
+          "heading": "任务理解卡",
+          "line": 97
+        },
+        {
+          "heading": "查询建议",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "id": "rule-navigation-titles",
+      "document": "both",
+      "sections": [
+        "规则索引"
+      ],
+      "rules": [
+        "IC-TXMQ-001",
+        "IC-ESPROJ-001",
+        "IC-DATAX-001",
+        "IC-RETRY-001",
+        "IC-DZSY-001",
+        "IC-COMPEN-001",
+        "POOL-AUTH-001",
+        "POOL-TAB-001",
+        "POOL-COUNT-001",
+        "POOL-AGG-001",
+        "POOL-EXPORT-001"
+      ],
+      "conclusion": "两份README的11个规则导航标题按当前已审规则标题同步，不修改规则语义、审校日期或历史。",
+      "evidence": []
+    }
+  ],
+  "source_hashes": {
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java": "c56d2cef99f5e04fd7f368438d04dbb5ed69cf1c829bbd4411fb899af62e84d8",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java": "025d4f27ea6241157fb3586b070b5e5754427164f68956987fe46089d42c652b",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java": "5e8978f2115c8a9ff7adbaf4ad765baa6ba18545c1a028fd2ccee6a34ef873b7",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/Topics.java": "ce8fc2be53fd336337beff38c1f0e00dbe54029b4934139185d94a23ef1ef8c9",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/AutoCrossStoreApplyListener.java": "d86391cf78c88dd1e3dcdb2ef005c21397905aed2c9b09ebba7c850576ecbb4a",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/JzzcLicenseValidityListener.java": "5ec68e1727c330a04cab52ee0be955ce12082f0c8d59bf67c7163bbdd8687991",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SalesApplyRejectedFromDzsyListener.java": "e3abd9e0a1bba29272701e0d5e055c042dfb73898c45b895e3c43ab1b1a05f13",
+    "datax-item-erp/product/jzzc-prod-ali/realtime/item/storage/merchandiseStorageWarehouseSchemaFDG.yml": "852acefaea4d9614846afec60b79589ecd4ed1e4d3bdf03fdadec6036d7f9d03",
+    "datax-item-erp/product/jzzc-prod-ali/realtime/item/storage/merchandiseStorageRepo.yml": "56729993c43db1729ee10cfc980b15438fc3b92b216d3148cf6e399d7ee8329f",
+    "datax-item-yjj/product/jzzc-prod-ali/realtime/item/node-item-product.yml": "bf4ca5e785fe0f6b0567bfb724fdeb63c1aa546face970ce636852c4bc9eb9d7",
+    "datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/merchandiseLevelPrice/SyncMerchandiseLevelPriceToRedisSchema.yml": "e0eb02339ea1da98cfca94f4af3256d4f55e626e34abcbf98dcf31b63f771f47",
+    "datax-item-yjj/product/jzzc-prod-ali/realtime/DataSource-public-product.yml": "c8e0a58ff7a89364acf89e5b127156072cd53639d40b66fa5dbcf2c2844d3915",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/schedule/controller/ScheduleController.java": "73360bde914277d1f22db15072dae2041e14373185068813df4320d9d01cd160",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java": "00fb27cb80af600254d423d7fed08293a17ef45ec8bee0902356d41c4ff6114c",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+    "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java": "6b780f461078c868b5392299aba0331254a246b4ec0e9805b51ae768f0009a4a"
+  },
+  "reviewed_rule_hashes": {
+    "docs/business-rules/integration-consistency/rules/IC-TXMQ-001.md": "d64be133815e8ca7c1733fdc8756acdddc83e42385a411f9efa3a89f89d6cbd5",
+    "docs/business-rules/integration-consistency/rules/IC-ESPROJ-001.md": "ec36094c3bef08e5f995c738e66a946efe452352f45bbd0b04a02af41416fd33",
+    "docs/business-rules/integration-consistency/rules/IC-COMPEN-001.md": "2a863f7afbeea8eabc9023e1aacd90c444aa6773b539a3e293fe40651b0b0ed2",
+    "docs/business-rules/integration-consistency/rules/IC-RETRY-001.md": "5b9c073733dc6aea493fd36d4665d4c71d4b70e570e5a6accf389fde3aa78cd6",
+    "docs/business-rules/integration-consistency/rules/IC-DZSY-001.md": "ce0181322c34aeb1be098c7005fdd55bd5f2e66db53541833ff63fd3ab80587a",
+    "docs/business-rules/integration-consistency/rules/IC-DATAX-001.md": "d9180def12ed5e297099e283a14c1c073c34c2f8b73b56062405b37a51684fb3",
+    "docs/business-rules/product-pool/rules/POOL-AUTH-001.md": "2b42cd61d01caffa7016fcbf801450ea7c4591ad09719158fcab892276e91461",
+    "docs/business-rules/product-pool/rules/POOL-TAB-001.md": "8048cf733221ffe6e484c6563ee1407c9e96138f6c27e188b0c4255cc4e4cc6c",
+    "docs/business-rules/product-pool/rules/POOL-COUNT-001.md": "e3fece507e3bd24fd89f30aeada9cfbd60148e7bbdeed5b698c75661e8a2b88c",
+    "docs/business-rules/product-pool/rules/POOL-AGG-001.md": "b7ce6448a4e38a05bbc28070b5d6acfab4cb9a1fbf669cba0bdd6ebbe11f1396",
+    "docs/business-rules/product-pool/rules/POOL-EXPORT-001.md": "e38b8ca0662e067f9ff9b3b824e8f4b42b0f047388300fd31af75827516b3a24"
+  },
+  "validation": {
+    "readme_sha256_matches": true,
+    "all_11_rule_titles_match": true,
+    "relative_links_exist": true,
+    "runtime_verified": false,
+    "tests_rerun": false,
+    "reason": "局部导航文档修正，未改脚本或业务行为；由root统一治理再发布。"
+  },
+  "preserved": [
+    "两能力Owner/Reviewer待确认及原责任核验文字",
+    "商品池2026-09-16首轮核验历史原文",
+    "规则卡、review.json、历史assessment与发布状态未由本操作写入"
+  ]
+}

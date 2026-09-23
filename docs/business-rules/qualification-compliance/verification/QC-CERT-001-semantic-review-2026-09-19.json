@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "rule_id": "QC-CERT-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "用缺证30天缓冲与到期复查替换错误有效期/注销决策表，暴露外部失败映射false。",
+  "source_hashes": {
+    "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java": "5738f0febec77119d2b0a8aa533ff6235dce6bdf5a769b91af2b0b9a3a328126",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java": "5316cc813ced2c0b9946338dc02eca49b4fcb5880286932c237b8d610d28d82f",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml": "bb46d9e9f0d42147b27e52f607f7871bddf9626666e7cff8e7159ff8bf48026a"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "registrationCheck过滤已有记录后新增日期+30；handleAutoForbidSale复查无证且类别1/2才禁售；autoRemove按有证或类别0清理。Mapper按当天或按经营模式到期查询各有不同条件。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "registrationCheck有事务，ES外部更新不随DB回滚；handleAutoForbidSale在外部禁售调用后更新扫描标记，无跨系统原子性。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先DZSY校验，再去重插入；到期再查证再禁售；恢复先扫描再删除对应不可售并通知。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "verifyLicenseIsExist仅code200且data真返回真，其他可解析响应返回false，不是不可用一律跳过；抛异常传播，运行影响未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationUnqualifiedRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/RegistrationCheckApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml"
+      ]
+    }
+  ]
+}

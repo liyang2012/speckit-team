@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "wiki_revision": 14,
+  "verified_at": "2026-09-10",
+  "snapshot_generated_at": "2026-09-20",
+  "repositories": {
+    "item2/jzt-item-cc": {
+      "commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+      "changes": {}
+    }
+  },
+  "unversioned_evidence": [],
+  "documents": {
+    "README.md": "9d8615f73026cd53b8ac9a0fa32ff84b8eff6ab99b3a3717aa8f7a70c1f87e17",
+    "coverage-report.md": "488036cb2b438e45b4532ceda2831e70105d06c8ba8d2ab3bb481852574d0139",
+    "deep-scan-conflicts.md": "463bf81fae28ed3fbd47e85b846c331b4828dbb6eb7576fa1ad1953143f20a90",
+    "impact-report.md": "34d38ec682f3368d0b4d3f3ac28e91934ce200ebe7ea5c29718665aa9748655a",
+    "lifecycle/presell-storage.md": "60efaf607d8d10cd6151d96ac3a930c4999737952e4bcb4529d56beccb3eff3a",
+    "lifecycle/self-stock-erp-sync.md": "e1b58a85f692e7af97fc9d13dafd31c5ef1c8e55af92e3777f76babd71360d60",
+    "lifecycle/stock-sharing-hierarchy.md": "99622c287d4b8f73fe969b9e9b963f0fc6526ff1aa53394c0ecc8d571bf02fbe",
+    "lifecycle/third-stock-reservation.md": "e78872ca9128fb71c69f4b10cbc5a9ad268d4880770329b7125497e808462b10",
+    "regeneration-diff.md": "8826e1720994ea112be1f1a4dd27e74a41810f33f1bacd0c3a88113ae67993ec",
+    "rules/INV-STOCK-001.md": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8",
+    "rules/INV-STOCK-002.md": "88446c562a8713118b572c293ae87c5074c6ce4676924d872ba50cf779f2bc3e",
+    "rules/INV-STOCK-003.md": "00888f344d57e3afb3960e6419fcc307c3f7aaa6a731c61afeca0fc5733c5d00",
+    "rules/INV-STOCK-004.md": "1c3dc1eb6ad2c7759393180788d28402f13acd4599ba702675414da755369d5b",
+    "rules/INV-STOCK-005.md": "7c384831260f1f801b2f505c5f1ee2697804167480c73f3c49554d1a1eaaed58",
+    "rules/INV-STOCK-006.md": "4c3b1e94b9d3847a0dfc678f5869f316f2b758658f7109ab697655e5f95fc9ba",
+    "verification/lifecycle-cases.md": "001b4b48237082b717886a25176b2266eff683d91c9da58cc6f2d2c978ae50b7",
+    "verification/source-risk-register-2026-09-19.md": "c862b3d00de8824f245a6e4959af6529d3c086aefb22f0d3676de335bc8f62c4",
+    "facts.json": "3daf02d9dc8a18737e6482805b7d5040304a2b65e9e8fd6dc22c0a6c006c06f5",
+    "review.json": "1ea5d60678682e4b4601f901fc53a457d82882f41d85b83ff5aee11f7478a3f2",
+    "coverage.json": "ec835c0dd272a13ef5613a6530591360208165490f539789195519d88c3b6f37",
+    "gap-review.json": "1e83a356bb5baa188831cccb0efb3dab045474943aaec7167186524430b4ee8c",
+    "candidate-review.json": "406eae7885edde89f9ab56ba052491d957f4fd79814969248ddff2669adbb869",
+    "risk-review.json": "d073f7e0659271c3512cc786fa9815969ce873817fa3a74a5dc8e9a951682bfc"
+  },
+  "rules": {
+    "INV-STOCK-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java",
+          "sha256": "1fff50e8bded43c0b5ca44cf1cbd01cc866f3c166af1ec13a24413a8a2467025"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+          "sha256": "74d46156d0ec28b1cdc3c0b26e098b0ce9e4a6d774ea06af3940d5b69eada980"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java",
+          "sha256": "c41485c3f09d59d75f87991ba43bab79d88953f23f71c072eb65ce78540cb758"
+        }
+      ]
+    },
+    "INV-STOCK-002": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/StockRule.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/StockRule.java",
+          "sha256": "298d8ceefa6a404c299da625d8dd4ed773f46e330101c16ddd2dcbb6ffe7ecef"
+        }
+      ]
+    },
+    "INV-STOCK-003": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/SaleInventoryReasonRule.java",
+          "sha256": "fefceec3dac10b33ab2250fddf2d054910aeabc3b97a83d3d5794656afa6b2ef"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/StockSourceEnum.java",
+          "sha256": "bd80378516bef9011eee83b243beb08b7234066aa7ab113e4a2197d53ef292d9"
+        }
+      ]
+    },
+    "INV-STOCK-004": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/thirdstorage/api/ItemThirdStorageInfoApi.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/thirdstorage/api/ItemThirdStorageInfoApi.java",
+          "sha256": "cf192301cf980782047ccdf80667cf4fe147826ee82e1db834893671e5fdb907"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoApiImpl.java",
+          "sha256": "e30dc5c2f7ebdaf8823bb9554636623666c2267884ec886530d9e47fac9fca7d"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+          "sha256": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+          "symbol": "initItemThirdStorageReservationHandler",
+          "anchor_sha256": "0c618e84a288117314261a5fef4dfb2dc875e1c9ccc86a1292535c6b4fc1ab55",
+          "semantic_anchor_sha256": "c30c07c7258d28ea130b4443f1ec43587b3915208a449962078f2b2248b7b526"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/resources/mapper/thirdstorage/ItemThirdStorageReservationMapper.xml",
+          "sha256": "1d300bd7f5fc2bc4e8636823c5d0b0994d3818bc950d5a8557cfd0144e915110"
+        }
+      ]
+    },
+    "INV-STOCK-005": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/StockStatusEnum.java",
+          "sha256": "9e05bdea5b144ea99061e18e7dbb26696ead1990e549e5765c7c9dac27f44793"
+        }
+      ]
+    },
+    "INV-STOCK-006": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/presell/api/ItemPreSellApi.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/presell/api/ItemPreSellApi.java",
+          "sha256": "0b6a88ee9f0c869fbf2ff850a986cb3b8fd1c9b66531aa2f5dc5dda12ef9ea22"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPreSellApiImpl.java",
+          "sha256": "e9a43afb5d5781e218334c55852e2f8f32a3023bdbeaa4fdafa1af6f0c9a2bbf"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/presell/service/ItemPresellService.java",
+          "sha256": "03efef7baa621cf248d52e7343a2d75c6129d354ce8b5f6f18fc39a280aa8e61"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/presell/entity/ItemPresellStorageLogDO.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/java/com/jzt/zhcai/item/presell/entity/ItemPresellStorageLogDO.java",
+          "sha256": "5a081865a4eccd6e1c781d4f8f0422a93931a38d6e060a8e6826205b908f0c1e"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+          "sha256": "74d46156d0ec28b1cdc3c0b26e098b0ce9e4a6d774ea06af3940d5b69eada980"
+        }
+      ]
+    }
+  }
+}

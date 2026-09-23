@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "rule_id": "SS-SHELF-001",
+  "reviewed_at": "2026-09-20",
+  "change_summary": "复读CC ItemStoreInfoApiImpl 1806–1841行和ItemOperationThirdStoreInfoApiImpl 340–350行，明确商品上下架的兼容委派/前置校验/实际写入三个角色；只补首段业务概述，保留V2条件及无统一事务边界。 声明源码指纹全部与前次一致，未变化的细节沿用前次审校范围。",
+  "source_hashes": {
+    "rules/SS-SHELF-001.md": "8ea54952360b2dba5e1d3952a1f0cae8dc9456e6e99885a8f6dc7c15a0d64132",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "复读CC ItemStoreInfoApiImpl 1806–1841行和ItemOperationThirdStoreInfoApiImpl 340–350行，明确商品上下架的兼容委派/前置校验/实际写入三个角色；只补首段业务概述，保留V2条件及无统一事务边界。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java"
+      ]
+    },
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：已分别核实接口、CC门面和third writer。B2B目标3才调用V2，空有效集成功不写；其他直接委托。纠正所有路径统一经过检查、V2成本倒挂必拦截及无关配置。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：writer的@Transactional整行已注释，实际依次写渠道/日志/操作信息和发消息；CC日志ES方法仅Kafka发送，不能证明全部回滚或下游一致。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：V2有效IDs先筛再writer再次过滤特管和指定开票。正常DB日志后发ES事件再操作时间/B2B通知；独立聚合不在writer内。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：空集合无写入、异常包装RuntimeException，新ZYT改变QO会影响后续；整体原子性、发送投递和并发效果未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+      ]
+    }
+  ]
+}

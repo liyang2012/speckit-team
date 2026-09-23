@@ -1,0 +1,234 @@
+{
+  "asset_type": "journey",
+  "journeys": {
+    "journey-order-pre-validation": {
+      "fingerprints": {
+        "document": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779",
+        "edges": {
+          "JOURNEY-03-E01": {
+            "dependencies": {
+              "sales-restriction/SR-LIMIT-001": {
+                "document": "3fc1ed80af8cfc857bba2f8962a31a633759db2fbf8a0682cfd29a7618514109",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java": "4712529001e79f8359117d910b01c8b4b8acbdca7d7a429eb6cb1943226f696f",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "55eb395f71b2a2fa17297d2433afa96cee33fe8e9e61cdfcf26b7bbd0267c53c"
+                },
+                "review": "1c739331b23d0fb08d48644cdc026bcb5d304aae8a966051b970d989a285eb9b"
+              },
+              "sales-restriction/SR-LIMIT-004": {
+                "document": "7e83ebb85f14ccf367a89372601a8619b604e619a6c05df694aa3ff3edf9c4f3",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimSellTypeEnum.java": "e888c95119732395ab9004bf17f7e54441d11babcf6a984b40bb697e71753665",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemBlocLimitSaleDO.java": "221d23c4ca8e562e63e7060e9909c57ddf53bf22f33ee4123f8214616f4d50af",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "5b1f609d880d762cdf97598d46eb94fc51e2835262539cefe9b90a9f3d087d45",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java": "a58869a9f3954edc246e0018e3275b6ae84ad8299091d053676a2250c574a837",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlocLimitSaleListener.java": "67798f14538e188a0ecaf883821123f435d73f097dd385cafeb7f92f0c4a0589",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/limitSale/Enum/LimSellTypeEnum.java": "1af89344c675101066123760bf8d864e1a3787970d4b65b9c41f74d5b6e444ce"
+                },
+                "review": "06f2f5af06d9f6802030d9fce31edeedd7b8e24044e5e59d06877479f7c6929f"
+              }
+            },
+            "review": "1673b7404d0117059d2cc744bc244f7e0b518b1736fa90b3a4f47ddb2d696c9e",
+            "sources": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+              "rules/JOURNEY-03-E01.md": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779"
+            }
+          },
+          "JOURNEY-03-E02": {
+            "dependencies": {
+              "sales-restriction/SR-LIMIT-001": {
+                "document": "3fc1ed80af8cfc857bba2f8962a31a633759db2fbf8a0682cfd29a7618514109",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java": "4712529001e79f8359117d910b01c8b4b8acbdca7d7a429eb6cb1943226f696f",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "55eb395f71b2a2fa17297d2433afa96cee33fe8e9e61cdfcf26b7bbd0267c53c"
+                },
+                "review": "1c739331b23d0fb08d48644cdc026bcb5d304aae8a966051b970d989a285eb9b"
+              }
+            },
+            "review": "b58fa6cb68936845caa198694c7aaeeb61007375d3c13ef8dcb7c21908bf0010",
+            "sources": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+              "rules/JOURNEY-03-E02.md": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779"
+            }
+          },
+          "JOURNEY-03-E03": {
+            "dependencies": {
+              "sales-restriction/SR-LIMIT-001": {
+                "document": "3fc1ed80af8cfc857bba2f8962a31a633759db2fbf8a0682cfd29a7618514109",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java": "4712529001e79f8359117d910b01c8b4b8acbdca7d7a429eb6cb1943226f696f",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "55eb395f71b2a2fa17297d2433afa96cee33fe8e9e61cdfcf26b7bbd0267c53c"
+                },
+                "review": "1c739331b23d0fb08d48644cdc026bcb5d304aae8a966051b970d989a285eb9b"
+              },
+              "sales-restriction/SR-LIMIT-005": {
+                "document": "4116e0c44ede83bfb8eee0b2bc06e0c08600f67718e63f036febd71a5cf06cfa",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java": "1fe7187d5c94d2644e8ea5d6aff7f1fd66dd4dd9eb5a4948b0c26c0458c33648",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "4152bae04bd2887eceb55e44a16588284f03e459c3f0d47bd8028548ccae9b76",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java": "62ad1dff1c8f543ee5c878b76015e73082bc65830b843a2385314088bdb782be",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/SaleChannelEnum.java": "e0f914cfd7bb4ae70e0dd91493f1b703e36bc9a700dcbc94816fa85c11ba12fe"
+                },
+                "review": "29c91c6133661dcba9721bd9f4b0375d1cf9356ed5665059534ebbeb30bd3d6e"
+              }
+            },
+            "review": "51b4a951680a411231899ecc7dd181e34aeaca8012bf7d396df1545bc8985def",
+            "sources": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+              "rules/JOURNEY-03-E03.md": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779"
+            }
+          },
+          "JOURNEY-03-E04": {
+            "dependencies": {
+              "sales-restriction/SR-LIMIT-006": {
+                "document": "545a4c2176a72c9de0a267dd38c36e573d7e8804740089afa670e778ea3b2e67",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java": "ad5f7e89e4da81970998484d7e2688f7692e3058f1583d6a25d27c29186b8aad",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java": "0f56dd29694f64638a968eda60aa5a8ba0c0d7b4ef3c6ad378715034bfeba21c",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java": "43158814a85e87e6c497d54ab4636b7c6cf1fb3d06807f6eddca476da012b73d",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java": "a58869a9f3954edc246e0018e3275b6ae84ad8299091d053676a2250c574a837",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java": "e2eed1146194438f267ba2b82ae68719ad46d7da34b421f2ecf575bc37487907"
+                },
+                "review": "aff84d612169bb3f884324b4cafa020a5a4166061087708d991da6b2fbfd6230"
+              }
+            },
+            "review": "e2f6930f9230d5a60b70893d126cd319e79f892c57f91da0cd303b6fd3f2a43b",
+            "sources": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+              "rules/JOURNEY-03-E04.md": "d152ade3a9a5449946583d3e7a4cdfaee472d8a436bade515ae99c2d0fee1779"
+            }
+          }
+        }
+      },
+      "history": [],
+      "journey_id": "JOURNEY-03",
+      "snapshot_generated_at": "2026-09-19",
+      "wiki_revision": 1
+    },
+    "journey-price-inventory-sync": {
+      "fingerprints": {
+        "document": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968",
+        "edges": {
+          "JOURNEY-02-E01": {
+            "dependencies": {
+              "inventory/INV-STOCK-001": {
+                "document": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "7a972c0e7bb3f9808c601e7ffc0560e65e52cc692abaf9ed517e222f224adfc5",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java": "9d2a511d2fa9c1a2ebf18c7874dd8f69702a084288f51c4de724103bebd4a62a",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "b8f8bc1fec3328c46e9a71c8a6282690cbc65cb48d6af5bc05e96235b0b6bfe5"
+                },
+                "review": "2ada650cbe44d52f0a386dc82d071dd34b24ac18d32e75180043916322739c91"
+              }
+            },
+            "review": "2eb04c4e5d628127af9fde5267a64985e17e5569a926bd02641f872daa03a3e2",
+            "sources": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "1fff50e8bded43c0b5ca44cf1cbd01cc866f3c166af1ec13a24413a8a2467025",
+              "rules/JOURNEY-02-E01.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+            }
+          },
+          "JOURNEY-02-E02": {
+            "dependencies": {
+              "inventory/INV-STOCK-001": {
+                "document": "86180a756509aba86401cdc5b7624c010b920719d9999a7e8f770eab8eb640a8",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "7a972c0e7bb3f9808c601e7ffc0560e65e52cc692abaf9ed517e222f224adfc5",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/handle/ItemAmsStorageSyncEventHandler.java": "9d2a511d2fa9c1a2ebf18c7874dd8f69702a084288f51c4de724103bebd4a62a",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "b8f8bc1fec3328c46e9a71c8a6282690cbc65cb48d6af5bc05e96235b0b6bfe5"
+                },
+                "review": "2ada650cbe44d52f0a386dc82d071dd34b24ac18d32e75180043916322739c91"
+              }
+            },
+            "review": "924523b40032d86d3638bdead810ee019ff654ce4b3f394a1149d595293fb846",
+            "sources": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/storage/service/ItemStorageApiImpl.java": "1fff50e8bded43c0b5ca44cf1cbd01cc866f3c166af1ec13a24413a8a2467025",
+              "rules/JOURNEY-02-E02.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+            }
+          },
+          "JOURNEY-02-E03": {
+            "dependencies": {
+              "price/PRICE-011": {
+                "document": "dfbdc5b6c636e87bec786b7c0673161be665226e09c2ccb33a89b636227376b8",
+                "evidence": {
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "11415a0e3c544a0a891cabb5add3c2b8184718ac0a88456b4fafcdb414fc888e",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "cc585f44016758ede40054c418608524ba689a0ec534759c21677773b40345a5"
+                },
+                "review": "61916b9062752ea56befb3b0195b8e8414e41249bac52ea4455e848e5888eec2"
+              }
+            },
+            "review": "4cb842dd31d7d133a738e36b4eef9ed4da85507b39aac7a4905d26a42ac0d299",
+            "sources": {
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "cc48389e26b3abd0eeab98bb7fda4fa7d668c8c7f9eadb2e636e56b291804aef",
+              "rules/JOURNEY-02-E03.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+            }
+          },
+          "JOURNEY-02-E04": {
+            "dependencies": {
+              "price/PRICE-011": {
+                "document": "dfbdc5b6c636e87bec786b7c0673161be665226e09c2ccb33a89b636227376b8",
+                "evidence": {
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "11415a0e3c544a0a891cabb5add3c2b8184718ac0a88456b4fafcdb414fc888e",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "cc585f44016758ede40054c418608524ba689a0ec534759c21677773b40345a5"
+                },
+                "review": "61916b9062752ea56befb3b0195b8e8414e41249bac52ea4455e848e5888eec2"
+              }
+            },
+            "review": "2c1ee3002d4a98cbea1bea2fdb0bf8b5662323aee538d262f58b1d54b72a49b8",
+            "sources": {
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "cc48389e26b3abd0eeab98bb7fda4fa7d668c8c7f9eadb2e636e56b291804aef",
+              "rules/JOURNEY-02-E04.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+            }
+          }
+        }
+      },
+      "history": [],
+      "journey_id": "JOURNEY-02",
+      "snapshot_generated_at": "2026-09-19",
+      "wiki_revision": 1
+    },
+    "journey-product-admission": {
+      "fingerprints": {
+        "document": "42775a1d2c3338bd17b1acc87adca22d287770d654b900c9893693bb8b81d0ea",
+        "edges": {
+          "JOURNEY-01-E01": {
+            "dependencies": {
+              "product-admission/PA-APPLY-005": {
+                "document": "aa2af97c915113cd2e0bebd6ed8e092ed34aaa72b078a7d2414b3b78a6a1523c",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "9a5fc37233b8b243361b7381781e03877bb48d3f544189058a97f86947c20888"
+                },
+                "review": "a5368db9ca731805e49b4649c7847c32d3dc5fd7c1faa4e79640f40620eea263"
+              }
+            },
+            "review": "c34276ff650f2e108e2d67457c12fec846073d741a72312d29f2171541ec2284",
+            "sources": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "5476dadc59454222701b5da613a8ebafd251d662c19f41a6e8f6aa0ac7d2e785",
+              "rules/JOURNEY-01-E01.md": "42775a1d2c3338bd17b1acc87adca22d287770d654b900c9893693bb8b81d0ea"
+            }
+          },
+          "JOURNEY-01-E02": {
+            "dependencies": {
+              "product-admission/PA-APPLY-007": {
+                "document": "6bdecddd8a03164b6a665719e86b6ebc587e017b38ee84bbb569e23f605cc965",
+                "evidence": {
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "1b36f12ef75ccbb880e9356849078ae8bdfc4990df84f28ee9353d8665c37c68"
+                },
+                "review": "05d728c5106284e3118edaff69f750bae7bb7d262d5701a92929b0f24c1c978d"
+              }
+            },
+            "review": "d9776b81605a6d328a0deadabd3d75c5d8395559bf85daa1b1bea9f366da7576",
+            "sources": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "5476dadc59454222701b5da613a8ebafd251d662c19f41a6e8f6aa0ac7d2e785",
+              "rules/JOURNEY-01-E02.md": "42775a1d2c3338bd17b1acc87adca22d287770d654b900c9893693bb8b81d0ea"
+            }
+          }
+        }
+      },
+      "history": [],
+      "journey_id": "JOURNEY-01",
+      "snapshot_generated_at": "2026-09-19",
+      "wiki_revision": 1
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "rule_id": "PR-STEP-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核实当前统一DTO/原步长合同，清除专用WithRestrictRules历史口径；区分CC/front提前return与输入变异。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PR-STEP-001.md": "92df5e38002bd9a3cfb95fe9f9d61e95ec22d5baa832239b2aed5d27d2245190",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictV2ApiService.java": "9afcdbe4fbb9d818e5851104ab5b07a00f687da5d787b25202ffcb665b59ba2e",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java": "09e1b41e49057dce0c43ea4d4c66178e69567c0e1c12a5c8a057b348cf977eff",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java": "80e172136960d5a3357a6978894d9332e66d9044f8e412f88d0e0cd8e2a06094",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictMapper.xml": "cfc3354a112615be3afd2c68c9e42962e9ac2ad98c2c0cfe8f782db79780eb8f",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceV2Impl.java": "23712ac810e955d92fee4a194b08e0a5374a5ccd91a5acae94ea00c487d45435",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/dubbo/ItemRestrictDubboImpl.java": "e17096af373fa8a74484e158ece806783f548ea42fdb06ea2daf695d181e20fc",
+    "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java": "0670d631a5ec3e6adccf2c7d6f54dbaed59e42936ada85c0faf848131c4a3a9f",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java": "394954ca177cc8af12e45838ab6224cc456c78bbc37e6e3ce60f23f5fecf3097"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核实当前统一DTO/原步长合同，清除专用WithRestrictRules历史口径；区分CC/front提前return与输入变异。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictV2ApiService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictMapper.xml",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceV2Impl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/dubbo/ItemRestrictDubboImpl.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "步长计算不写业务DB；旧步长与明细/包装来自不同读取，不是统一快照。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictV2ApiService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictMapper.xml",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceV2Impl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/dubbo/ItemRestrictDubboImpl.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先包装默认→普通额度和起购/最小单位→步长→特殊列表透传；CC聚合复制输入，直接V3自身会修改。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictV2ApiService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictMapper.xml",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceV2Impl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/dubbo/ItemRestrictDubboImpl.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "ES无包装不返回对应商品，front catch返回失败或原商品列表；消息ES投影需PR-SYNC单独验收，库存状态8现缺当前入口证据。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictV2ApiService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictMapper.xml",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceV2Impl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/dubbo/ItemRestrictDubboImpl.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java"
+      ]
+    }
+  ]
+}

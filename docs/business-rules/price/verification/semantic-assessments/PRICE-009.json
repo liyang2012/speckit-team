@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "rule_id": "PRICE-009",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核对validStrategy、主/明细编辑与删除、实体和XML，纠正三选一必然清空及删除返回错误；固定价有效列表未清理引用类型/供货加点，保留源码风险。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PRICE-009.md": "1bd3663012bc50d1b99bcb00d4f9437cc0dd584a0bbd5634c7f1ea9f714d9d78",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java": "233b9dcd0882126c72f887b9434ece122b07aa0e75088d9e53657f69a67369dd",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java": "efd605d29d490f910dba485488ff856763a0697dbb1b85144ff979c694c1e2e1",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java": "aeb2b1c199d2ee86c224a9b25d1d0ae3bd0f1ad2d58fab1c719b1d74025c2f28",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml": "7fde98b0e3c433337fb151409ae11ff209bd11ea97c8446e3c3a91cb97e54ff8",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/CustPriceStrategyEnum.java": "2aac99b08835a0fc2618268bb2fb5329385b30cf404868d8795b5854170c0001"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核对validStrategy、主/明细编辑与删除、实体和XML，纠正三选一必然清空及删除返回错误；固定价有效列表未清理引用类型/供货加点，保留源码风险。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/CustPriceStrategyEnum.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "旧明细edit/end/delete声明rollbackFor事务；主表入口锁内委托ProdPriceStrategyService，其save/process有DB事务、100分批。直接MQ段注释，独立flagToES不能视为保存原子同步。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/CustPriceStrategyEnum.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先拒绝传入托管来源，再已有记录托管/结束检查，再校验/锁和helper；单批结束先托管计数整批拒绝。差异编辑先主再删增改明细；长期日期重设当前至2199。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/CustPriceStrategyEnum.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "业务校验返回失败；锁失败返回稍后重试，Interrupted抛异常。客户null列表、固定价残留字段、5秒租约和删除0行仍success等风险未运行验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/ProdPriceStrategyService.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/pricestrategy/entity/ItemCustProdPriceStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/CustPriceStrategyEnum.java"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-SYNC-001",
+  "reviewed_at": "2026-09-21",
+  "change_summary": "本轮只修改创建渠道方法；聚合扩展传null与补建空指针仍未修复，主表独立身份和上下架保留行为不变。 对照revision37及当前git diff复核，变化仅为渠道初始化和相关import；运行投影未验证。",
+  "source_hashes": {
+    "rules/MC-SYNC-001.md": "045d772ed3d505f632e75dd88f933c6a322f0d105073ceb86ee8235f1093c5bd",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "50b12afa502d58d3d292ae9147b94b71be4af7ed4f26a44168476615a85584a8",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java": "d1c3395b625750afdb81723699259344cc9f73f1b81b7b953e03085d98b3f7c8",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java": "1570add214ddfeb96535a07ff59e8b6595d20f473f5999d82f9d2b7be7454d96",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java": "7fe6713d5f871495500d85475b98af444781b1f434a8be8070a3fbfc7a65e799",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java": "5601aad53aba94f9586091308f7e0a519de1dd89a4d77c4b3e6a3b57dece78fa",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java": "c5ba0368980871235631bef645bfd75cee27faeb957edd7dbaf6796194b3ed7b",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java": "f5d0a98ade88185101e4a3f2373cfd710fb2e3dde792955f85fb0bcbd6b8f076",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java": "526629d899093b3c849fe8e4ffe2854c16417b22f28379587b760a3e9406e658",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java": "c0d805b5fd99bae7fcaa28a0dbef4e4e54541eeda09aed9f440a1315efa7b2c2",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java": "1b5c6dfd00db33be993685784c8b8c197b014c78ef6722d6bee6b0787314586d"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "本轮只修改创建渠道方法；聚合扩展传null与补建空指针仍未修复，主表独立身份和上下架保留行为不变。 重读聚合反射、两主表复制和扩展方法：目标身份/独立状态保留，未增加有效价格规则过滤；扩展已有行保留身份，缺失行null QO解引用风险经用户确认记待办。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfo",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfoNoDelete",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#createOrUpdateDbItemStoreInfoExt",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java#ItemRegistrationUnqualifiedAuditApiImpl#forbidRedis",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java#ItemStoreForbidApiImpl#syncForbidToRedisByItemStoreIds",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreForbidRecord",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateREDISItemStoreForbidRecord",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java#AggMultiPleCodeRocketService#send",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "本轮只修改创建渠道方法；聚合扩展传null与补建空指针仍未修复，主表独立身份和上下架保留行为不变。 主表与扩展方法无本地事务注解；扩展可能先更新已有行再在缺失行抛错，没有整体回滚保证。注册证afterCommit及发送证据指纹与既有核验一致，边界保留。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfo",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfoNoDelete",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#createOrUpdateDbItemStoreInfoExt",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java#ItemRegistrationUnqualifiedAuditApiImpl#forbidRedis",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java#ItemStoreForbidApiImpl#syncForbidToRedisByItemStoreIds",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreForbidRecord",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateREDISItemStoreForbidRecord",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java#AggMultiPleCodeRocketService#send",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "本轮只修改创建渠道方法；聚合扩展传null与补建空指针仍未修复，主表独立身份和上下架保留行为不变。 聚合按types原样执行，扩展专门传null创建QO；异常之前可能已有更新，余下types及尾部三方消息不再调用；两主表方法未新增自动下架。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfo",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfoNoDelete",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#createOrUpdateDbItemStoreInfoExt",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java#ItemRegistrationUnqualifiedAuditApiImpl#forbidRedis",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java#ItemStoreForbidApiImpl#syncForbidToRedisByItemStoreIds",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreForbidRecord",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateREDISItemStoreForbidRecord",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java#AggMultiPleCodeRocketService#send",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "本轮只修改创建渠道方法；聚合扩展传null与补建空指针仍未修复，主表独立身份和上下架保留行为不变。 缺失扩展分支normalizeCreateType对null触发NPE，没有局部catch；反射异常到Listener重试边界，既有listener只恰好16时吞错。此风险未实施修复。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfo",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreInfoNoDelete",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#createOrUpdateDbItemStoreInfoExt",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java#ItemRegistrationUnqualifiedAuditApiImpl#forbidRedis",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/base/service/ItemStoreForbidApiImpl.java#ItemStoreForbidApiImpl#syncForbidToRedisByItemStoreIds",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateDBItemStoreForbidRecord",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#updateREDISItemStoreForbidRecord",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java#AggMultiPleCodeRocketService#send",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java#ItemStoreInfoActiveMinApiImpl#getActiveItemStoreIds",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AggMultiPleCodeListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/multiplecode/dto/ActiveHandleTypeEnum.java"
+      ]
+    }
+  ]
+}

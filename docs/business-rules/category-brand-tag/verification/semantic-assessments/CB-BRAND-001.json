@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "rule_id": "CB-BRAND-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐卡校验当前实现与Mapper，纠正全局化描述、事务、集合运算及异常边界。",
+  "source_hashes": {
+    "rules/CB-BRAND-001.md": "6a91ce002d8522840e35a38522977aa269a86383c6ce68f920f6035f34f62ea7",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java": "9fe7d021f93bc7e0c9c4aecdf81593f7166a8670c9a53a830ba91aaabc756bb4"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "状态仅直接子级联；父缺失启用分支允许、新增却设0；名称是应用查重。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "updateBrandStatus有事务而editBrand无；状态操作没有活动MQ调用。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先读品牌→改当前→按parent更新直接子；树只根加直接子，无递归全部后代。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "空品牌成功，缺父例外；编码do-while无硬界限，去掉并发唯一及MQ补偿承诺。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java"
+      ]
+    }
+  ]
+}

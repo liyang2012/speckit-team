@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "description": "查询时的术语扩展；仅参与词法与 BM25，不冒充原问题的精确标识符或改变 intent。capability 限定词项只在原问题明确该能力或显式指定能力时启用；不按评测问句特判。",
+  "synonyms": [
+    {
+      "source": "异步任务",
+      "expand": [
+        "线程池",
+        "异步执行"
+      ]
+    },
+    {
+      "source": "发消息",
+      "expand": [
+        "MQ",
+        "消息发送"
+      ]
+    },
+    {
+      "source": "扣库存",
+      "expand": [
+        "库存扣减"
+      ]
+    },
+    {
+      "source": "扣不完",
+      "expand": [
+        "扣减失败",
+        "回退"
+      ]
+    },
+    {
+      "source": "卖价",
+      "expand": [
+        "销售价"
+      ]
+    },
+    {
+      "source": "比成本还低",
+      "expand": [
+        "低于核算成本价"
+      ]
+    },
+    {
+      "source": "特药",
+      "expand": [
+        "特管药品"
+      ]
+    },
+    {
+      "source": "看不见",
+      "expand": [
+        "不可见"
+      ]
+    },
+    {
+      "source": "买不了",
+      "expand": [
+        "不可买"
+      ]
+    },
+    {
+      "source": "分开维护",
+      "expand": [
+        "独立维护"
+      ]
+    },
+    {
+      "source": "重复提交",
+      "expand": [
+        "重提交"
+      ]
+    },
+    {
+      "source": "审核中",
+      "expand": [
+        "状态锁定"
+      ],
+      "capability": "product-change-audit"
+    },
+    {
+      "source": "一天",
+      "expand": [
+        "单日"
+      ]
+    },
+    {
+      "source": "一批一批",
+      "expand": [
+        "分批"
+      ]
+    },
+    {
+      "source": "删活动品",
+      "expand": [
+        "逻辑删除"
+      ]
+    },
+    {
+      "source": "上级公司",
+      "expand": [
+        "上级库存"
+      ],
+      "capability": "inventory"
+    },
+    {
+      "source": "按天",
+      "expand": [
+        "dayCount"
+      ],
+      "capability": "purchase-restriction"
+    },
+    {
+      "source": "按周",
+      "expand": [
+        "weekCount"
+      ],
+      "capability": "purchase-restriction"
+    },
+    {
+      "source": "按月",
+      "expand": [
+        "monthCount"
+      ],
+      "capability": "purchase-restriction"
+    },
+    {
+      "source": "限多少次",
+      "expand": [
+        "购买额度"
+      ]
+    },
+    {
+      "source": "调价",
+      "expand": [
+        "价格变更"
+      ]
+    },
+    {
+      "source": "改价",
+      "expand": [
+        "价格变更"
+      ]
+    },
+    {
+      "source": "违禁词",
+      "expand": [
+        "敏感词"
+      ]
+    },
+    {
+      "source": "打回",
+      "expand": [
+        "驳回"
+      ]
+    },
+    {
+      "source": "拦下来",
+      "expand": [
+        "拦截",
+        "上限控制"
+      ]
+    },
+    {
+      "source": "同步进来",
+      "expand": [
+        "同步"
+      ]
+    },
+    {
+      "source": "线程池",
+      "expand": [
+        "ThreadPool"
+      ],
+      "capability": "engineering-support"
+    },
+    {
+      "source": "运费",
+      "expand": [
+        "Freight"
+      ],
+      "capability": "supply-procurement"
+    },
+    {
+      "source": "缓存",
+      "expand": [
+        "cache"
+      ],
+      "capability": "medical-insurance"
+    },
+    {
+      "source": "一品多码",
+      "expand": [
+        "活动品"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+[2K
+embedding dimensions changed (index built with FLOAT[1024], this run embeds at 384); forcing a full rebuild so the vector column is recreated at the new width. Tip: set GITNEXUS_EMBEDDING_DIMS (or --embedding-dims) to pin it across runs.
+{"level":40,"time":1789814688759,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":1617,"entryPointsUnexplored":0,"walksCutByBudget":16,"tracesDepthCapped":0,"calleesDropped":1359,"processesDropped":0},"msg":"[processes] 643 flows reported, but whole flows are MISSING: 1617 of 1817 candidate entry point(s) never ranked in, 0 ranked entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 1359 callee(s) skipped at maxBranching, 16 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code path does not exist."}
+[2K
+Rebuilt the graph and FTS while reusing cached parser output for 1221 file(s) (parse cache 99+1.6.12). For same-version capture/query development changes, increment SCHEMA_BUMP in src/storage/parse-cache.ts to invalidate parser output.
+[2K
+Embedding dimensions changed (1024d -> 384d), discarding cache
+[2K
+Embeddings skipped: 55,747 nodes exceeds the 50,000-node safety cap. Override with `--embeddings 0` to disable the cap, or `--embeddings <n>` to set a custom cap.
+{"level":30,"time":1789814698109,"name":"gitnexus","msg":"name-fallback resolution: 9 call sites (6 distinct caller-file/name pairs), 0 refused as impossible (guessed/refused by language: java 9/0)"}
+[2K
+Parse cache: pruned 1 stale chunk entries
+
+  Repository indexed successfully (16.9s)
+
+  55,747 nodes | 141,555 edges | 432 clusters | 643 flows
+  /Users/liyang/dev/ziyws/dev2/jzt-item-consumer
+

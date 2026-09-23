@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "rule_id": "RC-SPECIAL-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐段核对当前实现，修正文档条件、调用次序、事务、失败和运行证据边界。",
+  "source_hashes": {
+    "rules/RC-SPECIAL-001.md": "1711267ec102ea29d661b23804d50af7a0f77472c363072d6a87c4e04dc165a4",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java": "c08fe1c0fc8974d841a678d0a3698aa29ebd74e8a574a28dc71ed94694e8c6ab",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java": "5e83d98e773faffa3a5c9adae5bd9679bac4bdd28e5e642fd734340e6d8ab037",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java": "d97410f46dd16709debbd632386d8b7529f2f5aef00e8edbd464c1b86be0e5a3"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "ERP0/1与平台质管0/1/2，平台首条命中；混合1+2聚合1但活动品加限销；旧资质可见可买表无据。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "三源方法带副作用且入口无整体事务；DB更新与Kafka不原子。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "ERP→YJJ→质管顺序执行→活动品独立事件→DB和Kafka扩展投影；新标品判断独立。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "商品缺失return；16次边界记录返回；没有MQ最终一致证明，默认索引无内联默认且缓存TTL无依据。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SpecialControlProcessListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/special/api/impl/SpecialControlProcessApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/specialcontrolleddrugstrategy/service/SpecialControlledDrugStrategyApiImpl.java"
+      ]
+    }
+  ]
+}

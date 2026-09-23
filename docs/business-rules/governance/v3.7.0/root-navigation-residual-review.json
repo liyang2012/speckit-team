@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-20",
+  "reviewer": "Codex",
+  "basis": "current reviewed capability cards and same-round navigation residual reports",
+  "before_sha256": "806cced0772854954de368fbd866842d676e55ffb31f82fd031e4d5b0017c9db",
+  "after_sha256": "b573b645b6512d628b1db47bd2e470c2e832ae328dd97218cffce4863120c849",
+  "corrections": [
+    {
+      "before": "Tab状态分类、统计与脱敏导出",
+      "after": "Tab状态分类、统计与导出列处理"
+    },
+    {
+      "before": "原品与活动品生命周期、跨投影关系、失败补偿和最终一致",
+      "after": "原品与活动品生命周期、跨投影关系、已定位补偿与完成条件"
+    },
+    {
+      "before": "动态标签规则圈选、字典双缓存",
+      "after": "动态标签规则圈选、字典内存/DB读取与税务Redis路径"
+    },
+    {
+      "before": "事务后MQ发送、Kafka→ES投影、DataX双通道同步、ERP/DZSY双向集成、MQ重试与死信、XXL-Job补偿修复",
+      "after": "具名事务后MQ入口、Kafka→ES发送、独立DataX样例、ERP/DZSY集成、各监听器重试边界与XXL-Job修复入口"
+    },
+    {
+      "before": "线程池三池模式、Redisson分布式锁、TLog全链路追踪、Nacos动态刷新、Sentinel框架级流控、Actuator监控",
+      "after": "线程池配置、具名Redisson锁、TLog切面、Nacos配置刷新、Sentinel配置边界与Actuator暴露"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "capability": {
+    "slug": "product-pool",
+    "wiki_revision": 9
+  },
+  "pending_gaps": {},
+  "risks": {
+    "RISK-POOL-AGGREGATION-LATENCY-AND-FAILURE-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller#findItemStoreList",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java#ItemStoreInfoService#fillActiveInfo",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java#ItemStoreInfoService#findItemStoreList"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "串行和逐商品外调会影响耗时；辅助系统异常可能阻断当前列表响应，未进行运行压测或故障注入。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-FBB9EDBC1B1F": "670204904e66812b1f18c3e2bddf2afdb9631cfd2ec97d616956c03ae9134b6a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller#findItemStoreList": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java#ItemStoreInfoService#fillActiveInfo": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java#ItemStoreInfoService#findItemStoreList": "d25405b84ecb9bcaec435aefc4e30fb0bad2c6489ae0ac38745844f063b43353",
+        "verification/lifecycle-cases.md": "992bd911c8983bf707be1c46fe06313d5a96d9ba31d06bb285dcdc7a33136f80"
+      },
+      "reviewer": "Codex",
+      "risk_key": "pool-aggregation-latency-and-failure-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "670204904e66812b1f18c3e2bddf2afdb9631cfd2ec97d616956c03ae9134b6a",
+      "source_gap_id": "COV-FBB9EDBC1B1F",
+      "status": "identified",
+      "title": "串行和逐商品外调会影响耗时；辅助系统异常可能阻断当前列表响应，未进行运行压测或故障注入。",
+      "verification_evidence": [
+        "case:POOL-V-007"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-POOL-COUNT-SNAPSHOT-AND-SCOPE-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemPoolCount"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "多次查询不是此方法声明的单一数据库快照；并发变更可能导致各计数观察时点不同。不能据上下架过滤推断首营计数的供应商隔离。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-30137DED11EB": "03220ce77f540c867bb4086ee3da30a9162ae538bdb3fe62d95f404daaf1534f",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml": "ba6d5d1408c4bf64e3556a096e93f8cef45b794da11601621da872c3dd1a80ee",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl#findItemPoolCount": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemPoolCount": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "verification/lifecycle-cases.md": "992bd911c8983bf707be1c46fe06313d5a96d9ba31d06bb285dcdc7a33136f80"
+      },
+      "reviewer": "Codex",
+      "risk_key": "pool-count-snapshot-and-scope-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "03220ce77f540c867bb4086ee3da30a9162ae538bdb3fe62d95f404daaf1534f",
+      "source_gap_id": "COV-30137DED11EB",
+      "status": "identified",
+      "title": "多次查询不是此方法声明的单一数据库快照；并发变更可能导致各计数观察时点不同。不能据上下架过滤推断首营计数的供应商隔离。",
+      "verification_evidence": [
+        "case:POOL-V-006"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-POOL-EXPORT-PRECHECK-AND-CURSOR-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#downloadCheck",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#getHeaders",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#jzzcDownload",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller#downloadExcel",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "独立预检不等于所有导出入口的总量硬门禁；searchAfter 参数支持也不等于内存安全或并发快照保证。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6E95BDF12D80": "7447a9723f39a1069e577ee98f61184f83880a8b15885d1d85e8a841cf5a422b",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#downloadCheck": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#getHeaders": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#jzzcDownload": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller#downloadExcel": "d8138ca673957ba48b64227d2efb1dc6c314faf813169f9571144ae0cae7676a",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java": "6b780f461078c868b5392299aba0331254a246b4ec0e9805b51ae768f0009a4a",
+        "verification/lifecycle-cases.md": "992bd911c8983bf707be1c46fe06313d5a96d9ba31d06bb285dcdc7a33136f80"
+      },
+      "reviewer": "Codex",
+      "risk_key": "pool-export-precheck-and-cursor-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "7447a9723f39a1069e577ee98f61184f83880a8b15885d1d85e8a841cf5a422b",
+      "source_gap_id": "COV-6E95BDF12D80",
+      "status": "identified",
+      "title": "独立预检不等于所有导出入口的总量硬门禁；searchAfter 参数支持也不等于内存安全或并发快照保证。",
+      "verification_evidence": [
+        "case:POOL-V-008",
+        "case:POOL-V-009"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-POOL-IDENTITY-BINDING-VERIFICATION": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#checkItemStoreListQO",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "当前方法不证明可信身份绑定；不得将 supplierId 非空识别等同于授权。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C2610CC40462": "59a5c75a5ee796f1f34f286ffd373bc0bec07d106a41a3e3710870ed92a025a2",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#checkItemStoreListQO": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "verification/lifecycle-cases.md": "992bd911c8983bf707be1c46fe06313d5a96d9ba31d06bb285dcdc7a33136f80"
+      },
+      "reviewer": "Codex",
+      "risk_key": "pool-identity-binding-verification",
+      "severity": "medium",
+      "source_gap_fingerprint": "59a5c75a5ee796f1f34f286ffd373bc0bec07d106a41a3e3710870ed92a025a2",
+      "source_gap_id": "COV-C2610CC40462",
+      "status": "identified",
+      "title": "当前方法不证明可信身份绑定；不得将 supplierId 非空识别等同于授权。",
+      "verification_evidence": [
+        "case:POOL-V-001",
+        "case:POOL-V-002"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-POOL-PAGE-INDEX-LIMIT-MESSAGE-MISMATCH": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "“最多 2 万条”的异常文案与检查 pageIndex 的实现口径不同；不能据文案推导条数限制。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E793398910A4": "818ba17a3417982e7acd491de6cc340ddb778e8ec103c911fcf54bbfcdbf4890",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java": "00fb27cb80af600254d423d7fed08293a17ef45ec8bee0902356d41c4ff6114c",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java#ItemStoreInfoController#findItemStoreList": "f50fa9adbc8fac1f046a1f4decefc58294a93850061b759510b208e0c3f8181a",
+        "verification/lifecycle-cases.md": "992bd911c8983bf707be1c46fe06313d5a96d9ba31d06bb285dcdc7a33136f80"
+      },
+      "reviewer": "Codex",
+      "risk_key": "pool-page-index-limit-message-mismatch",
+      "severity": "medium",
+      "source_gap_fingerprint": "818ba17a3417982e7acd491de6cc340ddb778e8ec103c911fcf54bbfcdbf4890",
+      "source_gap_id": "COV-E793398910A4",
+      "status": "identified",
+      "title": "“最多 2 万条”的异常文案与检查 pageIndex 的实现口径不同；不能据文案推导条数限制。",
+      "verification_evidence": [
+        "case:POOL-V-003",
+        "case:POOL-V-004",
+        "case:POOL-V-005"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

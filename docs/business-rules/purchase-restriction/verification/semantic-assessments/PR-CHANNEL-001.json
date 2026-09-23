@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "rule_id": "PR-CHANNEL-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "分别读取当前稳定查询、Web遗留链及采购路由/比较条件，改正CC直接null历史说明。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PR-CHANNEL-001.md": "d595d84dad0cc2a4a39ccb7c31b03c194d7c069f8d473cf787539ea8dc6c3b48",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceImpl.java": "3f0a06098bdda2a7fa1b524b4bc656dc205b9eabca6f2f3de866008855da5a6f",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java": "09e1b41e49057dce0c43ea4d4c66178e69567c0e1c12a5c8a057b348cf977eff",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRestrictApi.java": "40bfad35c4461b47cf650517fee609c57b973339a2c2f21f73b4f03f726d3564",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java": "744c3cdfe81b76c079151bfb5e1b18faaaddf9e2446dd0076fc8086e9b082406",
+    "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java": "0670d631a5ec3e6adccf2c7d6f54dbaed59e42936ada85c0faf848131c4a3a9f",
+    "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemRestrictDubboApiClient.java": "e4c6f0d82a7059ae0efea38cb231b0601a67b23135e92ca4fc5c08b3ab77288a",
+    "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/BullProurementServiceImpl.java": "dc6668101a0dabe3d52c84a49077ece9a3302f970ced85badbae64bb711f00ad",
+    "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/OrderFacade.java": "6b067d2f6c4a9d04155c322268b2c1155f83c9f96e6c54958bbc1b81f86fa705"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "分别读取当前稳定查询、Web遗留链及采购路由/比较条件，改正CC直接null历史说明。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRestrictApi.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemRestrictDubboApiClient.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/BullProurementServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/OrderFacade.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "查询与采购标记更新无共享数据快照，订单/商品读取分开；未验订单内部扣减事务。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRestrictApi.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemRestrictDubboApiClient.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/BullProurementServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/OrderFacade.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "采购匹配后按开关取会员→限购→订单→日/月比较；其他导入不走该后置校验。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRestrictApi.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemRestrictDubboApiClient.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/BullProurementServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/OrderFacade.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "会员缺失/失败Response提前return；OrderFacade异常null触发默认统计，非安全拒绝；遗留合同实际失败类型待部署验证。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/service/impl/ItemRestrictServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemRestrictApi.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemRestrictDubboApiClient.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/BullProurementServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/OrderFacade.java"
+      ]
+    }
+  ]
+}

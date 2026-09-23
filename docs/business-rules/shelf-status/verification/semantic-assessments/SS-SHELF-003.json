@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "rule_id": "SS-SHELF-003",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "两Web client各自读公共字典首值item_take_down_num并设isTakeDown=1；CC supplier非空跳过，否则参数1且正阈值才计数。不是所有手动/自动概括门禁。 Codex源码审校，未进行业务运行验收。",
+  "source_hashes": {
+    "rules/SS-SHELF-003.md": "a54d47337b704cd9cc997b84118e3562b8e773b4b41f00e8c77d2a371224c196",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+    "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+    "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "两Web client各自读公共字典首值item_take_down_num并设isTakeDown=1；CC supplier非空跳过，否则参数1且正阈值才计数。不是所有手动/自动概括门禁。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "checkTakeDownLog在无有效事务注解writer中读计数再写日志，无本地互斥锁；不能声称并发严格限额或全链回滚。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "先用旧计数+ids.size超限判断，再查详情合并Set写去重计数，纠正去重在限额判断之前的暗示；storeId取查得首商品。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "字典失败catch后继续、没有固定正默认；重复IDs可先被误拒、并发和混店请求有边界。全部场景待运行，未读实际字典值。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+      ]
+    }
+  ]
+}

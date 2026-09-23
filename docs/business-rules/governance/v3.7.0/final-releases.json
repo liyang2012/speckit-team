@@ -1,0 +1,86 @@
+{
+  "qualification-compliance": {
+    "before_revision": 11,
+    "final_revision": 12,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "medical-insurance": {
+    "before_revision": 7,
+    "final_revision": 8,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "engineering-support": {
+    "before_revision": 10,
+    "final_revision": 11,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "front-query-operations": {
+    "before_revision": 12,
+    "final_revision": 13,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "integration-consistency": {
+    "before_revision": 13,
+    "final_revision": 14,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "product-pool": {
+    "before_revision": 5,
+    "final_revision": 6,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "multiple-code": {
+    "before_revision": 32,
+    "final_revision": 33,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "supply-procurement": {
+    "before_revision": 9,
+    "final_revision": 10,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "price": {
+    "before_revision": 20,
+    "final_revision": 21,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "inventory": {
+    "before_revision": 10,
+    "final_revision": 11,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "shelf-status": {
+    "before_revision": 14,
+    "final_revision": 15,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  },
+  "purchase-restriction": {
+    "before_revision": 33,
+    "final_revision": 35,
+    "precheck_errors": [],
+    "postcheck_errors": [],
+    "exact_coverage_checked": true
+  }
+}

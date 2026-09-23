@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "rule_id": "SP-REJECT-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "拒收入库数据与增量级联更新：纠正旧卡过度顺序/事务/交付结论。",
+  "source_hashes": {
+    "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java": "7fd2e49c56fb87e2144bc5df9adf3951945371b586b7a06909d27d03b2ce1dce",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/vo/PurchaseRkRejectBillMessage.java": "b08b4e2a91adc13f81f48d4ba6b2151b883699259b8950e1a4608d4acc998122",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java": "8dbc8373138b6b10429c8ca29caaa255d697dd14dc8961e1646609300ba2b5ef",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java": "908974c6c79eadab5111002d5eb10366c4fd9ae7bb10f478a12791e29da52ed2",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml": "2e0c0965d66e03cbd996e17c66e551573961f71e0911ef90bbb5c51d809f0a68",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml": "7a8b1f8c6f2498970e9b9a7fd24c6f3cef38fba82fbb1841e9b2dcb710172c99"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "CC SupplyRejectApiImpl和Consumer本地同名实现均有putSupplyRejectInfoFromEcErp：写拒收主记录，非空明细批量写入，再关联/补充入库明细，最后增量累计入库明细、供应订单明细及供应订单拒收量。实际表为item_supply_stock_detail，不是item_supply_put_storage_detail；不能依据所在服务就把CC分支命名为流通ERP。\n\n按订单号、商品、批次查最早入库明细；未找到时将批次置noBatchNo再查，仍缺失构造stockNo=noStockNo、erpSource=2的补充记录。先累加已存在记录再保存补充记录。服务按plan/order/item归组，但已读订单明细更新SQL按orderNo+itemId，订单更新按orderNo，不可把分组维度当SQL幂等键。\n\nConsumer SupplyRejectFromEcErpHandler解析载荷、转换并调用本地服务，data=true返回ACCEPT，false/null或异常返回RETRY。此处未证明具体重试次数、最终交付、唯一约束及重复回调幂等。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/vo/PurchaseRkRejectBillMessage.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "两个实现声明@Transactional；异常传播可触发本地事务回滚，但多个mapper更新返回值未全部检验，返回false与“抛异常失败”不同。MQ确认和ERP重投不在DB事务里。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/vo/PurchaseRkRejectBillMessage.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "拒收主/明细→匹配已有入库或构造补充→累计已有入库拒收量并插补充→订单明细→订单汇总；handler根据方法结果决定ACCEPT/RETRY。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/vo/PurchaseRkRejectBillMessage.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "增量SQL为ifnull(reject_quantity,0)+本次量，方法未先做业务事件去重；若数据库允许重复写入，重投可能重复累计。需真实唯一键及重复消息测试后判断，不宣称必然重试安全。多明细关联最早一条批次记录的适用性需业务确认。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/vo/PurchaseRkRejectBillMessage.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml"
+      ]
+    }
+  ]
+}

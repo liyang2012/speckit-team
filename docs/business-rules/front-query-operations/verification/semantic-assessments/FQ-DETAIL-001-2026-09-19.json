@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "FQ-DETAIL-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "详情聚合的同步前置、三路并行与失败传播；保留原证据并核实实际分支/异常。",
+  "source_hashes": {
+    "rules/FQ-DETAIL-001.md": "0213f1cb0ac0c5030862fa5ca96c47e12cb575fcfc4faa679cdc97fd421a1298",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+    "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "ItemStoreInfoMergeServerImpl.loadItemInfo先校验/装配参数、读取基础详情、获取客户店铺黑名单和迎检开关、初始化商品状态，之后建立三路 CompletableFuture.runAsync(RunnableWrapper.of(...))。黑名单命中把effectiveStatus设13并写effectiveMap，仍加入结果集合，不是过滤删除。\n\n一路按开关加载库存与限购、处理库存不足、加载效期；二路按开关加载价格；三路加载图片并按开关补截单、在线支付、标签、分类、证照等。allOf(...).join()等待后返回，此处没有显式executor、orTimeout或get超时参数。价格是择一分支：saleType=2且有效priceType，随后saleType=3，随后openPlatformCode非空，最后标准路径，不能解释为失败逐级降价。\n\nStoreServiceImpl.pcDetailInfo先查购物车/关注，再Dubbo详情，设置冷链提示和活动。虽然有匿名/默认公司设置状态11的判断，但前面已经解引用用户和response数据，不能保证null用户/空响应一定顺利到该分支。catch返回失败响应。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "同步基础/状态后启动三路，再join；PC BFF购物车与关注先于详情RPC，活动后置。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "聚合catch包装为ItemException；价格特定路径捕获后重抛，不会自动切B2B。黑名单外调没有此方法内的默认放行catch，Future等待没有本地超时保证。",
+      "evidence": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+      ]
+    }
+  ]
+}

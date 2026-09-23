@@ -1,0 +1,211 @@
+{
+  "capability": {
+    "slug": "front-query-operations",
+    "wiki_revision": 17
+  },
+  "pending_gaps": {},
+  "risks": {
+    "RISK-ACTIVITY-PARTIAL-RESULT-AND-SEND-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "活动入口和Facade捕获异常，返回可能已经部分修改的数据；空活动映射会使符合条件活动品售罄。通知发送吞错，不能承诺下次自动补偿。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-4C963341DEA1": "b3e22a72909b869cf162495ba18f197002edce5d2231dec5480d1915badb3199",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/common/schedule/controller/ScheduleController.java": "b73ee80fbbb415189ee8d2b3c109dc28c26b0bb03affc72c84dce83cb9e874ca",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/MarketFacade.java": "1ec50a1e6a969713821e24999d2559b6985f5a5917dffda4bfda0e73d597100f",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+        "verification/lifecycle-cases.md": "01931b08ee4f1259a2e6927b6bfcec11e315b30050ef3ed99b59e4d98150b002"
+      },
+      "reviewer": "Codex",
+      "risk_key": "activity-partial-result-and-send-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "b3e22a72909b869cf162495ba18f197002edce5d2231dec5480d1915badb3199",
+      "source_gap_id": "COV-4C963341DEA1",
+      "status": "identified",
+      "title": "活动入口和Facade捕获异常，返回可能已经部分修改的数据；空活动映射会使符合条件活动品售罄。通知发送吞错，不能承诺下次自动补偿。",
+      "verification_evidence": [
+        "case:FQ-V-001"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-CAPTCHA-EXCEPTION-UNLOCKS-AND-PARTIAL-RESET": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "检查异常返回null；解锁多步失败可能留下部分状态，不保证TTL自动恢复全部状态。验证码异常继续解锁属于已确认源码风险，本轮不改业务代码。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-ACE2FA673C0A": "a2c7f8ea42c845b2e06c940ee2d289b49703b5edd1d852baf0c80a9a5b032a77",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/controller/SlipValidateController.java": "d50dec81410b1e30dc6b67fe4e9fcace0334c9d3bbec3b64f70c664470c69a1b",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java": "bbcd92652fcf4aa656404e2dcb01562c28bd214d16505b805a4c14a999278c04",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java": "90c38ac2426fa9e15a83cd427cfb60ec856db8e1fe926d470616099cba539fa2",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/SlipValidateServiceImpl.java": "c4cd03f460badabad9823c7e652cd5cb378337f9ebba5c5f8e8b29a1b68feb96",
+        "verification/lifecycle-cases.md": "01931b08ee4f1259a2e6927b6bfcec11e315b30050ef3ed99b59e4d98150b002"
+      },
+      "reviewer": "Codex",
+      "risk_key": "captcha-exception-unlocks-and-partial-reset",
+      "severity": "medium",
+      "source_gap_fingerprint": "a2c7f8ea42c845b2e06c940ee2d289b49703b5edd1d852baf0c80a9a5b032a77",
+      "source_gap_id": "COV-ACE2FA673C0A",
+      "status": "identified",
+      "title": "检查异常返回null；解锁多步失败可能留下部分状态，不保证TTL自动恢复全部状态。验证码异常继续解锁属于已确认源码风险，本轮不改业务代码。",
+      "verification_evidence": [
+        "case:FQ-V-006"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-CLASSIFICATION-ES-FAILURE-PROPAGATION": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "front ES查询捕获后重抛，CC ES7路径返回失败；ES失败不是店铺结果空，不会因此自动转DB。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-B8A305AACF70": "09b61a7e683990d6db6cfc7451fd7c3444e968031fc45eb3740db7dbdb920a27",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/saleclassify/service/impl/ItemSaleClassifyServiceImpl.java": "2526d074b7df30449188c37924a0190a903c24c7b4f18e8ab526c5f5ac3435c5",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/brand/sercive/BrandApiImpl.java": "9fe7d021f93bc7e0c9c4aecdf81593f7166a8670c9a53a830ba91aaabc756bb4",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/saleclassify/service/SaleClassifyEsApiImpl.java": "c100573b5203fd5b15fac14272d478ae294754b92609df16e413eed3c5a681d3",
+        "verification/lifecycle-cases.md": "01931b08ee4f1259a2e6927b6bfcec11e315b30050ef3ed99b59e4d98150b002"
+      },
+      "reviewer": "Codex",
+      "risk_key": "classification-es-failure-propagation",
+      "severity": "medium",
+      "source_gap_fingerprint": "09b61a7e683990d6db6cfc7451fd7c3444e968031fc45eb3740db7dbdb920a27",
+      "source_gap_id": "COV-B8A305AACF70",
+      "status": "identified",
+      "title": "front ES查询捕获后重抛，CC ES7路径返回失败；ES失败不是店铺结果空，不会因此自动转DB。",
+      "verification_evidence": [
+        "case:FQ-V-003"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-DETAIL-AGGREGATION-WAIT-AND-FAILURE-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "聚合catch包装为ItemException；价格特定路径捕获后重抛，不会自动切B2B。黑名单外调没有此方法内的默认放行catch，Future等待没有本地超时保证。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-222C64E84D87": "bfd6eb72393625f14517244a955d704eae8fbc2194408b06ab6b9c0e95b1ccd2",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+        "verification/lifecycle-cases.md": "01931b08ee4f1259a2e6927b6bfcec11e315b30050ef3ed99b59e4d98150b002"
+      },
+      "reviewer": "Codex",
+      "risk_key": "detail-aggregation-wait-and-failure-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "bfd6eb72393625f14517244a955d704eae8fbc2194408b06ab6b9c0e95b1ccd2",
+      "source_gap_id": "COV-222C64E84D87",
+      "status": "identified",
+      "title": "聚合catch包装为ItemException；价格特定路径捕获后重抛，不会自动切B2B。黑名单外调没有此方法内的默认放行catch，Future等待没有本地超时保证。",
+      "verification_evidence": [
+        "case:FQ-V-004"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-DETAIL-CACHE-READ-AND-ES-FAILURE-BOUNDARY": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "Redis读取或ES请求异常没有本方法统一fallback/返回部分结果保证；只有DTO转换及最终Redis回写有局部catch。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-031A15522417": "9a1966a56a1c8273b5637ed24235e6dcb3e2fc165a65670bc3e5999014b85b6c",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/utils/EsFactory.java": "2c320f88bb2aacb803f1d67fc85ca2d59bbf9d251d0ef2031da32a10516702ea",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsHandler.java": "3f3adaa9b4fc085701a93794259b122abde7d51377ffb48891396cd6fce4554e",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemLimitSaleEsV2Handler.java": "692e21a27761eea6eb83880078c2a901320ada79b6f05522e4aa271fdd2d7be9",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoEsServerImpl.java": "688b5a555ee8e37da67f0e52f7565505be1c77a9b629d540d587ee1ae9cefca8",
+        "verification/lifecycle-cases.md": "01931b08ee4f1259a2e6927b6bfcec11e315b30050ef3ed99b59e4d98150b002"
+      },
+      "reviewer": "Codex",
+      "risk_key": "detail-cache-read-and-es-failure-boundary",
+      "severity": "medium",
+      "source_gap_fingerprint": "9a1966a56a1c8273b5637ed24235e6dcb3e2fc165a65670bc3e5999014b85b6c",
+      "source_gap_id": "COV-031A15522417",
+      "status": "identified",
+      "title": "Redis读取或ES请求异常没有本方法统一fallback/返回部分结果保证；只有DTO转换及最终Redis回写有局部catch。",
+      "verification_evidence": [
+        "case:FQ-V-002"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    },
+    "RISK-PRICE-ROUTE-FAILURE-CONTRACT": {
+      "accepted_until": null,
+      "basis": "code",
+      "code_evidence_paths": [
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ],
+      "drift_sources": [],
+      "needs_recheck": false,
+      "notes": "聚合价格异常传播而非自动切下一级；V5正常底价匹配不是catch后的异常兜底，不能承诺任何价格故障都返回基础价。 此项登记的是当前源码已确认行为的风险/待验证契约边界，不等同于已确认运行事故、鉴权漏洞或已确定需修改的业务需求；旧文档夸大结论已纠正，但代码及外围交付未整改或验收。下一步按所列矩阵场景检查实际调用、异常/并发和投影，必要时与业务Owner明确预期。Owner待指派，复核日期2026-10-19；case仅为待执行计划，未作为通过测试证明。",
+      "owner": null,
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-B58DA5CF6E05": "5e07b5db5aa2d63118a65b68bebe1ea4f820e458a5bde4d2ef99bd01d1fde1e7",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93",
+        "verification/lifecycle-cases.md": "01931b08ee4f1259a2e6927b6bfcec11e315b30050ef3ed99b59e4d98150b002"
+      },
+      "reviewer": "Codex",
+      "risk_key": "price-route-failure-contract",
+      "severity": "medium",
+      "source_gap_fingerprint": "5e07b5db5aa2d63118a65b68bebe1ea4f820e458a5bde4d2ef99bd01d1fde1e7",
+      "source_gap_id": "COV-B58DA5CF6E05",
+      "status": "identified",
+      "title": "聚合价格异常传播而非自动切下一级；V5正常底价匹配不是catch后的异常兜底，不能承诺任何价格故障都返回基础价。",
+      "verification_evidence": [
+        "case:FQ-V-005"
+      ],
+      "work_item_ref": null,
+      "work_item_url": null
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

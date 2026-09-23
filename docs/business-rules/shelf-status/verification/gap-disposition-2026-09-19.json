@@ -1,0 +1,277 @@
+{
+  "baseline": "../governance/v3.7.0/baseline.json",
+  "gaps": [
+    {
+      "id": "COV-0824FD7C2E45",
+      "legacy_id": "COV-003",
+      "classification": "deferred",
+      "notes": "销售时间/停售主题包含定时窗口与调度，8卡仅覆盖状态与若干恢复入口；待ItemSalesTaskToEsListener及查询过滤/调度关联确认。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "销售时间/停售主题包含定时窗口与调度，8卡仅覆盖状态与若干恢复入口；待ItemSalesTaskToEsListener及查询过滤/调度关联确认。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:上下架与可售状态 / 销售时间与停售状态"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-15F5E3E5FB64",
+      "legacy_id": "COV-013",
+      "classification": "confirmed",
+      "notes": "Deprecated接口和直连writer仍存在；已确认指定开票Listener已改checkAndUpdateShelfStatus、StopSale则先Common后writer，不能泛称所有自动未迁移或全部统一；仍保留剩余调用方覆盖任务。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "Deprecated接口和直连writer仍存在；已确认指定开票Listener已改checkAndUpdateShelfStatus、StopSale则先Common后writer，不能泛称所有自动未迁移或全部统一；仍保留剩余调用方覆盖任务。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-1763CD1B2F98",
+      "legacy_id": "COV-009",
+      "classification": "deferred",
+      "notes": "定时计划是否有实际状态调度还未证实；SS001 writer不能证明所有计划入口。沿ItemSalesTaskToEsListener与salesTime消费者/过滤条件继续查，禁止凭未搜到任务断言不存在。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "定时计划是否有实际状态调度还未证实；SS001 writer不能证明所有计划入口。沿ItemSalesTaskToEsListener与salesTime消费者/过滤条件继续查，禁止凭未搜到任务断言不存在。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-1AAFC7BD49C7",
+      "legacy_id": "COV-002",
+      "classification": "promoted",
+      "notes": "已在三个生命周期文档写明CC V2/V3、无整体事务writer、独立聚合及B2B集合检查；本主题导航提升不代表所有业务运行通过。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "promoted",
+      "reason": "已在三个生命周期文档写明CC V2/V3、无整体事务writer、独立聚合及B2B集合检查；本主题导航提升不代表所有业务运行通过。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:上下架与可售状态 / 上下架生命周期"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-20B15E334EDA",
+      "legacy_id": "COV-011",
+      "classification": "deferred",
+      "notes": "本轮已确认updateStatusByStopReason恢复校验，但ScheduleController各DataX入口完整调用链仍独立待取证，不以公共方法覆盖替代。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "本轮已确认updateStatusByStopReason恢复校验，但ScheduleController各DataX入口完整调用链仍独立待取证，不以公共方法覆盖替代。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-276318AE07FA",
+      "legacy_id": "COV-005",
+      "classification": "promoted",
+      "notes": "已读ItemCannotPutonReasonListener、AssignpersonAutoShelfStatusListener及一致性检查实现并纳入生命周期；移除旧DB失败日志与无限补偿夸大。 原始证据：jzt-item-consumer:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "promoted",
+      "reason": "已读ItemCannotPutonReasonListener、AssignpersonAutoShelfStatusListener及一致性检查实现并纳入生命周期；移除旧DB失败日志与无限补偿夸大。 原始证据：jzt-item-consumer:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:上下架与可售状态 / 上下架生命周期"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-5B9087C7253D",
+      "legacy_id": "COV-012",
+      "classification": "confirmed",
+      "notes": "ItemStopSaleApiImpl.buildAutoPutOnFailureLogMap及addAutoPutOnFailureLog仍依赖固定提示文案；当前文档已保留源码风险，业务实现未改、运行未验证，不能关闭。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "ItemStopSaleApiImpl.buildAutoPutOnFailureLogMap及addAutoPutOnFailureLog仍依赖固定提示文案；当前文档已保留源码风险，业务实现未改、运行未验证，不能关闭。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-6231BD8E53A0",
+      "legacy_id": "COV-010",
+      "classification": "deferred",
+      "notes": "已确认Common按店铺/供应商分组且未复制渠道、V3成本实际移除；三方/自营25余条件完整差异表仍未完成，保留入口ItemCheckThirdStoreInfoApiImpl.thirdPutOnCheckV3逐条件核对。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "已确认Common按店铺/供应商分组且未复制渠道、V3成本实际移除；三方/自营25余条件完整差异表仍未完成，保留入口ItemCheckThirdStoreInfoApiImpl.thirdPutOnCheckV3逐条件核对。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-65582FFC237F",
+      "legacy_id": "COV-008",
+      "classification": "promoted",
+      "notes": "该aliases章节作为上下架导航，已由8规则与三个生命周期承接，导航可用不等于子主题已全覆盖。 原始证据：aliases.md:577: ## 上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "promoted",
+      "reason": "该aliases章节作为上下架导航，已由8规则与三个生命周期承接，导航可用不等于子主题已全覆盖。 原始证据：aliases.md:577: ## 上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "aliases.md:577: ## 上下架与可售状态"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-6614F5B96367",
+      "legacy_id": "COV-001",
+      "classification": "deferred",
+      "notes": "CC主题聚合不等于全量入口覆盖；已核实8卡及具体方法，销售计划等其余入口保留候选，按ItemStoreInfoApiImpl与ScheduleController继续核实。 原始证据：item2/jzt-item-cc:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "CC主题聚合不等于全量入口覆盖；已核实8卡及具体方法，销售计划等其余入口保留候选，按ItemStoreInfoApiImpl与ScheduleController继续核实。 原始证据：item2/jzt-item-cc:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:上下架与可售状态"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-A19B7D582DF8",
+      "legacy_id": "COV-017",
+      "classification": "resolved",
+      "notes": "shelf-status-flow.md已补SS006引用与ZYT共享QO副作用，原孤立引用缺口消除。 原始证据：rules/SS-SHELF-006.md；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "shelf-status-flow.md已补SS006引用与ZYT共享QO副作用，原孤立引用缺口消除。 原始证据：rules/SS-SHELF-006.md；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "rules/SS-SHELF-006.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-A62F80C0C1F7",
+      "legacy_id": "COV-015",
+      "classification": "confirmed",
+      "notes": "writer新ZYT修改QO没有恢复，影响日志/操作时间/诊所灯塔及后置消息，不只是临时日志影响；SS006已具体登记，待业务修复/运行验证。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "confirmed",
+      "reason": "writer新ZYT修改QO没有恢复，影响日志/操作时间/诊所灯塔及后置消息，不只是临时日志影响；SS006已具体登记，待业务修复/运行验证。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-ABC310B662D7",
+      "legacy_id": "COV-016",
+      "classification": "resolved",
+      "notes": "shelf-status-flow.md已补SS003引用及先检查后去重/字典失败边界，原规则无生命周期关联缺口消除。 原始证据：rules/SS-SHELF-003.md；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "resolved",
+      "reason": "shelf-status-flow.md已补SS003引用及先检查后去重/字典失败边界，原规则无生命周期关联缺口消除。 原始证据：rules/SS-SHELF-003.md；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "rules/SS-SHELF-003.md"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-CFEDF78A60E0",
+      "legacy_id": "COV-007",
+      "classification": "promoted",
+      "notes": "aliases六类主题已对应SS001–008当前审校卡；成本校验分清V2提示/V3拦截，不扩大为全量运行证据。 原始证据：aliases.md:32: | 上下架、自动上架、自动下架、不可上架原因、单日下架上限、核算成本价上架校验 | 上下架与可售状态 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "promoted",
+      "reason": "aliases六类主题已对应SS001–008当前审校卡；成本校验分清V2提示/V3拦截，不扩大为全量运行证据。 原始证据：aliases.md:32: | 上下架、自动上架、自动下架、不可上架原因、单日下架上限、核算成本价上架校验 | 上下架与可售状态 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "aliases.md:32: | 上下架、自动上架、自动下架、不可上架原因、单日下架上限、核算成本价上架校验 | 上下架与可售状态 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-E9C0A3F43B25",
+      "legacy_id": "COV-006",
+      "classification": "deferred",
+      "notes": "Consumer销售时间消息本轮未沿ES salesTime查询完整链确认，不声明存在或不存在独立调度；保留入口ItemSalesTaskToEsListener。 原始证据：jzt-item-consumer:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer销售时间消息本轮未沿ES salesTime查询完整链确认，不声明存在或不存在独立调度；保留入口ItemSalesTaskToEsListener。 原始证据：jzt-item-consumer:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:上下架与可售状态 / 销售时间与停售状态"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-F16D35E54628",
+      "legacy_id": "COV-004",
+      "classification": "deferred",
+      "notes": "Consumer主题覆盖多类消息；已核实原因/指定开票/一致性检查，不把全部消费者目录视为已完成。待按各topic扩展。 原始证据：jzt-item-consumer:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "Consumer主题覆盖多类消息；已核实原因/指定开票/一致性检查，不把全部消费者目录视为已完成。待按各topic扩展。 原始证据：jzt-item-consumer:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "jzt-item-consumer:上下架与可售状态"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    },
+    {
+      "id": "COV-FC6CB6593E72",
+      "legacy_id": "COV-014",
+      "classification": "deferred",
+      "notes": "SS007已删除“部署已完成”误断言；两Facade/Validator仅证明本地源码阻断，商户接口部署、版本与RPC运行证据未获取，继续保留运行缺口。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "owner": "待指定",
+      "runtime_verification": "unverified",
+      "status": "deferred",
+      "reason": "SS007已删除“部署已完成”误断言；两Facade/Validator仅证明本地源码阻断，商户接口部署、版本与RPC运行证据未获取，继续保留运行缺口。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "review_condition": "本条指定源码、入口、配置或业务口径变化时复核；涉及运行/投影必须取得独立证据，不以本轮文档修复关闭源码风险。",
+      "document_action": "当前文档已按具体分类修正或连接定位；历史保留",
+      "source_risk_status": "业务源码未修改，运行未验证"
+    }
+  ]
+}

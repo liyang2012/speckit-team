@@ -1,0 +1,1887 @@
+{
+  "candidate_review_summary": {
+    "needs_recheck": 0,
+    "open": 0,
+    "processed": 0,
+    "total": 0
+  },
+  "candidate_sources": {
+    "aliases": {
+      "available": true,
+      "matches": []
+    },
+    "facts_open_items": [
+      "XXL异常报告失败不等于自动重试，空参数报告成功不等于修复；税务刷新失败可能留下空缓存，实际调度、失败告警和恢复需运行核验。",
+      "cron间隔不是执行完成时限，Hermes延迟不保证8分钟兜底；样例无20000页约束证据。HTTP失败后的框架重试、配置pause_other字符串含义和实际清队列行为需引擎/运行核验。",
+      "SalesApplyToSY MAX=3，UpdateLicenseToDzsy与ItemLicenseToSY MAX=16；异常达到精确阈值告警并返回，其余重抛。false、空token、空回传可正常返回，无全局重试/补偿保证。",
+      "RedisConsumerSave将ItemException重抛，JSON解析和其他Exception记录后吞掉；InterruptedException在内部转抛后仍可能被外层通用catch吞掉。因此不能声称所有消费失败都会重试或最终由Job修复。",
+      "精确次数分支返回可终止该次异常传播，但告警不是补偿；死信处理吞错；框架确认/重试策略及任务可用性未验证。",
+      "提交后发送失败不能回滚已提交DB；普通发送和价格回调存在吞错。进程崩溃、回调未运行、外围处理失败需逐业务找到补偿与运行证据，不能以有XXL-Job替代证明。"
+    ],
+    "gitnexus_wiki": {
+      "available": true,
+      "repositories": [
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "16b1992e27479d7f55e683b5622726231c91e9f5",
+          "dirty": false,
+          "from_commit": "df47910a7d393bf08feefef87f7e134241956bd4",
+          "generated_at": "2026-06-17T00:47:09.040Z",
+          "repository": "datax-item-erp",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [],
+          "current_commit": "5800d279d1e00f173261dfd11ac2a97f298f78e2",
+          "dirty": false,
+          "from_commit": "9bb29068ff33e811f9bee008d94d8ba1aef1115c",
+          "generated_at": "2026-06-17T01:30:33.988Z",
+          "repository": "datax-item-yjj",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "集成与数据一致性",
+              "module_path": "集成与数据一致性",
+              "page": "integration-consistency.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/front/common/mq/config/RabbitmqConfiguration.java",
+                "src/main/java/com/jzt/zhcai/item/front/common/mq/handler/ItemMatchingBulkProcurementHandler.java",
+                "src/main/java/com/jzt/zhcai/item/front/common/mq/service/ItemMatchingBulkProcurementService.java"
+              ],
+              "module": "RabbitMQ 事件处理",
+              "module_path": "集成与数据一致性 / RabbitMQ 事件处理",
+              "page": "integration-consistency-rabbitmq.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/front/common/rocketmq/producer/DownloadItemProducer.java"
+              ],
+              "module": "RocketMQ 生产与事件",
+              "module_path": "集成与数据一致性 / RocketMQ 生产与事件",
+              "page": "integration-consistency-rocketmq-producer.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/front/common/rocketmq/config/ConsumerGroups.java",
+                "src/main/java/com/jzt/zhcai/item/front/common/rocketmq/config/CoreBizRocketMQProperties.java",
+                "src/main/java/com/jzt/zhcai/item/front/common/rocketmq/config/DefaultBizRocketMQProperties.java",
+                "src/main/java/com/jzt/zhcai/item/front/common/rocketmq/config/RocketMqConfig.java",
+                "src/main/java/com/jzt/zhcai/item/front/common/rocketmq/config/Topics.java"
+              ],
+              "module": "消息基础设施",
+              "module_path": "集成与数据一致性 / 消息基础设施",
+              "page": "integration-consistency-messaging.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/front/common/config/RedisConfigure.java",
+                "src/main/java/com/jzt/zhcai/item/front/common/constant/RedisKeyConstants.java"
+              ],
+              "module": "缓存、搜索与数据投影",
+              "module_path": "集成与数据一致性 / 缓存、搜索与数据投影",
+              "page": "integration-consistency-cache-search.md",
+              "score": 6
+            }
+          ],
+          "current_commit": "fc95c83ad36e0673fcd686690ad4c0a3da730ad9",
+          "dirty": false,
+          "from_commit": "fa53c5f4b2c383a7fec84219be94523b3ad34c21",
+          "generated_at": "2026-06-17T15:39:39.494Z",
+          "repository": "item-front/item-front-web",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "集成与数据一致性",
+              "module_path": "集成与数据一致性",
+              "page": "integration-consistency.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/ErpCenterWebApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/ErpCenterWebApiLinkApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/DsfZsjDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/ItemStoreParamDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/ItemStoreParamSfDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/JzzcProdLotNosDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/QueryHYKConditionDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/QueryHYKItemStoreInfoDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/ThirdDsfZsjDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/ThirdItemStoreParamDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/ThirdRetrieveProductsDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/ThirdStoreInfoDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/dto/sfDsfZsjDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/ApplySuccessVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/B2bProdDtoResult.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/ExpansionBusSysDateVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/ItemBaseSfReportVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/ItemBaseVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/ItemZsjInfoVo.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/MatchProdNoVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/ThirdRetrieveProductsVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/UniqueCodesVo.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/ZsjBaseProdInfoVo.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/vo/ZsjPicVo.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/open/api/OpenPlatformPriceApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/open/co/OpenPlatformPriceCO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/open/qo/OpenItemCustQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/open/qo/OpenItemStoreQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/open/qo/OpenPlatformPriceQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/ItemBaseOutApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemBaseInfo4SearchV2QO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemBaseInfoOutQry.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemBaseInfoVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemCloudErpPriceDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemCloudErpPriceQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemConformanceQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemConformanceVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemDetailQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemPicEsDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemPicEsQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemPicEsVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemPicQO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreInfoDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/ItemStoreInfoReportFormsVO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/outapi/dto/StoreItemInfoDto.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/synces/api/ItemSyncEsApi.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/synces/enums/ItemSyncToEsTypeEnum.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/synces/mapper/ItemSyncEsMapper.java",
+                "jzt-item-infra/src/main/resources/mapper/synces/ItemSyncEsMapper.xml",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/ErpCenterWebApiImp.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/ErpCenterWebApiLinkApiImp.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/enums/ErpCenterUrlTypeEnum.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/erpcenterwebapi/enums/HttpPostHeardTypeEnum.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/dto/AggregationEsOptionParam.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/dto/ItemActiveDateSalesTimeCO.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/dto/ItemDailyPriceForEsMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/dto/ItemStoreInfoForEsBaseMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/enums/ItemStoreInfoEsType.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/AggregationEsOptionService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/EsCommonOptionService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/AggregationEsOptionServiceImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/EsCommonOptionServiceImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/CommonFacade.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/ComparisonFacade.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/EcerpFacade.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/PricingFacade.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/UserFacade.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/open/service/OpenPlatformPriceImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemBaseOutApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/outapi/ItemOutApiImpl.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/synces/service/ItemSyncEsApiImpl.java"
+              ],
+              "module": "ERP、开放平台与外围系统",
+              "module_path": "集成与数据一致性 / ERP、开放平台与外围系统",
+              "page": null,
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/KafkaListener.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/KafkaMesOperate.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/KafkaTopic.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/config/KafkaEventConfig.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/config/KafkaEventReportConfig.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/JsonSetterValueRetrieval.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/KafkaListenerStarter.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/KafkaToRedisConsumer.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/RedisConsumerSave.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/SaveRedisProperties.java"
+              ],
+              "module": "Kafka 集成",
+              "module_path": "集成与数据一致性 / Kafka 集成",
+              "page": "integration-consistency-kafka.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/EnableTagPostponeDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ExpansionBusSysDateEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemBaseInfoQuerySytEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemBaseInfoSfReportEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemBasicInfoSyncEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemPicSyncEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemPicSyncForSearchEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemPicSyncForZytEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemSomeInfoEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemThirdBasicInfoSyncEvent.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemThirdCreateMqDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemThirdMqLogDTO.java",
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/mq/dto/PurchaseRecommendTagEvent.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/common/mq/entity/ItemThirdMqLogDO.java",
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/common/mq/mapper/ItemThirdMqLogMapper.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ChangeLogToESMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemActiveDateSalesTimeMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemActiveMatchItemInfo.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemActiveTagMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemActiveTagRelationInfoEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemActiveTagRelationInfoToEsEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemBaseSaleClassifyChangeByCommonNameEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemBrandRefEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemJoinRoundAddPriceToRedisEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemMainPromotionInfoToEsMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemMedicalAreaEsEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemMedicalAreaMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemNotRegUpdateMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemPicEsSyncMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemProdNameMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemSalesTimeMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemStoreInfoEsSyncMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemTagRefByRuleEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemTrackingCodeFlagToEsMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemValidityProductDayMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemValidityProductKafkaMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/KafkaToEsMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/LoadItemInfoFlagToEsMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/OrderUpdateTimeMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/PayOnlineConfigMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/SyncBrandIdToEsMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/SyncRestrictToEsMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/UpdateItemErpSyncEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/classify/ItemClassifyEditEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/classify/ItemPlatformCategoryMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/classify/ItemSaleClassifyMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/classify/ItemStoreCategoryMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/dto/classify/SyncTagIdToEsMessage.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/InitCustJspLicenseInfoFanoutHandler.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemBranchRelationCustToMemoryFanoutHandler.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemStoreFlagToMemoryFanoutHandler.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/InitCustJspLicenseInfoToMemoryService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemApplySendOpenDeleteService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemBlackToNoShareStockService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemBranchRelationCustToRedisFanoutService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemBulkProcurementMQService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemChangeClassifyToHysService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemChangeSendMqToClinicService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToMemoryFanoutService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToRedisService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemRegCheckMqService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreDownService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFlagToMemoryFanoutService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemThirdExceptionInfoService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ReturnOrderToEcErpService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/SalesApplyToSYService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/SupplyOrderToEcErpService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/SupplyPlanCheckNoticeMessageService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/SyncItemLicenseLvalidityService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ThirdItemCreateSuccessService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ThirdItemOpenCreateSuccessService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/UpdateItemStoreIsPartInfoMqService.java"
+              ],
+              "module": "RabbitMQ 事件处理",
+              "module_path": "集成与数据一致性 / RabbitMQ 事件处理",
+              "page": "integration-consistency-rabbitmq.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/AssignpersonNoShareStockListener.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/CommonNameUpdateJspClassifyListener.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/ItemRatioUpdateListener.java"
+              ],
+              "module": "RocketMQ 核心消费",
+              "module_path": "集成与数据一致性 / RocketMQ 核心消费",
+              "page": "integration-consistency-rocketmq-core.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ApplyLicenseToSYRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AssignpersonNoShareStockService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AssignpersonShareStockErpSyncRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AutoCrossStoreApplyService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AutoOffSaleThirdItemRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/B2BOnAndOffAfterOperateService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/BaseSelectionProducer.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/CommonNameUpdateJspClassifyService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ComparisonPriceCrawlingRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ComparisonPriceInitService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ComparisonPushService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/EditCustTypeToRedisRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/EnableTagPostponeProducer.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ExceedStoreJspClassifyRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/FourBasePriceToSearchRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemActiveTagRelationInfoRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemActiveTagRelationInfoToEsRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemActiveTagRelationInfoToEsV2RocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemActiveTagRelationInfoV2RocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemApplySendOpenDeleteRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseAggChangeService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseBrandChangeMqRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseInfoQuerySytRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseInfoSfReportRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseInfoSyncService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseLicenseToDzsyMqRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseMainFileService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseSaleClassifyChangeByCommonNameRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBlackToNoShareStockRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBrandRefRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemChanceUpdateInfoRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemClassifyEditRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemClassifyRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCleanApplyBuildService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemLicenseToSYRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemMedicaRedisAndEsRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemMedicalAreaRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemOutBoundToEsRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPicSyncForSearchRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPicSyncRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemRatioUpdateOpenRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemRatioUpdateOrderRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemRiskStrategyGoodsRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemRiskStrategyRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemSalesTaskToEsRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemTagRefByRuleRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemTagToRedisRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemThirdBasicInfoSyncRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemThirdExceptionInfoRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemValidityIncrementRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/SalesApplyToErpRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/SalesApplyToMainDataRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/SalesApplyToSYRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/StoreLicenseExpireItemStoreRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/StorePriceToCGSZHPTService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/SupplyOrderToErpRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/SyncRestrictToEsRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/SyncShareAccountingPriceRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ThirdErpNoChangeService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ThirdItemOpenCreateSuccessRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/UpdateItemErpSyncRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/UpdateLicenseToDzsyRocketService.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/UpdateSelfOperatesLicenseToDzsyRocketService.java"
+              ],
+              "module": "RocketMQ 生产与事件",
+              "module_path": "集成与数据一致性 / RocketMQ 生产与事件",
+              "page": "integration-consistency-rocketmq-producer.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/config/XxlJobConfig.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+              ],
+              "module": "定时任务与补偿",
+              "module_path": "集成与数据一致性 / 定时任务与补偿",
+              "page": "integration-consistency-scheduling-compensation.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/ItemCrossStoreApplyEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/aop/RocketMQHandlerLogAspect.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/ConsumerGroups.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/CoreBizRocketMQProperties.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/DefaultBizRocketMQProperties.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/RocketMqConfig.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/Topics.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/AssignpersonNoShareStockEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/B2bOnAndOffAfterOperateEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/CommonNameUpdateJspClassifyEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/ItemBaseAggChangeEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/ItemBaseMainFileEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/ItemCleanApplyEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/ItemInfoChangeSendPurchaseEvent.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/StorePriceToCGSZHPTEvent.java"
+              ],
+              "module": "消息基础设施",
+              "module_path": "集成与数据一致性 / 消息基础设施",
+              "page": "integration-consistency-messaging.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-infra/src/main/java/com/jzt/zhcai/item/common/enums/ItemNoShareStockGoodsRedisEnum.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/redis/RedisConfigure.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/redis/RedisSecondProperties.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/util/RedisCacheUtil.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/config/redisson/RedisConfigProperties.java",
+                "jzt-item-server/src/main/java/com/jzt/zhcai/item/config/redisson/RedissonConfig.java"
+              ],
+              "module": "缓存、搜索与数据投影",
+              "module_path": "集成与数据一致性 / 缓存、搜索与数据投影",
+              "page": null,
+              "score": 6
+            }
+          ],
+          "current_commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+          "dirty": false,
+          "from_commit": "80c880c660b8beb5ecfc5f5a2a160f4bb23b8811",
+          "generated_at": "2026-07-11T07:07:19.683Z",
+          "repository": "item2/jzt-item-cc",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "集成与数据一致性",
+              "module_path": "集成与数据一致性",
+              "page": "integration-consistency.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/open/controller/OpenPlatformController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/server/controller/CommonServerController.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/commonserver/service/CommonServerService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/synces/service/ItemSyncEsService.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/commonserver/remote/CommonDubboApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/facade/CommonFacade.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/facade/dto/CommonSensitiveWordItemVO.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/facade/dto/SensitiveWordItemVO.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/facade/qo/BatchSensitiveWordCheckItemReq.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/facade/qo/CommonLicenseTypeItemQO.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/messagesend/remote/MessageSendApiClient.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/synces/remote/ItemSyncEsApiClient.java"
+              ],
+              "module": "ERP、开放平台与外围系统",
+              "module_path": "集成与数据一致性 / ERP、开放平台与外围系统",
+              "page": "integration-consistency-external-systems.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/dto/BatchUpdateItemSimpleInfoQo.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemValidityProductDayMessage.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/enums/MessageTemplateCodeEnum.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/handler/batchUpdateItemSimpleInfoHandler.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/service/ArrivalOfGoodsService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemBlackToNoShareStockService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/service/RegistrationCheckSendService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/service/ReturnPlanCheckNoticeMessageService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/service/ReturnPlanService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/service/SyncOnlyZytBuyService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/service/ThirdOpenItemOriginalSyncService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/service/batchUpdateItemSimpleInfoService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/vo/RegistrationCheckSendEvent.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/mq/vo/ReturnPlanEvent.java"
+              ],
+              "module": "RabbitMQ 事件处理",
+              "module_path": "集成与数据一致性 / RabbitMQ 事件处理",
+              "page": "integration-consistency-rabbitmq.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/CreateItemInfoByIdRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/InitCustJspLicenseToRedisRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/ItemPicSyncRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/ItemThirdBasicInfoSyncRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/ItemValidityIncrementRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/PutDownByStoreCompanyNameRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/RetrySalesApplyFailToCommitRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/consumer/core/SyncShareAccountingPriceRocketService.java"
+              ],
+              "module": "RocketMQ 核心消费",
+              "module_path": "集成与数据一致性 / RocketMQ 核心消费",
+              "page": "integration-consistency-rocketmq-core.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ArrivalOfGoodsRocketService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemBaseAggChangeService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ThirdErpNoChangeAckService.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/UserDanwNmToCompanyIdService.java"
+              ],
+              "module": "RocketMQ 生产与事件",
+              "module_path": "集成与数据一致性 / RocketMQ 生产与事件",
+              "page": "integration-consistency-rocketmq-producer.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/config/XxlJobConfig.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java"
+              ],
+              "module": "定时任务与补偿",
+              "module_path": "集成与数据一致性 / 定时任务与补偿",
+              "page": "integration-consistency-scheduling-compensation.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/ConsumerGroups.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/CoreBizRocketMQProperties.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/DefaultBizRocketMQProperties.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/RocketMqConfig.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/config/Topics.java",
+                "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/rocketmq/dto/ItemBaseAggChangeEvent.java"
+              ],
+              "module": "消息基础设施",
+              "module_path": "集成与数据一致性 / 消息基础设施",
+              "page": "integration-consistency-messaging.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/config/RedisConfigure.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/config/RedisSecondProperties.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/config/redisson/RedisConfigProperties.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/config/redisson/RedissonConfig.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/redisUtil/ItemRedisLockEnum.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/redisUtil/RedisLockController.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/redisUtil/Service/DTO/ItemLockResult.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/redisUtil/Service/DTO/ItemRedisLockCommonDTO.java",
+                "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/redisUtil/Service/ItemRedisLockService.java",
+                "jzt-item-infras/src/main/java/com/jzt/zhcai/item/util/RedisCacheUtil.java"
+              ],
+              "module": "缓存、搜索与数据投影",
+              "module_path": "集成与数据一致性 / 缓存、搜索与数据投影",
+              "page": "integration-consistency-cache-search.md",
+              "score": 6
+            }
+          ],
+          "current_commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+          "dirty": false,
+          "from_commit": "5e05725606f53a7d50ad3a4d7682ed6589c461fd",
+          "generated_at": "2026-06-17T10:43:39.230Z",
+          "repository": "item2/jzt-item-web",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        },
+        {
+          "available": true,
+          "candidates": [
+            {
+              "files": [],
+              "module": "集成与数据一致性",
+              "module_path": "集成与数据一致性",
+              "page": "integration-consistency.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/commonserver/remote/CommonDubboApiClient.java",
+                "src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/ErpCenterWebApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/ErpCenterWebApiImp.java",
+                "src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/ErpCenterWebApiLinkApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/ErpCenterWebApiLinkApiImp.java",
+                "src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/MainErpCenterWebApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/MainErpCenterWebApiImp.java",
+                "src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/dto/ItemInstructionsQO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/enums/ErpCenterUrlTypeEnum.java",
+                "src/main/java/com/jzt/zhcai/item/batch/messagesend/remote/MessageSendApiClient.java",
+                "src/main/java/com/jzt/zhcai/item/batch/open/api/OpenPlatformPriceApi.java",
+                "src/main/java/com/jzt/zhcai/item/batch/open/api/impl/OpenPlatformPriceImpl.java"
+              ],
+              "module": "ERP、开放平台与外围系统",
+              "module_path": "集成与数据一致性 / ERP、开放平台与外围系统",
+              "page": "integration-consistency-external-systems.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaMesOperate.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/kafka/config/KafkaEventConfig.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/kafka/config/KafkaEventReportConfig.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/kafka/consumer/HysKafkaConsumer.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/kafka/consumer/JsonSetterValueRetrieval.java"
+              ],
+              "module": "Kafka 集成",
+              "module_path": "集成与数据一致性 / Kafka 集成",
+              "page": "integration-consistency-kafka.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/aop/MQHandlerLogAspect.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/config/RabbitmqConfiguration.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ChangeLogToESMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemActiveDateSalesTimeMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemActiveMatchItemInfo.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemActiveTagMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemMedicalAreaMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemNotRegUpdateMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemPicEsSyncMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemProdNameMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemSalesTimeMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemStoreInfoEsSyncMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/ItemValidityProductKafkaMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/KafkaToEsMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/LoadItemInfoFlagToEsMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/PayOnlineConfigMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/SyncRestrictToEsMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/classify/ItemPlatformCategoryMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/classify/ItemSaleClassifyMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/classify/ItemStoreCategoryMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/dto/classify/SyncTagIdToEsMessage.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/enums/MessageTemplateCodeEnum.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/InitCustJspLicenseInfoFanoutHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemBranchRelationCustToMemoryFanoutHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemStoreFlagToMemoryFanoutHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/InspectReportHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemActiveTagRelationInfoToEsV2Service.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemJoinRoundAddPriceToRedisHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemPicSyncHandlerRefresh.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemValidityIncrementRetryHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/RegistrationFromSYHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ReturnOrderBackFromEcErpHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SalesApplyRejectedFromDzsyHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplierNameChangeHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyOrderBackFromEcErpHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ArrivalOfGoodsHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ItemBlackToNoShareStockHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/RegistrationCheckSendHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ReturnOrderToEcErpHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ReturnPlanCheckNoticeMessageHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ReturnPlanHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/SalesApplyMessageHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/SalesApplyToSYHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/SupplyOrderToEcErpHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/SupplyPlanCheckNoticeMessageHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/SyncItemLicenseLvalidityHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/SyncOnlyZytBuyHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/ThirdOpenItemOriginalSyncHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/web/UpdateItemStoreIsPartInfoMqHandler.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemApplyStoreSendToOpenService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemChangeClassifyToHysService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemChangeSendMqToClinicService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemPicSyncForZytService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemThirdExceptionInfoService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ItemValidityIncrementRetryService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/SalesApplyMessageService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/SalesApplyToSYService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/SyncItemLicenseLvalidityService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ThirdItemOpenCreateSuccessService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/mq/service/ThirdOpenItemOriginalSyncService.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemActiveTagRelationInfoEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemActiveTagRelationInfoToEsEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemBaseSaleClassifyChangeByCommonNameEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemCleanApplyEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemJoinRoundAddPriceToRedisEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemMedicalAreaEsEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemTagRefByRuleEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemTrackingCodeFlagToEsMessage.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/ItemValidityProductDayMessage.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/KafkaToEsMessage.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/UpdateItemErpSyncEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/dto/classify/ItemClassifyEditEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/vo/RegistrationCheckSendEvent.java",
+                "src/main/java/com/jzt/zhcai/item/common/mq/vo/ReturnPlanEvent.java"
+              ],
+              "module": "RabbitMQ 事件处理",
+              "module_path": "集成与数据一致性 / RabbitMQ 事件处理",
+              "page": "integration-consistency-rabbitmq.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/AutoCrossStoreApplyListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/B2bOnAndOffAfterOperateListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemBaseInfoSyncEsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/PurchaseReturnPreemptListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/StoreLicenseCanalListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/StoreOpenChangeListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdErpNoChangeListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdItemCreateListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ThirdPriceSyncListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/UpdateItemStatusListener.java"
+              ],
+              "module": "RocketMQ 核心消费",
+              "module_path": "集成与数据一致性 / RocketMQ 核心消费",
+              "page": "integration-consistency-rocketmq-core.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ApplyLicenseToSYRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/AutoCrossStoreApplyService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/B2BOnAndOffAfterOperateService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/BaseSelectionProducer.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/CommonNameUpdateJspClassifyService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ComparisonPriceCrawlingRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ComparisonPushService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/CreateItemInfoByIdRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemActiveTagRelationInfoToEsRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemBaseAggChangeService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemBaseInfoSfReportRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemClassifyEditRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemClassifyRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemCleanApplyBuildService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemIsCheckExpiredService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemMedicalAreaRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemOutBoundToEsRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemPicSyncForSearchRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemPicSyncRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemTagToRedisRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemThirdBasicInfoSyncRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemThirdExceptionInfoRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/PriceReductionNoticeService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/SalesApplyMessageRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/SalesApplyToErpRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/SalesApplyToSYRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/StorePriceToCGSZHPTService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/SyncItemInstructionsService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/SyncRestrictToEsRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/SyncShareAccountingPriceRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ThirdItemOpenCreateSuccessRocketService.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/UserDanwNmToCompanyIdService.java"
+              ],
+              "module": "RocketMQ 生产与事件",
+              "module_path": "集成与数据一致性 / RocketMQ 生产与事件",
+              "page": "integration-consistency-rocketmq-producer.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ApplyLicenseToSYListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ArrivalOfGoodsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonShareStockErpSyncListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AutoOffSaleThirdItemListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ComparisonPriceInitListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CreateItemInfoByIdListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/DanwNmToCompanyIdListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/DownloadItemListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/EditCustTypeToRedisListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ExceedStoreJspClassifyListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/InitCustJspLicenseToRedisListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemActiveTagRelationInfoListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemActiveTagRelationInfoToEsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemActiveTagRelationInfoToEsV2Listener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemActiveTagRelationInfoV2Listener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBaseBrandChangeMqListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBaseInfoQuerySytListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBaseInfoSelectionListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBaseInfoSfReportListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBaseLicenseToDzsyMqListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBaseSaleClassifyChangeByCommonNameListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlackToNoShareStockListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBrandRefListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemChanceUpdateInfoListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemClassifyEditListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCleanApplyBuildListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemIsCheckExpiredListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemOutBoundToEsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemPicSyncListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemReturnLogListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyGoodsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemRiskStrategyListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemSalesTaskToEsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemSelectionActivateAgainListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemSupplyLogListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemTagRefByRuleListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemTagToRedisListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemThirdBasicInfoSyncListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemValidityIncrementListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/LowerPricePushListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/OpenThirdIsElectronicmonitoringListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/PutDownByStoreCompanyNameListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/RegistrationCheckSendListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/RetrySalesApplyFailToCommitListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyMessageListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToErpListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToMainDataListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToSYListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/StoreLicenseExpireItemStoreListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SupplyOrderCancelListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SupplyOrderToErpListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncItemInstructionsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncShareAccountingPriceListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/TagEnablePostponeListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateItemErpSyncListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateSelfOperatedLicenseToDzsyListener.java"
+              ],
+              "module": "RocketMQ 非核心消费",
+              "module_path": "集成与数据一致性 / RocketMQ 非核心消费",
+              "page": "integration-consistency-rocketmq-noncore.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/xxljob/config/XxlJobConfig.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java"
+              ],
+              "module": "定时任务与补偿",
+              "module_path": "集成与数据一致性 / 定时任务与补偿",
+              "page": "integration-consistency-scheduling-compensation.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/aop/RocketMQHandlerLogAspect.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/AnnotationEnhancerExt.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/ConsumerGroups.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/CoreBizRocketMQProperties.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/DefaultBizRocketMQProperties.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/RocketMqConfig.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/B2bOnAndOffAfterOperateEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/CommonNameUpdateJspClassifyEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/DurgManualInfoDTO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/EnableTagPostponeDTO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ItemBaseAggChangeEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ItemBasicInfoSyncEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ItemInfoChangeSendPurchaseEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ItemPriceReduction.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ItemPriceReductionEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ItemReturnStockDetailDTO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ItemReturnStockSumaryDTO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ItemRiskStrategyEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/StoreLicenseCanalEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/StoreOpenShangeEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/StorePriceToCGSZHPTEvent.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/ThirdTrackingCodeFlagSyncDTO.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/dto/UpdateItemStatusEvent.java"
+              ],
+              "module": "消息基础设施",
+              "module_path": "集成与数据一致性 / 消息基础设施",
+              "page": "integration-consistency-messaging.md",
+              "score": 6
+            },
+            {
+              "files": [
+                "src/main/java/com/jzt/zhcai/item/batch/common/constants/RedisKeyConstants.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/enums/ItemNoShareStockGoodsRedisEnum.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisConfigure.java",
+                "src/main/java/com/jzt/zhcai/item/batch/common/redis/RedisSecondProperties.java",
+                "src/main/java/com/jzt/zhcai/item/batch/config/redisson/RedisConfigProperties.java",
+                "src/main/java/com/jzt/zhcai/item/batch/config/redisson/RedissonConfig.java",
+                "src/main/java/com/jzt/zhcai/item/batch/util/RedisCacheUtil.java"
+              ],
+              "module": "缓存、搜索与数据投影",
+              "module_path": "集成与数据一致性 / 缓存、搜索与数据投影",
+              "page": "integration-consistency-cache-search.md",
+              "score": 6
+            }
+          ],
+          "current_commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+          "dirty": false,
+          "from_commit": "9b8d0cb4536e37f7d6b94b5f8681a27104389ec2",
+          "generated_at": "2026-07-10T02:44:13.954Z",
+          "repository": "jzt-item-consumer",
+          "stale": true,
+          "trust": "low",
+          "warning": "GitNexus Wiki 已过期，只能用于候选导航；所有结论必须重新执行图谱和源码复核。"
+        }
+      ],
+      "terms": [
+        "integration-consistency",
+        "集成与数据一致性（integration-consistency）"
+      ]
+    },
+    "impact_unmapped_signals": []
+  },
+  "capability": {
+    "slug": "integration-consistency",
+    "wiki_revision": 19
+  },
+  "documented": {
+    "entrypoint_snippets": [],
+    "evidence_paths": [
+      "datax-item-erp/product/jzzc-prod-ali/realtime/DataSource-public-product.yml",
+      "datax-item-erp/product/jzzc-prod-ali/realtime/item/storage/merchandiseStorageRepo.yml",
+      "datax-item-erp/product/jzzc-prod-ali/realtime/item/storage/merchandiseStorageWarehouseSchemaFDG.yml",
+      "datax-item-yjj/product/jzzc-prod-ali/realtime/DataSource-public-product.yml",
+      "datax-item-yjj/product/jzzc-prod-ali/realtime/item/node-item-product.yml",
+      "datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/merchandiseLevelPrice/SyncMerchandiseLevelPriceToRedisSchema.yml",
+      "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/facade/DzsyFacade.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/activetag/service/ItemActiveTagApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/KafkaTopic.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/KafkaToRedisConsumer.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/RedisConsumerSave.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonMemoryCacheApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/es/service/impl/EsCommonOptionServiceImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemThirdRegistrationLicenseApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java",
+      "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/thirdstorage/service/ItemThirdStorageInfoService.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/schedule/controller/OutApiController.java",
+      "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/schedule/controller/ScheduleController.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/consumer/HysKafkaConsumer.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/config/RabbitmqConfiguration.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/InspectReportHandler.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemValidityIncrementRetryHandler.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/RegistrationFromSYHandler.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/AutoCrossStoreApplyListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemLicenseFilePathTXListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/SalesApplyRejectedFromDzsyListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLicenseToSYListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/JzzcLicenseValidityListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SalesApplyToSYListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/UpdateLicenseToDzsyListener.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/erpcenterwebapi/ErpCenterWebApiImp.java",
+      "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/enums/ItemCommonJobHandleTypeEnum.java"
+    ],
+    "lifecycle_files": [
+      "lifecycle/datax-erp-dzsy-integration.md",
+      "lifecycle/mq-projection-pipeline.md"
+    ],
+    "rules": [
+      "IC-COMPEN-001",
+      "IC-DATAX-001",
+      "IC-DZSY-001",
+      "IC-ESPROJ-001",
+      "IC-RETRY-001",
+      "IC-TXMQ-001"
+    ],
+    "verification_cases": [
+      "IC-V-001",
+      "IC-V-002",
+      "IC-V-003",
+      "IC-V-004",
+      "IC-V-005",
+      "IC-V-006",
+      "IC-V-007",
+      "IC-V-008",
+      "IC-V-009",
+      "IC-V-010"
+    ]
+  },
+  "gap_review_summary": {
+    "closed": 11,
+    "needs_recheck": 0,
+    "open": 27,
+    "reviewed": 38
+  },
+  "gaps": [
+    {
+      "description": "提交后发送失败不能回滚已提交DB；普通发送和价格回调存在吞错。进程崩溃、回调未运行、外围处理失败需逐业务找到补偿与运行证据，不能以有XXL-Job替代证明。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "078171550BABD54DC6D6187158BF0B4F0F45F2B6C6D2A182FC597DC5149B77E3",
+      "id": "COV-078171550BAB",
+      "legacy_id": "COV-037",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：提交后发送失败不能回滚已提交DB；普通发送和价格回调存在吞错。进程崩溃、回调未运行、外围处理失败需逐业务找到补偿与运行证据，不能以有XXL-Job替代证明。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-AA637481885A",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性 / 定时任务与补偿"
+      ],
+      "gap_key": "0A8736FFADC445909E3D1B9D71929E7780E95639B58C9A20E7B0857963D4B231",
+      "id": "COV-0A8736FFADC4",
+      "legacy_id": "COV-012",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "CC医保初始化适配与税务分类刷新样例已纳IC-COMPEN-001；其他Job仍需逐任务核验。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-AAAA643F8F32",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / RocketMQ 核心消费"
+      ],
+      "gap_key": "1487C67432CA168AEDDF2D0E6380347AEF72E26B0B712DB7F5A10707E9F42CC3",
+      "id": "COV-1487C67432CA",
+      "legacy_id": "COV-027",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "AutoCross/MAX3、SalesApplyRejected/MAX16、腾讯盖章/MAX4三个core样例纳入IC-RETRY-001及IC-DZSY-001；不按core统一次数。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-1BFC84BDDE9A",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性 / RabbitMQ 事件处理"
+      ],
+      "gap_key": "1ADE82959C791ACEA74014ADD0A2C968BF4287E67FED1CA788F47A88836C348C",
+      "id": "COV-1ADE82959C79",
+      "legacy_id": "COV-017",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-web:集成与数据一致性 / RabbitMQ 事件处理']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-3C47173A0858",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性"
+      ],
+      "gap_key": "1E300E11ADAB5DA382D7B1A1EE7D04DB9347AC33C302D71F84AB4EDFF3902564",
+      "id": "COV-1E300E11ADAB",
+      "legacy_id": "COV-015",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-web:集成与数据一致性']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "精确次数分支返回可终止该次异常传播，但告警不是补偿；死信处理吞错；框架确认/重试策略及任务可用性未验证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "227F80A00D8F4AEAAAA841659B73B02C62D8438F9B8B1519ECBDB29ACDA89022",
+      "id": "COV-227F80A00D8F",
+      "legacy_id": "COV-038",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：精确次数分支返回可终止该次异常传播，但告警不是补偿；死信处理吞错；框架确认/重试策略及任务可用性未验证。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-4D38EF9C75D4",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性 / 定时任务与补偿"
+      ],
+      "gap_key": "2463C921D34F2961ED08143E3AF0693FC619CBDFA6BD6F8F2D06545CC5E149E1",
+      "id": "COV-2463C921D34F",
+      "legacy_id": "COV-020",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-web:集成与数据一致性 / 定时任务与补偿']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "RedisConsumerSave将ItemException重抛，JSON解析和其他Exception记录后吞掉；InterruptedException在内部转抛后仍可能被外层通用catch吞掉。因此不能声称所有消费失败都会重试或最终由Job修复。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "2503A5EC5AB3546F63060103E263EF5C36FDBC3A38794FDBB66C87AD8B566D29",
+      "id": "COV-2503A5EC5AB3",
+      "legacy_id": "COV-033",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：RedisConsumerSave将ItemException重抛，JSON解析和其他Exception记录后吞掉；InterruptedException在内部转抛后仍可能被外层通用catch吞掉。因此不能声称所有消费失败都会重试或最终由Job修复。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-2DA9D9E1E803",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item-front/item-front-web:集成与数据一致性 / RocketMQ 生产与事件"
+      ],
+      "gap_key": "25D039F551029D746E1D49962204996942297DB408448DCFF0A201EA5D821251",
+      "id": "COV-25D039F55102",
+      "legacy_id": "COV-003",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item-front/item-front-web:集成与数据一致性 / RocketMQ 生产与事件']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "SalesApplyToSY MAX=3，UpdateLicenseToDzsy与ItemLicenseToSY MAX=16；异常达到精确阈值告警并返回，其余重抛。false、空token、空回传可正常返回，无全局重试/补偿保证。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "366202B5BCDBFB1197648B2DD4DFD5963E4EA53C83A042A709A02AF23D9CB396",
+      "id": "COV-366202B5BCDB",
+      "legacy_id": "COV-034",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：SalesApplyToSY MAX=3，UpdateLicenseToDzsy与ItemLicenseToSY MAX=16；异常达到精确阈值告警并返回，其余重抛。false、空token、空回传可正常返回，无全局重试/补偿保证。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-36D90A70D8F1",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / ERP、开放平台与外围系统"
+      ],
+      "gap_key": "3C443C3CE4E0249F0A3ECA75744907C3759A85D345826573D5A69A75E5C40CAB",
+      "id": "COV-3C443C3CE4E0",
+      "legacy_id": "COV-024",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['jzt-item-consumer:集成与数据一致性 / ERP、开放平台与外围系统']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-A00E6FE9C4C0",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性 / RocketMQ 核心消费"
+      ],
+      "gap_key": "406B9AA0AF8D3EE1F21CD41670BAF615EA22FD51A06845FF573FA98153AF4DE7",
+      "id": "COV-406B9AA0AF8D",
+      "legacy_id": "COV-018",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-web:集成与数据一致性 / RocketMQ 核心消费']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-787DB35ABCF8",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性 / 消息基础设施"
+      ],
+      "gap_key": "419921617F0FC2FA5DA5698B3D404CD77B33DAA5778C60C8CEDECACA05D9ED9D",
+      "id": "COV-419921617F0F",
+      "legacy_id": "COV-013",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "CC MqSendMsgUtil按topic路由、普通syncSend吞错/严格方法分开，已纳IC-TXMQ-001。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-EB8F4CF4C277",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性 / 缓存、搜索与数据投影"
+      ],
+      "gap_key": "4FE4A136BC3EB716A9C75E8FB3C8539A03B315FD59845AD0A77C904DF4D18CC0",
+      "id": "COV-4FE4A136BC3E",
+      "legacy_id": "COV-022",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-web:集成与数据一致性 / 缓存、搜索与数据投影']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-8CFE1A126587",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性 / Kafka 集成"
+      ],
+      "gap_key": "59FD0FF8C88EFA5C30607E97F82F40F2A6EEC22228F74916E20B311CBC2F9D98",
+      "id": "COV-59FD0FF8C88E",
+      "legacy_id": "COV-008",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "CC Kafka投影生产与Redis消费的版本门禁、null去除、异常路径已纳IC-ESPROJ-001。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-8EC8429C5CAD",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / Kafka 集成"
+      ],
+      "gap_key": "5AC03B194D711DA5A35AC48C57BDFA109B90A0C4277A094CB76B92D8C42F66F0",
+      "id": "COV-5AC03B194D71",
+      "legacy_id": "COV-025",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Consumer HysKafkaConsumer受控启动、dataFlag/endFlag与异常重抛已纳IC-RETRY-001。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-FC109E619DF2",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / RocketMQ 生产与事件"
+      ],
+      "gap_key": "62112A48E3469494FF674D4CAF2A3600655EB0AFCE8C1C49FF219D81CBF1F8CC",
+      "id": "COV-62112A48E346",
+      "legacy_id": "COV-028",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['jzt-item-consumer:集成与数据一致性 / RocketMQ 生产与事件']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-176874EE776A",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / 缓存、搜索与数据投影"
+      ],
+      "gap_key": "622B6877B55355006B068B14893F40478DD098A34139E4A8941B2BD65179463D",
+      "id": "COV-622B6877B553",
+      "legacy_id": "COV-032",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['jzt-item-consumer:集成与数据一致性 / 缓存、搜索与数据投影']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-8DA410298DFD",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item-front/item-front-web:集成与数据一致性 / 缓存、搜索与数据投影"
+      ],
+      "gap_key": "6AE2F3077744A76A3BA3B702BD7E96744265D0F3D896273AF21F18330CD99BB6",
+      "id": "COV-6AE2F3077744",
+      "legacy_id": "COV-005",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item-front/item-front-web:集成与数据一致性 / 缓存、搜索与数据投影']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-03A2FC93A9CE",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / RabbitMQ 事件处理"
+      ],
+      "gap_key": "6C212C4CC8FC5323BED41FCA9C565109287242BB9B2CC06C27970F4236F6496D",
+      "id": "COV-6C212C4CC8FC",
+      "legacy_id": "COV-026",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Consumer Rabbit工厂SAME、LMIS死信TTL与吞错、注册证Action.RETRY已纳IC-RETRY-001/IC-DZSY-001。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-C6ABBA23B52B",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item-front/item-front-web:集成与数据一致性 / 消息基础设施"
+      ],
+      "gap_key": "6E318C7A67B7D3D5D8747CFDF367D35CB199AE56A86864DF11107D3CC0F3636E",
+      "id": "COV-6E318C7A67B7",
+      "legacy_id": "COV-004",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item-front/item-front-web:集成与数据一致性 / 消息基础设施']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-74CEA2AFD1C1",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性 / RabbitMQ 事件处理"
+      ],
+      "gap_key": "6E7728221595A1DBF86A7E85E474BAEB19005E38DCCF4B4F1981F98D54946523",
+      "id": "COV-6E7728221595",
+      "legacy_id": "COV-009",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-cc:集成与数据一致性 / RabbitMQ 事件处理']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-8FEEB27B0340",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性 / 缓存、搜索与数据投影"
+      ],
+      "gap_key": "7ABE316D5DFCE057C185B715F8DD942DD131B5B3D3EE1D4A849A30AF797F8D5A",
+      "id": "COV-7ABE316D5DFC",
+      "legacy_id": "COV-014",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "CC RedisConsumerSave局部锁与TTL、SQL/MQ不构成全局事务已纳IC-ESPROJ-001。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-7FD5978EEA17",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性 / 消息基础设施"
+      ],
+      "gap_key": "7E6265B139ED16046D3ABCCB9E7C5D576A86962C28BE3101E160BB1D68269454",
+      "id": "COV-7E6265B139ED",
+      "legacy_id": "COV-021",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-web:集成与数据一致性 / 消息基础设施']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-AF549779BEF3",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性"
+      ],
+      "gap_key": "86F1B191F7741570676F35AA570DF93E41ECCEEF6AB0D9780B5764446FC1ADD4",
+      "id": "COV-86F1B191F774",
+      "legacy_id": "COV-023",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['jzt-item-consumer:集成与数据一致性']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-97AB4E557229",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性 / RocketMQ 核心消费"
+      ],
+      "gap_key": "8813E36018D7E43521D033B4E60CA7927E868DD3692D65B2F7D02002706D9063",
+      "id": "COV-8813E36018D7",
+      "legacy_id": "COV-010",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-cc:集成与数据一致性 / RocketMQ 核心消费']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-B6DD46B131E6",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / 消息基础设施"
+      ],
+      "gap_key": "91CAAFD5B4F77BBAB2140681E8FB3647EC1CEBE02AE789B89E73A2F3DDEB3B21",
+      "id": "COV-91CAAFD5B4F7",
+      "legacy_id": "COV-031",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['jzt-item-consumer:集成与数据一致性 / 消息基础设施']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-9DB44627A06D",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / RocketMQ 非核心消费"
+      ],
+      "gap_key": "94131E60B7FB7EEF74FF0A04696A6C63C051B4C1C81C08E8565399F5C6839417",
+      "id": "COV-94131E60B7FB",
+      "legacy_id": "COV-029",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Consumer nocore SalesApplyToSY、UpdateLicenseToDzsy、效期和证照入口的精确分支已纳IC-DZSY-001。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "cron间隔不是执行完成时限，Hermes延迟不保证8分钟兜底；样例无20000页约束证据。HTTP失败后的框架重试、配置pause_other字符串含义和实际清队列行为需引擎/运行核验。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "9FEB722BD139FC57942E1BB914A5C33F693F0D6820512E1FBB9159AC5F61309A",
+      "id": "COV-9FEB722BD139",
+      "legacy_id": "COV-036",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：cron间隔不是执行完成时限，Hermes延迟不保证8分钟兜底；样例无20000页约束证据。HTTP失败后的框架重试、配置pause_other字符串含义和实际清队列行为需引擎/运行核验。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-80691C455E06",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item-front/item-front-web:集成与数据一致性"
+      ],
+      "gap_key": "A1680FE79FE66092F61A3D51EDED6D352E7C97D7D9A7D4AF90911B0BBFD8CE3A",
+      "id": "COV-A1680FE79FE6",
+      "legacy_id": "COV-001",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item-front/item-front-web:集成与数据一致性']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-3704D1FC81DD",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item-front/item-front-web:集成与数据一致性 / RabbitMQ 事件处理"
+      ],
+      "gap_key": "B1121EDFC119961D60C6B2505C6E257E93F5FDB4647C3FB173EFDDD23C181A32",
+      "id": "COV-B1121EDFC119",
+      "legacy_id": "COV-002",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item-front/item-front-web:集成与数据一致性 / RabbitMQ 事件处理']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-57DF5182B483",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性 / RocketMQ 生产与事件"
+      ],
+      "gap_key": "B1CC6FE8150B627D87FD3C4AFF478CAF05340C02588E320D1BD16BF0CF08CCCA",
+      "id": "COV-B1CC6FE8150B",
+      "legacy_id": "COV-011",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "CC四个具名afterCommit样例纳IC-TXMQ-001；注册证部分为RPC，不泛化全MQ。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-D0B1E816E7E6",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性 / ERP、开放平台与外围系统"
+      ],
+      "gap_key": "C6CA456FF893B0804A2F278FA25FA16FB20CE56166563B351EB3796A18DC9164",
+      "id": "COV-C6CA456FF893",
+      "legacy_id": "COV-016",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-web:集成与数据一致性 / ERP、开放平台与外围系统']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-51E7B39C66EA",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "jzt-item-consumer:集成与数据一致性 / 定时任务与补偿"
+      ],
+      "gap_key": "CFE7366D18EA188A1B22BA98176250DA93D533F1B58A41269241363788EEB28F",
+      "id": "COV-CFE7366D18EA",
+      "legacy_id": "COV-030",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "Consumer通用任务适配、空参数成功、枚举8/9检查10修复分开纳IC-COMPEN-001。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "description": "XXL异常报告失败不等于自动重试，空参数报告成功不等于修复；税务刷新失败可能留下空缓存，实际调度、失败告警和恢复需运行核验。",
+      "evidence": [
+        "facts.json"
+      ],
+      "gap_key": "DC8BC92C6282453C38652B16682AD29D25199603D684B669CA20B20D3B56225F",
+      "id": "COV-DC8BC92C6282",
+      "legacy_id": "COV-035",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "本项已对照规则当前源码：XXL异常报告失败不等于自动重试，空参数报告成功不等于修复；税务刷新失败可能留下空缓存，实际调度、失败告警和恢复需运行核验。 源码边界已写入卡片与assessment；运行影响/补偿交付未验证，未改业务代码。下一步针对该入口补隔离测试及授权运行证据；负责人待指定，复核日期2026-10-19。",
+        "review_status": "confirmed",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "medium",
+      "status": "open",
+      "suggested_action": "回到 Markdown 源文档关闭待办或明确保留原因。",
+      "type": "open_item"
+    },
+    {
+      "candidate_id": "CAND-966FBF4C6B24",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性 / ERP、开放平台与外围系统"
+      ],
+      "gap_key": "E41C072A2F60CDE445813BFA394A9B96A89C8F0F4DA99CEC21B10E5A609A873A",
+      "id": "COV-E41C072A2F60",
+      "legacy_id": "COV-007",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "CC saleApplyToDZSY按authType分MQ/同步/无操作，已纳IC-DZSY-001。该候选仅按已声明入口提升，类别全覆盖与运行交付不在结论内。",
+        "review_status": "promoted",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "closed",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-3024AADC11C4",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-web:集成与数据一致性 / RocketMQ 生产与事件"
+      ],
+      "gap_key": "ECC0DA360F9634551903174B1722CE91AD3F915C40CEF234D0C20A260B5A814E",
+      "id": "COV-ECC0DA360F96",
+      "legacy_id": "COV-019",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-web:集成与数据一致性 / RocketMQ 生产与事件']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    },
+    {
+      "candidate_id": "CAND-83F9BE9C8F8D",
+      "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+      "evidence": [
+        "item2/jzt-item-cc:集成与数据一致性"
+      ],
+      "gap_key": "EE27CAF36D2A917A7B33025D7CA465805BACBE276BFA7FB6BE3BA5A323CD773E",
+      "id": "COV-EE27CAF36D2A",
+      "legacy_id": "COV-006",
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "候选导航范围：['item2/jzt-item-cc:集成与数据一致性']。当前6张规则覆盖具名样例，未逐条核验该宽泛类别全部入口，不将类别候选当事实。下一步按类内具体入口用GitNexus定位并读源码、确定投影与补偿；负责人待指定；复核日期2026-10-19。",
+        "review_status": "deferred",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex"
+      },
+      "severity": "low",
+      "status": "open",
+      "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+      "type": "candidate_not_promoted"
+    }
+  ],
+  "review_summary": {
+    "needs_recheck": 0,
+    "reviewed": 6,
+    "unreviewed": 0
+  },
+  "risk_review_summary": {
+    "identified": 5,
+    "needs_recheck": 0,
+    "total": 5
+  },
+  "schema_version": 2,
+  "source_hashes": {
+    "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+    "README.md": "4cea24b12bd6b4d378a57a221b7ea5b3e52f2829b8a3542821e1cfb02d899fbf",
+    "facts.json": "fde6cc6653f7407cac9590c98b443a53e5650224302f9d5813bc3fc1cbf9fdf6",
+    "gap-review.json": "469843ce46531444be162aa05396d5e84712e42598eb2ba0d6cb096c8360d8cc",
+    "lifecycle/datax-erp-dzsy-integration.md": "a29f5397a718c96ebc8a4657da76f71ee56c688454f25fd52c9ce6bc1c0caeb6",
+    "lifecycle/mq-projection-pipeline.md": "69c0afe2e4bcbcf4f32e7f6c8ffb519a26877959132b876540128a548070a14f",
+    "review.json": "81a8fafe742b98d696a9fc41864d9d4d4fea6f69bdab9e1d4ddccc4c57afd41e",
+    "risk-review.json": "f4d80bf1a596173171eb025fffcb16bf752e978f57232d9401cc652b8c60693b",
+    "rules/IC-COMPEN-001.md": "2a863f7afbeea8eabc9023e1aacd90c444aa6773b539a3e293fe40651b0b0ed2",
+    "rules/IC-DATAX-001.md": "d9180def12ed5e297099e283a14c1c073c34c2f8b73b56062405b37a51684fb3",
+    "rules/IC-DZSY-001.md": "ce0181322c34aeb1be098c7005fdd55bd5f2e66db53541833ff63fd3ab80587a",
+    "rules/IC-ESPROJ-001.md": "ec36094c3bef08e5f995c738e66a946efe452352f45bbd0b04a02af41416fd33",
+    "rules/IC-RETRY-001.md": "5b9c073733dc6aea493fd36d4665d4c71d4b70e570e5a6accf389fde3aa78cd6",
+    "rules/IC-TXMQ-001.md": "d64be133815e8ca7c1733fdc8756acdddc83e42385a411f9efa3a89f89d6cbd5",
+    "verification/lifecycle-cases.md": "894fb7965d2736c68542efd19cdc85375bba52edcb085f4af3d2bc17b9e5f616"
+  }
+}

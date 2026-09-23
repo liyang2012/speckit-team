@@ -1,0 +1,668 @@
+{
+  "capability": {
+    "slug": "product-change-audit",
+    "wiki_revision": 13
+  },
+  "rules": {
+    "PCA-AUDIT-001": {
+      "assessment": {
+        "change_summary": "同类型同商品待审查询与提交入口门禁；修正当前源码条件与证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "精确type/item/status计数；batch仅返回去重ID；价格/加购限购调用后拦截。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "查询不加互斥锁，不提供查询+提交原子性。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "调用方先判断Boolean再后续写入，不能把方法本身叫锁。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "查询异常传播；匹配在已读入口业务失败，未证实所有入口唯一性。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "PCA-AUDIT-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java": "744c3cdfe81b76c079151bfb5e1b18faaaddf9e2446dd0076fc8086e9b082406",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java": "5480670d53710ba7946fe69a1e183d3fef70ca244d0a96fd8813b781b2848049",
+          "rules/PCA-AUDIT-001.md": "c0a90ef9f95c41016fb7ecff32978794a9d22b74da188f42eb14212d225346c3"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "变更审核状态锁定：同类型同商品不允许重复提交规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "提交变更审核前调用isUnderReview/batchIsUnderReview检查是否存在待审核记录（PENDING_REVIEW），存在则抛出异常阻断提交，防止重复并发审核。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "状态锁定为前置只读查询检查，在创建审核单的本地事务外或事务初期判定。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "商家/运营提交商品变更 -> isUnderReview校验待审状态 -> 命中待审阻断并提示 -> 无待审则开启事务写入审核单。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "并发提交时通过唯一约束或行锁二次防重，重复提交抛出业务异常拦截。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "PCA-AUDIT-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+              "rules/PCA-AUDIT-001.md": "7b17957c87cd67859700d5d3aa8bcfdcf4cb75106af46a2b9f62503c10dc289a"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+            "rules/PCA-AUDIT-001.md": "7b17957c87cd67859700d5d3aa8bcfdcf4cb75106af46a2b9f62503c10dc289a"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java": "744c3cdfe81b76c079151bfb5e1b18faaaddf9e2446dd0076fc8086e9b082406",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStorePriceController.java": "5480670d53710ba7946fe69a1e183d3fef70ca244d0a96fd8813b781b2848049",
+        "rules/PCA-AUDIT-001.md": "c0a90ef9f95c41016fb7ecff32978794a9d22b74da188f42eb14212d225346c3"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "PCA-AUDIT-002": {
+      "assessment": {
+        "change_summary": "变更审核按类型调用后置操作及失败边界；修正当前源码条件与证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "1/20/21/22、2价格、3加购限购、4/5上下架；渠道来源与业务DTO已核对。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "外层本地事务；version条件不检查行数，外部调用不纳入跨系统原子提交。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "先审核表更新再业务；分支日志再统一afterCommit，ERP价型消息有非空条件。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "updateShelfStatus/addItemRestrict返回未检查；缺审单末尾空解引用；afterCommit不回滚DB。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "PCA-AUDIT-002",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java": "a55a66c421d380a43a057a86f70245319a2a2a9829aa553750d5388b563599e5",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+          "rules/PCA-AUDIT-002.md": "3f7fcdfed4854d82741b1e74d7644c34085f1c210501079413e1f95f31685876"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "审核通过后按变更类型执行不同后置操作规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "审核通过按change_type路由执行后置：1/20-22更新品牌/图片，2委托价格审核，3委托限销，4/5改shelf_status为PUT_ON；驳回恢复WAIT_PUT_ON；事务后发MQ同ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "审核状态更新与对应后置业务逻辑在本地事务内原子执行，提交后通过afterCommit注册发送MQ同步ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "审核人操作通过/驳回 -> 更新审核记录状态 -> 依change_type执行对应实体变更 -> 事务提交 -> 发送MQ通知ES刷新。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "后置处理异常导致整个审核事务回滚，状态保持待审核；事务后发MQ失败依赖补偿任务。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "PCA-AUDIT-002",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+              "rules/PCA-AUDIT-002.md": "c7f5bd140c374fbe634722bc5548f951dc0b884ec9f60972af232805424943ee"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+            "rules/PCA-AUDIT-002.md": "c7f5bd140c374fbe634722bc5548f951dc0b884ec9f60972af232805424943ee"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java": "a55a66c421d380a43a057a86f70245319a2a2a9829aa553750d5388b563599e5",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+        "rules/PCA-AUDIT-002.md": "3f7fcdfed4854d82741b1e74d7644c34085f1c210501079413e1f95f31685876"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "PCA-AUDIT-003": {
+      "assessment": {
+        "change_summary": "审核配置新增SQL查重与修改范围交集校验；修正当前源码条件与证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "新增FIND_IN_SET仍在，修改getSame/split且跳过自身；价格门槛范围明确。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "查重与insert/update分离，无此处原子并发保证。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "Web校验后调用CC写入；CC写方法不重做范围交集。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "重叠业务失败、SQL异常传播；空格精确比较，不声称规范化或唯一约束。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "PCA-AUDIT-003",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml": "a06a1874ca6961de36d5eecc1e8e323fa8fddd806efc07ea3ec2621d923962a0",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java": "350e60abe4be6c2ce935e2bf9779cc1b97865ecafb5f8b8d745b00cb8ee55bac",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java": "5fe62e9aa05dc5e32a5dfa2a5a786b8f620682b6532bfa15390dc3d7b32088d6",
+          "rules/PCA-AUDIT-003.md": "f8ebeee6582e7c141abc5cb0e5efc7b535cbf30e1c54b9c71570665c108c1164"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "审核配置经营范围不可重叠规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "同一变更类型下，不同审核配置的applicationScope（经营模式范围）不可重叠，Web层split遍历比对交集，重叠则阻断保存。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "配置检查为Web层内存校验，通过后单表事务写入审核配置表。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "提交审核配置变更 -> getSame查询同类型已有配置 -> Java内存split交集比对 -> 校验通过落库保存。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "发现经营范围重叠抛出参数校验异常直接拦截并提示重叠范围。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "PCA-AUDIT-003",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java": "5fe62e9aa05dc5e32a5dfa2a5a786b8f620682b6532bfa15390dc3d7b32088d6",
+              "rules/PCA-AUDIT-003.md": "79e68163758f9b9cb41415e799a256d320f5e10bc8a72563d4de9a3f1e0ebf38"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java": "5fe62e9aa05dc5e32a5dfa2a5a786b8f620682b6532bfa15390dc3d7b32088d6",
+            "rules/PCA-AUDIT-003.md": "79e68163758f9b9cb41415e799a256d320f5e10bc8a72563d4de9a3f1e0ebf38"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditCfgMapper.xml": "a06a1874ca6961de36d5eecc1e8e323fa8fddd806efc07ea3ec2621d923962a0",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditCfgApiImpl.java": "350e60abe4be6c2ce935e2bf9779cc1b97865ecafb5f8b8d745b00cb8ee55bac",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/change/controller/ItemChangeAuditCfgController.java": "5fe62e9aa05dc5e32a5dfa2a5a786b8f620682b6532bfa15390dc3d7b32088d6",
+        "rules/PCA-AUDIT-003.md": "f8ebeee6582e7c141abc5cb0e5efc7b535cbf30e1c54b9c71570665c108c1164"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "PCA-AUDIT-004": {
+      "assessment": {
+        "change_summary": "批量图片按人工审核配置或OCR结果分流；修正当前源码条件与证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "配置需审PENDING；免审OCR命中REJECTED、已检查无命中SYSTEM。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "审核批量写与图片批量写是两次调用，无该层整体事务。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "需审先分流，免审逐图OCR；全部通过再入更新集合，先审核后图片。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "各图片异常拒绝却统一5M原因；外部检测成功/准确性未运行验证。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "PCA-AUDIT-004",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml": "32417cfbb5711b57c5e10c5c513fd7cbd420575accbe08033b7ad9050d8cf938",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java": "5fdf4bad348df1c0e9b221d887d3627847bc2a997e2df9417f46923d9cf47262",
+          "rules/PCA-AUDIT-004.md": "71d3dcdc06cf0ce7fcc8d1ce7c4f5a71c1170f3b5eaebdc4cc7f495cdff22fe1"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "图片上传敏感词自动驳回规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "批量上传图片执行敏感词检测，命中敏感词自动创建REJECTED(2)审核记录，通过则自动设为SYSTEM(4)系统通过，batchReplaceItemChangeAudit批量写入。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "批量更新审核记录使用REPLACE INTO在本地事务中批量落库。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "解析Zip图片包 -> 敏感词服务检测文件名与属性 -> 分流标记通过/驳回 -> 批量写入变更审核表 -> 返回处理结果。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "敏感词服务超时异常时走人工审核兜底通道，图片处理失败行级记录日志。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "PCA-AUDIT-004",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java": "5fdf4bad348df1c0e9b221d887d3627847bc2a997e2df9417f46923d9cf47262",
+              "rules/PCA-AUDIT-004.md": "b23b7931bf339feefe9e7252f3eaf7bc26ef6de175c161b5cf97dfe4a5372b90"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java": "5fdf4bad348df1c0e9b221d887d3627847bc2a997e2df9417f46923d9cf47262",
+            "rules/PCA-AUDIT-004.md": "b23b7931bf339feefe9e7252f3eaf7bc26ef6de175c161b5cf97dfe4a5372b90"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/change/ItemChangeAuditMapper.xml": "32417cfbb5711b57c5e10c5c513fd7cbd420575accbe08033b7ad9050d8cf938",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeAuditApiImpl.java": "117a7ab896e350f9692d6d1ce8bcedebc38b57fb7d37e59b4158fb7d0ec25d2a",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/upload/service/ZipUploadServiceImpl.java": "5fdf4bad348df1c0e9b221d887d3627847bc2a997e2df9417f46923d9cf47262",
+        "rules/PCA-AUDIT-004.md": "71d3dcdc06cf0ce7fcc8d1ce7c4f5a71c1170f3b5eaebdc4cc7f495cdff22fe1"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "PCA-AUDIT-005": {
+      "assessment": {
+        "change_summary": "商品变更日志按经营模式和渠道过滤ES结果；修正当前源码条件与证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "三方8类型非三方6类型与枚举值核对，另checkValue渠道条件。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "只读DB识别经营模式+ES查询，无事务写入。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "先判三方后ES过滤，三方展示审核时间fallback而不落库。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "ES内部catch failure500，无DB回退；外层无统一success判定，运行数据未知。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "PCA-AUDIT-005",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java": "a55a66c421d380a43a057a86f70245319a2a2a9829aa553750d5388b563599e5",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+          "rules/PCA-AUDIT-005.md": "21c3892d61eb291c13c70c33ba0d953b0470aa66067481d9011972c09899bde3"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "变更日志三方商品过滤规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "查询变更日志走ES索引，三方商品过滤8种内部同步类型（2/10/11/16/17/18/36/37），自营商品过滤6种，屏蔽高频内部同步噪音。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "变更日志查询为纯ES只读检索，无数据库事务。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "前端请求变更日志 -> ItemChangeLogApiImpl识别店铺属性 -> 组装ES must_not排除对应change_type -> 查询ES返回脱敏日志。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "ES检索超时降级返回空列表或提示稍后重试，不影响核心交易链路。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "PCA-AUDIT-005",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+              "rules/PCA-AUDIT-005.md": "d7648db39e09fa6ab3d50433a164f803677a4d24c687122f59b6a70c7a47156d"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+            "rules/PCA-AUDIT-005.md": "d7648db39e09fa6ab3d50433a164f803677a4d24c687122f59b6a70c7a47156d"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "读取当前源码后修正规则、事务、顺序和异常；未修改业务实现，未运行Java业务测试或连接中间件。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java": "a55a66c421d380a43a057a86f70245319a2a2a9829aa553750d5388b563599e5",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+        "rules/PCA-AUDIT-005.md": "21c3892d61eb291c13c70c33ba0d953b0470aa66067481d9011972c09899bde3"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-19"
+}

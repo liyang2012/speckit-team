@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "wiki_revision": 13,
+  "verified_at": "2026-09-10",
+  "snapshot_generated_at": "2026-09-20",
+  "repositories": {
+    "item2/jzt-item-cc": {
+      "commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+      "changes": {}
+    },
+    "jzt-item-consumer": {
+      "commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+      "changes": {}
+    }
+  },
+  "unversioned_evidence": [],
+  "documents": {
+    "README.md": "0d953cc26939cff213c1364f5cd0ccae61a39fd2ec30effb92189aafbd384459",
+    "coverage-report.md": "2ac4daf62c86280ae0bad6f82914d30ff8dcb480baac5434f25b2e1b65ea4840",
+    "deep-scan-conflicts.md": "bf9c44c3070c42e6e68c78a07a28fe54a413376273b6378894a9fa934a2c6ec8",
+    "impact-report.md": "a4c41f2bd0430044fe597242a6e651d56f0d6ff4c5ea91269b7ea5d857ea27a1",
+    "lifecycle/limit-sale-config-sync.md": "1dca941e03811396513b6bf68daf96169ad8515de472ead836ac8e6e44901bd8",
+    "lifecycle/runtime-limit-check.md": "12fd108f4ca7746f7ba2fbfe2bb39a797cab62ba14f39e776b3f66252ddf328b",
+    "regeneration-diff.md": "3359cc8c3096bcc5e03a9f5f69f202886dcbaa5bc9e4778bb75ffa9c84e92d91",
+    "rules/SR-LIMIT-001.md": "3fc1ed80af8cfc857bba2f8962a31a633759db2fbf8a0682cfd29a7618514109",
+    "rules/SR-LIMIT-002.md": "3efb1cd44953028d5c01a44c0ff6ce176b5ba9aaba20ecf9e862c920d710eaae",
+    "rules/SR-LIMIT-003.md": "d59275594d22188bf4a7251f522ac5ef470bc09743565624b473a9a313d33652",
+    "rules/SR-LIMIT-004.md": "7e83ebb85f14ccf367a89372601a8619b604e619a6c05df694aa3ff3edf9c4f3",
+    "rules/SR-LIMIT-005.md": "4116e0c44ede83bfb8eee0b2bc06e0c08600f67718e63f036febd71a5cf06cfa",
+    "rules/SR-LIMIT-006.md": "545a4c2176a72c9de0a267dd38c36e573d7e8804740089afa670e778ea3b2e67",
+    "verification/lifecycle-cases.md": "ec76b9cf407bc68c65f402f936cc232a7619a031d07627fe2b95531c64dbd6cf",
+    "facts.json": "28c66a597b26234b2ec4819c46ca84972cd45eff923aba361671a34f13c5709b",
+    "review.json": "ea8a201d8764c868bacf8b4fdeef41614f845800fed7d302a6673b4ddaf2eaa9",
+    "coverage.json": "af378639ce8f015373bea7d5898c1a4dea83711bf92148b1c60a5ce7d49334a1",
+    "gap-review.json": "673968f8913766e8b54e2ea0bb372d8d5011e7592d30b7e33e3ee8b6d5079f66",
+    "risk-review.json": "6ccf363310026d64faabfc09042e67b07c17d63e0cd727d48b5f3af2699db4f1"
+  },
+  "rules": {
+    "SR-LIMIT-001": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+          "symbol": "checkLimitSale",
+          "anchor_sha256": "56d812f081db9c17bd1373bebe91418cba389194d8738a7ef8ff12999c8a9943",
+          "semantic_anchor_sha256": "9b5c1b1ea2b6d09d9cb64da94e116718b823d94438caa391a684190d581c4671"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+          "symbol": "checkIsLimitSale",
+          "anchor_sha256": "686170c4231bc43f3fd39ba27e94cbf300eef8e448d04a32409b7cd75a257f25",
+          "semantic_anchor_sha256": "5508b01c17fc630a652426d09e55d5d7d5b11a526afdc500fe55e39d1fb8eba7"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+          "symbol": "fillData",
+          "anchor_sha256": "99d3d0499602b5ad2cf9e71d2ed1715b1ad21fb71f5ec7f96d08990ced619d02",
+          "semantic_anchor_sha256": "42b092ebd5b57f1b8460b58d883cbe59c59f657744129f6b41cc2c51fde31221"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+          "symbol": "initItemInfo",
+          "anchor_sha256": "b3d4aa645b38d2394a778335eb45c43ab1bcd3065cb3ea11270397540021d5f6",
+          "semantic_anchor_sha256": "768a1d6ce886d71d1aa07c39f22f4fbc39d9338e63e0e8c7aee2a9cf638b954e"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java",
+          "sha256": "6b1f90538bbd33c044f2dca46a575fd170df36ba2e19784da9a007b58b149be5"
+        }
+      ]
+    },
+    "SR-LIMIT-002": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "sha256": "60c9bb98023017bd7aa8fa920a29fa535a112cd450949971ef94032d16c9158c"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java",
+          "sha256": "c09588e7fbcd40f4c924649b5d354ec5bf609574400980cdb30ebad2200efeb7"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java",
+          "sha256": "bd683e7d1db0c6026c871361d189d9735c6c895df60da76edef2adb6f4e8ed3a"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+          "sha256": "7606025f173eeab6d63ed0af6ba9d1d5cf25e8b904ea3de5ce5ab1914e1fd749",
+          "symbol": "batchSaveItemStoreLimitSale",
+          "anchor_sha256": "86caab716a8c216936197cd386d6cb0e6e4ce470be46c54d6123bd00f7eb35b5",
+          "semantic_anchor_sha256": "3f0fa0ea54198686109fd70e21f96233bdcafd716c69810a763b05238ea7dd4e"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+          "sha256": "7606025f173eeab6d63ed0af6ba9d1d5cf25e8b904ea3de5ce5ab1914e1fd749",
+          "symbol": "batchSaveItemStoreLimitSaleSendMQ",
+          "anchor_sha256": "37717e0439e64fc8fa7132d1d10d230a059253c0fb295b401c7ac9f74926734b",
+          "semantic_anchor_sha256": "cf2363d9a26bca9952753b7e8f38fa3b31519d1031df90d3c611e123c6b6e2d4"
+        }
+      ]
+    },
+    "SR-LIMIT-003": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java",
+          "sha256": "b4555bf36e5a484875d156ecaadd6c818233f405a9dd5c23ad40baef9f083b35"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "sha256": "60c9bb98023017bd7aa8fa920a29fa535a112cd450949971ef94032d16c9158c"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java",
+          "sha256": "76445bc205a502ff9f0b65e4926790498c9b25ccb51dce9de717970412299edd"
+        }
+      ]
+    },
+    "SR-LIMIT-004": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimSellTypeEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimSellTypeEnum.java",
+          "sha256": "a25c9ffdcc05603c874c0df6140b5dc97d64cd3cbb73142358931808a3b01011"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemBlocLimitSaleDO.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemBlocLimitSaleDO.java",
+          "sha256": "72206ea0c078b91781f3d2bb8a0e75b4b38957d4b836abc69be0ecdd83da2a12"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/limitSale/Enum/LimSellTypeEnum.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/limitSale/Enum/LimSellTypeEnum.java",
+          "sha256": "ab0679321f152f40f4438fefb7a96b1f9331cae7d3d9a53d7f8e2a8edf8b7cb0"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlocLimitSaleListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlocLimitSaleListener.java",
+          "sha256": "48d1e91dbe993f7f4ff991fb612dfa81a5b3df69fece599a24b915ef26dfc5af"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+          "symbol": "checkLimitBloc",
+          "anchor_sha256": "6e4b99281d1b81cb898a06ed82d5827a975d49f625cecc55c243e09f54395ad5",
+          "semantic_anchor_sha256": "2ac829cea15d37e59a80e803e243fb9f1be0f25747983dad108b7347cd17abdd"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+          "symbol": "checkIsLimitBloc",
+          "anchor_sha256": "86109ee3abe6e0a063ba5e3cf7db2c82f451107d971b800d0738628526cb6b93",
+          "semantic_anchor_sha256": "fefd56f6063abca9e0353fad803477056f77cca641c877ba1d0e4fc62a0723fe"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+          "symbol": "initItemInfo",
+          "anchor_sha256": "b3d4aa645b38d2394a778335eb45c43ab1bcd3065cb3ea11270397540021d5f6",
+          "semantic_anchor_sha256": "768a1d6ce886d71d1aa07c39f22f4fbc39d9338e63e0e8c7aee2a9cf638b954e"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+          "sha256": "b4354a868f0fc8fa03521e5ff4d414c0457195c75eca23acd09322125c1c487e"
+        }
+      ]
+    },
+    "SR-LIMIT-005": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "sha256": "60c9bb98023017bd7aa8fa920a29fa535a112cd450949971ef94032d16c9158c"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/SaleChannelEnum.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/enums/SaleChannelEnum.java",
+          "sha256": "023d6482057f3e48944472f6856b2750301aed97d6ec74321f8c337bf5b60e14"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+          "sha256": "68bebb7feb28f0dc81511d48025df4d79c12bcd3255bf2ea0282427473824559"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "sha256": "17eb2bc985b858f170917def2d0ec707163f97b5e36cf3ee4ad0a31683b23b38",
+          "symbol": "checkLimitSale",
+          "anchor_sha256": "56d812f081db9c17bd1373bebe91418cba389194d8738a7ef8ff12999c8a9943",
+          "semantic_anchor_sha256": "9b5c1b1ea2b6d09d9cb64da94e116718b823d94438caa391a684190d581c4671"
+        }
+      ]
+    },
+    "SR-LIMIT-006": {
+      "evidence": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java",
+          "sha256": "27822382c82702e705e210a4600c9b10802a545533c4ecc696c399bb0bf27e2d"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java",
+          "sha256": "f0aba76d23c8a1b92e741771ae7f8f27de47e653ec4505a4a17f5eea4918fd92"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+          "sha256": "fd63330e565995f6908dd8dc61ff0d6ab3547a770f3e90e94ed83e46aaa91b26"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java",
+          "sha256": "9bc642a6d93f81857dc8a6f7efb0bb6a4e7e93208391aecf412de0362f87d07b"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+          "sha256": "b4354a868f0fc8fa03521e5ff4d414c0457195c75eca23acd09322125c1c487e"
+        }
+      ]
+    }
+  }
+}

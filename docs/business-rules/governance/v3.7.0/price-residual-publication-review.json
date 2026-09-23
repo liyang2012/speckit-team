@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-09-20",
+  "reviewer": "Codex (independent subagent review)",
+  "result": "passed",
+  "scope": "Read-only inspection of risk source migration implementation, PRICE-014 persisted risk and seven published evidence mappings; only this audit artifact is written.",
+  "input_sha256": {
+    "docs/business-rules/price/risk-review.json": "70e4810491f6c492406c0983c73c2a15dfe1154c071b6ad212d3fbc1d0316445",
+    "docs/business-rules/price/gap-review.json": "e9b8e9f2e4e9abe07a077825651a4853b0e97b5812126f3c8936dcee54057ac9",
+    "docs/business-rules/price/coverage.json": "a02e0f3ec6e09655df702c501ec7b8d180ca5872460d454bd8004161ddd91187",
+    "docs/business-rules/price/.wiki-state.json": "9eafa5c8848f7d7fc00239f8ef42ba2a58e0cf9872f64daefc7b657ea05d713f",
+    "docs/business-rules/price/review.json": "83af215c54bfab69643b83b02aecaa550b4f36c13ef04f04eb862b35fe7fc6c6",
+    ".agents/skills/business-wiki/scripts/risk_review.py": "26e1bf2078f0dc85c7ba5759ca15b23f36dc67bb3a20ecb183a6ae414a5f7e9f",
+    ".agents/skills/business-wiki/scripts/test_risk_review.py": "9819857ccfd58968175793b216abb8e1006b96c9a7952a63b4c33781028b1b8a",
+    "docs/business-rules/governance/v3.7.0/residual-mapping-closure.json": "2ae4c629be4beb2caf56d457c74e1828c7861dcaf2a9ba8d392498474b367c24",
+    "docs/business-rules/governance/v3.7.0/residual-doc-governance-before.json": "5b293540e5b262a4958c4ba70907adfd2a938f8abfc1176fb147a0cfb0b1bc50",
+    "docs/business-rules/governance/v3.7.0/settled-releases.json": "1c9548421b3f8a6107ecc2690adda30956290e8115129c5de6d5426be4fee9f3"
+  },
+  "implementation_review": {
+    "path": ".agents/skills/business-wiki/scripts/risk_review.py",
+    "checks": [
+      {
+        "lines": [
+          431,
+          482
+        ],
+        "finding": "Explicit source_gap_id requires current confirmed source, nonblank notes, code/mixed basis and at least one existing source-evidence path; rejects conflict/resolved risk, still-present original confirmed source and target already linked to another risk.",
+        "result": "passed"
+      },
+      {
+        "lines": [
+          454,
+          454
+        ],
+        "finding": "Previous record is deep-copied before replacement; stable outer risk ID and risk_key are preserved.",
+        "result": "passed"
+      },
+      {
+        "lines": [
+          478,
+          521
+        ],
+        "finding": "validate_mark precedes persistent save; prior record is appended to history. Migration does not force owner/status or auto-close risk; caller submits those fields under existing validation. Current real record retains identified and null owner.",
+        "result": "passed"
+      },
+      {
+        "lines": [
+          337,
+          377
+        ],
+        "finding": "Closing is rejected while confirmed risk source remains; mitigated/resolved require owner, source and verification evidence.",
+        "result": "passed"
+      },
+      {
+        "lines": [
+          524,
+          544
+        ],
+        "finding": "Rebound confirmed source and code hashes remain under subsequent drift detection.",
+        "result": "passed"
+      }
+    ],
+    "test_file_reviewed": ".agents/skills/business-wiki/scripts/test_risk_review.py",
+    "test_coverage_observed": [
+      "history preservation",
+      "unknown owner retained in identified state",
+      "target confirmed and review rationale requirements",
+      "source/code evidence requirements",
+      "still-present original or duplicate destination rejection",
+      "conflict/resolved risk rejection",
+      "validation failure does not persist replacement",
+      "CLI source-gap migration",
+      "later source drift still detected"
+    ],
+    "tests_rerun": false,
+    "reason_not_rerun": "Parent already ran focused tests; this task independently reads implementation/tests and checks current persisted data without mutations."
+  },
+  "risk_migration": {
+    "risk_id": "RISK-PRICE-014-ED893D526DBD",
+    "stable_risk_id_and_key": true,
+    "source_before": "COV-ED893D526DBD",
+    "source_after": "COV-57CB54EB339E",
+    "target_confirmed": true,
+    "status": "identified",
+    "owner": null,
+    "reviewer": "Codex",
+    "reviewed_at": "2026-09-20",
+    "prior_history_preserved": true,
+    "previous_record_preserved_except_expected_pre_mark_drift_flags": true,
+    "historical_delta": {
+      "drift_sources": {
+        "before": [],
+        "archived": [
+          "coverage gap missing"
+        ]
+      },
+      "needs_recheck": {
+        "before": false,
+        "archived": true
+      }
+    },
+    "source_hashes_current": true,
+    "source_drift": [],
+    "duplicate_risk_for_new_source": false,
+    "current_notes_explicitly_withdraw_old_ordinary_negative_price_and_no_transaction_claims": true,
+    "runtime_or_business_intent_claimed_closed": false
+  },
+  "separate_mixed_batch_risk": {
+    "risk_id": "RISK-PRICE-014-B75191AFD93A",
+    "entire_record_unchanged_from_before_artifact": true,
+    "status": "identified",
+    "owner": null
+  },
+  "published_mappings": [
+    {
+      "gap_id": "COV-0E9D5EBC177F",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/prop/StorePriceTypeZzdjProperties.java",
+      "source_sha256": "94ed286268085a14d7c78b9b1c27ebf0203ad65fd6acc51006d177b06785a7b9",
+      "verified_after_release_revision": 24,
+      "current_release_revision": 25,
+      "record_location": "retired_gaps",
+      "current_status": "resolved",
+      "deferred_history_preserved": true,
+      "current_snapshot_and_assessment_match": true
+    },
+    {
+      "gap_id": "COV-1F5D5F4DA8C3",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+      "source_sha256": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+      "verified_after_release_revision": 24,
+      "current_release_revision": 25,
+      "record_location": "retired_gaps",
+      "current_status": "resolved",
+      "deferred_history_preserved": true,
+      "current_snapshot_and_assessment_match": true
+    },
+    {
+      "gap_id": "COV-70EEF25EAEE4",
+      "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/CustPriceStrategyMapper.xml",
+      "source_sha256": "8c96e07c368f2dcb8218f6e89f55cb525ae0e590b8adc6fb3c8632ab1b1f26c8",
+      "verified_after_release_revision": 24,
+      "current_release_revision": 25,
+      "record_location": "retired_gaps",
+      "current_status": "resolved",
+      "deferred_history_preserved": true,
+      "current_snapshot_and_assessment_match": true
+    },
+    {
+      "gap_id": "COV-716FA0C6D4DB",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java",
+      "source_sha256": "c56d2cef99f5e04fd7f368438d04dbb5ed69cf1c829bbd4411fb899af62e84d8",
+      "verified_after_release_revision": 24,
+      "current_release_revision": 25,
+      "record_location": "retired_gaps",
+      "current_status": "resolved",
+      "deferred_history_preserved": true,
+      "current_snapshot_and_assessment_match": true
+    },
+    {
+      "gap_id": "COV-CA539B8533C7",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/commonCache/service/CommonCacheApiImpl.java",
+      "source_sha256": "1fb793476f12869099739d5cd55168f40e2f3f2e4f3747895b084d942c73f209",
+      "verified_after_release_revision": 24,
+      "current_release_revision": 25,
+      "record_location": "retired_gaps",
+      "current_status": "resolved",
+      "deferred_history_preserved": true,
+      "current_snapshot_and_assessment_match": true
+    },
+    {
+      "gap_id": "COV-CA9F55471D58",
+      "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/AggMultiPleCodeRocketService.java",
+      "source_sha256": "7fe6713d5f871495500d85475b98af444781b1f434a8be8070a3fbfc7a65e799",
+      "verified_after_release_revision": 24,
+      "current_release_revision": 25,
+      "record_location": "retired_gaps",
+      "current_status": "resolved",
+      "deferred_history_preserved": true,
+      "current_snapshot_and_assessment_match": true
+    },
+    {
+      "gap_id": "COV-F61F72C46AB6",
+      "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/ItemCustProdPriceStrategyMapper.xml",
+      "source_sha256": "7fde98b0e3c433337fb151409ae11ff209bd11ea97c8446e3c3a91cb97e54ff8",
+      "verified_after_release_revision": 24,
+      "current_release_revision": 25,
+      "record_location": "retired_gaps",
+      "current_status": "resolved",
+      "deferred_history_preserved": true,
+      "current_snapshot_and_assessment_match": true
+    }
+  ],
+  "publication": {
+    "current_price_revision": 25,
+    "snapshot_generated_at": "2026-09-20",
+    "price014_evidence_count": 11,
+    "formal_release_report": {
+      "asset_type": "capability",
+      "slug": "price",
+      "before_revision": 23,
+      "final_revision": 25,
+      "precheck_and_postcheck": "passed",
+      "mapping_followup": "7 mappings verified after official release, then resolved and republished"
+    },
+    "snapshot_document_hashes_match_current": true,
+    "closure_followed_mapping_publication": true,
+    "evidence_boundary": "Current revision25 and stored release/closure/history records independently agree that mappings were verified at revision24 then retired as resolved at revision25. No release was re-run for this review."
+  },
+  "limitations": [
+    "No external runtime/configuration or DB/MQ/activity projection acceptance is claimed.",
+    "Algorithm validates review material and prevents stated invalid transitions; it cannot prove the truth of a reviewer narrative without source review."
+  ],
+  "findings": [],
+  "input_files_unchanged_by_review": true
+}

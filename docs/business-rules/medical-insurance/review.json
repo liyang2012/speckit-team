@@ -1,0 +1,1680 @@
+{
+  "capability": {
+    "slug": "medical-insurance",
+    "wiki_revision": 11
+  },
+  "rules": {
+    "MED-001": {
+      "assessment": {
+        "change_summary": "医保类型及标识维度的适用边界；逐段源码复核并更正规则及运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "1/2/3正常维度与4删除组合；页面仅判非空，不宣称枚举门禁。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "类型本身无事务；保存/投影独立边界详见MED004/005。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "外层type回填子项后保存，缓存按是否3分支，ES按正常1/2/3映射。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "非法非空type未统一拒绝；数据库约束和线上脏数据未验证。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "MED-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java": "88b9b426dc762be2e6e46d7e4180c7ca8e1a1eb7f7ee3083b9857ded52a3b39e",
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java": "75d61991e004208b43148d1995b89d9195b60cd1c015452deebf5e95d53526c0",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+          "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "医保三级类型体系与标识维度：type=1国家医保、2平台地方医保按baseNo组织；type=3店铺地方医保按itemStoreId组织；type=4为删除组合标识。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "医保按三级类型维护，国家与平台医保以baseNo为维度，店铺医保以itemStoreId为维度；缓存、ES投影与消息构造完全遵循此划分。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "配置写入DB单表操作，缓存设置与MQ通知在同一业务入口链式调用；无长分布式事务，下游通过MQ异步投影到ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "Controller接收请求 -> 调用CC服务写item_medical_insurance_setting -> 设置Redis缓存 -> 发送medical_area_to_es RocketMQ消息通知ES更新。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "非法type不会阻断写入DB但会生成非预期缓存键，目前由前端校验保障；下游MQ失败依靠重试机制保证最终一致性。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java": "84047dff0dabd69821e595edfa3a84efea077e8a123ad6bbd8193994d2395498",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+              "rules/MED-001.md": "a107c02470c588e95d9f1e16b7809a0bc58d02a16984f2204d74d04ee62afa37"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java": "84047dff0dabd69821e595edfa3a84efea077e8a123ad6bbd8193994d2395498",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+            "rules/MED-001.md": "a107c02470c588e95d9f1e16b7809a0bc58d02a16984f2204d74d04ee62afa37"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/Enum/MedicalInsuranceTypeEnum.java": "7e8ffc7a6c7e7564377aa39d71c56d1fa312dd1f742a39a2886713c4ee67a692",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java": "88b9b426dc762be2e6e46d7e4180c7ca8e1a1eb7f7ee3083b9857ded52a3b39e",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java": "75d61991e004208b43148d1995b89d9195b60cd1c015452deebf5e95d53526c0",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+        "rules/MED-001.md": "a193114cadc53339278b97dccf3e869520abc20a212ea8dbbba079dbd65d5005"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "MED-002": {
+      "assessment": {
+        "change_summary": "导入价格、分类、地区校验与页面编辑差异；逐段源码复核并更正规则及运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "价格分类可空、七位正则先于八位上限；活动品拒绝限显式ID；页面不复用。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "校验不提供写入事务；Redis锁非事务且异常放行。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "导入默认地区再校验；页面先锁后外层校验/回填/区域自身检测。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "Redis异常true；子项列表null可能解引用；价格上限不从常量单独推断。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "MED-002",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java": "88b9b426dc762be2e6e46d7e4180c7ca8e1a1eb7f7ee3083b9857ded52a3b39e",
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java": "75d61991e004208b43148d1995b89d9195b60cd1c015452deebf5e95d53526c0",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+          "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "医保配置导入校验与价格/分类/地区约束规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "导入Excel必须满足品类范围白名单（中西成药、中药饮片等）、价格大于0、地区编码合法且不可跨层级重复，否则整批或行级报错拦截。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "导入在Web层做批量内存校验，通过后分批事务写入item_medical_insurance_setting并触发批量MQ广播。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "Web Controller解析Excel -> checkData/checkStoreData内存多维规则校验 -> 批量调用CC saveBatchMedicalInsurance -> 异步广播MQ。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "任一必填项缺失或业务规则不符直接抛出业务异常或返回错误行号集合，不入库不落盘。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-002",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+              "rules/MED-002.md": "61043ae5eee23d7d33465ec43d259d218ffed3e2ed5431f9e653d6c0ea22e40d"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+            "rules/MED-002.md": "61043ae5eee23d7d33465ec43d259d218ffed3e2ed5431f9e653d6c0ea22e40d"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/ItemMedicalInsuranceSettingQO.java": "88b9b426dc762be2e6e46d7e4180c7ca8e1a1eb7f7ee3083b9857ded52a3b39e",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/medicalInsurance/qo/SaveOrUpdateMedicalInsuranceQO.java": "75d61991e004208b43148d1995b89d9195b60cd1c015452deebf5e95d53526c0",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+        "rules/MED-002.md": "71fcb7893caa2b18c64abd9db78ff249779ec068b4241683634dcffc19ed20a9"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "MED-003": {
+      "assessment": {
+        "change_summary": "导入区域去重与覆盖删除的非原子边界；逐段源码复核并更正规则及运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "正常导入国家单行/区域前缀；覆盖只删商品type交叉ID后重查全量消息。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "无方法/类整体事务，物理删除与插入分离。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "查现有→判交叉→去重DELETE→INSERT→重查→MQ。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "外层catch返回失败但不恢复之前删除；空入参失败。",
+            "evidence": [
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "MED-003",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+          "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+          "rules/MED-003.md": "471dae2ae2f0faa65607548bb6eae987349b22ec7bb25ed7668769dd24d09776"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "医保区域交叉去重与覆盖导入物理删除规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "同一商品/标品在同一级别下区域不可交叉，导入选择覆盖时，先物理删除旧有指定类型的医保配置，再批量插入新配置。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "覆盖导入时在同一本地事务内执行按维度物理DELETE旧记录与批量INSERT新记录，保证原子覆盖替换。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "Controller比对区域compareArea -> 校验通过 -> 开启事务物理删除冲突/旧有规则 -> 批量插入新规则 -> 刷新缓存与ES。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "插入异常触发事务回滚，保留原医保配置；去重校验未通过直接报错提示冲突区域。",
+                "evidence": [
+                  "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-003",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+              "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+              "rules/MED-003.md": "c68b2abefc2a03aaa7b33824248eb9f2d4b4742d6387fd4ba22843852756324d"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+            "rules/MED-003.md": "c68b2abefc2a03aaa7b33824248eb9f2d4b4742d6387fd4ba22843852756324d"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/medicalInsurance/controller/ItemMedicalInsuranceSettingController.java": "4feb6d3e458357b80817ed651b67f8ff4795a4aa3ee20b7f8a6fa4f9dc11442f",
+        "rules/MED-003.md": "471dae2ae2f0faa65607548bb6eae987349b22ec7bb25ed7668769dd24d09776"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "MED-004": {
+      "assessment": {
+        "change_summary": "差量保存、组合删除与导入消息范围；逐段源码复核并更正规则及运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "差量按medicalId三态，type4 SQL更新2/3；普通输入消息与V2重查消息分开。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "类及这些方法无整体事务；removeByIds语义依赖@TableLogic。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "插入→更新→删除→区域消息→缓存；组合删先收集商品再SQL。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "空列表null；删除null会NPE；活动品异常未在删除处吞掉，部分写入可能保留。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "MED-004",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java": "84047dff0dabd69821e595edfa3a84efea077e8a123ad6bbd8193994d2395498",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+          "rules/MED-004.md": "607c224b6ff80044ad21fa733d793e7045d6dccca665eb72a806a51d7167195a"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "医保差量保存与删除语义（页面逻辑删除 vs 导入物理删除）核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "页面单条/差量保存采用逻辑删除（is_delete=1），覆盖导入采用物理删除；delMedicalInsurance支持按type=4级联下线店铺医保。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "差量保存对修改/新增/删除记录统一在本地事务内更新is_delete与数据字段，保证版本一致。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "页面提交saveOrupdateMedicalInsurance -> 计算diff差量 -> 事务内UPDATE is_delete或INSERT -> 更新Redis/发MQ下线ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "数据库操作异常整体回滚；逻辑删除数据在历史查询中可追溯，缓存层即时evict或更新。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-004",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+              "rules/MED-004.md": "7ad55b28081d53c4b8ac8f0db91a2b26e131f4a8e26ee13145b8ec45b9ee01c5"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "rules/MED-004.md": "7ad55b28081d53c4b8ac8f0db91a2b26e131f4a8e26ee13145b8ec45b9ee01c5"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalInsuranceSettingDO.java": "84047dff0dabd69821e595edfa3a84efea077e8a123ad6bbd8193994d2395498",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+        "rules/MED-004.md": "607c224b6ff80044ad21fa733d793e7045d6dccca665eb72a806a51d7167195a"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "MED-005": {
+      "assessment": {
+        "change_summary": "医保缓存按消息或提交内容覆盖的边界；逐段源码复核并更正规则及运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "CC按提交/consumer按消息覆盖，未查完整DB；空批量接口与init区域任务区分。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "pipeline无跨DB/MQ事务；缓存失败可在前面区域事件已发送后发生。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "首条定type→区域两轮→按身份分组→del/set→活动品。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "局部记录覆盖与乱序风险；活动品异常被吞，缓存异常才进入外层重试。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "MED-005",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+          "rules/MED-005.md": "b87c680fe757a16064fba0b225ec818275fa64be86c02e96dd159b3c9175882c"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "医保Redis缓存投影与双维读取核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "医保缓存键按cache:MEDICAL_INSURANCE_SETTING_CACHE:{type}:{baseNo/itemStoreId}构造，前台按品或标品双重读取并合并生效区域。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "缓存更新在DB写入成功后同步或MQ异步执行，采用del或set覆盖策略，保证与DB最终一致。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "CC数据写入成功 -> setMedicalInsuranceCache写Redis -> 消费者ItemMedicalRedisAndEsListener监听补偿写入。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "Redis宕机或超时有降级策略，查询回源DB或走默认非医保逻辑；监听器重试保障投影成功。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-005",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "74d46156d0ec28b1cdc3c0b26e098b0ce9e4a6d774ea06af3940d5b69eada980",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+              "rules/MED-005.md": "a5728242570215cf2a5392a18978a83b41ea2ed6e9a51a4aeca28ea9d05f958b"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "74d46156d0ec28b1cdc3c0b26e098b0ce9e4a6d774ea06af3940d5b69eada980",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+            "rules/MED-005.md": "a5728242570215cf2a5392a18978a83b41ea2ed6e9a51a4aeca28ea9d05f958b"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+        "rules/MED-005.md": "b87c680fe757a16064fba0b225ec818275fa64be86c02e96dd159b3c9175882c"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "MED-006": {
+      "assessment": {
+        "change_summary": "医保区域消息到Kafka的字段映射与重试边界；逐段源码复核并更正规则及运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "按type查未删除GROUP_CONCAT，映射三字段，缺配置字符串null；Kafka未等ack。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "DB读、MQ和Kafka无统一事务，不把消费者返回当ES提交。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "区域消费者查配置/商品→组装→异步send；缓存消费者两轮发区域后才写Redis。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "异常计数严格等于16吞，否则抛；[]和混合type无防护。",
+            "evidence": [
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "MED-006",
+        "schema_version": 1,
+        "source_hashes": {
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+          "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+          "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "ES 医保区域字段投影规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "ES商品文档分别维护yibaoBaseArea(国家)、yibaoStoreBaseArea(平台)、yibaoItemArea(店铺)三个字段，由RocketMQ驱动写入ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemMedicalAreaRocketService.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "RocketMQ事务消息/可靠投递，消费者ItemMedicalAreaListener分批局部更新ES文档，幂等处理。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemMedicalAreaRocketService.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "CC发布medical_area_to_es消息 -> Consumer监听解析 -> 聚合该商品所有有效区域 -> Logstash/ES局部更新对应字段。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemMedicalAreaRocketService.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "ES更新失败按RocketMQ重试策略重发消息，消费失败进入死信队列或由定时任务MED-010补偿。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemMedicalAreaRocketService.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-006",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemMedicalAreaRocketService.java": "eb79b8c291948d24751fb870444715232f838b5ad772a9ed01bbf7cd2e5af715",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java": "e905b4f1ba03585806e99d5e9f08437b23bf93cb9a7ae4e562ea18abd8cd592a",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+              "rules/MED-006.md": "73007749f8f7b662426d6bdd17b0cf6ec90412c8562e6cb99d04ea125b48bbd5"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemMedicalAreaRocketService.java": "eb79b8c291948d24751fb870444715232f838b5ad772a9ed01bbf7cd2e5af715",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java": "e905b4f1ba03585806e99d5e9f08437b23bf93cb9a7ae4e562ea18abd8cd592a",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+            "rules/MED-006.md": "73007749f8f7b662426d6bdd17b0cf6ec90412c8562e6cb99d04ea125b48bbd5"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalAreaListener.java": "3b539d7eeaf44a306c035f8102fdee36e73e93740afc21189c26b058cb687d39",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+        "rules/MED-006.md": "2517fd52a26388729dac04494b23d627aa1cf2a229963df6778e52d0dafd1021"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "MED-007": {
+      "assessment": {
+        "change_summary": "复读fillMedicalInsurancePrice 1222–1310行：先按type3/2/1构造读取顺序，命中黑名单只读type3；每商品首个地区匹配保留，之后跳过，命中后赋DTO展示字段。首段补医保价格展示和选择主题，不改变异常保留旧值与未运行边界。 声明源码指纹全部与前次一致，未变化的细节沿用前次审校范围。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "复读fillMedicalInsurancePrice 1222–1310行：先按type3/2/1构造读取顺序，命中黑名单只读type3；每商品首个地区匹配保留，之后跳过，命中后赋DTO展示字段。首段补医保价格展示和选择主题，不改变异常保留旧值与未运行边界。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "rule",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：3→2→1首个匹配、地区精确contains；展示type压成1/2；黑名单只跳过2/1。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：只读缓存与DTO赋值，无DB事务。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：按pipeline顺序匹配，已有命中跳过低优先级，后批量填DTO。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：未命中不reset；整段catch日志，可部分赋值，无DBfallback。",
+            "evidence": [
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+            ],
+            "result": "confirmed"
+          }
+        ],
+        "reviewed_at": "2026-09-20",
+        "rule_id": "MED-007",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+          "rules/MED-007.md": "57c0cdee63f3eeb13ba80eee032758dc8fc5047202e1c07402e3b86dd88f8094"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "前台医保价展示与黑名单过滤规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "前台商品聚合时，检查店铺是否在医保黑名单且用户收货地是否在医保区域内，命中黑名单或不在区域内则不展示医保价与医保标签。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "前台查询服务无数据库事务，纯读内存/缓存聚合逻辑。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "前端请求商品详情/列表 -> fillMedicalInsurancePrice -> checkMedicalBlack校验黑名单 -> 匹配区域与医保类型 -> 注入展示价与标识。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "缓存未命中时不阻塞主流程，降级为普通销售价展示，日志记录并静默处理。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-007",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+              "rules/MED-007.md": "2974f244e7de1c153a9220c2302121b76a25a0239da30241da9d366adc7dfdc7"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+            "rules/MED-007.md": "2974f244e7de1c153a9220c2302121b76a25a0239da30241da9d366adc7dfdc7"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        },
+        {
+          "assessment": {
+            "change_summary": "前台医保价按店铺、平台、国家依次选择；逐段源码复核并更正规则及运行证据边界。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "3→2→1首个匹配、地区精确contains；展示type压成1/2；黑名单只跳过2/1。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "只读缓存与DTO赋值，无DB事务。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "按pipeline顺序匹配，已有命中跳过低优先级，后批量填DTO。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "未命中不reset；整段catch日志，可部分赋值，无DBfallback。",
+                "evidence": [
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "MED-007",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+              "rules/MED-007.md": "a5c092979468d7b5cdf829a1aa068173df6c19279aea37e5b526f26f1bb0c082"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+            "rules/MED-007.md": "a5c092979468d7b5cdf829a1aa068173df6c19279aea37e5b526f26f1bb0c082"
+          },
+          "reviewer": "codex-source-review",
+          "semantic_verified_at": "2026-09-19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前源码业务概述局部复核，不改行为范围与运行结论。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+        "rules/MED-007.md": "57c0cdee63f3eeb13ba80eee032758dc8fc5047202e1c07402e3b86dd88f8094"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-20"
+    },
+    "MED-008": {
+      "assessment": {
+        "change_summary": "医保黑名单按指定ID维护与提交后广播；逐段源码复核并更正规则及运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "指定ids逻辑删而非全表物理删；PostConstruct加载，DTO已new不等于空列表惰性加载。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java",
+              "item2/jzt-item-cc/jzt-item-infra/build.gradle",
+              "item2/jzt-item-cc/gradle.properties",
+              "item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "手工DB事务commit后发送Rabbit，发送失败不回滚已提交DB。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java",
+              "item2/jzt-item-cc/jzt-item-infra/build.gradle",
+              "item2/jzt-item-cc/gradle.properties",
+              "item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "删指定ID→插入→commit→广播；前台收到消息才load更新内存。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java",
+              "item2/jzt-item-cc/jzt-item-infra/build.gradle",
+              "item2/jzt-item-cc/gradle.properties",
+              "item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "生产发送异常外抛，消费load异常吞；autoStartupfalse不证明实际运行未启动。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java",
+              "item2/jzt-item-cc/jzt-item-infra/build.gradle",
+              "item2/jzt-item-cc/gradle.properties",
+              "item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "MED-008",
+        "schema_version": 1,
+        "source_hashes": {
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java": "d2c72b324acbae841e711e2fb29d4e13734f4abc13635831a07c09a87f77bc7f",
+          "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+          "item2/jzt-item-cc/gradle.properties": "392fd55ec9d191445a57c8a30795ba813224d56fd7b163caf34b6478008446f5",
+          "item2/jzt-item-cc/jzt-item-infra/build.gradle": "48b88d135786e368c758119f587503838fc6fe05a66e7cf57db523b91dfc323f",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java": "1f1a9bdbdd5a5af808c372f2a1def285c3a8318b7a30b0e2c98c09b027ac54e1",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java": "9b698a9ad87e407c5431362f5496ad36cb64a8da8101029ee9b7deb982f713f1",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java": "c688facdc8745e598e49271aec60a795b91b3e963489e6d782f66ed69e1f6bb7",
+          "item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java": "e4648e7e21f0528db6d58f5f09ab60e636b250c71f0c3bd2e8143aff9d1ff30b",
+          "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "医保店铺黑名单维护与广播核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "维护item_medical_store_black_setting，按大类（中西成药/器械）拉黑店铺医保权限，保存后广播RocketMQ同步前台缓存。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "后台CC事务保存黑名单配置表，并在事务提交后发送店铺黑名单变更广播消息。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "运营配置店铺黑名单 -> saveItemMedicalStoreBlackSetting入库 -> 触发MQ广播 -> Front集群监听失效本地/Redis黑名单缓存。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "广播丢失由前台定时刷新与缓存TTL到期失效兜底保障一致性。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java",
+                  "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-008",
+            "schema_version": 1,
+            "source_hashes": {
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java": "d2c72b324acbae841e711e2fb29d4e13734f4abc13635831a07c09a87f77bc7f",
+              "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java": "9b698a9ad87e407c5431362f5496ad36cb64a8da8101029ee9b7deb982f713f1",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java": "c688facdc8745e598e49271aec60a795b91b3e963489e6d782f66ed69e1f6bb7",
+              "rules/MED-008.md": "2174842e7f8ed7a729e8847c4f6f70ddf6a173aa39b5a456fd7bbf73ca723fc6"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java": "d2c72b324acbae841e711e2fb29d4e13734f4abc13635831a07c09a87f77bc7f",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java": "9b698a9ad87e407c5431362f5496ad36cb64a8da8101029ee9b7deb982f713f1",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java": "c688facdc8745e598e49271aec60a795b91b3e963489e6d782f66ed69e1f6bb7",
+            "rules/MED-008.md": "2174842e7f8ed7a729e8847c4f6f70ddf6a173aa39b5a456fd7bbf73ca723fc6"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemMedicalStoreBlackSettingToLocalHandler.java": "d2c72b324acbae841e711e2fb29d4e13734f4abc13635831a07c09a87f77bc7f",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/medicalInsurance/service/impl/ItemMedicalStoreBlackSettingDubboImpl.java": "4c279398c4768f2ddd79ef9696108530ed696b2dd6f9b6e854b63dcbce3fe5e7",
+        "item2/jzt-item-cc/gradle.properties": "392fd55ec9d191445a57c8a30795ba813224d56fd7b163caf34b6478008446f5",
+        "item2/jzt-item-cc/jzt-item-infra/build.gradle": "48b88d135786e368c758119f587503838fc6fe05a66e7cf57db523b91dfc323f",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/medicalInsurance/entity/ItemMedicalStoreBlackSettingDO.java": "1f1a9bdbdd5a5af808c372f2a1def285c3a8318b7a30b0e2c98c09b027ac54e1",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemMedicalStoreBlackSettingToLocalService.java": "9b698a9ad87e407c5431362f5496ad36cb64a8da8101029ee9b7deb982f713f1",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImpl.java": "c688facdc8745e598e49271aec60a795b91b3e963489e6d782f66ed69e1f6bb7",
+        "item2/jzt-item-cc/jzt-item-server/src/test/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalStoreBlackSettingApiImplIntegrationTest.java": "e4648e7e21f0528db6d58f5f09ab60e636b250c71f0c3bd2e8143aff9d1ff30b",
+        "rules/MED-008.md": "57897da6f3fb6ecdc26b7ed3f7c72f15cc491c77db453ec6ec920fc0128ff6a4"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "MED-009": {
+      "assessment": {
+        "change_summary": "复读 CC syncActiveItemMedicalInsuranceSetting（173–185行）与 Consumer create/updateDBItemMedicalInsuranceSetting、updateREDISItemMedicalInsuranceSetting（2167–2285行）：这是具名的一品多码活动品医保配置联动。补齐标题和正文的业务对象名，同步生命周期称呼；不新增保证或扩展执行范围。 全部声明源码指纹与前次审校一致；未变化的规则、事务、顺序、异常结论沿用前次范围。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "复读 CC syncActiveItemMedicalInsuranceSetting（173–185行）与 Consumer create/updateDBItemMedicalInsuranceSetting、updateREDISItemMedicalInsuranceSetting（2167–2285行）：这是具名的一品多码活动品医保配置联动。补齐标题和正文的业务对象名，同步生命周期称呼；不新增保证或扩展执行范围。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "rule",
+            "conclusion": "沿用前次审校结论；本次已比对声明源码指纹均未变，文字术语修订不改变该项范围：DB复制重置字段，更新先删后读；缓存改写内部商品ID并发区域ES。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "沿用前次审校结论；本次已比对声明源码指纹均未变，文字术语修订不改变该项范围：实现方法未提供DB+Redis整体事务；不由生产事件清单证明消费原子性。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "沿用前次审校结论；本次已比对声明源码指纹均未变，文字术语修订不改变该项范围：事件要求DB后Redis；DB先删后重建，Redis原品读→每活动品del/set→区域消息。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "沿用前次审校结论；本次已比对声明源码指纹均未变，文字术语修订不改变该项范围：原品无配置清空；缓存null只del；保存catch与删除不catch不能合并成全部吞异常。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+            ],
+            "result": "confirmed"
+          }
+        ],
+        "reviewed_at": "2026-09-20",
+        "rule_id": "MED-009",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc",
+          "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+          "rules/MED-009.md": "f0f007e3d5e770ae033293fa8c45164001772cc879ab553dce3c5bb4d50879b5"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "一品多码医保配置联动规则核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "挂网主品与子品医保属性联动，主品变更医保配置或子品状态变化时，触发syncActiveItemMedicalInsuranceSetting同步子品医保。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "多码联动在多表操作中采用本地事务控制主子品医保数据同步，保障主品与在售子品医保范围对齐。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "主品医保变更/主子品绑定 -> 多码MQ消息触发 -> MultipleCodeSyncApiImpl处理 -> 批量更新子品医保配置与ES投影。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "子品更新失败捕获异常重试，不影响主品已生效状态，通过多码补偿机制修复差异。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-009",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc",
+              "rules/MED-009.md": "de83fab6909b6f4789b3382acc1e47f7050038c533cd575b1f55424f14703558"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc",
+            "rules/MED-009.md": "de83fab6909b6f4789b3382acc1e47f7050038c533cd575b1f55424f14703558"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        },
+        {
+          "assessment": {
+            "change_summary": "活动品医保数据重建、缓存改写与区域通知；逐段源码复核并更正规则及运行证据边界。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "DB复制重置字段，更新先删后读；缓存改写内部商品ID并发区域ES。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+                  "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "实现方法未提供DB+Redis整体事务；不由生产事件清单证明消费原子性。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+                  "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "事件要求DB后Redis；DB先删后重建，Redis原品读→每活动品del/set→区域消息。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+                  "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "原品无配置清空；缓存null只del；保存catch与删除不catch不能合并成全部吞异常。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+                  "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "MED-009",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc",
+              "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+              "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc",
+            "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+            "rules/MED-009.md": "4be51c0a303bd4b1260779756519267ff04fb96c8c3ee2f6f48c9641c7c62e94"
+          },
+          "reviewer": "codex-source-review",
+          "semantic_verified_at": "2026-09-19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前源码术语与具名入口局部复核；历史报告保留，运行效果未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc",
+        "jzt-item-consumer/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "e52a024f183d0d7ac2d82622f6af7d51bea76c2f66364cd377eb3c7cc2fde61f",
+        "rules/MED-009.md": "f0f007e3d5e770ae033293fa8c45164001772cc879ab553dce3c5bb4d50879b5"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-20"
+    },
+    "MED-010": {
+      "assessment": {
+        "change_summary": "医保定时任务的真实补偿范围与失败返回；逐段源码复核并更正规则及运行证据边界。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "init仅区域ES1000页；time按update_time/type500页发缓存消息，不是创建时间。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "多页读/发无统一事务或快照，已发页不可由后来失败回滚。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "init count→page→逐条；time解析→count→按medicalId页→非空发。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "init内外catch都吞；time参数错继续、其他错外抛，Job不能证明投影完成。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "MED-010",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+          "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "医保定时补偿与全量投影任务核验。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "XXL-Job定时任务batchSendMedicalInsuranceByTime按更新时间分片扫描医保配置，全量/增量补发MQ，修复Redis与ES数据漂移。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "定时任务无长事务，按批次只读游标扫描DB，每批分页独立发消息并记录游标时间戳。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "XXL-Job调度触发 -> initMedicalInsuranceCacheJobHandler/batchSendMedicalInsuranceByTime -> 分批查询 -> 投递RocketMQ修复消息。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "单批发送失败记录错误日志并继续下一批，支持按时间区间重跑补偿。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "MED-010",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+              "rules/MED-010.md": "150dcb56bdfaa54369fbbf12e86d9964f48a6544390d66ea3e00a7832bfaa818"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+            "rules/MED-010.md": "150dcb56bdfaa54369fbbf12e86d9964f48a6544390d66ea3e00a7832bfaa818"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "已读当前Web/CC/consumer/front对应源文件；旧Java测试仅保留历史、未重跑；无业务代码修改及中间件调用。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/medicalInsurance/ItemMedicalInsuranceSettingMapper.xml": "5ae8a31f515d6e00d96024553d3b4107d5b46a3b1a2d75e014ca04451e72a5b8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "03caa43d71f2205faf4779a3e7930e6021e5ad55e834176fb585d53110fb274d",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/medicalInsurance/service/ItemMedicalInsuranceSettingApiImpl.java": "b16472804ea30ae6f0478befd501629b474aeef8d7800355f6b8bc24d8525428",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemMedicalRedisAndEsListener.java": "2b49462dc2da9c2210f4f2eddf6e602dd73505ee0d9e2266d5a6271c38394ddf",
+        "rules/MED-010.md": "31310412da48abd1debc5b9574210ef495b3b1db806cdf4093bdde93885c3a8d"
+      },
+      "reviewer": "codex-source-review",
+      "semantic_verified_at": "2026-09-19"
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

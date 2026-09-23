@@ -1,0 +1,377 @@
+{
+  "capability": {
+    "slug": "qualification-compliance",
+    "wiki_revision": 15
+  },
+  "gaps": {
+    "COV-0E33DB797A72": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "0E33DB797A7296529BCB8376D1FD65C6C63405F321B37BA58214582ABB6E1F25",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "覆盖导入先删后插且没有整体事务，异常被捕获后返回失败；Redis锁异常默认放行。存在部分完成和并发放行边界，实际受影响数据未验证。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0E33DB797A72": "9cdb8d13821bef0ef9a91846d6d5a41243f0f38edb61d0c87858ff992d233005"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "9cdb8d13821bef0ef9a91846d6d5a41243f0f38edb61d0c87858ff992d233005"
+    },
+    "COV-0F8D9CE5EF89": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "0F8D9CE5EF89F7E9C2892FC45930FF44D1F2BE16B95126A0546ADED50182C057",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "电子首营包装器把非200响应转换为false，调用方按缺证处理；外部失败与真实缺证未在该返回合同中区分。实际误禁售是否发生未验证。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0F8D9CE5EF89": "a8f0f8c83a46e9f20f8a34d319227c541e36aacac80ac075f8e19bf59293428b"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "a8f0f8c83a46e9f20f8a34d319227c541e36aacac80ac075f8e19bf59293428b"
+    },
+    "COV-416BFA2A3806": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "416BFA2A3806826F2E264654186148A44840E5504F6A892D6B25CDE91521FEDF",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "takeDownItems 捕获异常且不检查 updateShelfStatus 的业务返回，后续通知可继续；未有运行证据时不能把调用或日志认作已下架。 本轮仅修正文档，未修改业务实现；风险保留，运行影响未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-416BFA2A3806": "d0c245c9d8121e89e85d595d5e4e46b17890d101c216b67ab62bac62a6e21472"
+      },
+      "reviewer": "codex-source-review",
+      "source_gap_fingerprint": "d0c245c9d8121e89e85d595d5e4e46b17890d101c216b67ab62bac62a6e21472"
+    }
+  },
+  "retired_gaps": {
+    "COV-36E028498275": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "36E0284982758BB5406C190DCA94C567C3D95C0729A797E0067F0868C5B1C87C",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "36E0284982758BB5406C190DCA94C567C3D95C0729A797E0067F0868C5B1C87C",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐段读取新增源码证据并写入语义核验报告；尚未执行 release/snapshot，等待主任务统一建立快照映射，不能把待快照当作缺失源码。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-36E028498275": "dcee6f4585163f23e1baad3d07970caaeffcbfc2f757f528fb82a899d1002870",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml": "f28685c80d3c265e8d9341bd91c6f81cb02b3bb3869f516a728708b5f79bd646",
+            "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "dcee6f4585163f23e1baad3d07970caaeffcbfc2f757f528fb82a899d1002870"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "36E0284982758BB5406C190DCA94C567C3D95C0729A797E0067F0868C5B1C87C",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-36E028498275": "dcee6f4585163f23e1baad3d07970caaeffcbfc2f757f528fb82a899d1002870",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml": "f28685c80d3c265e8d9341bd91c6f81cb02b3bb3869f516a728708b5f79bd646",
+            "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "dcee6f4585163f23e1baad3d07970caaeffcbfc2f757f528fb82a899d1002870"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。 正式release后复查：revision 10 的 QC-TRACK-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-36E028498275": "dcee6f4585163f23e1baad3d07970caaeffcbfc2f757f528fb82a899d1002870",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/trackingcode/ItemStoreInfoTrackingMapper.xml": "f28685c80d3c265e8d9341bd91c6f81cb02b3bb3869f516a728708b5f79bd646",
+        "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "dcee6f4585163f23e1baad3d07970caaeffcbfc2f757f528fb82a899d1002870"
+    },
+    "COV-3EE44219B391": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3EE44219B39112F01F13F6964E240C6EBEF2C9DB7BA021270F90154B71702C49",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3EE44219B39112F01F13F6964E240C6EBEF2C9DB7BA021270F90154B71702C49",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐段读取新增源码证据并写入语义核验报告；尚未执行 release/snapshot，等待主任务统一建立快照映射，不能把待快照当作缺失源码。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-3EE44219B391": "6abb6656ebc7d2f2d11699733c495ba1f64a3e604c024458453f4aa892d8811b",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+            "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "6abb6656ebc7d2f2d11699733c495ba1f64a3e604c024458453f4aa892d8811b"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3EE44219B39112F01F13F6964E240C6EBEF2C9DB7BA021270F90154B71702C49",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-3EE44219B391": "6abb6656ebc7d2f2d11699733c495ba1f64a3e604c024458453f4aa892d8811b",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+            "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "6abb6656ebc7d2f2d11699733c495ba1f64a3e604c024458453f4aa892d8811b"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。 正式release后复查：revision 10 的 QC-TRACK-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3EE44219B391": "6abb6656ebc7d2f2d11699733c495ba1f64a3e604c024458453f4aa892d8811b",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml": "2e76fac1dd026b96168a589a55e0ada92eadbb721e3ac2c28a037178b6a8c4d4",
+        "rules/QC-TRACK-001.md": "4e726427e4811cb90ee0638d79c764763efb3072d08da681f3cdaef38f7a137f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "6abb6656ebc7d2f2d11699733c495ba1f64a3e604c024458453f4aa892d8811b"
+    },
+    "COV-97CD222ACCBB": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "97CD222ACCBBC8BC1FE544F14D26EF6D564E34E87B049EFA5285C4E0B7FF454A",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "97CD222ACCBBC8BC1FE544F14D26EF6D564E34E87B049EFA5285C4E0B7FF454A",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐段读取新增源码证据并写入语义核验报告；尚未执行 release/snapshot，等待主任务统一建立快照映射，不能把待快照当作缺失源码。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-97CD222ACCBB": "31c557ede28b0b50527b50e7854e5f29c1ad1f6d98da22cc8644512787cb0594",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java": "b32e2f4dea51a83cfb8de6c3a549f040bb9e1ee06aa8baab24ab7708a4719742",
+            "rules/QC-VALID-001.md": "1f0307f7a1f9ba8641c5ff8fbc0d138b6554cb9d6a5b0e15b46195e2c6924097"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "31c557ede28b0b50527b50e7854e5f29c1ad1f6d98da22cc8644512787cb0594"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "97CD222ACCBBC8BC1FE544F14D26EF6D564E34E87B049EFA5285C4E0B7FF454A",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-97CD222ACCBB": "31c557ede28b0b50527b50e7854e5f29c1ad1f6d98da22cc8644512787cb0594",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java": "b32e2f4dea51a83cfb8de6c3a549f040bb9e1ee06aa8baab24ab7708a4719742",
+            "rules/QC-VALID-001.md": "1f0307f7a1f9ba8641c5ff8fbc0d138b6554cb9d6a5b0e15b46195e2c6924097"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "31c557ede28b0b50527b50e7854e5f29c1ad1f6d98da22cc8644512787cb0594"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。 正式release后复查：revision 10 的 QC-VALID-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-97CD222ACCBB": "31c557ede28b0b50527b50e7854e5f29c1ad1f6d98da22cc8644512787cb0594",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemValidityIncrementRetryService.java": "b32e2f4dea51a83cfb8de6c3a549f040bb9e1ee06aa8baab24ab7708a4719742",
+        "rules/QC-VALID-001.md": "1f0307f7a1f9ba8641c5ff8fbc0d138b6554cb9d6a5b0e15b46195e2c6924097"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "31c557ede28b0b50527b50e7854e5f29c1ad1f6d98da22cc8644512787cb0594"
+    },
+    "COV-AC664D63A0F9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "AC664D63A0F97FBFD57C8FA8665602C0CD782527B280A17CE4C84E53220743AF",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AC664D63A0F97FBFD57C8FA8665602C0CD782527B280A17CE4C84E53220743AF",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐段读取新增源码证据并写入语义核验报告；尚未执行 release/snapshot，等待主任务统一建立快照映射，不能把待快照当作缺失源码。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-AC664D63A0F9": "790932058c93e835d5509d9637f93fc75634c7e26b4417dfd576bc8ae13523ca",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+            "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "790932058c93e835d5509d9637f93fc75634c7e26b4417dfd576bc8ae13523ca"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "AC664D63A0F97FBFD57C8FA8665602C0CD782527B280A17CE4C84E53220743AF",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-AC664D63A0F9": "790932058c93e835d5509d9637f93fc75634c7e26b4417dfd576bc8ae13523ca",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+            "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "790932058c93e835d5509d9637f93fc75634c7e26b4417dfd576bc8ae13523ca"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。 正式release后复查：revision 10 的 QC-CERT-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-AC664D63A0F9": "790932058c93e835d5509d9637f93fc75634c7e26b4417dfd576bc8ae13523ca",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+        "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "790932058c93e835d5509d9637f93fc75634c7e26b4417dfd576bc8ae13523ca"
+    },
+    "COV-D63E63646918": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D63E636469180F927F4F9BD0AF1C7B6C6906C66F57CA8560D644E5805BE69185",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [
+            "rules/QC-CERT-002.md"
+          ],
+          "gap_key": "D63E636469180F927F4F9BD0AF1C7B6C6906C66F57CA8560D644E5805BE69185",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": true,
+          "notes": "本轮已逐段读取新增源码证据并写入语义核验报告；尚未执行 release/snapshot，等待主任务统一建立快照映射，不能把待快照当作缺失源码。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-D63E63646918": "b0ea30ee65ee1f91da1832cabf62d73810d6ace7dab51f302c89b3dcb2d5b006",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+            "rules/QC-CERT-002.md": "e11ea0382fb7012a022dd36deb3858b8880e345a36e815f157682484d4f03075"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "b0ea30ee65ee1f91da1832cabf62d73810d6ace7dab51f302c89b3dcb2d5b006"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D63E636469180F927F4F9BD0AF1C7B6C6906C66F57CA8560D644E5805BE69185",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-D63E63646918": "b0ea30ee65ee1f91da1832cabf62d73810d6ace7dab51f302c89b3dcb2d5b006",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+            "rules/QC-CERT-002.md": "c2015bc92054cd52df02f39b31bece1d0b87d561391c95db561b19a87df0345a"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "b0ea30ee65ee1f91da1832cabf62d73810d6ace7dab51f302c89b3dcb2d5b006"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。 正式release后复查：revision 10 的 QC-CERT-002 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D63E63646918": "b0ea30ee65ee1f91da1832cabf62d73810d6ace7dab51f302c89b3dcb2d5b006",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ApplyToSYApiImpl.java": "f3025d7ac7766cc84022b3455073a2740f1c6bb6c00dfc4d1ce959ab8f9c6c10",
+        "rules/QC-CERT-002.md": "c2015bc92054cd52df02f39b31bece1d0b87d561391c95db561b19a87df0345a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "b0ea30ee65ee1f91da1832cabf62d73810d6ace7dab51f302c89b3dcb2d5b006"
+    },
+    "COV-FAAADF163618": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "FAAADF1636182D5BF16375CBE7F5F311A14DEA28234751490F4709AB68BBA852",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "FAAADF1636182D5BF16375CBE7F5F311A14DEA28234751490F4709AB68BBA852",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐段读取新增源码证据并写入语义核验报告；尚未执行 release/snapshot，等待主任务统一建立快照映射，不能把待快照当作缺失源码。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-FAAADF163618": "8b35f21314a59a55d0bdc11878b2db81b02faf37d99e6a4091c1ecefb56f91aa",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml": "bb46d9e9f0d42147b27e52f607f7871bddf9626666e7cff8e7159ff8bf48026a",
+            "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "8b35f21314a59a55d0bdc11878b2db81b02faf37d99e6a4091c1ecefb56f91aa"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "FAAADF1636182D5BF16375CBE7F5F311A14DEA28234751490F4709AB68BBA852",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。",
+          "review_status": "deferred",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-FAAADF163618": "8b35f21314a59a55d0bdc11878b2db81b02faf37d99e6a4091c1ecefb56f91aa",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml": "bb46d9e9f0d42147b27e52f607f7871bddf9626666e7cff8e7159ff8bf48026a",
+            "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932"
+          },
+          "reviewer": "codex-source-review",
+          "source_gap_fingerprint": "8b35f21314a59a55d0bdc11878b2db81b02faf37d99e6a4091c1ecefb56f91aa"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮源码已审；QC-CERT-002重载锚点已改整文件并重新审校，新增映射等待主线程snapshot。 正式release后复查：revision 10 的 QC-CERT-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-FAAADF163618": "8b35f21314a59a55d0bdc11878b2db81b02faf37d99e6a4091c1ecefb56f91aa",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/registration/RegistrationUnqualifiedRecordMapper.xml": "bb46d9e9f0d42147b27e52f607f7871bddf9626666e7cff8e7159ff8bf48026a",
+        "rules/QC-CERT-001.md": "acce6427f781c36772aeda264ceb08b8e85024f15811a15ff9e58688ffe4c932"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8b35f21314a59a55d0bdc11878b2db81b02faf37d99e6a4091c1ecefb56f91aa"
+    }
+  },
+  "schema_version": 2,
+  "updated_at": "2026-09-20"
+}

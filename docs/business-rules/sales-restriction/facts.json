@@ -1,0 +1,1058 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "sales-restriction",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "限销与销售控制业务规则",
+    "verified_at": "2026-09-10",
+    "wiki_revision": 13
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 0,
+      "processed": 0,
+      "total": 0
+    },
+    "closed_gap_count": 2,
+    "gap_counts": {
+      "candidate_not_promoted": 8,
+      "open_item": 12
+    },
+    "gap_review_summary": {
+      "closed": 2,
+      "needs_recheck": 0,
+      "open": 18,
+      "reviewed": 20
+    },
+    "open_gap_count": 18,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 6,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 20,
+    "risk_review_summary": {
+      "identified": 4,
+      "needs_recheck": 0,
+      "total": 4
+    }
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "保存/异步构建请求 | 参数、批量分流、写入及消息调用顺序 | 真实DB结果、消息到达",
+        "Consumer投影 | 当前有效记录、五维token、渠道字段 | 消费进度、重试结果",
+        "Kafka发送 | esId/esIndex与规则字段 | 下游ES实际应用及缓存读取",
+        "查询 | 普通限销作用于已装配DTO | 页面和下单端真实阻断"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlocLimitSaleListener.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+          "symbol": "batchSaveItemStoreLimitSale"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+          "symbol": "batchSaveItemStoreLimitSaleSendMQ"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlocLimitSaleListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/limit-sale-config-sync.md",
+      "related_rules": [
+        "SR-LIMIT-002",
+        "SR-LIMIT-003",
+        "SR-LIMIT-004",
+        "SR-LIMIT-005",
+        "SR-LIMIT-006"
+      ],
+      "title": "限销规则配置与投影"
+    },
+    {
+      "completion_conditions": [
+        "白名单只短路普通禁销/专销，不能撤销前置状态。",
+        "禁销命中或专销未命中，按完整规则串是否含任一1-设状态7，否则2。专销命中为1。",
+        "客户对象/资料为空有跳过判定分支；无效渠道不增加普通限销。",
+        "集团内码以custNm对已装配的reject_bloc/only_bloc匹配；这里不重新按集团/商品键查DB。",
+        "`SalesAuthorityReasonConstants` 的第一个构造参数是code，第二个是showSeq，旧表把两者倒置。普通不可见 code=6/showSeq=21，可见不可买 code=11/showSeq=101，集团 code=17/showSeq=22。"
+      ],
+      "entrypoints": [],
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java",
+          "symbol": null
+        }
+      ],
+      "file": "lifecycle/runtime-limit-check.md",
+      "related_rules": [
+        "SR-LIMIT-001",
+        "SR-LIMIT-003",
+        "SR-LIMIT-004",
+        "SR-LIMIT-005"
+      ],
+      "title": "运行时限销判定与前置门禁"
+    }
+  ],
+  "open_items": [
+    "**P1** ItemOutBoundLimitApiImpl.batchSave 手动事务管理（非注解）与 MQ 发送不一致：@Transactional 被注释，手动 commit 后发送 MQ，但一品多码同步在事务外，如果 MQ 成功但多码同步失败会产生不一致。",
+    "**P2** ItemRestrictApiImpl.findStepInfoV3 存在两份代码（jzt-item-cc 2100 行 / jzt-item-consumer 480 行），步长逻辑重复且可能有差异。",
+    "**P2** ItemBackLimitApiImpl 仅在 jzt-item-consumer 实现，无 Dubbo 服务注册，仅被内部调用。",
+    "客户匹配资料为空时存在跳过普通限销的分支；格式错误的字段可能在 `trimStr` / 匹配中抛错。数据装配和外部投影状态未验证，不能保证实时门禁。",
+    "批量 DB 操作与消息投影无已证实的统一原子边界；逐商品 catch 和未等待 Kafka 结果可能留下缺口。恢复需核对 DB 生效记录、消费日志和 ES 字段，本轮未执行运行验证。",
+    "展示状态、联系人、价格展示来自不同聚合维度，可能不对应同一命中记录；这是当前实现事实，业务意图是否符合预期未确认。",
+    "投影消息 | 价格展示和联系人按各自聚合规则生成；ES落点、页面展示未验证",
+    "配置/消息/ES的实际状态未验证；达到代码重试边界后无本地补偿实现。责任待指定，复核需目标商品、ERP限销记录、消息与ES字段。",
+    "投影消息 | 以LS002/LS003分组构造reject_bloc/only_bloc；ES应用未验证",
+    "智药通固定0-与B2B不同；陈旧投影及未标准化渠道字符串可能影响命中。当前无运行验证。",
+    "DB写成功不等于投影完成；未找到活动关系可静默跳过，删除入口也未在本方法触发投影。均登记为源码边界，实际影响需以专用运行数据核验；本轮不修改业务代码。",
+    "Kafka消息 | 满足活动关系等条件时构建客户类型禁销token；发送完成和ES效果未验证"
+  ],
+  "rules": [
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "filterLimit` 加载商品时",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+              "symbol": null
+            }
+          ],
+          "impact": "开启后先读 Redis 商品及限销数据，再对未命中项查 ES；不改变普通限销优先级",
+          "key": "versionFlag.itemDetailNewVersionFlag",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "false"
+        },
+        {
+          "activation_condition": "filterLimit` / `getItemLimitSaleStatus` 查 ES",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+              "symbol": null
+            }
+          ],
+          "impact": "指定读取的商品索引，实际配置值未验证",
+          "key": "es.itemStoreSearch.index",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "未声明（注入表达式无默认值）"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "白名单",
+          "禁销命中",
+          "专销条件",
+          "本方法结果"
+        ],
+        "rows": [
+          {
+            "专销条件": "任意",
+            "本方法结果": "跳过普通禁销/专销，保持进入方法前的状态",
+            "白名单": "命中",
+            "禁销命中": "任意"
+          },
+          {
+            "专销条件": "任意",
+            "本方法结果": "`isLimitSale=true`，状态 2 或 7，停止专销判断",
+            "白名单": "未命中",
+            "禁销命中": "命中"
+          },
+          {
+            "专销条件": "配置专销且客户命中",
+            "本方法结果": "`isLimitSale=false`，状态 1",
+            "白名单": "未命中",
+            "禁销命中": "未命中"
+          },
+          {
+            "专销条件": "配置专销且客户未命中",
+            "本方法结果": "`isLimitSale=true`，状态 2 或 7",
+            "白名单": "未命中",
+            "禁销命中": "未命中"
+          },
+          {
+            "专销条件": "无专销",
+            "本方法结果": "不增加普通限销阻断",
+            "白名单": "未命中",
+            "禁销命中": "未命中"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": "checkLimitSale"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": "checkIsLimitSale"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": "fillData"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": "initItemInfo"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitTypeEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "SR-LIMIT-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "商品 DTO | 按当前渠道字段判定，记录 isLimitSale、effectiveStatus 和原因；本规则不单独证明可下单"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前源码静态审校；未连接中间件、未执行业务运行测试。旧审校在history保留。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "客户匹配资料为空时存在跳过普通限销的分支；格式错误的字段可能在 `trimStr` / 匹配中抛错。数据装配和外部投影状态未验证，不能保证实时门禁。"
+      ],
+      "scope": [
+        "包含：门店商品运行时限销校验（`checkLimitSale`）、限销类型优先级判定",
+        "排除：集团内码限销校验（`checkLimitBloc`）、好药师限销校验（`checkLimitHys`）属于独立校验方法"
+      ],
+      "search_terms": [
+        "1-",
+        "Enum",
+        "ItemLimitSaleEsHandler.checkLimitSale",
+        "ItemLimitSaleEsHandler.java",
+        "ItemLimitSaleEsHandler.java#checkIsLimitSale",
+        "ItemLimitSaleEsHandler.java#checkLimitSale",
+        "ItemLimitSaleEsHandler.java#fillData",
+        "ItemLimitSaleEsHandler.java#initItemInfo",
+        "LIMIT",
+        "LimitTypeEnum.java",
+        "Redis",
+        "SR-LIMIT-002",
+        "SR-LIMIT-003",
+        "checkIsLimitSale",
+        "checkLimitBloc",
+        "checkLimitHys",
+        "checkLimitSale",
+        "effectiveStatus=1",
+        "es.itemStoreSearch",
+        "es.itemStoreSearch.index",
+        "false",
+        "filterLimit",
+        "getItemLimitSaleStatus",
+        "initItemInfo",
+        "isLimitSale=false",
+        "isLimitSale=true",
+        "itemRestrict.totalEnabled",
+        "item_detail_cache.redis_seconds",
+        "trimStr",
+        "versionFlag.itemDetailNewVersionFlag"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "`checkLimitSale` 对已装配的商品 DTO 执行普通限销判定：先匹配白名单；未命中再判断禁销；仍未命中再判断专销。白名单仅跳过本方法的禁销/专销，不推翻商圈、集团内码、好药师等前置门禁。",
+      "title": "SR-LIMIT-001 限销校验优先级：白名单 > 禁销 > 专销",
+      "verification_case_ids": [
+        "SR-V-002",
+        "SR-V-004",
+        "SR-V-007",
+        "SR-V-008",
+        "SR-V-022"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "Consumer 构建 Kafka 更新消息",
+          "evidence_refs": [
+            {
+              "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+              "symbol": null
+            }
+          ],
+          "impact": "设置目标 esIndex，不证明消息已落 ES",
+          "key": "es.itemStoreSearch.index",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "未声明（注入表达式无默认值）"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": {
+        "headers": [
+          "输入",
+          "处理"
+        ],
+        "rows": [
+          {
+            "处理": "生成 cust_area_type:01_A",
+            "输入": "type=5，区域01，area_type_code=A"
+          },
+          {
+            "处理": "跳过该 token",
+            "输入": "缺少渠道/匹配编码/可识别客户类型"
+          },
+          {
+            "处理": "token 以 1- 开头",
+            "输入": "B2B，is_show=1"
+          },
+          {
+            "处理": "token 仍以 0- 开头",
+            "输入": "智药通，is_show=1"
+          },
+          {
+            "处理": "不纳入本次商品/标签查询结果",
+            "输入": "生效期不含当前构建时间"
+          }
+        ]
+      },
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimitRuleTypeEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/enums/CustTypeEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+          "symbol": "batchSaveItemStoreLimitSale"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemStoreLimitSaleApiImpl.java",
+          "symbol": "batchSaveItemStoreLimitSaleSendMQ"
+        }
+      ],
+      "id": "SR-LIMIT-002",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "DB `item_store_limit_sale` | `limit_rule_type` 和 `limit_rule_no` 与配置意图一致",
+        "ES 字段 | 按维度格式正确构建 `reject_*_to` / `only_*_to` / `white_*_to`"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前源码静态审校；未连接中间件、未执行业务运行测试。旧审校在history保留。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "批量 DB 操作与消息投影无已证实的统一原子边界；逐商品 catch 和未等待 Kafka 结果可能留下缺口。恢复需核对 DB 生效记录、消费日志和 ES 字段，本轮未执行运行验证。"
+      ],
+      "scope": [
+        "包含：限销规则维度定义、ES 字段格式构建、策略模式 Handler 分发",
+        "排除：具体校验优先级（属于 SR-LIMIT-001）、展示控制行为（属于 SR-LIMIT-003）"
+      ],
+      "search_terms": [
+        "0-",
+        "<isShow>-cust_area:<区域>",
+        "<isShow>-cust_area_type:<区域>_<类型>",
+        "<isShow>-cust_label_no:<标签>",
+        "<isShow>-cust_no:<companyId>",
+        "<isShow>-cust_no:<编码>",
+        "<isShow>-cust_type:<类型>",
+        "@Transactional",
+        "Consumer",
+        "CustTypeEnum",
+        "CustTypeEnum.java",
+        "Enum",
+        "Handler",
+        "ItemLimitSaleListener",
+        "ItemLimitSaleListener.java",
+        "ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSale",
+        "ItemStoreLimitSaleApiImpl.java#batchSaveItemStoreLimitSaleSendMQ",
+        "Kafka",
+        "LIMIT",
+        "LimitRuleTypeEnum",
+        "LimitRuleTypeEnum.java",
+        "SR-LIMIT-001",
+        "SR-LIMIT-005",
+        "Transactional",
+        "area_type_code",
+        "builderEsLimitInfoMap",
+        "cust_area",
+        "cust_area_type",
+        "cust_label_no",
+        "cust_no",
+        "cust_type",
+        "es.itemStoreSearch",
+        "es.itemStoreSearch.index",
+        "initRejectAndOnly",
+        "is_show",
+        "item_store_limit_sale",
+        "limit_rule_no",
+        "limit_rule_type",
+        "only_*_to",
+        "reject_*_to",
+        "white_*_to"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "后台 `LimitRuleTypeEnum` 定义五种普通限销维度；渠道和集团内码不是额外的 `limit_rule_type`。",
+      "title": "SR-LIMIT-002 限销五种规则维度",
+      "verification_case_ids": [
+        "SR-V-001",
+        "SR-V-010",
+        "SR-V-011",
+        "SR-V-012",
+        "SR-V-014"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemStoreLimitSaleDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/SalesAuthorityReasonConstants.java",
+          "symbol": null
+        }
+      ],
+      "id": "SR-LIMIT-003",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "后端DTO | 受限时按完整规则串生成 2/7 和原因映射",
+        "投影消息 | 价格展示和联系人按各自聚合规则生成；ES落点、页面展示未验证"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前源码静态审校；未连接中间件、未执行业务运行测试。旧审校在history保留。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "展示状态、联系人、价格展示来自不同聚合维度，可能不对应同一命中记录；这是当前实现事实，业务意图是否符合预期未确认。"
+      ],
+      "scope": [
+        "包含：限销展示控制（`is_show`、`is_show_price`）、effectiveStatus 映射",
+        "排除：限销校验优先级逻辑（属于 SR-LIMIT-001）、上下架状态（属于 shelf-status）"
+      ],
+      "search_terms": [
+        "0-",
+        "1-",
+        "ItemLimitSaleEsHandler.java",
+        "ItemLimitSaleListener.java",
+        "ItemStoreLimitSaleDO.java",
+        "LIMIT",
+        "SR-LIMIT-001",
+        "SR-LIMIT-002",
+        "SalesAuthorityReasonConstants.java",
+        "checkIsLimitSale",
+        "effectiveStatus",
+        "fillData",
+        "getIsShowPrice",
+        "is_show",
+        "is_show=1",
+        "is_show_price"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "普通限销 token 的 `0-/1-` 表示不可见不可买/可见不可买。禁销命中或专销未命中后，`fillData` / `checkIsLimitSale` 检查对应**完整规则字符串**：存在任意 `1-` 就将 `effectiveStatus` 设为 7，否则设为 2。即使匹配的是 `0-` 记录，另一条 `1-` 也可能使结果为 7。智药通在投影时强制 `0-`。",
+      "title": "SR-LIMIT-003 展示控制：不可见不可买 vs 可见不可买",
+      "verification_case_ids": [
+        "SR-V-002",
+        "SR-V-003",
+        "SR-V-019"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimSellTypeEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemBlocLimitSaleDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlocLimitSaleListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/limitSale/Enum/LimSellTypeEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/Enum/LimSellTypeEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemBlocLimitSaleDO.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/limitSale/Enum/LimSellTypeEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemBlocLimitSaleListener.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": "checkLimitBloc"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": "checkIsLimitBloc"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": "initItemInfo"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+          "symbol": null
+        }
+      ],
+      "id": "SR-LIMIT-004",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "源记录 | 保留ERP限销类型及客户内码",
+        "投影消息 | 以LS002/LS003分组构造reject_bloc/only_bloc；ES应用未验证",
+        "DTO | 禁销命中/专销未命中为状态2"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前源码静态审校；未连接中间件、未执行业务运行测试。旧审校在history保留。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "配置/消息/ES的实际状态未验证；达到代码重试边界后无本地补偿实现。责任待指定，复核需目标商品、ERP限销记录、消息与ES字段。"
+      ],
+      "scope": [
+        "包含：集团内码限销（`item_bloc_limit_sale`）配置、ERP 编码映射、ES 字段构建",
+        "排除：普通限销规则（属于 SR-LIMIT-001/002/003）、好药师限销（属于独立校验）"
+      ],
+      "search_terms": [
+        "Consumer",
+        "Enum",
+        "ItemBlocLimitSaleDO.java",
+        "ItemBlocLimitSaleDO.limSellType",
+        "ItemBlocLimitSaleListener",
+        "ItemBlocLimitSaleListener.blocProcessor",
+        "ItemBlocLimitSaleListener.java",
+        "ItemLimitSaleEsHandler.java#checkIsLimitBloc",
+        "ItemLimitSaleEsHandler.java#checkLimitBloc",
+        "ItemLimitSaleEsHandler.java#initItemInfo",
+        "Kafka",
+        "KafkaTopic.java",
+        "LIMIT",
+        "LS002",
+        "LS003",
+        "LimSellTypeEnum",
+        "LimSellTypeEnum.java",
+        "SR-LIMIT-001",
+        "bloc_id",
+        "checkLimitBloc",
+        "custId",
+        "custNm",
+        "initItemInfo",
+        "item_bloc_limit_sale",
+        "jzzc-item-limit",
+        "null",
+        "only_bloc",
+        "prod_no",
+        "reject_bloc"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "`LimSellTypeEnum` 将 ERP `LS002`/`LS003` 对应为禁销/专销。实体 `ItemBlocLimitSaleDO.limSellType` 仍保存 ERP 字符串，不能宣称 DB 一律转换为数字 1/2。",
+      "title": "SR-LIMIT-004 集团内码限销 ERP 编码映射",
+      "verification_case_ids": [
+        "SR-V-005",
+        "SR-V-017"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/SaleChannelEnum.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/SaleChannelEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemLimitSaleEsHandler.java",
+          "symbol": "checkLimitSale"
+        }
+      ],
+      "id": "SR-LIMIT-005",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "ES 字段 | 按渠道拆分为独立的 `reject_*_to` / `only_*_to` / `white_*_to`",
+        "运行时校验 | 不同渠道查询返回独立的限销结果"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前源码静态审校；未连接中间件、未执行业务运行测试。旧审校在history保留。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "智药通固定0-与B2B不同；陈旧投影及未标准化渠道字符串可能影响命中。当前无运行验证。"
+      ],
+      "scope": [
+        "包含：渠道维度的限销独立配置、`limit_source` 字段解析、ES 字段按渠道拆分",
+        "排除：渠道本身的定义和管理（属于 DistributionChannelEnum）、前台渠道路由"
+      ],
+      "search_terms": [
+        "0-",
+        "DistributionChannelEnum",
+        "DistributionChannelEnum.java",
+        "ItemLimitSaleEsHandler.java#checkLimitSale",
+        "ItemLimitSaleListener",
+        "ItemLimitSaleListener.java",
+        "LIMIT",
+        "SR-LIMIT-001",
+        "SR-LIMIT-002",
+        "SaleChannelEnum.java",
+        "btwob",
+        "checkLimitSale",
+        "limit_source",
+        "only_*_to",
+        "only_yjj_to",
+        "only_zyt_to",
+        "reject_*_to",
+        "reject_yjj_to",
+        "reject_zyt_to",
+        "white_*_to",
+        "white_yjj_to",
+        "white_zyt_to",
+        "zyt"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "`limit_source` 以逗号拆分，精确包含 `btwob` / `zyt` 时分别构建 B2B / 智药通的 reject、only、white 字段，不是任意子串命中。渠道字段独立不表示商品一定可售，其他门禁仍生效。",
+      "title": "SR-LIMIT-005 限销按渠道独立维护（B2B/智药通）",
+      "verification_case_ids": [
+        "SR-V-001",
+        "SR-V-009",
+        "SR-V-020"
+      ]
+    },
+    {
+      "confidence": "confirmed_by_code",
+      "configuration_dependencies": [
+        {
+          "activation_condition": "updateEs发送Kafka消息",
+          "evidence_refs": [
+            {
+              "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+              "symbol": null
+            }
+          ],
+          "impact": "指定投影目标，不等于ES已应用",
+          "key": "es.itemStoreSearch.index",
+          "runtime_value": null,
+          "runtime_verification": "unverified",
+          "source_default": "未声明（注入表达式无默认值）"
+        }
+      ],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/limitSale/entity/ItemActiveLimitDO.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/limitSale/api/ItemActiveLimitApi.java",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/limitSale/service/ItemActiveLimitApiImpl.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemLimitSaleActiveListener.java",
+          "symbol": null
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/kafka/KafkaTopic.java",
+          "symbol": null
+        }
+      ],
+      "id": "SR-LIMIT-006",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "DB | 客户类型原始选择及展开值按输入写入",
+        "Kafka消息 | 满足活动关系等条件时构建客户类型禁销token；发送完成和ES效果未验证"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "当前源码静态审校；未连接中间件、未执行业务运行测试。旧审校在history保留。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "DB写成功不等于投影完成；未找到活动关系可静默跳过，删除入口也未在本方法触发投影。均登记为源码边界，实际影响需以专用运行数据核验；本轮不修改业务代码。"
+      ],
+      "scope": [
+        "包含：三方店铺后台活动品客户类型禁销配置和当前投影发送逻辑",
+        "排除：商品分类限制、普通限销五维、活动品创建全流程"
+      ],
+      "search_terms": [
+        "0-cust_type:<小类>",
+        "Consumer",
+        "ItemActiveLimitApi.java",
+        "ItemActiveLimitApiImpl.addOrUpdate",
+        "ItemActiveLimitApiImpl.java",
+        "ItemActiveLimitDO.java",
+        "ItemLimitSaleActiveListener.java",
+        "Kafka",
+        "KafkaTopic.java",
+        "LIMIT",
+        "SR-LIMIT-001",
+        "cust_type",
+        "es.itemStoreSearch",
+        "es.itemStoreSearch.index",
+        "item_active_limit.limit_type",
+        "jzzc-item-active-limit",
+        "limit_cust",
+        "limit_cust_originality",
+        "updateEs"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "活动品的 `item_active_limit.limit_type` 表示**客户类型**大类(1)/小类(2)，不是商品分类。`limit_cust_originality` 保留输入用于展示；`limit_cust` 用于计算。",
+      "title": "SR-LIMIT-006 活动品禁销按客户类型大类/小类限制",
+      "verification_case_ids": [
+        "SR-V-006",
+        "SR-V-021"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "0d953cc26939cff213c1364f5cd0ccae61a39fd2ec30effb92189aafbd384459",
+    "lifecycle/limit-sale-config-sync.md": "1dca941e03811396513b6bf68daf96169ad8515de472ead836ac8e6e44901bd8",
+    "lifecycle/runtime-limit-check.md": "12fd108f4ca7746f7ba2fbfe2bb39a797cab62ba14f39e776b3f66252ddf328b",
+    "rules/SR-LIMIT-001.md": "3fc1ed80af8cfc857bba2f8962a31a633759db2fbf8a0682cfd29a7618514109",
+    "rules/SR-LIMIT-002.md": "3efb1cd44953028d5c01a44c0ff6ce176b5ba9aaba20ecf9e862c920d710eaae",
+    "rules/SR-LIMIT-003.md": "d59275594d22188bf4a7251f522ac5ef470bc09743565624b473a9a313d33652",
+    "rules/SR-LIMIT-004.md": "7e83ebb85f14ccf367a89372601a8619b604e619a6c05df694aa3ff3edf9c4f3",
+    "rules/SR-LIMIT-005.md": "4116e0c44ede83bfb8eee0b2bc06e0c08600f67718e63f036febd71a5cf06cfa",
+    "rules/SR-LIMIT-006.md": "545a4c2176a72c9de0a267dd38c36e573d7e8804740089afa670e778ea3b2e67",
+    "verification/lifecycle-cases.md": "ec76b9cf407bc68c65f402f936cc232a7619a031d07627fe2b95531c64dbd6cf"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "item_store_limit_sale 写入，ES reject_yjj_to 字段更新",
+      "id": "SR-V-001",
+      "observation": "item_store_limit_sale 和 ES",
+      "rule_ids": [
+        "SR-LIMIT-002",
+        "SR-LIMIT-005"
+      ],
+      "scenario": "配置客户单位禁销（B2B 渠道）"
+    },
+    {
+      "expected_result": "effectiveStatus=2，商品不可见",
+      "id": "SR-V-002",
+      "observation": "effectiveStatus=2",
+      "rule_ids": [
+        "SR-LIMIT-001",
+        "SR-LIMIT-003"
+      ],
+      "scenario": "客户匹配禁销规则（is_show=0）"
+    },
+    {
+      "expected_result": "effectiveStatus=7，商品可见不可买，展示业务员联系方式",
+      "id": "SR-V-003",
+      "observation": "effectiveStatus=7",
+      "rule_ids": [
+        "SR-LIMIT-003"
+      ],
+      "scenario": "客户匹配禁销规则（is_show=1）"
+    },
+    {
+      "expected_result": "跳过普通禁销/专销；前置状态不被覆盖",
+      "id": "SR-V-004",
+      "observation": "允许购买",
+      "rule_ids": [
+        "SR-LIMIT-001"
+      ],
+      "scenario": "客户在白名单中"
+    },
+    {
+      "expected_result": "item_bloc_limit_sale 写入，ES reject_bloc 更新",
+      "id": "SR-V-005",
+      "observation": "item_bloc_limit_sale 和 ES",
+      "rule_ids": [
+        "SR-LIMIT-004"
+      ],
+      "scenario": "ERP 同步 LS002 集团内码禁销"
+    },
+    {
+      "expected_result": "item_active_limit 写入，展开为客户小类，构造cust_type投影；前台结果另验",
+      "id": "SR-V-006",
+      "observation": "item_active_limit",
+      "rule_ids": [
+        "SR-LIMIT-006"
+      ],
+      "scenario": "活动品客户大类禁销配置"
+    },
+    {
+      "expected_result": "白名单仅在普通限销内优先",
+      "id": "SR-V-007",
+      "observation": "白名单优先",
+      "rule_ids": [
+        "SR-LIMIT-001"
+      ],
+      "scenario": "白名单 + 禁销同时命中"
+    },
+    {
+      "expected_result": "effectiveStatus=2 或 7",
+      "id": "SR-V-008",
+      "observation": "effectiveStatus=2 或 7",
+      "rule_ids": [
+        "SR-LIMIT-001"
+      ],
+      "scenario": "专销规则 + 客户不在专销范围"
+    },
+    {
+      "expected_result": "B2B 限销生效，智药通正常展示",
+      "id": "SR-V-009",
+      "observation": "智药通正常展示",
+      "rule_ids": [
+        "SR-LIMIT-005"
+      ],
+      "scenario": "B2B 禁销 + 智药通不限销"
+    },
+    {
+      "expected_result": "同时匹配区域和类型才生效",
+      "id": "SR-V-010",
+      "observation": "组合命中",
+      "rule_ids": [
+        "SR-LIMIT-002"
+      ],
+      "scenario": "区域+类型组合规则（type=5）"
+    },
+    {
+      "expected_result": "Consumer重建时过滤过期记录；已有ES投影是否及时移除另验",
+      "id": "SR-V-011",
+      "observation": "规则不生效",
+      "rule_ids": [
+        "SR-LIMIT-002"
+      ],
+      "scenario": "限销有效期过期"
+    },
+    {
+      "expected_result": "客户标签更新后限销状态变化",
+      "id": "SR-V-012",
+      "observation": "限销状态变化",
+      "rule_ids": [
+        "SR-LIMIT-002"
+      ],
+      "scenario": "标签限销客户标签变更"
+    },
+    {
+      "expected_result": "ES 字段与 DB 不一致，需核对实际失败和适用补偿入口，不能假定已补偿",
+      "id": "SR-V-013",
+      "observation": "ES 与 DB 不一致",
+      "rule_ids": [],
+      "scenario": "DB 写入但 MQ 发送失败"
+    },
+    {
+      "expected_result": "策略模式 Handler 按类型分发处理",
+      "id": "SR-V-014",
+      "observation": "Handler 分发",
+      "rule_ids": [
+        "SR-LIMIT-002"
+      ],
+      "scenario": "批量保存大量限销规则"
+    },
+    {
+      "expected_result": "RocketMQ -> Consumer -> Kafka -> ES 全链路完成",
+      "id": "SR-V-015",
+      "observation": "RocketMQ -> Consumer -> Kafka -> ES",
+      "rule_ids": [],
+      "scenario": "限销变更 -> ES 同步"
+    },
+    {
+      "expected_result": "外部数据 -> DB -> RocketMQ -> ES",
+      "id": "SR-V-016",
+      "observation": "DB -> RocketMQ -> ES",
+      "rule_ids": [],
+      "scenario": "好药师限销定时同步"
+    },
+    {
+      "expected_result": "ScheduleController -> erpExclusiveOrNoSale -> DB + ES",
+      "id": "SR-V-017",
+      "observation": "ScheduleController -> DB + ES",
+      "rule_ids": [
+        "SR-LIMIT-004"
+      ],
+      "scenario": "ERP 控销数据定时同步"
+    },
+    {
+      "expected_result": "上级限销限制 -> item_no_share_stock 写入",
+      "id": "SR-V-018",
+      "observation": "item_no_share_stock",
+      "rule_ids": [],
+      "scenario": "限销触发禁止库存共享"
+    },
+    {
+      "expected_result": "状态7，按完整串聚合",
+      "id": "SR-V-019",
+      "observation": "DTO",
+      "rule_ids": [
+        "SR-LIMIT-003"
+      ],
+      "scenario": "混合展示前缀"
+    },
+    {
+      "expected_result": "B2B为1-，智药通为0-",
+      "id": "SR-V-020",
+      "observation": "token",
+      "rule_ids": [
+        "SR-LIMIT-005"
+      ],
+      "scenario": "智药通展示前缀"
+    },
+    {
+      "expected_result": "updateEs跳过，不以true认定投影完成",
+      "id": "SR-V-021",
+      "observation": "Kafka与响应",
+      "rule_ids": [
+        "SR-LIMIT-006"
+      ],
+      "scenario": "活动关系缺失"
+    },
+    {
+      "expected_result": "不进入普通限销，仍保留2",
+      "id": "SR-V-022",
+      "observation": "调用顺序",
+      "rule_ids": [
+        "SR-LIMIT-001"
+      ],
+      "scenario": "前置门禁阻断"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+# price 覆盖率扫描报告
+
+- schema_version: 2
+- wiki_revision: 25
+- 规则数: 23
+- 生命周期数: 13
+- 验证案例数: 85
+
+## 人工审校概况
+
+- 已审校: 23
+- 未审校: 0
+- 需要复核: 0
+
+## Gap
+
+## 风险整改概况
+
+- 已登记: 27
+- 需要复核: 0
+
+- COV-02ACF837E6C8 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:价格 / 商品价格；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-085EC55903CE [open] [medium] open_item：比较器合营分支传给 COMMON-PRICE helper 的是当时全部候选 tempItemStoreIdList，而非仅合营子集，混合输入可能扩大比较。该监听器检查源维护价而非真实客户最终售价；下架结果不校验、消息无原子提交，通知不证明下架成功。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-0DBBCC15BBE8 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 持久化与基础设施；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-0E88905CADCD [open] [medium] open_item：重叠检测是先查后写，未看到该入口显式互斥锁，不能据此证明并发排他。区域字符串 null 或长度不足可能导致异常。add 虽声明事务但 catch 后返回 false，不保证所有异常触发回滚；modify 无事务注解。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-161E88A24BA6 [closed] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:31: | 医保配置、医保价、医保价格、医保分类、医保区域、医保店铺黑名单 | 医保 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer`、`item-front-server` |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-17BA5267EC18 [open] [medium] open_item：ERP客户级缺三级名称/编码时，insertRelationship 返回失败对象而非抛异常；可能在主表已写或旧关系已删后正常提交。启用查重未见锁，不能保证并发唯一。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-17D0477B7E5F [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:商品准入与申码 / 标品与行业库匹配；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-1B42177F22DC [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:26: | 三方申码、三方商品创建申码、三方失败重提、三方申码库存/价格同步 | 商品准入与申码 | 已确认导航 | `jzt-item-web`、`jzt-item-cc`、`jzt-item-consumer` |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-20175D07E635 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 领域服务与实现；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-230BB6CAE5C1 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:462: ### 药九九价格库存同步；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-23CD668A64A4 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:562: | `ItemStoreInfoMergeServerImpl#fillMedicalInsurancePrice` | `item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java` | 前台医保价展示与黑名单过滤 |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-248CB32F33B1 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:价格 / 商品价格；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-2630254F1838 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:价格 / 价格策略与成本核算；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-265038387C0D [open] [medium] open_item：黑名单DB锁在提交前释放且固定租期，缓存锁失败直接跳过；删Set后加成员不原子。特殊策略只限制请求size。afterCommit发送失败不能回滚已提交DB；门槛监听autoStartup=false且catch吞异常，日志失败Response未检查。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-27288BC73386 [open] [medium] open_item：5 秒锁无续约且 finally 无所有者令牌比较直接 delete，超时重入可能删除他人锁。DB 事务不包含 Redis/MQ 原子提交；事务内 Redis 与三方 END 消息可能先于提交。自营重新托管命中已删除策略不恢复，END 缺策略还会解引用空记录。比价通知失败被吞，不能宣称重试必补偿。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-278EF2D57777 [open] [medium] open_item：单价pipeline跳过null商品ID发命令，但按原partition长度取返回，可能错位或越界；Redis/解析异常无本层降级。多价DB分支使用原始类型而单价用actual codeKey，映射到非ERP别名时结果可能不同。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-2B99CA7C0225 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:286: - 三方申码价格同步；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-2C1DE730A29C [open] [medium] open_item：savePriceType的写入catch返回失败而不重新抛出/标记rollback，可能提交部分修改；DataX接收分批无整体事务，删除只按erp_pk影响多个展开分支。Web丢弃下游Response再返回成功，不能将HTTP成功等同写入完整。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-31EB71BF2E24 [open] [medium] open_item：三方推价副作用重试可能被同价过滤、策略Kafka异步失败未被监听重试捕获、ERP新增策略独立投影完整性（PRICE-013/016）。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-3482AF11601E [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:468: | 价格策略到 ES | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/priceStrategyToES` | 客户价格策略 / 商品价格策略到 ES |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-3A76652AEBA2 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:403: 当前已定位 PC 详情、基础详情缓存读取及价格/库存加载入口，范围以 FQ-DETAIL-001、FQ-CACHE-001、FQ-PRICE-001 为准；其他列表、APP、搜索、下单及取消链路仍须分别定位和复核。入口已定位不表示完整业务覆盖或运行结果已验证。；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-3C443C3CE4E0 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:集成与数据一致性 / ERP、开放平台与外围系统；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-3CB88B1AAE7E [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:价格 / 价格策略与成本核算；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-3EE743BE2D1F [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:539: ERP 价格同步 custLevelPrice merchandiseLevelPrice priceStrategyToES erpNewPrice sharecostaccounting；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-3F971621EDE1 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:价格 / 价格同步与变更；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-406B9AA0AF8D [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:集成与数据一致性 / RocketMQ 核心消费；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-41FA4925DC3E [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:价格 / 价格同步与变更；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-42CE0781BD08 [open] [medium] open_item：两份 V2 均没有方法事务；DB、Redis、消息分阶段执行。失败后重试因数据库价格已相同，可能跳过此前未完成的缓存/多码/通知，不能视为可靠补偿。pipeline 不提供事务原子性且删除整个 hash 可能移除其他类型。dto 在空判断前已解引用；商品同步标志非0非1时可能绕过托管查询；输入 branchId 取最后商品。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-47DF7A3AA39D [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 接口契约与数据模型；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-4995A337F83F [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:499: | 价格策略到 ES | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/priceStrategyToES` | 价格策略到 ES |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-49DF7B040905 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:标品与商品主数据 / 门店商品页面接口与请求模型；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-4B34B54B8DFA [closed] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:34: | 价格、价格同步、独立定价、最终售价、兜底价、价格托管、客户定价策略、核算成本价、环形加价、售价低于成本自动下架、价格变更审核 | 价格 | 已确认导航，词组源自规则卡 | `jzt-item-cc`、`jzt-item-web`、`jzt-item-consumer`、`datax-item-erp` |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-5104865B34FE [open] [medium] open_item：页面字段名minSalePrice可能被误当实际最低挂网价；时间筛选会覆盖用户请求，缺少客户命中条件。外部BaseDO逻辑删除注入与实际SQL未运行验证，不宣称全量“有效策略”已证明。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-57CB54EB339E [open] [medium] open_item：混合自主定价/非自营批次遗漏结果会被删除分支放大。普通自营 level 0 未按价格类型/删除状态筛选，非自营及自主分支允许零价/负价且未过滤删除状态；这些当前实现是否符合业务意图待确认。事务内先发 MQ 后返回，可能存在消息先于提交可见、DB 回滚后消息已发出或发送吞错后 DB 提交等不一致窗口；发生情况、补偿效果、批量 SQL 大小和环境配置均待运行验证，不宣称已运行定时任务。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-58954D3BA313 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：datax-item-erp:Pricing；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-5924E0ADB0C8 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:库存 / 库存管理与同步 - 持久化与基础设施；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-5A30AC130B7B [open] [medium] open_item：全量getAllStoreItemList缺store_id条件，起点后会扫描其他店铺自营原品；增量单次LIMIT无游标和排序，超过上限或失败窗口移出后不能保证补发。全量无商品时minItemStoreId-1可能空指针。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-5A48BA8BB969 [open] [medium] open_item：删除忽略受影响行数，成功Response不代表选中记录均已删除；详情会因ES缺失省略商品；仅查主/子记录不证明操作人所属店铺权限，外部权限边界未验证。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-5B0DC9CDE55F [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:价格；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-5E02273A0653 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:工程与运行支撑 / 公共组件与工具；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-5F3EBD3E50E4 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:价格 / 商品价格；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-60F72C1E161A [open] [medium] open_item：Kafka send未等待future；发送顺序不证明跨Topic/系统到达顺序。删除后查不到原商品时旗标可能不刷新。ERP活动品消息沿用原商品key但payload为活动品ID。固定校验字符串不构成已验证的外部访问控制。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-6169B7228097 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:523: 价格库存同步 custLevelPrice merchandiseLevelPrice priceStrategyToES storageGrade storageToRedis；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-6336AF260ECB [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：datax-item-erp:Reference Data & Master Data；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-6433E85A860C [open] [medium] open_item：单商品合营参数来源、缺失均价/成本跳过比较、辅助展示上限计算在毛利比例100%时分母为0及批量无整体事务均应专项验证；固定20%和白名单描述是文档误写已纠正，业务实现未修改。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-662813A8B665 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:290: 三方店铺商品进入商品中心后的申码 / 首营申请链路，包含后台批量导入、标品 / 行业库匹配、开放平台商品创建同步、失败申码重提、数药通对码，以及申码成功后的库存和价格同步。；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-6965E6F3F249 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:418: | 前台价格展示 | `item-front-server`、`item-front-web` | 已定位 `loadItemInfo` 的价格加载及 `StoreServiceImpl#getGrossProfitInfoDetail` 毛利计算入口（FQ-DETAIL-001、FQ-PRICE-001）；价格策略全链路及运行结果另行核验 |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-6990F89E738F [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:497: | 客户级别价格同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/custLevelPrice` | 客户级别价格同步 / Redis |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-6C212C4CC8FC [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:集成与数据一致性 / RabbitMQ 事件处理；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-6D3F73E2FA74 [open] [medium] open_item：客户策略batchReplace空实现、自营托管重新创建旧策略不恢复、普通失败Response可能部分提交（PRICE-007/008/015/019）。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-6EA5030CD793 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:467: | 商品级别价格到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/merchandiseLevelPrice` | 商品级别价格到 Redis |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-6F372FC350BE [open] [medium] open_item：空参数放行不等于参数合法，外围入口仍需自己的必填校验。当前文件不足以证明“独立价最高优先级”；旧文档的写表与覆盖价格承诺已移除。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-730A9210D8B6 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:库存 / 三方库存；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-754D8AB2E051 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:409: | `item-front/item-front-server` | 前台服务侧项目，承接前台商品查询、价格库存展示、限销规则、对外 Dubbo client / service 接口等链路 |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-767497619DEF [open] [medium] open_item：B2B成本倒挂下架只是所审入口范围，不证明其他渠道全系统豁免（PRICE-011）。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-7D523BED1BB9 [closed] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:429: 前台商品详情 PC详情 ItemStoreInfoMergeServerImpl loadItemInfo StoreServiceImpl pcDetailInfo ItemLimitSaleEsHandler ItemLimitSaleEsV2Handler getItemDetailFromEs 价格加载 库存加载；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-7E0F17853750 [open] [medium] open_item：日志查重 SQL 用 普通等号条件（例如 itself_before_cost_account 与 qry.itselfBeforeCostAccount 参数比较） 比较本级和上级四个金额；事件通常只赋其中一组，另一组 null，SQL null 等值不能匹配，防重效果不能保证。锁含新价，不同新价不互斥。calculateChange 相等时先设 0、随后又可能覆写幅度 null。落库和日志链 catch 吞异常，不能声称每次变更已完整记账。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-7E9FD1291873 [open] [medium] open_item：申码成功到该 topic 的通用触发约定没有在当前实际调用证据中建立，保留导航/确认待办。托管 END 消息在 DB 事务内发送，外部价格返回、补偿与 DataX 投影均未验证。V2/V3 不是全系统统一价格同步入口。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-818491197CC0 [open] [medium] open_item：本轮全部运行案例与实际配置未验证；Owner/Reviewer待指定。具体当前Gap与原始处置见coverage.json、gap-review.json和verification目录。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-81FFED0F6250 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:29: | 商品详情、前台详情页、前台商品查询、前台价格展示、前台价格库存展示、毛利率、前台限销规则 | 前台查询与商品运营 | 已确认导航，入口见FQ规则 | `item-front-server`、`item-front-web` |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-83B4D8E64DAE [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:485: | 门店商品同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/base/item/storeinfo` | 门店商品主链路、扩展字段、ES 投影、价格类型 |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-83BA67F64AA0 [open] [medium] open_item：T+1全量缺店铺过滤、增量单次LIMIT；开放平台V1键类型不匹配及V5异常后空指针（PRICE-017/023）。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-8A348498246B [open] [medium] open_item：运行边界 | Redis版本值、ES命中完整性和实际返回未验证 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-8E6817FFC135 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:标品与商品主数据 / 门店商品核心实现；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-92E4C43E98D2 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:工程与运行支撑 / 测试；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-93C91589DB95 [open] [medium] open_item：Kafka | 200条/批发出调用；投递和报表消费未验证 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-964E95A1BAB1 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:493: ### ERP 价格库存同步；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-977F780F41BE [open] [medium] open_item：DB | 主表与有序关系按上述分支更新；实际提交结果未验证 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-9F1687245C22 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:30: | 事务提交、事务提交后发消息、事务消息、商品增量同步、价格库存同步、三方库存同步、ERP 商品同步 | 集成与数据一致性 | 已确认导航 | `datax-item-yjj`、`datax-item-erp` |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-A15F11002EA4 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:标品与商品主数据 / 门店商品应用服务与业务编排；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-A349790D5C0B [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:500: | ERP 新价格 | `datax-item-erp/product/jzzc-prod-ali/*/item*/erpNewPrice` | ERP 新价格、客户黑名单、价格客户类型 |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-A47402C5C56F [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:466: | 客户级别价格到 Redis | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/price/custLevelPrice` | 客户级别价格到 Redis |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-AC8425C1A874 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:297: | `item2/jzt-item-cc` | 三方申码保存、标品 / 行业库匹配、开放平台创建、失败重提、库存 / 价格同步生产者 | `jzt-item-cc` |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-B6BBDA782139 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:价格 / 价格同步与变更；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-B6E8D19D2DA9 [open] [medium] open_item：固定价互斥清空分支位置不覆盖正常非空商品列表；群体客户列表 null 时数量检查可空指针；编辑时间段未统一重验起止。锁 5 秒无续约不证明长事务互斥。DB/ES 同步和策略生效仍需运行证据。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-B75191AFD93A [open] [medium] open_item：价格区间混合自主/非自营商品遗漏及全入口覆盖（PRICE-014）；源码缺陷推导尚未运行复现。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-B9CD82CF417C [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:456: | 门店商品同步 | `datax-item-yjj/product/jzzc-prod-ali/realtime/item/base/item/storeinfo` | 门店商品、扩展字段、ES 投影、价格类型、标签标记 |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-BA94854AC1AA [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:标品与商品主数据 / 门店商品持久化与映射；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-BDF4A6846A23 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:608: | `ItemPriceCostaccountingRealApi` | `item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java` | 本级与上级核算成本价批量比对 RPC 接口 |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-BF7AE5F650C8 [open] [medium] open_item：商品黑名单最终以商品 ID 集合判断；跨店铺混合批次隔离需核验。商品级日期只在两端均存在时判断，店铺级日期访问没有相同空值保护。缓存/Redis 错误不等于自动保留原价。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-C1826D185EC7 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:价格；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-C4F393BF8605 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:一品多码与活动品 / 活动品消息与生命周期；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-C8964B4615A0 [open] [medium] open_item：V1按erpNo读取Long itemStoreId键；V5异常捕获后使用 data!=null || !data.isEmpty()，data为null仍会空指针。Redis读取在入参校验前，故不能声称参数错误或Redis异常均安全降级。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-CF59242BA7B9 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:价格；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-D46ADFAAF865 [open] [low] candidate_not_promoted：aliases.md 中存在未提升为规则证据的候选导航。 证据：aliases.md:498: | 商品级别价格同步 | `datax-item-erp/product/jzzc-prod-ali/*/item*/price/merchandiseLevelPrice` | 商品级别价格同步 / Redis |；建议：按业务规则维护流程复核候选入口，确认后再写入规则卡或生命周期。
+- COV-D4FA867CF549 [open] [medium] open_item：投影 | 本方法未直接发送MQ/刷新ES，后续投影未验证 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-D55A267BFD0D [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-cc:价格 / 价格策略与成本核算 - 接口契约与数据模型；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-D72C14309351 [open] [medium] open_item：混合不同品牌终端/客户区域的查询批次使用首条参数，调用方需保证批次语义一致。输入对象会被改写。ES 每页 10000，满页且分页开关开启时递归，没有此处可见的总页数硬上限。缺价、跨层异常与输出完整性仍需测试。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-D98B9321FE87 [open] [medium] open_item：Redis | 特殊策略区域Hash，黑名单Set；真实缓存与消费未验证 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-E6ABFCE75602 [open] [medium] open_item：只审查本地生产配置与Java源码，未连接生产或其他环境。Cursor、队列清理与外部 Hermes 实现不构成已验证补偿；全量过滤已失效记录无法证明清理已有目标行。白名单 catch 事务边界保留风险。 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。
+- COV-E74F1EBE85FD [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：jzt-item-consumer:工程与运行支撑 / 测试；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-EBD3AC1D7144 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：datax-item-erp:Store Information Management；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-F4BF38C18A49 [open] [low] candidate_not_promoted：GitNexus Wiki 发现未提升为规则证据的低可信候选。 证据：item2/jzt-item-web:工程与运行支撑 / 测试；建议：使用 GitNexus query/context/impact 和源码复核后再决定是否提升。
+- COV-F516F2CCF07E [open] [medium] open_item：DB | 两配置表按source/level分支写入，真实提交未验证 证据：facts.json；建议：回到 Markdown 源文档关闭待办或明确保留原因。

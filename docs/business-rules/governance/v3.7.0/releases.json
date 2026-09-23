@@ -1,0 +1,98 @@
+{
+  "category-brand-tag": {
+    "before_revision": 8,
+    "released_revision": 9,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "engineering-support": {
+    "before_revision": 8,
+    "released_revision": 9,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "front-query-operations": {
+    "before_revision": 9,
+    "released_revision": 10,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "integration-consistency": {
+    "before_revision": 10,
+    "released_revision": 11,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "inventory": {
+    "before_revision": 8,
+    "released_revision": 9,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "price": {
+    "before_revision": 18,
+    "released_revision": 19,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "product-admission": {
+    "before_revision": 29,
+    "released_revision": 30,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "product-master-data": {
+    "before_revision": 11,
+    "released_revision": 12,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "product-pool": {
+    "before_revision": 3,
+    "released_revision": 4,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "qualification-compliance": {
+    "before_revision": 9,
+    "after_revision": 9,
+    "release_error": "无法建立符号级证据基线: QC-CERT-002 -> item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/registration/service/ItemRegistrationUnqualifiedAuditApiImpl.java#autoAuditLicense: 符号锚点不唯一: autoAuditLicense，匹配 2 处"
+  },
+  "risk-control": {
+    "before_revision": 11,
+    "released_revision": 12,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "sales-restriction": {
+    "before_revision": 8,
+    "released_revision": 9,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "shelf-status": {
+    "before_revision": 12,
+    "released_revision": 13,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  },
+  "product-change-audit": {
+    "before_revision": 9,
+    "released_revision": 9,
+    "snapshot_generated_at": "2026-09-19",
+    "precheck_errors": [],
+    "postcheck_errors": []
+  }
+}

@@ -1,0 +1,569 @@
+{
+  "capability": {
+    "governance": {
+      "owner": null,
+      "review_cadence_days": 90,
+      "reviewers": [],
+      "status": "not_configured"
+    },
+    "slug": "product-pool",
+    "snapshot_generated_at": "2026-09-20",
+    "title": "商品池业务规则",
+    "verified_at": null,
+    "wiki_revision": 9
+  },
+  "coverage_summary": {
+    "candidate_review_summary": {
+      "needs_recheck": 0,
+      "open": 0,
+      "processed": 0,
+      "total": 0
+    },
+    "closed_gap_count": 12,
+    "gap_counts": {
+      "candidate_not_promoted": 14,
+      "open_item": 6
+    },
+    "gap_review_summary": {
+      "closed": 12,
+      "needs_recheck": 0,
+      "open": 8,
+      "reviewed": 20
+    },
+    "open_gap_count": 8,
+    "recheck_gap_count": 0,
+    "review_summary": {
+      "needs_recheck": 0,
+      "reviewed": 5,
+      "unreviewed": 0
+    },
+    "reviewed_gap_count": 20,
+    "risk_review_summary": {
+      "identified": 5,
+      "needs_recheck": 0,
+      "total": 5
+    }
+  },
+  "lifecycle": [
+    {
+      "completion_conditions": [
+        "返回查询 DTO 或导出页数据。源码未证明跨服务统一快照、所有远程失败可降级、外围身份权限或任务中心最终文件交付。"
+      ],
+      "entrypoints": [
+        "V1 /item/store/list、/item/store/count 与导出预检/任务回调；V2 列表与导出是独立入口。三方独立商品池尚未由本生命周期证明。"
+      ],
+      "evidence_paths": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#findItemStoreList"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "symbol": "ItemStoreInfoV2Controller#findItemStoreList"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": "ItemStoreInfoApiImpl#findItemPoolCount"
+        }
+      ],
+      "file": "lifecycle/pool-query-and-export.md",
+      "related_rules": [
+        "POOL-AGG-001",
+        "POOL-AUTH-001",
+        "POOL-COUNT-001",
+        "POOL-EXPORT-001",
+        "POOL-TAB-001"
+      ],
+      "title": "商品池查询与导出生命周期"
+    }
+  ],
+  "open_items": [
+    "针对三方店铺商品池特定业务差异补充专属子规则",
+    "串行和逐商品外调会影响耗时；辅助系统异常可能阻断当前列表响应，未进行运行压测或故障注入。",
+    "当前方法不证明可信身份绑定；不得将 supplierId 非空识别等同于授权。",
+    "多次查询不是此方法声明的单一数据库快照；并发变更可能导致各计数观察时点不同。不能据上下架过滤推断首营计数的供应商隔离。",
+    "独立预检不等于所有导出入口的总量硬门禁；searchAfter 参数支持也不等于内存安全或并发快照保证。",
+    "“最多 2 万条”的异常文案与检查 pageIndex 的实现口径不同；不能据文案推导条数限制。"
+  ],
+  "rules": [
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#findItemStoreList"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+          "symbol": "ItemStoreInfoService#findItemStoreList"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoService.java",
+          "symbol": "ItemStoreInfoService#fillActiveInfo"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "symbol": "ItemStoreInfoV2Controller#findItemStoreList"
+        }
+      ],
+      "id": "POOL-AGG-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "当前入口 | 按各入口与条件装配返回 DTO；比价等远程调用成功不等于跨服务状态一致。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "串行和逐商品外调会影响耗时；辅助系统异常可能阻断当前列表响应，未进行运行压测或故障注入。"
+      ],
+      "scope": [
+        "当前 V1 与 V2 列表方法及 V1 fillActiveInfo；不证明远程订单状态命名、营销数据及时性或运行性能。"
+      ],
+      "search_terms": [
+        "GitNexus",
+        "ItemStoreInfoController.java#ItemStoreInfoController",
+        "ItemStoreInfoService.java#ItemStoreInfoService",
+        "ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller",
+        "POOL",
+        "Wiki",
+        "review.json"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "V1 应用服务先获取三方价格/库存同步开关写入 QO，再调用 CC 列表，随后对 isDuplicate=1 的记录批量填充营销活动详情（无匹配详情时赋空 DTO）。此开关调用在方法中没有 businessModel=3 判断。",
+      "title": "POOL-AGG-001 商品池 V1 聚合顺序与 V2 可选比价",
+      "verification_case_ids": [
+        "POOL-V-007"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#findItemStoreList"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#checkItemStoreListQO"
+        }
+      ],
+      "id": "POOL-AUTH-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "当前入口 | 符合条件时向销售中心查询并设置 storeIds；不满足条件时保留调用方给定店铺范围。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "当前方法不证明可信身份绑定；不得将 supplierId 非空识别等同于授权。"
+      ],
+      "scope": [
+        "仅此 V1 列表入口的参数装配；不据此推断 V2、三方独立入口、统计、导出或整个系统的租户隔离。"
+      ],
+      "search_terms": [
+        "@FillAuth",
+        "AUTH",
+        "AuthTokenContext",
+        "FillAuth",
+        "GitNexus",
+        "ItemException",
+        "ItemStoreInfoController#findItemStoreList",
+        "ItemStoreInfoController.java#ItemStoreInfoController",
+        "POOL",
+        "Wiki",
+        "checkItemStoreListQO",
+        "isActive",
+        "isOpen",
+        "isPartner",
+        "permission",
+        "review.json",
+        "storeId",
+        "storeIds",
+        "storeType",
+        "supplierId",
+        "tabType"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "`ItemStoreInfoController#findItemStoreList` 先要求 `tabType` 非空；当 `storeId` 为空且 `businessModel != 3` 时，使用请求中的 `permission`、`storeType`、`isActive`、`isOpen` 查询销售店铺集合并设置 `storeIds`。已指定店铺或三方模式跳过该集合装配。",
+      "title": "POOL-AUTH-001 商品池查询范围装配与身份校验边界",
+      "verification_case_ids": [
+        "POOL-V-001",
+        "POOL-V-002"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "symbol": "ItemStoreInfoApiImpl#findItemPoolCount"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#findItemPoolCount"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/salesapply/ItemSalesApplyMapper.xml",
+          "symbol": null
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemStoreInfoMapper.xml",
+          "symbol": null
+        }
+      ],
+      "id": "POOL-COUNT-001",
+      "last_verified": "2026-09-20",
+      "necessary_results": [
+        "当前入口 | 响应字段为 onShelf、toOnShelf、firstMarketingReview、inventoryWarning、immovablePin；不同计数有不同筛选口径。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "重新阅读具名入口并规范业务主题；原报告保留，运行效果未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-20",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-20"
+      },
+      "risks": [
+        "多次查询不是此方法声明的单一数据库快照；并发变更可能导致各计数观察时点不同。不能据上下架过滤推断首营计数的供应商隔离。"
+      ],
+      "scope": [
+        "仅 /item/store/count 对应 findItemPoolCount；不包含 findItemHomeCount 或三方专属统计。"
+      ],
+      "search_terms": [
+        "AUDITING",
+        "COUNT",
+        "GitNexus",
+        "ItemSalesApplyMapper.xml",
+        "ItemStoreInfoApiImpl.java#ItemStoreInfoApiImpl",
+        "ItemStoreInfoController.java#ItemStoreInfoController",
+        "ItemStoreInfoMapper.xml",
+        "Mapper",
+        "POOL",
+        "TO_AUDIT",
+        "TO_EXTRACT",
+        "TO_SUBMIT",
+        "Wiki",
+        "firstMarketingReview",
+        "immovablePin",
+        "inventoryWarning",
+        "is_delete",
+        "onShelf",
+        "review.json",
+        "shelf_status",
+        "toOnShelf",
+        "warning_value"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "Web 入口先按请求 storeId 查询 ZAD 分公司编码并传给 CC；CC 读取 ERP 开关并将 erpOpenFlag 设为字符串 1/0，然后逐项计数。",
+      "title": "POOL-COUNT-001 商品池 V1 数量统计与 ERP 标记装配",
+      "verification_case_ids": [
+        "POOL-V-006"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#getHeaders"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#jzzcDownload"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#downloadCheck"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoV2Controller.java",
+          "symbol": "ItemStoreInfoV2Controller#downloadExcel"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/DownLoadConfig.java",
+          "symbol": null
+        }
+      ],
+      "id": "POOL-EXPORT-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "当前入口 | NO_TAB 的普通表头不含销售渠道列；命中预检分支时执行 0/10000 边界；V2 保留游标续传参数。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "独立预检不等于所有导出入口的总量硬门禁；searchAfter 参数支持也不等于内存安全或并发快照保证。"
+      ],
+      "scope": [
+        "声明的表头、V1 任务回调/独立预检和 V2 导出方法；任务调度、文件落盘与重试策略在外部。"
+      ],
+      "search_terms": [
+        "DownLoadConfig.downLoadCheck",
+        "DownLoadConfig.java",
+        "EXPORT",
+        "GitNexus",
+        "ItemException",
+        "ItemStoreInfoController.java#ItemStoreInfoController",
+        "ItemStoreInfoV2Controller.java#ItemStoreInfoV2Controller",
+        "NO_TAB",
+        "POOL",
+        "Wiki",
+        "downloadCheck",
+        "getHeaders",
+        "jzzcDownload",
+        "review.json"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "`getHeaders` 在 supplierId 非空时将首列标题改为“上下架状态”，否则为“状态”；NO_TAB 时不加入 distributionChannel 列，其他 Tab 加入。实现没有按“智药通”值二次过滤商品记录，列选择也不能证明所有导出表面的脱敏。",
+      "title": "POOL-EXPORT-001 商品池导出列选择、独立预检与 V2 游标参数",
+      "verification_case_ids": [
+        "POOL-V-008",
+        "POOL-V-009"
+      ]
+    },
+    {
+      "confidence": "unverified_external",
+      "configuration_dependencies": [],
+      "conflicts": [],
+      "decision_table": null,
+      "evidence_paths": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java"
+      ],
+      "evidence_refs": [
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemStoreInfoController.java",
+          "symbol": "ItemStoreInfoController#findItemStoreList"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreListTabEnum.java",
+          "symbol": null
+        }
+      ],
+      "id": "POOL-TAB-001",
+      "last_verified": "2026-09-19",
+      "necessary_results": [
+        "当前入口 | 互斥条件返回空分页；未动销 pageIndex 超过 20000 时抛出业务异常。"
+      ],
+      "review": {
+        "basis": "code",
+        "drift_sources": [],
+        "needs_recheck": false,
+        "notes": "按 GitNexus 导航及当前源码逐项复核；运行与外围身份/任务中心未验证。",
+        "override_summary": "",
+        "review_status": "corrected",
+        "reviewed_at": "2026-09-19",
+        "reviewer": "Codex",
+        "semantic_verified_at": "2026-09-19"
+      },
+      "risks": [
+        "“最多 2 万条”的异常文案与检查 pageIndex 的实现口径不同；不能据文案推导条数限制。"
+      ],
+      "scope": [
+        "仅 ItemStoreInfoController#findItemStoreList，不扩展为三方独立接口或 V2 的统一规则。"
+      ],
+      "search_terms": [
+        "FIRST_MARKETING_APPROVE",
+        "GitNexus",
+        "IMMOVABLE_PIN",
+        "INVENTORY_WARNING",
+        "ItemException",
+        "ItemStoreInfoController#findItemStoreList",
+        "ItemStoreInfoController.java#ItemStoreInfoController",
+        "ItemStoreListTabEnum.java",
+        "LVALIDITY",
+        "NEAR_EXPIRED",
+        "NEW_ITEM",
+        "NO_TAB",
+        "OUT_OF_STOCK",
+        "POOL",
+        "PUT_DOWN",
+        "PUT_ON",
+        "PageVo",
+        "PageVo(null)",
+        "READY_OPERATE",
+        "STORE_AREA",
+        "SUPPLIER_LVALIDITY",
+        "TO_PUT_ON",
+        "Wiki",
+        "getStroreSalesApplyList",
+        "itemStoreInfoService.findItemStoreList",
+        "review.json"
+      ],
+      "state_transitions": null,
+      "status": "有效（当前源码范围）",
+      "summary": "当前枚举为 PUT_ON=1、INVENTORY_WARNING=2、IMMOVABLE_PIN=3、TO_PUT_ON=4、FIRST_MARKETING_APPROVE=5、NO_TAB=6、LVALIDITY=7、SUPPLIER_LVALIDITY=8、OUT_OF_STOCK=9、READY_OPERATE=10、NEW_ITEM=11、STORE_AREA=12、NEAR_EXPIRED=13、PUT_DOWN=14。枚举存在不等于本入口都支持。",
+      "title": "POOL-TAB-001 商品池 Tab 映射与 V1 互斥返回规则",
+      "verification_case_ids": [
+        "POOL-V-003",
+        "POOL-V-004",
+        "POOL-V-005"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "README.md": "5eaf00e5d18d8716ae1b9610477526fd2c48d7bdce47363f652df7169f705049",
+    "lifecycle/pool-query-and-export.md": "cf6b5769e50f72bd3738a98e343a4371e4c6ce87bbb5d5e87c4a9c93e63c2b61",
+    "rules/POOL-AGG-001.md": "b7ce6448a4e38a05bbc28070b5d6acfab4cb9a1fbf669cba0bdd6ebbe11f1396",
+    "rules/POOL-AUTH-001.md": "2b42cd61d01caffa7016fcbf801450ea7c4591ad09719158fcab892276e91461",
+    "rules/POOL-COUNT-001.md": "e3fece507e3bd24fd89f30aeada9cfbd60148e7bbdeed5b698c75661e8a2b88c",
+    "rules/POOL-EXPORT-001.md": "e38b8ca0662e067f9ff9b3b824e8f4b42b0f047388300fd31af75827516b3a24",
+    "rules/POOL-TAB-001.md": "8048cf733221ffe6e484c6563ee1407c9e96138f6c27e188b0c4255cc4e4cc6c",
+    "verification/lifecycle-cases.md": "992bd911c8983bf707be1c46fe06313d5a96d9ba31d06bb285dcdc7a33136f80"
+  },
+  "verification_cases": [
+    {
+      "expected_result": "按请求参数装配；不据此确认可信身份",
+      "id": "POOL-V-001",
+      "observation": "销售查询参数和 storeIds",
+      "rule_ids": [
+        "POOL-AUTH-001"
+      ],
+      "scenario": "店铺范围装配"
+    },
+    {
+      "expected_result": "待运行验证；本控制器不强制绑定登录身份",
+      "id": "POOL-V-002",
+      "observation": "拦截器与数据库范围",
+      "rule_ids": [
+        "POOL-AUTH-001"
+      ],
+      "scenario": "身份边界"
+    },
+    {
+      "expected_result": "返回空分页；前置销售调用可能已发生",
+      "id": "POOL-V-003",
+      "observation": "商品服务调用",
+      "rule_ids": [
+        "POOL-TAB-001"
+      ],
+      "scenario": "已上架互斥"
+    },
+    {
+      "expected_result": "返回空分页",
+      "id": "POOL-V-004",
+      "observation": "商品服务调用",
+      "rule_ids": [
+        "POOL-TAB-001"
+      ],
+      "scenario": "待上架互斥"
+    },
+    {
+      "expected_result": "仅后者触发页码门禁",
+      "id": "POOL-V-005",
+      "observation": "异常",
+      "rule_ids": [
+        "POOL-TAB-001"
+      ],
+      "scenario": "未动销页码"
+    },
+    {
+      "expected_result": "各筛选口径按卡；immovablePin=0",
+      "id": "POOL-V-006",
+      "observation": "wrapper 与首营 SQL",
+      "rule_ids": [
+        "POOL-COUNT-001"
+      ],
+      "scenario": "分项计数"
+    },
+    {
+      "expected_result": "V1多源；V2可选比价；无统一降级承诺",
+      "id": "POOL-V-007",
+      "observation": "外调次数和异常",
+      "rule_ids": [
+        "POOL-AGG-001"
+      ],
+      "scenario": "聚合与失败"
+    },
+    {
+      "expected_result": "省略渠道列；0/10001拒绝，1/10000通过",
+      "id": "POOL-V-008",
+      "observation": "字段与异常",
+      "rule_ids": [
+        "POOL-EXPORT-001"
+      ],
+      "scenario": "表头与预检"
+    },
+    {
+      "expected_result": "仅(1,1)请求总数；回传下一游标",
+      "id": "POOL-V-009",
+      "observation": "needTotalCount/searchAfter",
+      "rule_ids": [
+        "POOL-EXPORT-001"
+      ],
+      "scenario": "游标"
+    }
+  ]
+}

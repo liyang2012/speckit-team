@@ -1,0 +1,1002 @@
+{
+  "capability": {
+    "slug": "shelf-status",
+    "wiki_revision": 18
+  },
+  "gaps": {
+    "COV-057610D65D56": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "057610D65D56C9C9DDCFDE376EC132D24A9FBE12FD987C71D54A35A364BDC147",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS002独立聚合算法已校正，但全调用覆盖与运行主表/渠道一致性未验。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-057610D65D56": "6dd0016317da80b63258cb5943612938dae097c75507195caeab19cb1470cbee"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "6dd0016317da80b63258cb5943612938dae097c75507195caeab19cb1470cbee"
+    },
+    "COV-0824FD7C2E45": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "0824FD7C2E45E1CE3A31BEC05BFE75C380D66D89373F5924BB5FF97516B7C188",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "销售时间/停售主题包含定时窗口与调度，8卡仅覆盖状态与若干恢复入口；待ItemSalesTaskToEsListener及查询过滤/调度关联确认。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0824FD7C2E45": "9126ac5c24969e262007e3693f64fa3931c4892c7f2cae2309d0c9e4fec08a3b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "9126ac5c24969e262007e3693f64fa3931c4892c7f2cae2309d0c9e4fec08a3b"
+    },
+    "COV-0F57E0B7236E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "0F57E0B7236E9E253BDDBF1E9A0806AAE4B96E55334C7D8D21AF084866D2FB21",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS006新ZYT使共享QO=1且不恢复，状态来源不同影响消息/日志/时间；待混合批次验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0F57E0B7236E": "5e050c860e924729677ef16fe5a4177be6a98d21575bfba9bf89e765feac2dfc"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5e050c860e924729677ef16fe5a4177be6a98d21575bfba9bf89e765feac2dfc"
+    },
+    "COV-1AAFC7BD49C7": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "1AAFC7BD49C786C4778640462D83F510D0B84A3C65ACB372DE8606C808BAF391",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "已在三个生命周期文档写明CC V2/V3、无整体事务writer、独立聚合及B2B集合检查；本主题导航提升不代表所有业务运行通过。 原始证据：item2/jzt-item-cc:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-1AAFC7BD49C7": "9822f5c428f7f5548241be1c441771f087258ec1ed43cb049465229519432988"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "9822f5c428f7f5548241be1c441771f087258ec1ed43cb049465229519432988"
+    },
+    "COV-20B15E334EDA": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "20B15E334EDAD312BA15FD645A33C081B545DC6405C827FA9C6F96C74A9E9835",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "本轮已确认updateStatusByStopReason恢复校验，但ScheduleController各DataX入口完整调用链仍独立待取证，不以公共方法覆盖替代。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-20B15E334EDA": "2489574bafa458b55d624ed6096f4293d7e92214f61f49cf1c71b69356b2359d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2489574bafa458b55d624ed6096f4293d7e92214f61f49cf1c71b69356b2359d"
+    },
+    "COV-276318AE07FA": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "276318AE07FA8819A7FA6B965CD7BF87233B0ED32CB29961B49966B4BC6825AA",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "已读ItemCannotPutonReasonListener、AssignpersonAutoShelfStatusListener及一致性检查实现并纳入生命周期；移除旧DB失败日志与无限补偿夸大。 原始证据：jzt-item-consumer:上下架与可售状态 / 上下架生命周期；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-276318AE07FA": "e1666d1a48cd6938eb3059bd49a66d0b74cf38988e4eb16865da7998ccbbf271"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e1666d1a48cd6938eb3059bd49a66d0b74cf38988e4eb16865da7998ccbbf271"
+    },
+    "COV-28CCD9119060": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "28CCD91190608D0E89DB03C920399F84C1E462C8D6589A505BB820B462392974",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "当前Web候选页把销售时段绑定直接称自动上架，未建立由ItemTimedShelfController/Service/Client到执行器的状态写入证据；需沿绑定接口、CC保存、Consumer和前台过滤分别核验，不把候选生成图当定时执行事实。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-28CCD9119060": "64beb6a73cb93b8e9bc12a5dce7ce56ed92bfb68506f374b1bf707e99c163b84"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "64beb6a73cb93b8e9bc12a5dce7ce56ed92bfb68506f374b1bf707e99c163b84"
+    },
+    "COV-2C1E0C2DD94B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "2C1E0C2DD94B6FD4D3C3D81B6B1456E7B8D6A993544D7882E899B7C11CC05718",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：该aliases章节作为上下架导航，已由8规则与三个生命周期承接，导航可用不等于子主题已全覆盖。 原始证据：aliases.md:577: ## 上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。\n2026-09-20 别名局部复核：上下架总导航增加“下架”，对应已审 SS-SHELF-003 及相关状态入口；未统一 V2/V3 门禁，也未改变 SS001/007/008 的入口、前置筛选与成本范围。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 SS-SHELF-001/007/008：updateShelfStatus是Deprecated兼容委派，目标写入事务注释，推荐checkAndUpdateShelfStatus也只按B2B上架走V2；失败日志路径发Kafka不写item_change_log。纠正导航旧保证，SS001/003补入口/单日上限的首段概述，源码指纹未变，不扩大8张卡或推广V2/V3一致。 当前条目承接旧 COV-65582FFC237F；行号/文案变化引起新ID，旧条目和审校历史保存在retired队列，原promoted处置保持。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-2C1E0C2DD94B": "84a624858641606afb7ff789d72b77128c70c0db6a29dbf31e14473fc676c9d0"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "84a624858641606afb7ff789d72b77128c70c0db6a29dbf31e14473fc676c9d0"
+    },
+    "COV-363CEE9508B1": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "363CEE9508B13E0FB4152D47D6BBEA5DE1BC54803041F14FD0758B604DB3561B",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS004已核实原品/活动品扩展及DB后Redis写，生产消费及序列化运行未验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-363CEE9508B1": "8f7e95be5f4aeaac0f9d1f61b47aa026998ae9d455342feb74f9f99e726886f0"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8f7e95be5f4aeaac0f9d1f61b47aa026998ae9d455342feb74f9f99e726886f0"
+    },
+    "COV-3975B4C12EF9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3975B4C12EF9A6A116D3CC3FCC5EA7BA8EDBCF59259A560DB39856997016F282",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS007新品isShelfByChannal失败日志解引用可能为null的DTO；保留NPE与分店调用边界风险。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3975B4C12EF9": "aa0f6b820f558953af38430e2ddefb1e1b834b6834d34757742c1ccb794f173e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "aa0f6b820f558953af38430e2ddefb1e1b834b6834d34757742c1ccb794f173e"
+    },
+    "COV-44C6534E16BE": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "44C6534E16BEE4B211867850DDBC4F39612EA3D6317237051FD403802791DDD7",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS003限额前未去重、无锁且首商品取storeId，均是源码边界，需重复/并发/混店验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-44C6534E16BE": "a70a9500f4cede21f4e088b2e0d35807e8923b5885680ef087b34d3d4a6f3c64"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a70a9500f4cede21f4e088b2e0d35807e8923b5885680ef087b34d3d4a6f3c64"
+    },
+    "COV-48FAC8EEEAAA": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "48FAC8EEEAAA20DB149DCA0DCEB7C1170506DA963A33DE6C5821DB62C9EDBAE1",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS002聚合与writer分离且无整体事务声明，触发缺失与下游失败可能不一致，需对账。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-48FAC8EEEAAA": "2524a55d23abddeb0bae85b887a0132dc46da5e58001e75f6427918004f493fd"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2524a55d23abddeb0bae85b887a0132dc46da5e58001e75f6427918004f493fd"
+    },
+    "COV-58290CFC6EA8": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "58290CFC6EA859C97C0011B5ECC985B8682BDE49DFDAA0DE6FDE4E9F778E6399",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "Web上下架总页把时间与状态串成统一流水线，本轮SS八卡已确认CC各校验/写入差异；销售时间实际触发尚无证据，继续按两个子域具体接口拆开核验，不能整体提升。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-58290CFC6EA8": "ffa459950f9386f362f93f2f7dc3847b9adbd71c570f0a941d1fa756618ce627"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ffa459950f9386f362f93f2f7dc3847b9adbd71c570f0a941d1fa756618ce627"
+    },
+    "COV-6231BD8E53A0": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6231BD8E53A0A5C62A33DADCFC895991533E74E5614BAD8D10A891CD1AD3C100",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "已确认Common按店铺/供应商分组且未复制渠道、V3成本实际移除；三方/自营25余条件完整差异表仍未完成，保留入口ItemCheckThirdStoreInfoApiImpl.thirdPutOnCheckV3逐条件核对。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6231BD8E53A0": "99276fb6b032814c603cd32fee91782adac7dff2ea24684a1881d30e75b812d1"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "99276fb6b032814c603cd32fee91782adac7dff2ea24684a1881d30e75b812d1"
+    },
+    "COV-6614F5B96367": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6614F5B9636759FE622EB043BF1301D06845DB550715A90BE0997E023FB9777E",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "CC主题聚合不等于全量入口覆盖；已核实8卡及具体方法，销售计划等其余入口保留候选，按ItemStoreInfoApiImpl与ScheduleController继续核实。 原始证据：item2/jzt-item-cc:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6614F5B96367": "1b9b455d90b495298f192434bb4d932074cdacda5a69da8b7b38c299e88c732e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "1b9b455d90b495298f192434bb4d932074cdacda5a69da8b7b38c299e88c732e"
+    },
+    "COV-6A4E7C9D1F83": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6A4E7C9D1F830B98530859DD50DA942459FE57237FAE9C41BD87C1C8BC62670F",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS004 Consumer先DB后Redis、等16次异常停止，写JSON字符串与读逗号转换兼容需真实序列化验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6A4E7C9D1F83": "aa147d8f4fd14c36bb27638791c9dd2043a461b3511566c5c540f4fad337bbb1"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "aa147d8f4fd14c36bb27638791c9dd2043a461b3511566c5c540f4fad337bbb1"
+    },
+    "COV-82574EC742D8": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "82574EC742D8052D7F12B5F4B71E22B3F9A39ACA91A854051B2E4CC3D0D9AE5B",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS008已核实V2提示/V3拦截、固定文案解析、Common漏传渠道及null分支不return，源码风险仍在。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-82574EC742D8": "a9f82383223310ff3846a17d700f8899d1a0bc6875c36a4693dba162af4773eb"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a9f82383223310ff3846a17d700f8899d1a0bc6875c36a4693dba162af4773eb"
+    },
+    "COV-8C911CCE489B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "8C911CCE489B9CA8F13DA8E1EC987D2D6BA8A0AB10A3C1E09E939F57891E03FF",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "Web候选包含自动上架店铺和开票白名单CRUD、营销/三方库存触发；CC八卡已给实际门禁，候选未证明各独立Web入口都汇聚。待分别从ItemAutoShelfStoreController/ItemStoreShelfWhiteController及两个监听追踪，不扩张已验证范围。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-8C911CCE489B": "ea6480f35a29ea056168b7826988a471ce5b8e2e073fa768d7ed56de9f06dd32"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ea6480f35a29ea056168b7826988a471ce5b8e2e073fa768d7ed56de9f06dd32"
+    },
+    "COV-BCD92503AB6E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "BCD92503AB6E27A6558BBE23B179EB5847D9F483F64D90AD4B5FA30174D76020",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS001入口迁移未证明完整，V2低成本不移除valid、writer无整体事务、新ZYT副作用保留。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-BCD92503AB6E": "f63d10c57fed5e4ed26e111d06c90ea7216b9542ea93c79de9cf31771fccfc07"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f63d10c57fed5e4ed26e111d06c90ea7216b9542ea93c79de9cf31771fccfc07"
+    },
+    "COV-E9C0A3F43B25": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E9C0A3F43B25BDBE53B71AB1AF088C2E998D70935259CE699233012245F2E092",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "Consumer销售时间消息本轮未沿ES salesTime查询完整链确认，不声明存在或不存在独立调度；保留入口ItemSalesTaskToEsListener。 原始证据：jzt-item-consumer:上下架与可售状态 / 销售时间与停售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E9C0A3F43B25": "92f00d0412a476bda1757571ccc5d0da85fdec88f1246565b77ca35a80ce5a34"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "92f00d0412a476bda1757571ccc5d0da85fdec88f1246565b77ca35a80ce5a34"
+    },
+    "COV-ECA3D790E238": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "ECA3D790E238017C764C95B53AE6CA5E3FB592A59A8856F54CD21BFF3C0520F3",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [
+            "../aliases.md"
+          ],
+          "gap_key": "ECA3D790E238017C764C95B53AE6CA5E3FB592A59A8856F54CD21BFF3C0520F3",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": true,
+          "notes": "原处置说明（保留供追溯）：aliases新增申请上架/上架前校验词对应SS001/007/008；V2/V3差异已写明，原COV-CFEDF78A60E0处置保留原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。\n2026-09-20 别名局部复核：上下架总导航增加“下架”，对应已审 SS-SHELF-003 及相关状态入口；未统一 V2/V3 门禁，也未改变 SS001/007/008 的入口、前置筛选与成本范围。 本条承接旧 COV-7374E01B42AE 的导航行；新增词只改善检索入口，原记录及历史保存在 retired 队列，处置状态仍为 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-20",
+          "reviewed_source_hashes": {
+            "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+            "coverage.json#COV-ECA3D790E238": "c07a81dcde22450dfd572a8edc1ec70459cbe49bf852c6e3d3535218f3103405"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "c07a81dcde22450dfd572a8edc1ec70459cbe49bf852c6e3d3535218f3103405"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：aliases新增申请上架/上架前校验词对应SS001/007/008；V2/V3差异已写明，原COV-CFEDF78A60E0处置保留原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。\n2026-09-20 别名局部复核：上下架总导航增加“下架”，对应已审 SS-SHELF-003 及相关状态入口；未统一 V2/V3 门禁，也未改变 SS001/007/008 的入口、前置筛选与成本范围。 本条承接旧 COV-7374E01B42AE 的导航行；新增词只改善检索入口，原记录及历史保存在 retired 队列，处置状态仍为 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。\n2026-09-20 最终导航复核：已核对 SS-SHELF-001/007/008：updateShelfStatus是Deprecated兼容委派，目标写入事务注释，推荐checkAndUpdateShelfStatus也只按B2B上架走V2；失败日志路径发Kafka不写item_change_log。纠正导航旧保证，SS001/003补入口/单日上限的首段概述，源码指纹未变，不扩大8张卡或推广V2/V3一致。 已比较本条原导航、当前文字、既有处置及目标规则；处置范围不变，保留promoted。 责任Owner/Reviewer仍待确认；实际审校者Codex，源码与文档治理不代替运行或业务可执行测试。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "9043d35ebf248d4b199259b96bf23638c24c1cb3ef965dda2aa07e826311fca9",
+        "coverage.json#COV-ECA3D790E238": "c07a81dcde22450dfd572a8edc1ec70459cbe49bf852c6e3d3535218f3103405"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "c07a81dcde22450dfd572a8edc1ec70459cbe49bf852c6e3d3535218f3103405"
+    },
+    "COV-F16D35E54628": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "F16D35E5462889F75B2A450807B94E80F827183EBFD4AB2463EF7AD5549AE205",
+      "gap_type": "candidate_not_promoted",
+      "needs_recheck": false,
+      "notes": "Consumer主题覆盖多类消息；已核实原因/指定开票/一致性检查，不把全部消费者目录视为已完成。待按各topic扩展。 原始证据：jzt-item-consumer:上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F16D35E54628": "861f6d07327298b95fdf4d5a02f0f8a7d6fcb408484795718deb1a39e8bc3d8b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "861f6d07327298b95fdf4d5a02f0f8a7d6fcb408484795718deb1a39e8bc3d8b"
+    },
+    "COV-F5A46539EFAD": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "F5A46539EFAD8018FA412B01B4DDC728C2ACA06132C1F083A68212878827AD0C",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "历史销售时间ES投影不是不存在调度的证据。README已纠正，待沿ItemTimedShelfService与CC关系绑定、Consumer投影、前台过滤/调度注册核对真实执行；维护人需确认验收范围。 责任待指定；条件/调用方/源码变化时按本条具体入口重审，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F5A46539EFAD": "c24a3144dd0cea1d4cebc958ba6d755c7f6097c76ee7ca802ad6feeb28c4a492"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "c24a3144dd0cea1d4cebc958ba6d755c7f6097c76ee7ca802ad6feeb28c4a492"
+    },
+    "COV-F5F09EB99A78": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "F5F09EB99A78F9857FEE128F86929B55FB6AFBAC523A958E31084E322FF6AB45",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "SS005未知非空类型无匹配分支与ZYT改变QO均影响日志组装；运行行为待验证。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F5F09EB99A78": "7b1f4bb093271d793bf9c7e9c381c15d45ca5b14d4e5820c72ae05c1162b1b59"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "7b1f4bb093271d793bf9c7e9c381c15d45ca5b14d4e5820c72ae05c1162b1b59"
+    }
+  },
+  "retired_gaps": {
+    "COV-07A30D40A643": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "07A30D40A643F6698983D2FD7D15F475B032AC7FAB1BFB31610DF0E414EFA5D0",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "07A30D40A643F6698983D2FD7D15F475B032AC7FAB1BFB31610DF0E414EFA5D0",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-07A30D40A643": "d83a4ca045ca299450ebef75aca889a19f7b87296f8bcf4e9562236cfdc27815",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java": "0a533016a3435188413ffd0ff6d63d3c3f42f857b20e2878daead64c9ed6404e",
+            "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "d83a4ca045ca299450ebef75aca889a19f7b87296f8bcf4e9562236cfdc27815"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-004 evidence已包含 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-07A30D40A643": "d83a4ca045ca299450ebef75aca889a19f7b87296f8bcf4e9562236cfdc27815",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java": "0a533016a3435188413ffd0ff6d63d3c3f42f857b20e2878daead64c9ed6404e",
+        "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d83a4ca045ca299450ebef75aca889a19f7b87296f8bcf4e9562236cfdc27815"
+    },
+    "COV-167C01304662": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "167C0130466206C3BAB49CAD0DDF52D24DFFE0E25087E390618F1D6C67BE7040",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "167C0130466206C3BAB49CAD0DDF52D24DFFE0E25087E390618F1D6C67BE7040",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-167C01304662": "282367dee000708712a496092590e4148d3b5669afed40470c5c29cc7e2e5124",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "4fc2e47e494c693f1dab259cf6b910a979b4e9ea0bfdb5827f2a0a9d64bff21d",
+            "rules/SS-SHELF-007.md": "88eed5438e4a20cb0b39408566b16369b2a604abfc1ddeb1a76ac5b0525b8304"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "282367dee000708712a496092590e4148d3b5669afed40470c5c29cc7e2e5124"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-007 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-167C01304662": "282367dee000708712a496092590e4148d3b5669afed40470c5c29cc7e2e5124",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "4fc2e47e494c693f1dab259cf6b910a979b4e9ea0bfdb5827f2a0a9d64bff21d",
+        "rules/SS-SHELF-007.md": "88eed5438e4a20cb0b39408566b16369b2a604abfc1ddeb1a76ac5b0525b8304"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "282367dee000708712a496092590e4148d3b5669afed40470c5c29cc7e2e5124"
+    },
+    "COV-1763CD1B2F98": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "1763CD1B2F98C7765D2390C5FD04B596548A49970977CDAFE874BE7B30E8EFCD",
+      "gap_type": "open_item",
+      "needs_recheck": false,
+      "notes": "定时计划是否有实际状态调度还未证实；SS001 writer不能证明所有计划入口。沿ItemSalesTaskToEsListener与salesTime消费者/过滤条件继续查，禁止凭未搜到任务断言不存在。 原始证据：facts.json；责任人待指定。实际审校者Codex，运行未验证。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-1763CD1B2F98": "93aa6de1dfcd1e42cf3678a60285124ea186b4d411464fba105954870fd97a89"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "93aa6de1dfcd1e42cf3678a60285124ea186b4d411464fba105954870fd97a89"
+    },
+    "COV-64919C9345C4": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "64919C9345C4F7C7DB516F1B24F76709870FCEEEFE55038B58B44BF59A1957C4",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "64919C9345C4F7C7DB516F1B24F76709870FCEEEFE55038B58B44BF59A1957C4",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-64919C9345C4": "9cae9bde70f741b8ad13f1e3a8e9d377c2154f5b69910e0640bd7368706157c4",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+            "rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "9cae9bde70f741b8ad13f1e3a8e9d377c2154f5b69910e0640bd7368706157c4"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-008 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-64919C9345C4": "9cae9bde70f741b8ad13f1e3a8e9d377c2154f5b69910e0640bd7368706157c4",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+        "rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "9cae9bde70f741b8ad13f1e3a8e9d377c2154f5b69910e0640bd7368706157c4"
+    },
+    "COV-65582FFC237F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "65582FFC237F6D3052F8837BF5C505070F2656C06170227E814376BC933BE2AC",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "65582FFC237F6D3052F8837BF5C505070F2656C06170227E814376BC933BE2AC",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "该aliases章节作为上下架导航，已由8规则与三个生命周期承接，导航可用不等于子主题已全覆盖。 原始证据：aliases.md:577: ## 上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-65582FFC237F": "6a687ddbae174bb3f555ad2b08ef3763bf602e8eee8f92efd12e6c72c16c8bc7"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "6a687ddbae174bb3f555ad2b08ef3763bf602e8eee8f92efd12e6c72c16c8bc7"
+        },
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "65582FFC237F6D3052F8837BF5C505070F2656C06170227E814376BC933BE2AC",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "该aliases章节作为上下架导航，已由8规则与三个生命周期承接，导航可用不等于子主题已全覆盖。 原始证据：aliases.md:577: ## 上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+            "coverage.json#COV-65582FFC237F": "6a687ddbae174bb3f555ad2b08ef3763bf602e8eee8f92efd12e6c72c16c8bc7"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "6a687ddbae174bb3f555ad2b08ef3763bf602e8eee8f92efd12e6c72c16c8bc7"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "原处置说明（保留供追溯）：该aliases章节作为上下架导航，已由8规则与三个生命周期承接，导航可用不等于子主题已全覆盖。 原始证据：aliases.md:577: ## 上下架与可售状态；责任人待指定。实际审校者Codex，运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。\n2026-09-20 别名局部复核：上下架总导航增加“下架”，对应已审 SS-SHELF-003 及相关状态入口；未统一 V2/V3 门禁，也未改变 SS001/007/008 的入口、前置筛选与成本范围。 已逐项比对本条导航文字、原 notes 与证据/目标映射，原导航文字仍存在，保留 promoted。 本轮没有修改业务源码；FQ-CACHE-001 和 IC-COMPEN-001 的 9/20 修订为真实方法名/参数类型补正，不扩大本条证据范围。别名只提供导航，不表示部署配置、消息交付、缓存/ES 投影或运行事实已验证；原责任与复核条件保持，未确认负责人仍待指定。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "../aliases.md": "978c740e123cd3f317037e9870be622fb768e60f7d88765724e09164153f8eb7",
+        "coverage.json#COV-65582FFC237F": "6a687ddbae174bb3f555ad2b08ef3763bf602e8eee8f92efd12e6c72c16c8bc7"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "6a687ddbae174bb3f555ad2b08ef3763bf602e8eee8f92efd12e6c72c16c8bc7"
+    },
+    "COV-6F0184B8761B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6F0184B8761BB349B9A4356C4A9E7D4303FE58ACC1FCEED85B971AF9690DA7F0",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "6F0184B8761BB349B9A4356C4A9E7D4303FE58ACC1FCEED85B971AF9690DA7F0",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-6F0184B8761B": "f726c7f98f3ca922a86615ce16401741dd3b0f4919535b931fc4fec63b83204f",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+            "rules/SS-SHELF-007.md": "88eed5438e4a20cb0b39408566b16369b2a604abfc1ddeb1a76ac5b0525b8304"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f726c7f98f3ca922a86615ce16401741dd3b0f4919535b931fc4fec63b83204f"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-007 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6F0184B8761B": "f726c7f98f3ca922a86615ce16401741dd3b0f4919535b931fc4fec63b83204f",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+        "rules/SS-SHELF-007.md": "88eed5438e4a20cb0b39408566b16369b2a604abfc1ddeb1a76ac5b0525b8304"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f726c7f98f3ca922a86615ce16401741dd3b0f4919535b931fc4fec63b83204f"
+    },
+    "COV-7374E01B42AE": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7374E01B42AE032823885473C317ADF0A77304B0C7DB5D64C0F23F594A66A962",
+      "gap_type": "candidate_not_promoted",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "7374E01B42AE032823885473C317ADF0A77304B0C7DB5D64C0F23F594A66A962",
+          "gap_type": "candidate_not_promoted",
+          "needs_recheck": false,
+          "notes": "aliases新增申请上架/上架前校验词对应SS001/007/008；V2/V3差异已写明，原COV-CFEDF78A60E0处置保留原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "promoted",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "../aliases.md": "a9770e5f62302e0757cff4f1fe62ffbf7637751e51db0827bdcdc8f6f019ea16",
+            "coverage.json#COV-7374E01B42AE": "902155607035fdd38d73948979eccfda7ac8b1d6211885bc4083f21060ca1d37"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "902155607035fdd38d73948979eccfda7ac8b1d6211885bc4083f21060ca1d37"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "aliases新增申请上架/上架前校验词对应SS001/007/008；V2/V3差异已写明，原COV-CFEDF78A60E0处置保留原始ledger。 责任人待指定；源码/文档治理已评估，业务运行未验证。 终审：复核上下架章节与词组，SS001/007/008分别承接入口、前置筛选和成本门禁；申请上架短词不统一不同版本分支，原处置范围维持。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "../aliases.md": "23bf71ae3bf16755fe59795ffb6b93cbbda0d4afab4a4f93d4d29df90655a6d1",
+        "coverage.json#COV-7374E01B42AE": "902155607035fdd38d73948979eccfda7ac8b1d6211885bc4083f21060ca1d37"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "902155607035fdd38d73948979eccfda7ac8b1d6211885bc4083f21060ca1d37"
+    },
+    "COV-80AEC1ACB8FD": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "80AEC1ACB8FDF0325F3926E81CA29C1B144805B106841CBD82BA28BF1E79F6A4",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "80AEC1ACB8FDF0325F3926E81CA29C1B144805B106841CBD82BA28BF1E79F6A4",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-80AEC1ACB8FD": "2a2fc0c7d318434302d98822623e08de0dbb77968fd1504cde6bba97b691c6ac",
+            "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+            "rules/SS-SHELF-003.md": "a54d47337b704cd9cc997b84118e3562b8e773b4b41f00e8c77d2a371224c196"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "2a2fc0c7d318434302d98822623e08de0dbb77968fd1504cde6bba97b691c6ac"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-003 evidence已包含 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-80AEC1ACB8FD": "2a2fc0c7d318434302d98822623e08de0dbb77968fd1504cde6bba97b691c6ac",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+        "rules/SS-SHELF-003.md": "a54d47337b704cd9cc997b84118e3562b8e773b4b41f00e8c77d2a371224c196"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2a2fc0c7d318434302d98822623e08de0dbb77968fd1504cde6bba97b691c6ac"
+    },
+    "COV-A7EDF3DB73E3": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A7EDF3DB73E3B37BB439E48774E82C62522890F2FAB5B308805B431C78896580",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "A7EDF3DB73E3B37BB439E48774E82C62522890F2FAB5B308805B431C78896580",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-A7EDF3DB73E3": "93633e89752779589d53c4b824970e17c90858fa2ca268462a9c373b895441a3",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+            "rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "93633e89752779589d53c4b824970e17c90858fa2ca268462a9c373b895441a3"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-008 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-A7EDF3DB73E3": "93633e89752779589d53c4b824970e17c90858fa2ca268462a9c373b895441a3",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+        "rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "93633e89752779589d53c4b824970e17c90858fa2ca268462a9c373b895441a3"
+    },
+    "COV-B63105DFB8DE": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B63105DFB8DE1DC8B1C277396F6615298BD02820E25A71C1B518BE6CB501AB70",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "B63105DFB8DE1DC8B1C277396F6615298BD02820E25A71C1B518BE6CB501AB70",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-B63105DFB8DE": "f6d05e59fdc45babfdac42049f9e405970fa30e4d4bfa4a8306963d7db7404c0",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java": "8d14f7ac2b5d597f6ed47d7eb8c90fe63a78eb38231175515d5a485c2d26d008",
+            "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "f6d05e59fdc45babfdac42049f9e405970fa30e4d4bfa4a8306963d7db7404c0"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-004 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-B63105DFB8DE": "f6d05e59fdc45babfdac42049f9e405970fa30e4d4bfa4a8306963d7db7404c0",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java": "8d14f7ac2b5d597f6ed47d7eb8c90fe63a78eb38231175515d5a485c2d26d008",
+        "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f6d05e59fdc45babfdac42049f9e405970fa30e4d4bfa4a8306963d7db7404c0"
+    },
+    "COV-BCB4D0C961EF": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "BCB4D0C961EF5584E2404BAAF71DF18107FC408803B160E084258D26ACBA004F",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "BCB4D0C961EF5584E2404BAAF71DF18107FC408803B160E084258D26ACBA004F",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-BCB4D0C961EF": "d83cfabcd50a48222079350ccda95add4f39bc9877a03213bbb943a36d790f48",
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java": "a55a66c421d380a43a057a86f70245319a2a2a9829aa553750d5388b563599e5",
+            "rules/SS-SHELF-005.md": "d5f2102a812080535cb79b9fd8127a8f5b58c006f14fda83684593486d47befb"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "d83cfabcd50a48222079350ccda95add4f39bc9877a03213bbb943a36d790f48"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-005 evidence已包含 item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-BCB4D0C961EF": "d83cfabcd50a48222079350ccda95add4f39bc9877a03213bbb943a36d790f48",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java": "a55a66c421d380a43a057a86f70245319a2a2a9829aa553750d5388b563599e5",
+        "rules/SS-SHELF-005.md": "d5f2102a812080535cb79b9fd8127a8f5b58c006f14fda83684593486d47befb"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d83cfabcd50a48222079350ccda95add4f39bc9877a03213bbb943a36d790f48"
+    },
+    "COV-C270DCEB8DFC": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C270DCEB8DFCE52FDB7E7A6A4783E3C60FF19C3F38B0DF4B7E293F1B29BF4E52",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C270DCEB8DFCE52FDB7E7A6A4783E3C60FF19C3F38B0DF4B7E293F1B29BF4E52",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-C270DCEB8DFC": "7c11b2235557265b61046d4fac3b1b4f889ed6358fabdbe4acd166d5a2dad4d7",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+            "rules/SS-SHELF-001.md": "ae7a6b33d740c5653ad39e0226dc21fc4f1c0ce16ae1029543e070142ffc99ef"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "7c11b2235557265b61046d4fac3b1b4f889ed6358fabdbe4acd166d5a2dad4d7"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C270DCEB8DFC": "7c11b2235557265b61046d4fac3b1b4f889ed6358fabdbe4acd166d5a2dad4d7",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+        "rules/SS-SHELF-001.md": "ae7a6b33d740c5653ad39e0226dc21fc4f1c0ce16ae1029543e070142ffc99ef"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "7c11b2235557265b61046d4fac3b1b4f889ed6358fabdbe4acd166d5a2dad4d7"
+    },
+    "COV-C2D6F0079CBA": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C2D6F0079CBAF49AC765144DC761DD5E14C5539A00B38EBB34453C1C2D6DE622",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C2D6F0079CBAF49AC765144DC761DD5E14C5539A00B38EBB34453C1C2D6DE622",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-C2D6F0079CBA": "96ac945bdcfcf3cde2dc65a464bdfafe6a225da2a9fc77ab83e84360a87c71aa",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java": "b3afbf6393c8e10057bf9e6a8ffef2d994dd791b7b5be5ecb365a894f466b902",
+            "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "96ac945bdcfcf3cde2dc65a464bdfafe6a225da2a9fc77ab83e84360a87c71aa"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-004 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C2D6F0079CBA": "96ac945bdcfcf3cde2dc65a464bdfafe6a225da2a9fc77ab83e84360a87c71aa",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java": "b3afbf6393c8e10057bf9e6a8ffef2d994dd791b7b5be5ecb365a894f466b902",
+        "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "96ac945bdcfcf3cde2dc65a464bdfafe6a225da2a9fc77ab83e84360a87c71aa"
+    },
+    "COV-C6BACCBA670B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C6BACCBA670B6D259C1480F69E3F5768B489522E8CEF21C685827217251175A1",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C6BACCBA670B6D259C1480F69E3F5768B489522E8CEF21C685827217251175A1",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-C6BACCBA670B": "4e6e308d4df4ced8fb6a8a8f6a9492a82db9a7d558d2624af15596f5e6b521ad",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "62954946d4356bb306ec83ff6b10d9631dc825a8605134493e723a1658f8a545",
+            "rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "4e6e308d4df4ced8fb6a8a8f6a9492a82db9a7d558d2624af15596f5e6b521ad"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-008 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C6BACCBA670B": "4e6e308d4df4ced8fb6a8a8f6a9492a82db9a7d558d2624af15596f5e6b521ad",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "62954946d4356bb306ec83ff6b10d9631dc825a8605134493e723a1658f8a545",
+        "rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "4e6e308d4df4ced8fb6a8a8f6a9492a82db9a7d558d2624af15596f5e6b521ad"
+    },
+    "COV-C95783E5DEB5": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C95783E5DEB545D2AD9C8D1255205FBF4ADDE5E0FF67A4EE35981D4DD01A2BD7",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C95783E5DEB545D2AD9C8D1255205FBF4ADDE5E0FF67A4EE35981D4DD01A2BD7",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-C95783E5DEB5": "e9068ca41539ae201314ffc4f66e5f08db263ed0cabcae2ae4680fb9444b7aed",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+            "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "e9068ca41539ae201314ffc4f66e5f08db263ed0cabcae2ae4680fb9444b7aed"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-004 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C95783E5DEB5": "e9068ca41539ae201314ffc4f66e5f08db263ed0cabcae2ae4680fb9444b7aed",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+        "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e9068ca41539ae201314ffc4f66e5f08db263ed0cabcae2ae4680fb9444b7aed"
+    },
+    "COV-E4CE74A3EF2A": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E4CE74A3EF2A1C5C6A7A6E857EFEECE8873339395A0EA66B7665C8F707C56CF6",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "E4CE74A3EF2A1C5C6A7A6E857EFEECE8873339395A0EA66B7665C8F707C56CF6",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-E4CE74A3EF2A": "34cf7969df1d6f3e3dfac8b5cd95aae82a92e67b988f93c98293bb28fd61104c",
+            "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23",
+            "rules/SS-SHELF-003.md": "a54d47337b704cd9cc997b84118e3562b8e773b4b41f00e8c77d2a371224c196"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "34cf7969df1d6f3e3dfac8b5cd95aae82a92e67b988f93c98293bb28fd61104c"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-003 evidence已包含 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E4CE74A3EF2A": "34cf7969df1d6f3e3dfac8b5cd95aae82a92e67b988f93c98293bb28fd61104c",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23",
+        "rules/SS-SHELF-003.md": "a54d47337b704cd9cc997b84118e3562b8e773b4b41f00e8c77d2a371224c196"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "34cf7969df1d6f3e3dfac8b5cd95aae82a92e67b988f93c98293bb28fd61104c"
+    },
+    "COV-FCA131EF7DFD": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "FCA131EF7DFDBC261330E43558CA4D458E998B2F77F798548E62B20BA51D45E3",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "FCA131EF7DFDBC261330E43558CA4D458E998B2F77F798548E62B20BA51D45E3",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-FCA131EF7DFD": "908db980167ed37b3bab080482a581bfaaeaaf53495bb36805d5a1fef6a815fd",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SS-SHELF-001.md": "ae7a6b33d740c5653ad39e0226dc21fc4f1c0ce16ae1029543e070142ffc99ef"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "908db980167ed37b3bab080482a581bfaaeaaf53495bb36805d5a1fef6a815fd"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "本轮已逐卡审校并恢复必要证据 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java；新证据尚未进入旧快照是待统一release的派生缺口，不能为消警提前snapshot。 责任人待指定；源码/文档治理已评估，业务运行未验证。 正式release后复查：revision 13 的 SS-SHELF-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-FCA131EF7DFD": "908db980167ed37b3bab080482a581bfaaeaaf53495bb36805d5a1fef6a815fd",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+        "rules/SS-SHELF-001.md": "ae7a6b33d740c5653ad39e0226dc21fc4f1c0ce16ae1029543e070142ffc99ef"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "908db980167ed37b3bab080482a581bfaaeaaf53495bb36805d5a1fef6a815fd"
+    }
+  },
+  "schema_version": 2,
+  "updated_at": "2026-09-20"
+}

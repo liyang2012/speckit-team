@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "journey_id": "JOURNEY-02",
+  "edge_id": "JOURNEY-02-E03",
+  "rule_id": "JOURNEY-02-E03",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "逐段打开当前源码并对照调用顺序、条件、异常与事务声明，撤回旧文档未经证明的统一链路；仅确认本连接声明范围。",
+  "source_hashes": {
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "cc48389e26b3abd0eeab98bb7fda4fa7d668c8c7f9eadb2e636e56b291804aef",
+    "rules/JOURNEY-02-E03.md": "c095883c5eadd4699026114e896fdaaefa2c72fc504360c6941aa3ac56c95968"
+  },
+  "dependency_hashes": {
+    "price/PRICE-011": {
+      "document": "dfbdc5b6c636e87bec786b7c0673161be665226e09c2ccb33a89b636227376b8",
+      "evidence": {
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java": "11415a0e3c544a0a891cabb5add3c2b8184718ac0a88456b4fafcdb414fc888e",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "cc585f44016758ede40054c418608524ba689a0ec534759c21677773b40345a5"
+      },
+      "review": "61916b9062752ea56befb3b0195b8e8414e41249bac52ea4455e848e5888eec2"
+    }
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "getCompareCostAccountAndSalePriceMap 返回非空 dtoMap；以命中的商品 ID 调用 updateItemShelfStatus；请求限定 btwob/B2B、TAKE_DOWN 和成本倒挂原因。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#updateItemShelfStatus"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "消费者没有把比较、下架和通知包在一个事务；updateShelfStatus返回未检查，调用返回不能证明持久化和投影。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#updateItemShelfStatus"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "当前源码在 cost 到 shelf 的次序和条件：以命中的商品 ID 调用 updateItemShelfStatus；请求限定 btwob/B2B、TAKE_DOWN 和成本倒挂原因。；关联规则确认不能替代本连接核验。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#updateItemShelfStatus"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "比较或下架调用抛异常进入消费catch；不检查下架Response便可能继续后续通知。 消费者异常重试边界以PRICE-011为准；下架返回不能证明ES/Redis等投影完成。",
+      "evidence": [
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#onMessage",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/CostAccountingPriceRealChangeListener.java#CostAccountingPriceRealChangeListener#updateItemShelfStatus"
+      ]
+    }
+  ]
+}

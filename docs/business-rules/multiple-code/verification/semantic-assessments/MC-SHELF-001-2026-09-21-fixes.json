@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-SHELF-001",
+  "reviewed_at": "2026-09-21",
+  "change_summary": "本次源码diff仅渠道初始化及扩展补建两方法与所需import：type2渠道待上架/清渠道原因；聚合null QO补建按目标主表身份与机构，目标缺失明确失败。12项联合隔离回归通过，真实运行投影未验。",
+  "source_hashes": {
+    "rules/MC-SHELF-001.md": "d887c5519d94fa22b7f4a1b67fdafa5709eeed3f1ece5b47f570c94ea70ff1e3",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java": "6b06999a9491d72e8da83033a9ddbb8a07319e80c520348901e3b3bbefcb4696",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java": "55c6a1ec035da2d6a635a21abc985f07ac9c93e3d8397d33aad830414969eb6b",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "80b69afc3ea919c8d0fb15d3f5a2f91919155ef7fa5cdd84c7b9519c48fa6375",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "4fc2e47e494c693f1dab259cf6b910a979b4e9ea0bfdb5827f2a0a9d64bff21d",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java": "0152860be3674f694c0940b29cdd52fef45ea407c3be5b868629d9bb8d372976",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java": "c1d5479834494ada3a4c0ada375819753dd9604823ac3e35853c09d62a584f05",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "73aac2f321ae0e947b6c3f6edd3111113ceacb422fa4175cf3aa1e2effd6b199",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java": "dcf654092cdc60dc9ab47e41179e8f4722156f4199d1b1a8c0481439f766aba7",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java": "6065380448d048be0d961dd18cdbf0a1f6da85e88cfb552cb4b365b980f37348",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java": "fdd8029cef21f372603b66a012153f2de9a95cbc16a2fdfa1eb18a43dcda3010",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java": "07ff1e20111fe46d310de07a3de557659dca99844bdd9431bb5e5b71390e8ff6"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "用户授权修复type2渠道初始化；读取目标主表类型，为每条复制渠道设待上架1/原因0/空说明，普通活动品保留原值；原品无渠道仍不补建，目标主表不存在沿用原复制。 真实Handler/MinApi/转换器及mock Mapper的6项隔离测试通过；主表初始原因与ES异步结果继续保留边界。 本次再核对第二项扩展补建diff：只改变null创建QO的缺失扩展插入路径及非空QO归一位置，没有改变本规则其他方法、消息合同或事务边界。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java#ConcreteHandlerConfig#initHandlers"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "渠道复制仍在原创建事务Handler，新增目标主表读取属于该事务；batchInsert数量不符返回false由Handler抛ItemException，SQL异常外抛。没有移动事务或更改消息合同。 本次再核对第二项扩展补建diff：只改变null创建QO的缺失扩展插入路径及非空QO归一位置，没有改变本规则其他方法、消息合同或事务边界。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java#ConcreteHandlerConfig#initHandlers"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "先读原品渠道，无记录直接true；每个目标读一次主表类型，再复制全部渠道并重置type2，最后一次batchInsert。自动上架仍对type2最先返回。 本次再核对第二项扩展补建diff：只改变null创建QO的缺失扩展插入路径及非空QO归一位置，没有改变本规则其他方法、消息合同或事务边界。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java#ConcreteHandlerConfig#initHandlers"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "空commonQO/原品ID/目标列表守卫不变；无渠道不补建；目标主表null沿用旧复制。真实Handler插入条数失败用例通过；DataX、Kafka和ES实际结果、真实事务回滚未验。 本次再核对第二项扩展补建diff：只改变null创建QO的缺失扩展插入路径及非空QO归一位置，没有改变本规则其他方法、消息合同或事务边界。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ShelfStatusEnum.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemStoreChannelStatusAndStopSaleLogHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/api/ItemStoreInfoApi.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/tran/ItemOnOffShelfInfoHandler.java#ItemOnOffShelfInfoHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/notran/ItemAutoOnShelftHandler.java#ItemAutoOnShelftHandler#create",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/handle/ConcreteHandlerConfig.java#ConcreteHandlerConfig#initHandlers"
+      ]
+    }
+  ]
+}

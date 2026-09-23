@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "wiki_revision": 14,
+  "verified_at": "2026-09-10",
+  "snapshot_generated_at": "2026-09-20",
+  "repositories": {
+    "item-front/item-front-server": {
+      "commit": "dc63d861a71b8df24b8c31a931d2c003a887fd02",
+      "changes": {}
+    },
+    "item-front/item-front-web": {
+      "commit": "fc95c83ad36e0673fcd686690ad4c0a3da730ad9",
+      "changes": {}
+    },
+    "item2/jzt-item-cc": {
+      "commit": "58e64814ea2d85161307135e7f480b07c445fb64",
+      "changes": {}
+    },
+    "item2/jzt-item-web": {
+      "commit": "f43322a3ff261f5ca09291dfa0f54fc0b445be68",
+      "changes": {}
+    },
+    "jzt-item-consumer": {
+      "commit": "8598c225b5353a8c7cff761dc553183d346d85b3",
+      "changes": {}
+    }
+  },
+  "unversioned_evidence": [],
+  "documents": {
+    "README.md": "bf75a9dafc7f5464138a5a50b00af009bd5e2c29bd3f462de1c00677b315d49e",
+    "coverage-report.md": "bf2748984acdf9e6f7e765e71727ac4a1ec336d77554eb07675387ed0d2ecaea",
+    "deep-scan-conflicts.md": "3f720fa87f5ceaebffd99e5a4ffa675a2c25867c9d79ef711c01674a982742ff",
+    "impact-report.md": "e156906d7b5b21dbff16ca48032501db8ff9af9286e6f43596a27027b5d497a0",
+    "lifecycle/app-startup-config.md": "59c0311f550500a3ec1675fc82d4dbc4d34da1ff46319d0d22aa88ff5c60ad9a",
+    "lifecycle/monitoring-observability.md": "1d12ca752f29f2f10e85980d212bd9578ca3277292768867d0845edef2ddba98",
+    "regeneration-diff.md": "54eca0e13342d22d00645cc69433829ec03f212740399eed115f518e5f01e96f",
+    "rules/ES-ACTUATOR-001.md": "c5151781b692e593f543232566edaa365071e95e1af0b075f2a07f9b36e2235b",
+    "rules/ES-NACOS-001.md": "9df1b554b2b80077e8c16db80c7d1508aaf746f89d6ff5815e731676a35135a7",
+    "rules/ES-REDISLOCK-001.md": "8893c6a1e5fcea8d9dbd7da3fb03c279a4dc6b3a52fc2055c0868ed7a59732eb",
+    "rules/ES-SENTINEL-001.md": "e4c6b424ec9926410aa660f9c3c180db61d520457b9f2de01eafdb6c9bca1ca9",
+    "rules/ES-THREADPOOL-001.md": "60a3c5211b30dbafa3549814306cb2dfa3dbb862e5764614fdd1b8d9191f5e7b",
+    "rules/ES-TLOG-001.md": "78fe71608abf4998272b6cc68067ef417074e7ce6ca769f85ad7f12146a4f13b",
+    "verification/lifecycle-cases.md": "9a51cb0b8892bfc45d628267a9a37ef95ae5059f74964830931adafa05c041db",
+    "facts.json": "03d8fcbc253a0e35bd3ee28b7e15a7bda7633f60215c5963869e35cbc5954463",
+    "review.json": "69101e56ee51f457c81210af442d58cb9fd5c46f0eb5261f7cdc7a914e534181",
+    "coverage.json": "676cd567e463eb9671aca1e2c509e6fc824f8c8780958e99e2527c30d0c7cc8c",
+    "gap-review.json": "f7cf2195236dd2f837b6898fb3e65b9356dd9670187be5d66cbf24130cc544aa",
+    "risk-review.json": "056280b0d7aff5f738a303bbec55c13b885fbf3e33dac8e86bb1714beedabeab"
+  },
+  "rules": {
+    "ES-ACTUATOR-001": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/build.gradle",
+          "repository": "jzt-item-consumer",
+          "repository_path": "build.gradle",
+          "sha256": "404f02aa0d55b0a7ddaec4ac18d4d1553621fd0f6973b83fd75f348315529646"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/resources/application-local.yml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/resources/application-local.yml",
+          "sha256": "5383ef03651e9afcd784c54e1abbe636a8bebcdcd6cbc2d92efc84cda0d58d74"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/resources/application-local.yml",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/resources/application-local.yml",
+          "sha256": "31a46de8800664a94ef7feaf94d20338fb741e031bf75d484263f55f592df35a"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/resources/bootstrap.yml",
+          "sha256": "155e32ef43492784b0773fbbdd348515c29da7a2919a1adf8e6bbdddeaa8f782"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/bootstrap.yml",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/resources/bootstrap.yml",
+          "sha256": "e48c9d28944e3e9c4fe9b90a63ee937c9ab8df3804777459acb5adfe9fe309d8"
+        }
+      ]
+    },
+    "ES-NACOS-001": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/src/main/resources/bootstrap.yml",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/resources/bootstrap.yml",
+          "sha256": "e48c9d28944e3e9c4fe9b90a63ee937c9ab8df3804777459acb5adfe9fe309d8"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/resources/bootstrap.yml",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/resources/bootstrap.yml",
+          "sha256": "3dce4b325300ccdd94f9288e2d930f3eb84e71e1a8e93f21f74f5d1327021584"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/resources/bootstrap.yml",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/resources/bootstrap.yml",
+          "sha256": "155e32ef43492784b0773fbbdd348515c29da7a2919a1adf8e6bbdddeaa8f782"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/nacos/NacosConfig.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/config/nacos/NacosConfig.java",
+          "sha256": "8a631037492199fe1eba4531ed35759e7277f1f25d7687858986e1fc5a7e5576"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoEsApiImpl.java",
+          "sha256": "80e172136960d5a3357a6978894d9332e66d9044f8e412f88d0e0cd8e2a06094"
+        }
+      ]
+    },
+    "ES-REDISLOCK-001": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/config/redisson/RedissonConfig.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/config/redisson/RedissonConfig.java",
+          "sha256": "d8071e081940905d618c21ee200a40e94a11b60dff703397def879ea2991ee2e"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/config/redisson/RedissonConfig.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-api/src/main/java/com/jzt/zhcai/item/common/config/redisson/RedissonConfig.java",
+          "sha256": "142e01a974962b534cae929bfe2608aaa7762ec89742cd30a65c4363ec45e4ce"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/redisson/RedissonConfig.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/config/redisson/RedissonConfig.java",
+          "sha256": "ef6b94f243c9d4bb522c9e1a7017bd504859f9d03e58f7f6276f175e9f6dace2"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/config/redisson/RedissonConfig.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/config/redisson/RedissonConfig.java",
+          "sha256": "91ec8da9ecc4c9b81f49f5d95e3aa55244e4fe76d1447318c7f5c3a26cbdc6e6"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+          "sha256": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/RedisConsumerSave.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/common/kafka/consumer/RedisConsumerSave.java",
+          "sha256": "4ff0b52ed3d41520e7fddfe10b6a1da595497a5b13deecd31dc20b91b70bb14a"
+        }
+      ]
+    },
+    "ES-SENTINEL-001": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/build.gradle",
+          "repository": "jzt-item-consumer",
+          "repository_path": "build.gradle",
+          "sha256": "404f02aa0d55b0a7ddaec4ac18d4d1553621fd0f6973b83fd75f348315529646"
+        },
+        {
+          "path": "item2/jzt-item-web/build.gradle",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "build.gradle",
+          "sha256": "c520a582aaf95e3c2d0a544afe5a47dd87ebfc10d015aa3ce7f6da99bd4cd34e"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/service/impl/PcRateLimitServiceImpl.java",
+          "sha256": "90c38ac2426fa9e15a83cd427cfb60ec856db8e1fe926d470616099cba539fa2"
+        },
+        {
+          "path": "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+          "repository": "item-front/item-front-web",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/front/store/service/impl/AppRateLimitServiceImpl.java",
+          "sha256": "bbcd92652fcf4aa656404e2dcb01562c28bd214d16505b805a4c14a999278c04"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/bootstrap.yml",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/resources/bootstrap.yml",
+          "sha256": "e48c9d28944e3e9c4fe9b90a63ee937c9ab8df3804777459acb5adfe9fe309d8"
+        }
+      ]
+    },
+    "ES-THREADPOOL-001": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/threadpool/ThreadPoolInitialize.java",
+          "sha256": "8f566f5c88de2a55f53e27bab8211aab6e2b0444fb6144ee738661944b48a20e"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-server/src/main/java/com/jzt/zhcai/item/config/pool/ExecutorPoolConfig.java",
+          "sha256": "fb476056f1fe6a16ef3769f67d8be5395004ada716bdec2987d06ae44dbe9b30"
+        },
+        {
+          "path": "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+          "repository": "item2/jzt-item-web",
+          "repository_path": "jzt-item-app/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+          "sha256": "d08e7b4574ba5a1996c36cfe64bc4e56b7e95dd3eb8a2420fe74e4588d553183"
+        },
+        {
+          "path": "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+          "repository": "item2/jzt-item-cc",
+          "repository_path": "jzt-item-client/src/main/java/com/jzt/zhcai/item/common/executor/ThreadPoolUtil.java",
+          "sha256": "8bd3de1feccc89baa79516f0e9fed5eeff9dbb44fb5405bfb015a4ac9395aad4"
+        },
+        {
+          "path": "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java",
+          "repository": "item-front/item-front-server",
+          "repository_path": "item-front-service/src/main/java/com/jzt/zhcai/item/front/common/thread/AsyncUtil.java",
+          "sha256": "5e73722c7602d34aa3ffd1835b1e4cb4f35ee112a9b5984bcb1798f5337501c2"
+        }
+      ]
+    },
+    "ES-TLOG-001": {
+      "evidence": [
+        {
+          "path": "jzt-item-consumer/build.gradle",
+          "repository": "jzt-item-consumer",
+          "repository_path": "build.gradle",
+          "sha256": "404f02aa0d55b0a7ddaec4ac18d4d1553621fd0f6973b83fd75f348315529646"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/resources/logback.xml",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/resources/logback.xml",
+          "sha256": "3acf675a91de2141c6636f9103c097c86cd801c791b4760c652c13cd291dfc82"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java",
+          "sha256": "d3f80436be84e6d6dcd0cd6ef1736e5c7d1732f6e85559b18436787ef9da95d3"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/aop/RocketMQHandlerLogAspect.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/aop/RocketMQHandlerLogAspect.java",
+          "sha256": "8cf8b8f78af2486f62a4d9aecdc71c0a4485bddc2717c81e0283e5345f2707c8"
+        },
+        {
+          "path": "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/UserDanwNmToCompanyIdService.java",
+          "repository": "jzt-item-consumer",
+          "repository_path": "src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/UserDanwNmToCompanyIdService.java",
+          "sha256": "e81aa18bc373b509b0f76e47093209c0e641d609599cdd07651cb052485d9397"
+        }
+      ]
+    }
+  }
+}

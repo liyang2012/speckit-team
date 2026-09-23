@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "rule_id": "PR-CUST-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核验旧单笔差集记录、批量关系追加、新明细普通维度清理与ES客户范围当前SQL，修正历史所有保留客户重记新增、按客户去重阈值与所有模式复制等误写。 重新读取Web批量方法后统一配置证据锚点。",
+  "source_hashes": {
+    "rules/PR-CUST-001.md": "050d540f34636f07fd18dfc3941043b36433aa191f3fb0b19306c8b7e453d3eb",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java": "09e1b41e49057dce0c43ea4d4c66178e69567c0e1c12a5c8a057b348cf977eff",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictCustApiImpl.java": "30dac8aafdadb912132c40c211a4060b796c10d8935a881ccec8d11c7ac0076d",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemRestrictCustDO.java": "3c69b93ec6f7f769a7f19e2cb239501a77534eafdb3a2b4dfb8fbddb9b142278",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictCustMapper.xml": "62fd7549d1cfad0b50fa95807d0ae0dad7935bb810653465183dbe3b6e8bba0d",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java": "744c3cdfe81b76c079151bfb5e1b18faaaddf9e2446dd0076fc8086e9b082406",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java": "74d46156d0ec28b1cdc3c0b26e098b0ce9e4a6d774ea06af3940d5b69eada980",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordApiImpl.java": "086b3ca1e4130e3259f02ea05822f7e4ec7ee8fb9bc702a9c4def8bc42d14a8e",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml": "6de786b5a929faa813ab82c0f139c96a6dd66a7f6dbe841825285aea3fc7d27f",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java": "394954ca177cc8af12e45838ab6224cc456c78bbc37e6e3ce60f23f5fecf3097",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SaveItemRestrictCustRelationListener.java": "9db476554dd9a19b7b64b12724e5960aa3fb08ce149f3b2ea536de26b4faa874",
+    "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml": "a96383f33c6c44e242aacf97bd7ec0c4bf5d1831de1983d9a054cd13932a81fb",
+    "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictCustMapper.xml": "772a9bc5045e6bd08c2e81669f64e4b999b8550841bdddf08e6fb2b467c8a1a3",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java": "cadfe230601613ed38220f358fbbb22e37f783f1572cd57b0ab2c0c0236d0bcc",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/ItemRestrictRecordMatcher.java": "dfa271ab8e1803e9748d58811c1307d8bc874c271066603258a87ce537dc661c",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/ItemRestrictRecordMatcher.java": "ef054780e279cd025be5b79f7e1050145b03ea91d0cda1353a43507042047226",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java": "753b4ad724fa67d6a3d79b732ac12a773dc895cf0d318e94d2cb363f72e9c5e3"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核验旧单笔差集记录、批量关系追加、新明细普通维度清理与ES客户范围当前SQL，修正历史所有保留客户重记新增、按客户去重阈值与所有模式复制等误写。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictCustApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemRestrictCustDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictCustMapper.xml",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SaveItemRestrictCustRelationListener.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictCustMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "旧单笔和批量主写入声明本地事务；批量关系消费者/活动品复制无共同事务，afterCommit和Kafka结果不证明投影闭环。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictCustApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemRestrictCustDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictCustMapper.xml",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SaveItemRestrictCustRelationListener.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictCustMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "单笔先计算差集再删旧写新；批量主表先提交再分500发关系MQ；新明细先逻辑删除再写普通维度；活动品常规同步先删关系后三方返回。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictCustApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemRestrictCustDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictCustMapper.xml",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SaveItemRestrictCustRelationListener.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictCustMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "before缺失漏记、批量残留、500记录阈值、明细投影无维度日期过滤、front companyInfo空与活动品先删失败边界已记录；未查DDL/中间件。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictCustApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemRestrictCustDO.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictCustMapper.xml",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/store/controller/ItemRestrictController.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/base/constant/RedisKeyConstants.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemRestrictRecordApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SyncRestrictToEsListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/SaveItemRestrictCustRelationListener.java",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictRecordMapper.xml",
+        "jzt-item-consumer/src/main/resources/mapper/store/ItemRestrictCustMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/restrict/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/restrict/runtime/ItemRestrictRecordMatcher.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoServiceImpl.java"
+      ]
+    }
+  ]
+}

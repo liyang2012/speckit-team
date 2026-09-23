@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "rule_id": "SP-FREIGHT-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "运费维度、阶梯计算与前台内存刷新：纠正旧卡过度顺序/事务/交付结论。",
+  "source_hashes": {
+    "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java": "9256bc9defa7857599168c385c796551d6d3f080dbfc4742acf81e625a9e2826",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java": "ea722a2e5b13e5f5128f66f84138c3d6b71a7847f2b7b63bf442edcb57a88f71",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/freight/entity/ItemStoreFreightStrategyDO.java": "14bbc7c086e642947ccc13edd661e4effd51b7d53427fb75078e8756183580f7",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java": "0fdb957f6bffb7e3e3d9c20c5a7cf0dcb7df6bbd67694c40637d01e8428acde2",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java": "fa0edb74523a1ba1bd73c346a96519f9c63e03fb6631b38e01f4f0fd10859d1d",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java": "3e19356a30b1f91388476ef7105acacd074d4fc5cb4ba7be6530bdde5a320bb6",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java": "f1fd1e13cb8f58ac13cd32c4c00f34a719d8dd0b6bc4c519163d3367f8983b5c",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml": "32914c6470a748992f9d4351c3afa0b585feb841d77d828ee1ce5cd2fff20153"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "strategyType=1店铺/2商品，与shopType=1自定义商品/2冷藏/3大件/4全部商品是不同字段。实体注释中的shopType=5为保留，不是已启用的第五分支。FreightPayWayEnum的1每天首笔、2每笔是收费方式定义，本卡不据枚举证明所有订单实际计费调用。\n\nCC queryFreight4ShoppingMall具名算法先按店铺/策略聚合数量和金额；包邮需区域匹配且总金额>=minCost、总数量>=minNum同时满足。否则选择区域定价：数量<=firstNum取firstCost；超过时取firstCost+ceil((数量-firstNum)/continueNum)*continueCost。不是固定“首件+(数量-1)*续件”；费用<=0也标FREE。其他前台V2算法未自动继承本结论。\n\nCC新增/修改/删除策略后调用Rabbit fanout生产者，载荷为storeId。前台ItemStoreFreightStrateryToRedisFanoutHandler虽名字含Redis，实际调用syncItemStoreFreightStrateryToMemory，将DB查询结果放进进程静态ConcurrentMap，Redis写/删代码已注释。无策略也写空列表。ReadyEventListener先初始化内存再启动autoStartup=false的监听器；已有缓存无此处自动TTL。init及job可重新广播，job默认20分钟变更窗口是update_time筛选，不是每20分钟运行保证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/freight/entity/ItemStoreFreightStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "add的@Transactional已注释，modify/delete无该注解，多表替换和广播不构成整体事务；batchReplace另有事务不能推广至所有直接CRUD入口。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/freight/entity/ItemStoreFreightStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "写策略/关联后广播storeId；消费者再查DB替换本进程缓存。启动先初始化后启动监听；修改中的多次删除/插入发生在发送之前。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/freight/entity/ItemStoreFreightStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "生产发送异常可向外传播；前台handler catch仅记录并正常返回，不能承诺失败自动重试。启动初始化失败可使后续监听启动未执行；init/job是可定位重刷入口，实际调度与恢复结果未验证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/freight/service/ItemStoreFreightStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/FreightPayWayEnum.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/freight/entity/ItemStoreFreightStrategyDO.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml"
+      ]
+    }
+  ]
+}

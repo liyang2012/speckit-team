@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "rule_id": "MC-ENTRY-001",
+  "reviewed_at": "2026-09-21",
+  "change_summary": "逐个核对Web四端点→Service→Dubbo客户端→CC方法；创建独立MQ→Consumer编排。新增DB反查只按ID和activeType，不排除删除态，不能等同有效关系集合。 基于revision36进行增量复核，未变化的既有审校结论按源码diff及指纹复用，非全域重扫。",
+  "source_hashes": {
+    "rules/MC-ENTRY-001.md": "566ffca029e43c80ccbd6deec9bd959bcb462bc84a614f43c73ae2a732dd0e74",
+    "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/fission/controller/ProductFissionController.java": "c2ab9ff0feaba05f3dda8a3b515289c163d4161040c038e87487d96013df4a52",
+    "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java": "b651616a43d37f4aefd555c3dcbc560b377120acc8e1efdf2ed6dc09941cc024",
+    "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/fission/remote/ProductFissionDubboApiClient.java": "7d3946fda95509e64dd66c77a7823d98265523b04b4cfba69a7cac92925966e7",
+    "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java": "fbdca9c6962ede4981ca0ad30981869f1657ac32f189489d8b6dfdfe18126c43",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java": "fcd16a2d2a064919d40f5073248f1ce1c1020741f4583f9e52177887c4dd0818",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml": "f16ae95cd07ad97c6d86c64fa5123f07fa1a0409bf615a25f941c3ac470c857c",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java": "e7741b4637aab80adcf20fc9defccb0697a2c31ca678f0779e8076273bb77504",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java": "e1d29b1fc646679b45455af02d2b6d86706d0514d3dce9ea7c85f3fd53eee3b6",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java": "80dddc04bf2706df00a9e3772e3c95f532e85e33582cefce913819a992fad428",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java": "5601aad53aba94f9586091308f7e0a519de1dd89a4d77c4b3e6a3b57dece78fa",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java": "014b1679ea1ea07889ba5e8cad25ba0fae3edf453f942af18471dc75a0a2a0d8",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java": "5c36143b73d4e4bea91cbb4fdc895e610a254bc40357966f4537c1b7a8a9bf23",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java": "c0d805b5fd99bae7fcaa28a0dbef4e4e54541eeda09aed9f440a1315efa7b2c2",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java": "b8e25ed4cb8a565050fa1390f5a367c3e30b12888f340c5510eb0978770c3586",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java": "2704001fc9f65e4bbb8a4092742d5d22a63753b8a5fa5e9c587d7973e24abe82",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java": "8b98705d0f22aca727d1cfb69e4a2558138ade03bc97f88a3482ae14f3d703f4"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "confirmed",
+      "conclusion": "逐个核对Web四端点→Service→Dubbo客户端→CC方法；创建独立MQ→Consumer编排。新增DB反查只按ID和activeType，不排除删除态，不能等同有效关系集合。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/fission/controller/ProductFissionController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/fission/remote/ProductFissionDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java#Topics",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "DB反查和旧关系读取为只读；新创建异步消费另有事务，Web提交返回不是DB创建完成。专属更新/删除本地事务由CC实现。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/fission/controller/ProductFissionController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/fission/remote/ProductFissionDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java#Topics",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "confirmed",
+      "conclusion": "DB反查先检查原列表5000上限/type，随后过滤null去重，不修改原列表；Web创建先准入再构造activeId发MQ，其他方法逐个委托对应CC合同。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/fission/controller/ProductFissionController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/fission/remote/ProductFissionDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java#Topics",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "confirmed",
+      "conclusion": "空/越界/空类型返回空Map，DB查询异常没有本地catch；网关鉴权实际效果未验证。GitNexus新反查符号缺失，部分group输出不可靠，源码合同是本轮结论依据。",
+      "evidence": [
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/fission/controller/ProductFissionController.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionService.java",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/fission/remote/ProductFissionDubboApiClient.java",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionCreateRocketService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/fission/service/ProductFissionDubboServiceImpl.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/multiplecode/ItemStoreInfoActiveMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ProductFissionCreateMQListener.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/config/Topics.java#Topics",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/MultipleCodeSyncApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveMinApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreInfoActiveCommonApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/multiplecode/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/multiplecode/service/impl/ItemStoreCreateApiImpl.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/xxljob/handle/XxlJobHandler.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/ItemStoreInfoActiveCommonService.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoActiveCommonServiceImpl.java"
+      ]
+    }
+  ]
+}

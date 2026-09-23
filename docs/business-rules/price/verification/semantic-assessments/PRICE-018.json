@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "rule_id": "PRICE-018",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "纠正特殊策略MQ类型、本地Consumer实现、请求数上限、未来策略缓存和监听启动边界。 Codex当前源码审校；运行未验证。",
+  "source_hashes": {
+    "rules/PRICE-018.md": "4121e8c44134b8a0d97013b03e02b3e3d373295ce75d4e9cbae4491da5e9c36e",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustPriceStrategyApiImpl.java": "03ffbe7b19d7b8b2329d3e0b01d784829e296f792ad36530e67e5e794198c166",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java": "6a97df45b294dc973e349d546c138103570fbd7f14285a8deb2183e2cc4eb1e0",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyChangeCustPriceStrategyLogApiImpl.java": "4467c72028f5acd5d681ad2918eadc4e5d5d9148ddf87db87c565599b1d894ab",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToRedisService.java": "7109aed977b34b55d30b881dee6d9d8a83f48a48777602631db0c95040e33b29",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToMemoryFanoutService.java": "ed1466eb725ab347b3889cb40e9cc6ab9959727342b866ec6d611179093d04ac",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java": "bbd4385f9b0bcd578d6cf38eaef9c1b9f7f701a411848b1f19b2b6a346458b8c",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java": "fe018ccd564a9704623bbeb2e7e53d473b126a503f1c6e3fc922b697d4dacf25",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml": "fe06a9f609ff694113205df7adc5f63364d6d7deef4a8e07d1c469503369ac3c",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemJoinRoundAddPriceToRedisHandler.java": "a5727cd5a93c0e1096efef5285aa56814e30e2bb2260a95037cd303fbe54c3ee",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java": "210ec85295bee514a01db27fd9afbf95c82268f7cccb8d099dfd1277b7dc46c7",
+    "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java": "1dd6ed42ab0281051e4573263d6a35578064974cb5232787227a73514a7ee998",
+    "jzt-item-consumer/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml": "85abd791299f73fb7692eb8d79f8587d503ff7f33dbb275e1a3d99f98c21c874"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "纠正特殊策略MQ类型、本地Consumer实现、请求数上限、未来策略缓存和监听启动边界。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyChangeCustPriceStrategyLogApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToRedisService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToMemoryFanoutService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemJoinRoundAddPriceToRedisHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "保存/删除及黑名单DB事务；消息缓存在afterCommit；锁finally早于事务提交，不保证DB/缓存共同原子。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyChangeCustPriceStrategyLogApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToRedisService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToMemoryFanoutService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemJoinRoundAddPriceToRedisHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "差异保存→日志→显式删除→afterCommit；黑名单商品后供应商、先删缓存再加；Hash先删旧field再putAll。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyChangeCustPriceStrategyLogApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToRedisService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToMemoryFanoutService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemJoinRoundAddPriceToRedisHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "初始同步只遍历当前DB记录，不自动发现全部孤立旧key；事件异常传播，Fanout catch记录；无运行完成证据。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/hy/ItemHyChangeCustPriceStrategyLogApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToRedisService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemJoinRoundAddPriceToMemoryFanoutService.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/config/RabbitmqConfiguration.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/handler/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/ItemJoinRoundAddPriceToRedisHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/fanout/ItemJoinRoundAddPriceToMemoryFanoutHandler.java",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/hy/ItemHyCustProdPriceStrategyApiImpl.java",
+        "jzt-item-consumer/src/main/resources/mapper/pricestrategy/hy/ItemHyCustProdPriceStrategyMapper.xml"
+      ]
+    }
+  ]
+}

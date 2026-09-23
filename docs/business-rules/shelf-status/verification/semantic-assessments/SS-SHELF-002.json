@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "rule_id": "SS-SHELF-002",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "核对实体、渠道枚举、聚合实现及展示组装：主表任一3优先，其次2，其余1；纠正混合=0、审核为全局不按渠道的断言。 Codex源码审校，未进行业务运行验收。",
+  "source_hashes": {
+    "rules/SS-SHELF-002.md": "66e7bef25a368ea9f8320cd1c05eeb54a570108840140a42c1a9bf3152f83779",
+    "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java": "a2fe546d543a935726e3fc94669d9fb5ebb30b50040def7c31eb45ad53c40208",
+    "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java": "68bebb7feb28f0dc81511d48025df4d79c12bcd3255bf2ea0282427473824559",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java": "08216188f2d3cc1c51337f6ec72ba0709fc7746eb0ed69e50668749a11c895e0"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "核对实体、渠道枚举、聚合实现及展示组装：主表任一3优先，其次2，其余1；纠正混合=0、审核为全局不按渠道的断言。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "独立聚合方法无事务注解；读取渠道后分500更新主表，再发送采购消息；与渠道写入并非本方法证明的同一事务。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "按渠道名称排序后对请求渠道内存替换目标，distributionChannel只列已上架，channelShelfStatus列全部；OnOffShelfRule只处理B2B，ZYT块注释。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "无渠道记录跳过；失败、调用方漏聚合或延迟可能保留不一致。实体存在version字段不证明乐观锁生效，运行未验。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+      ]
+    }
+  ]
+}

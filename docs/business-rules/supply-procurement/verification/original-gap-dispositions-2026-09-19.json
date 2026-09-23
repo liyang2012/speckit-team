@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "capability": "supply-procurement",
+  "baseline": "../governance/v3.7.0/baseline.json",
+  "original_gap_count": 10,
+  "entries": [
+    {
+      "id": "COV-04991C24CB93",
+      "original_gap": {
+        "candidate_id": "CAND-440DCD7E41A1",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:供应、采购与履约"
+        ],
+        "gap_key": "04991C24CB93D2197F5F16D25D34BB42D82559746B5059E5D5F0B77E23E13701",
+        "id": "COV-04991C24CB93",
+        "legacy_id": "COV-001",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reason": "已读根候选页。页面将退货生成虚拟供货、所有状态一致、saveSupplyPlan推送虚拟明细/外部系统等概括为完整链路，当前具名方法不足以证明这些连接；六卡仅承接各自局部范围，不提升整页闭环。下一步逐连接核验计划→订单→ERP→入库/退库投影；Owner待指派，复核2026-10-19。",
+      "evidence": [
+        "item2/jzt-item-cc:供应、采购与履约",
+        "gap-review.json#COV-04991C24CB93"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-177B736ED271",
+      "original_gap": {
+        "candidate_id": "CAND-853ECD37FAEF",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:供应、采购与履约 / 运费与支付配置"
+        ],
+        "gap_key": "177B736ED2719D38376A7D1BCD94125144C0FFABF9D36FB7389BCA2A48DA8399",
+        "id": "COV-177B736ED271",
+        "legacy_id": "COV-006",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "disposition": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reason": "候选为58文件运费/支付导航。已读CC策略、枚举/实体、fanout及前台内存消费者，纠正策略维度、包邮双阈值和阶梯计费；提升具名运费范围，支付配置与其他V2算法保持未验证。",
+      "evidence": [
+        "item2/jzt-item-cc:供应、采购与履约 / 运费与支付配置",
+        "gap-review.json#COV-177B736ED271"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-44B620F6679B",
+      "original_gap": {
+        "candidate_id": "CAND-1BC35313960A",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:供应、采购与履约 / 供应计划与供货协同 - 接口契约与数据模型"
+        ],
+        "gap_key": "44B620F6679BF538182F3CC0C3A1A912874944C900E9A9866B6B6901CE6F3A1D",
+        "id": "COV-44B620F6679B",
+        "legacy_id": "COV-003",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "disposition": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reason": "候选为96个接口/DTO文件导航，无独立页面。已读SupplyOrderGenerateApi与SupplyAuditorDO及对应实现，提交审核生成供货计划，后续供货订单另入口；仅提升此具名样例到SP-SUPPLY-001，不声明其余96项均已审校。",
+      "evidence": [
+        "item2/jzt-item-cc:供应、采购与履约 / 供应计划与供货协同 - 接口契约与数据模型",
+        "gap-review.json#COV-44B620F6679B"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-51E5CBC88385",
+      "original_gap": {
+        "candidate_id": "CAND-58DEA7D54A4B",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:供应、采购与履约 / 退货管理"
+        ],
+        "gap_key": "51E5CBC883854B05452D2445361BC4D4ECD1969E1C910706476AE67EEE5FD696",
+        "id": "COV-51E5CBC88385",
+        "legacy_id": "COV-007",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "disposition": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reason": "候选为56文件退货导航。已读ItemReturnPlanApi/Impl、ItemReturnDetailApiImpl及数量SQL，修正1/2角色、无审核人超时筛选、批审不重查/忽略失败响应；仅提升这些样例，不证明所有退库/出库/ERP分支。",
+      "evidence": [
+        "item2/jzt-item-cc:供应、采购与履约 / 退货管理",
+        "gap-review.json#COV-51E5CBC88385"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-54C922962778",
+      "original_gap": {
+        "candidate_id": "CAND-CB5AC824F686",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:供应、采购与履约 / 供应计划与供货协同 - 持久化与基础设施"
+        ],
+        "gap_key": "54C922962778D9E036B25B900B9BD638AFB17746C1C386BE78D69FD09C093E1A",
+        "id": "COV-54C922962778",
+        "legacy_id": "COV-002",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "disposition": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reason": "候选57文件持久化导航。审核配置查询与拒收级联SQL已进入两卡，确认item_supply_stock_detail及orderNo/itemId增量条件；真实唯一键未查验，不把SQL归组等同于幂等。其他表契约未全部验证。",
+      "evidence": [
+        "item2/jzt-item-cc:供应、采购与履约 / 供应计划与供货协同 - 持久化与基础设施",
+        "gap-review.json#COV-54C922962778"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-572AE58F2DA9",
+      "original_gap": {
+        "candidate_id": "CAND-C0481EDBB38D",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:供应、采购与履约 / 批量采购与智能采购"
+        ],
+        "gap_key": "572AE58F2DA9599EDA22E7C2713AA667C495F1BFD76D5344A69DB85E3889FC58",
+        "id": "COV-572AE58F2DA9",
+        "legacy_id": "COV-005",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reason": "已读批量采购候选页：导入替换、异步匹配、手动修正和统计是现有六卡之外的独立事实，页面自己未给出完整消费链；本轮不根据生成文档确认其事务/交付保证。下一步从ItemBulkProcurementApiImpl及MQ生产消费逐入口复核，新增独立规则后提升；Owner待指派，复核2026-10-19。",
+      "evidence": [
+        "item2/jzt-item-cc:供应、采购与履约 / 批量采购与智能采购",
+        "gap-review.json#COV-572AE58F2DA9"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-6CB1767DFF01",
+      "original_gap": {
+        "candidate_id": "CAND-911F0B08BB5E",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:供应、采购与履约 / 供应计划与供货协同 - 领域服务与实现"
+        ],
+        "gap_key": "6CB1767DFF0141925D75FB66BD48D8BBADFE663ED53CE5509FC12392F9D8AB78",
+        "id": "COV-6CB1767DFF01",
+        "legacy_id": "COV-004",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "disposition": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reason": "候选12文件领域实现。已读审核人/计划提交、仓库配置与拒收实现，并核对Web反射校验和Consumer拒收处理；这些入口已进入三卡，物流、税率刷新及其他SupplyPlan方法未由此一并审校。",
+      "evidence": [
+        "item2/jzt-item-cc:供应、采购与履约 / 供应计划与供货协同 - 领域服务与实现",
+        "gap-review.json#COV-6CB1767DFF01"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-CF2E3EE4CF77",
+      "original_gap": {
+        "description": "规则 SP-NOTIFY-001 未被生命周期文档引用。",
+        "evidence": [
+          "rules/SP-NOTIFY-001.md"
+        ],
+        "gap_key": "CF2E3EE4CF77D617A95C449667EAAC0F9144D2ABC18BD0371B314C4D976BE8B5",
+        "id": "COV-CF2E3EE4CF77",
+        "legacy_id": "COV-009",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "补充生命周期文档的 ## 关联规则，或确认该规则是否应独立存在。",
+        "type": "rule_without_lifecycle"
+      },
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reason": "SP-NOTIFY-001已在lifecycle/freight-reject-flow.md关联规则显式列出；本轮补充具名入口和失败边界，修复的是导航孤立，未代表业务测试或外围交付。",
+      "evidence": [
+        "rules/SP-NOTIFY-001.md",
+        "lifecycle/freight-reject-flow.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-DAFAC730C853",
+      "original_gap": {
+        "description": "规则 SP-SUPPLY-002 未被生命周期文档引用。",
+        "evidence": [
+          "rules/SP-SUPPLY-002.md"
+        ],
+        "gap_key": "DAFAC730C853B3B2F84051C6FF69428CE563B6AB60F552D9885845B1604683AF",
+        "id": "COV-DAFAC730C853",
+        "legacy_id": "COV-010",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "补充生命周期文档的 ## 关联规则，或确认该规则是否应独立存在。",
+        "type": "rule_without_lifecycle"
+      },
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reason": "SP-SUPPLY-002已在lifecycle/supply-return-flow.md关联规则显式列出；本轮补充具名入口和失败边界，修复的是导航孤立，未代表业务测试或外围交付。",
+      "evidence": [
+        "rules/SP-SUPPLY-002.md",
+        "lifecycle/supply-return-flow.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "COV-E1B11158C7D7",
+      "original_gap": {
+        "candidate_id": "CAND-DC667F43C8AA",
+        "description": "GitNexus Wiki 发现未提升为规则证据的低可信候选。",
+        "evidence": [
+          "item2/jzt-item-cc:供应、采购与履约 / 预售与到货"
+        ],
+        "gap_key": "E1B11158C7D7FB2836CBB4D9B6E664AACE3C353FEA4EFC01BA9A80319BE41203",
+        "id": "COV-E1B11158C7D7",
+        "legacy_id": "COV-008",
+        "severity": "low",
+        "status": "open",
+        "suggested_action": "使用 GitNexus query/context/impact 和源码复核后再决定是否提升。",
+        "type": "candidate_not_promoted"
+      },
+      "disposition": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reason": "候选仅25个预售/到货文件索引，无已生成页面；当前六卡没有逐方法核验ItemPreSellApiImpl/ItemPresellService及到货监听、库存恢复，不把类清单当现成规则。下一步与inventory边界核对并建预售状态/补偿卡；Owner待指派，复核2026-10-19。",
+      "evidence": [
+        "item2/jzt-item-cc:供应、采购与履约 / 预售与到货",
+        "gap-review.json#COV-E1B11158C7D7"
+      ],
+      "runtime_verified": false
+    }
+  ]
+}

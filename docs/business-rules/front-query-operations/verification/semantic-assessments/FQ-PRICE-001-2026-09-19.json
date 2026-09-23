@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "rule_id": "FQ-PRICE-001",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "毛利率格式与价格路由边界；保留原证据并核实实际分支/异常。",
+  "source_hashes": {
+    "rules/FQ-PRICE-001.md": "0e9105aa75ba2b1a4a7d0fc23e90a1303ccd520a0dee40a08ceb4ee416bdf094",
+    "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java": "cda72ab202190bf0f5de2c9e543ab13553ed18e59daac75d91055c20253a2b07",
+    "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java": "6518a34e751565090fff97145e6e406481013825ea1ddcbc227e7f16eff72ecc",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java": "22f7f9586cb064ede827357ab8e937ba0946e4b48a3ff36d3c713d5f07e15f93"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "StoreServiceImpl.getGrossProfitInfoDetail先检查retailPrice为空或<=0则返回“-”。activeImmediatePrice只要非null就优先（没有>0门禁），若它>=retailPrice则返回“-”，否则计算；仅活动价为空才使用salePrice，后者为空或>=retailPrice也返回“-”。\n\n计算为(retail-effective)/retail先除到4位HALF_UP，再乘100，stripTrailingZeros后toPlainString加%。100/80显示20%，不是固定20.0000%；活动价为0会显示100%，负值可能显示超过100%。存在活动价时不会先用原salePrice>=retail作否决。\n\n聚合层按saleType、priceType和openPlatformCode择一调用价格服务。CC getSalePriceListV5样例先处理活动品原品映射，汇总查询条件、加载/合并策略、过滤排序、计算策略价、调用底价匹配，再在公司类型和地区具备时合营环形加价，最后恢复活动品映射。本卡不重复价格能力的完整公式与优先级事实。",
+      "evidence": [
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "confirmed",
+      "conclusion": "本地DTO组装、缓存读写或多个异步/远程调用不形成跨系统快照/事务；频控解锁多步非原子，未宣称运行一致性。",
+      "evidence": [
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "零售价检查优先，非空活动价优先于salePrice；除法舍入在乘100前。V5底价匹配在最终策略价之后，合营加价受首项公司类型/地区条件控制。",
+      "evidence": [
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "聚合价格异常传播而非自动切下一级；V5正常底价匹配不是catch后的异常兜底，不能承诺任何价格故障都返回基础价。",
+      "evidence": [
+        "item-front/item-front-web/src/main/java/com/jzt/zhcai/item/front/store/service/impl/StoreServiceImpl.java",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/store/service/impl/ItemStoreInfoMergeServerImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/pricestrategy/service/SalePriceDubboApiImpl.java"
+      ]
+    }
+  ]
+}

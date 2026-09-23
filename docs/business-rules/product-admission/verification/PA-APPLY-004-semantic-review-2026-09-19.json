@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "rule_id": "PA-APPLY-004",
+  "reviewed_at": "2026-09-19",
+  "change_summary": "区分两个同名去重方法与失败重提；登记单条回滚和通知ID残留边界。",
+  "source_hashes": {
+    "rules/PA-APPLY-004.md": "bee7d2509351f428c38db672647eff62eaacf5831c01620f02a44a27103a7e9f",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java": "5476dadc59454222701b5da613a8ebafd251d662c19f41a6e8f6aa0ac7d2e785",
+    "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java": "b05422452ec68a3306d66f7d1b64ca0f7cf0cb6f14e135305816462db9b780e1"
+  },
+  "checks": [
+    {
+      "aspect": "rule",
+      "result": "corrected",
+      "conclusion": "Third实现申码仅排除98，失败7也过滤并推异常；Sf重提实现排除5/7/98，不能合并规则。两者商品查询均原品+店铺+erpNo。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "transaction",
+      "result": "corrected",
+      "conclusion": "batchSaveSaleApplySfByMq 每条显式REQUIRES_NEW，catch回滚该条；过滤查询自身不提供并发唯一性保证。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "ordering",
+      "result": "corrected",
+      "conclusion": "过滤商品与申码联合集合后才后续处理；syncItemStoreIds在事务提交前加入，外层afterCommit使用该列表。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java"
+      ]
+    },
+    {
+      "aspect": "exceptions",
+      "result": "corrected",
+      "conclusion": "单条异常只回滚并记日志、不补失败单；列表ID未回滚，可能仍发通知。状态放行不代表后续匹配成功。",
+      "evidence": [
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/salesapply/service/ItemSalesApplyToThirdApiImpl.java",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyToSfApiImpl.java"
+      ]
+    }
+  ]
+}

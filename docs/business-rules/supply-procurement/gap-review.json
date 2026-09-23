@@ -1,0 +1,1500 @@
+{
+  "capability": {
+    "slug": "supply-procurement",
+    "wiki_revision": 13
+  },
+  "gaps": {
+    "COV-04991C24CB93": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "04991C24CB93D2197F5F16D25D34BB42D82559746B5059E5D5F0B77E23E13701",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已读根候选页。页面将退货生成虚拟供货、所有状态一致、saveSupplyPlan推送虚拟明细/外部系统等概括为完整链路，当前具名方法不足以证明这些连接；六卡仅承接各自局部范围，不提升整页闭环。下一步逐连接核验计划→订单→ERP→入库/退库投影；Owner待指派，复核2026-10-19。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-04991C24CB93": "c3098248c4579dddbbeb268f605867a1446087f20bf565e65b733c86dddd5192"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "c3098248c4579dddbbeb268f605867a1446087f20bf565e65b733c86dddd5192"
+    },
+    "COV-06040D0349C0": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "06040D0349C0BCB3EF06CDD95CA6A3D60753E3E961F9029CBDFB066E86262C55",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-AAC5DF08FB49：审阅front-server根页的采购→运费→预售三阶段图；运费Memory被解释为Redis与已读实现不符，SP-FREIGHT-001已纠正这个样例。批量清单转购物车、订单扣减/回退和全链路审计连接未验证，整页不可提升为完整旅程；下一步分别追实际下单/取消调用证据。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-06040D0349C0": "cdd0489663cfb303a46097f2ff3b76700a9df31fc109908d575effda6a55114c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "cdd0489663cfb303a46097f2ff3b76700a9df31fc109908d575effda6a55114c"
+    },
+    "COV-176D1FF7E2E0": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "176D1FF7E2E032F53C7F9D3A6F7C2F9D93A2E88460931438875CF61B7A9DE4D6",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-08FD0A649673：审阅Consumer退货页的ERP推送/回调、预占及注意事项：这是已读CC计划审核后的外围阶段，SP-RETURN-001没有验证其item_return_log去重、500秒超时和回退交付。不能把当前批审成功当该链已证。下一步逐方法读Consumer ItemReturnOrder实现、回调监听、日志SQL和预占失败路径，再补独立规则。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-176D1FF7E2E0": "db848947802d199ddb5f9673a9a0afe05ad8a3f1383ad9fd38e2bf09adc27240"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "db848947802d199ddb5f9673a9a0afe05ad8a3f1383ad9fd38e2bf09adc27240"
+    },
+    "COV-177B736ED271": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "177B736ED2719D38376A7D1BCD94125144C0FFABF9D36FB7389BCA2A48DA8399",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "候选为58文件运费/支付导航。已读CC策略、枚举/实体、fanout及前台内存消费者，纠正策略维度、包邮双阈值和阶梯计费；提升具名运费范围，支付配置与其他V2算法保持未验证。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-177B736ED271": "5768a37e1d6073b8f27e06bed09bf0c475a5d70e2233cda493b0cbe251e55b41"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5768a37e1d6073b8f27e06bed09bf0c475a5d70e2233cda493b0cbe251e55b41"
+    },
+    "COV-2381D984D269": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "2381D984D269050877E56382911CC85380AB87E6FB8C8CC126AC3D98CD62BB90",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-56E3D2E0687F：审阅front-server预售页的decrement/increment、全局锁5秒、流水与事务声明；预售库存规则需与inventory边界衔接，当前供应6卡不覆盖这些入口。下一步读PreSellServiceImpl及updateStorageAndAddLog、锁finally和Mapper并发条件，不能以页面事务注解说明证明扣减/补偿原子。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-2381D984D269": "7522d3275ccc8145c8ccd62d838fc4fc8cad32562fb9753ae93aa62ad82e985c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "7522d3275ccc8145c8ccd62d838fc4fc8cad32562fb9753ae93aa62ad82e985c"
+    },
+    "COV-2656869EB765": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "2656869EB765F3315EAC58AE065112DD559B5085B6CCC482435CAC5DF96D1250",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-1215812A2766：审阅Consumer运费/支付页，实际聚焦PayOnlineConfig在线支付支持及三类匹配、变体映射，不是SP-FREIGHT-001的内存刷新实现。源码枚举/SQL及活动品映射尚未在本轮逐项核验，下一步读PayOnlineConfigApiImpl与Mapper，不以类别名称重复提升运费卡。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-2656869EB765": "4e631ac6b953ff3b683c40db560d6f14b4d7aa88dab8f90ab3d0582954676b10"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "4e631ac6b953ff3b683c40db560d6f14b4d7aa88dab8f90ab3d0582954676b10"
+    },
+    "COV-285BEF17666B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "285BEF17666B8DDE337FF97B60AD7D12FC7E6B0A5CC7AA27C692807BBF0C34EC",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-77FB2123A56D：审阅front-server运费候选的初始化/缓存更新/架构段，对照已读ReadyEventListener、fanout handler及syncItemStoreFreightStrateryToMemory。当前是进程静态ConcurrentMap，Redis写/删已注释；页面将Memory方法解释为Redis缓存属于过时结论，不采信。具名缓存连接纳SP-FREIGHT-001；前台V2计费/支付/起配算法不因本次提升自动确认。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-285BEF17666B": "727af6ab204fa2a5f9bf1a1aefa832c975769d54d8ff5d37cad1296ee04d91c8"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "727af6ab204fa2a5f9bf1a1aefa832c975769d54d8ff5d37cad1296ee04d91c8"
+    },
+    "COV-3F1610C12D03": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3F1610C12D03DD628AD98F72BCB922E5362D089CFA80B6641439D4B6BBAA5DAD",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "生产发送异常可向外传播；前台handler catch仅记录并正常返回，不能承诺失败自动重试。启动初始化失败可使后续监听启动未执行；init/job是可定位重刷入口，实际调度与恢复结果未验证。 当前源码路径及风险边界已确认，未证明运行事故或修复。下一步执行对应矩阵场景并核对外围结果；Owner待指派，复核2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3F1610C12D03": "19beb65772ec735c02ba2e5f2a04a288aa5d18b9acea23ace85a09351407317f"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "19beb65772ec735c02ba2e5f2a04a288aa5d18b9acea23ace85a09351407317f"
+    },
+    "COV-44B620F6679B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "44B620F6679BF538182F3CC0C3A1A912874944C900E9A9866B6B6901CE6F3A1D",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "候选为96个接口/DTO文件导航，无独立页面。已读SupplyOrderGenerateApi与SupplyAuditorDO及对应实现，提交审核生成供货计划，后续供货订单另入口；仅提升此具名样例到SP-SUPPLY-001，不声明其余96项均已审校。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-44B620F6679B": "5b93463a50d08ec826b5ce670759ff3e295cbdc39e8cb2a40ba96f67a85b3c2d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5b93463a50d08ec826b5ce670759ff3e295cbdc39e8cb2a40ba96f67a85b3c2d"
+    },
+    "COV-51E5CBC88385": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "51E5CBC883854B05452D2445361BC4D4ECD1969E1C910706476AE67EEE5FD696",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "候选为56文件退货导航。已读ItemReturnPlanApi/Impl、ItemReturnDetailApiImpl及数量SQL，修正1/2角色、无审核人超时筛选、批审不重查/忽略失败响应；仅提升这些样例，不证明所有退库/出库/ERP分支。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-51E5CBC88385": "f5e7e6ac77b78aca757a7812c6498721d28227cce08c3724a1fa82c0d95351da"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f5e7e6ac77b78aca757a7812c6498721d28227cce08c3724a1fa82c0d95351da"
+    },
+    "COV-54C922962778": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "54C922962778D9E036B25B900B9BD638AFB17746C1C386BE78D69FD09C093E1A",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "候选57文件持久化导航。审核配置查询与拒收级联SQL已进入两卡，确认item_supply_stock_detail及orderNo/itemId增量条件；真实唯一键未查验，不把SQL归组等同于幂等。其他表契约未全部验证。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-54C922962778": "7a0417ad71530681b848b7369a95a4cf743860a9a4fb0e8c1465d55bde288fd9"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "7a0417ad71530681b848b7369a95a4cf743860a9a4fb0e8c1465d55bde288fd9"
+    },
+    "COV-572AE58F2DA9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "572AE58F2DA9599EDA22E7C2713AA667C495F1BFD76D5344A69DB85E3889FC58",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "已读批量采购候选页：导入替换、异步匹配、手动修正和统计是现有六卡之外的独立事实，页面自己未给出完整消费链；本轮不根据生成文档确认其事务/交付保证。下一步从ItemBulkProcurementApiImpl及MQ生产消费逐入口复核，新增独立规则后提升；Owner待指派，复核2026-10-19。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-572AE58F2DA9": "d2df6709c2205df18c7f0e4888d16b2bd4310e71732a86ad478aac375a2c054d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d2df6709c2205df18c7f0e4888d16b2bd4310e71732a86ad478aac375a2c054d"
+    },
+    "COV-5EFB28A84416": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5EFB28A84416AAE0EE53735265D79B8C1260360B0486B51BD5A4FAC21615DC01",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-32AD62B7A938：审阅Web运费配置页的主/三方Controller check、起配、Excel、支付与initItemStoreFreightStrategyToRedis。当前SP-FREIGHT-001已证明CC发广播和front内存，页面方法名不能证明目标Redis。Web主/三方校验同构、独立支付与导出限制未逐入口读取，下一步追具体Dubbo委托和check差异后补证据。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-5EFB28A84416": "dbb3477000721317cdb0cd0dc245eca4254bc378a4bf018ea632aafadeb3a801"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "dbb3477000721317cdb0cd0dc245eca4254bc378a4bf018ea632aafadeb3a801"
+    },
+    "COV-62B8F80BB648": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "62B8F80BB6486343A890B86F0FD2019DA32ECA42C6B6C24E6A9AE8DADBF87A9A",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "增量SQL为ifnull(reject_quantity,0)+本次量，方法未先做业务事件去重；若数据库允许重复写入，重投可能重复累计。需真实唯一键及重复消息测试后判断，不宣称必然重试安全。多明细关联最早一条批次记录的适用性需业务确认。 当前源码路径及风险边界已确认，未证明运行事故或修复。下一步执行对应矩阵场景并核对外围结果；Owner待指派，复核2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-62B8F80BB648": "dc98f942f0ee1516fbb46dfca01525a9414aa0c9438150c36913f08b701b5e4c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "dc98f942f0ee1516fbb46dfca01525a9414aa0c9438150c36913f08b701b5e4c"
+    },
+    "COV-648EC8778F56": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "648EC8778F56D8843228D4024EDD8A47B47F46CCB39326888374A96F42BA4FD9",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-1B32E521D2DB：审阅Web退货候选的审核角色、数量、系统批审与失败响应段，对照已读ItemReturnPlanService.systemBatchCheck和XxlJobHandler及CC实现。具名超时任务连接已纳SP-RETURN-001：筛选1/无审核人/早于一天，执行不重查、失败响应未检查。候选页“返回退库单号=成功下发ERP”、全部导出/锁/出库签收并未在该卡证明，只提升此具名批审范围。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-648EC8778F56": "8162b46ff911a588411135ef6f65b6829cae1e3e0fae50b9fcbc0c7d9f03286c"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8162b46ff911a588411135ef6f65b6829cae1e3e0fae50b9fcbc0c7d9f03286c"
+    },
+    "COV-669681A008B4": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "669681A008B43116A04CB3E417ED732F37FC5604D8D9D860A09A521C5AD28C91",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-235B72605101：审阅Web供应计划候选的校验调度/黑名单段，对照已读SupplyValidInvokeService、OrderValidMethodEnum、SupplyValidService和SupplyValidApiClient。供货校验使用getSupplyOrderMethodNameByIds，不采用候选页把供货两入口都写getReturnOrderMethodNameByIds的概括；两个校验器由HashSet调度，缺参跳过且异常可能中断。仅该范围提升至SP-SUPPLY-002，整条物流/审核/ERP链未据页面图确认。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-669681A008B4": "804a781463fe87d1c73e182128c882f742ca7f6d1ef99a6f9fa0786f72e23d75"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "804a781463fe87d1c73e182128c882f742ca7f6d1ef99a6f9fa0786f72e23d75"
+    },
+    "COV-6CB1767DFF01": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6CB1767DFF0141925D75FB66BD48D8BBADFE663ED53CE5509FC12392F9D8AB78",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "候选12文件领域实现。已读审核人/计划提交、仓库配置与拒收实现，并核对Web反射校验和Consumer拒收处理；这些入口已进入三卡，物流、税率刷新及其他SupplyPlan方法未由此一并审校。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6CB1767DFF01": "f2385d19967f775681d795272ae35130a0bd2a4d034e3b69955236a19c4c7cff"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "f2385d19967f775681d795272ae35130a0bd2a4d034e3b69955236a19c4c7cff"
+    },
+    "COV-6DD3E526C109": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "6DD3E526C1092284F2CF889B7CAF9CF8EE0078A6BB9EF04682BA0F8EA8ACA0A2",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-0F3C1DDA57DF：审阅front-server批量采购页的V1/V2、手工事务、user隔离、历史/比价配置描述；57文件范围超出现有6卡，不能采信页面“不会互相覆盖”“当前推荐V2”等未核验承诺。下一步读批量导入实现、用户/公司SQL条件、MQ消费者及历史Dubbo版本，再为其建规则。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-6DD3E526C109": "8c014977a2dda423d3609ecf7044d5025eac49b0b4600eb06d7fbe88f561bddf"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8c014977a2dda423d3609ecf7044d5025eac49b0b4600eb06d7fbe88f561bddf"
+    },
+    "COV-71CAFE8A399B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "71CAFE8A399BB1959D0F0A5FFAB7903358E6C2548959F05E68CDB7A84F2951C5",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-B6C9D3646E10：审阅Consumer批量采购页的REPLACE INTO、状态轮询/智能采购和数据层说明；页面一处列BullProurementService，一处称无外部调用，不能据此拼成运行流程或确认幂等。下一步读该Service、消费者、Mapper唯一键假设和CC回写连接，保持未提升。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-71CAFE8A399B": "806cc0460c22e1da3f1746df5b9f6c3c5f1ad88bb4f929f34b4bf935033689d4"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "806cc0460c22e1da3f1746df5b9f6c3c5f1ad88bb4f929f34b4bf935033689d4"
+    },
+    "COV-7B561BA12268": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7B561BA122687C254ECC44371DFB3B2B00BD6FAF959E889D02BBD136C7DF69A8",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-DC8BD49B5014：审阅Consumer根页正向采购、逆向退货、配置消费关系。拒收局部入口已由SP-REJECT-001证明；其余供货单ERP投递、退货预占、预售通知和在线支付是独立待核链路，不能用共享数据库/消息图保证完整供应链。下一步按子页面具名入口逐一补源证据。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-7B561BA12268": "9dc092b8b36eb6e5e46391ab5171e8c19f7e5fb5c34946ded3fcb311abad7b9e"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "9dc092b8b36eb6e5e46391ab5171e8c19f7e5fb5c34946ded3fcb311abad7b9e"
+    },
+    "COV-88D8C765857B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "88D8C765857B2FCCAB100664AAE42E677DD593BC50351F5557BBEC9E51E30BB4",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-B11BC82A15F1：审阅Consumer预售页的filterArrivalGoods/varifyOrderUntreated/cacheSendPresell与4小时缓存。先检查再set不凭叙述证明并发幂等，“常量可由配置中心调”也需源码证据；当前未逐方法核实该页断言。下一步读ItemPresellService、消息监听和实际配置引用，核对通知失败后的去重/补发。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-88D8C765857B": "e5b234fa64886a176063f3a4c3e2ab56d22b6648ff31a2c841d92052924a8627"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e5b234fa64886a176063f3a4c3e2ab56d22b6648ff31a2c841d92052924a8627"
+    },
+    "COV-92BCA56C4C24": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "92BCA56C4C2444AE488FDB0AA2D9569C9D8CBE51E05C4CA3D0DE1D640AD3A13F",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-8316302C6DB4：审阅Web预售页的手动终止/禁用、realStorageSync、到货通知和4小时去重。页面涉及发送失败仍写缓存及三级库存取最大值等具体断言，当前未逐方法核实，不作既定事实。下一步读ItemPresellService、两类消息生产者及订单端接口，核对禁用/终止顺序和补发边界。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-92BCA56C4C24": "080306bd982c2ee77e74b013347bdaba189c269d42d910e03b0855c49b3eca86"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "080306bd982c2ee77e74b013347bdaba189c269d42d910e03b0855c49b3eca86"
+    },
+    "COV-974FE851C187": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "974FE851C1872580F1192ACFDC8768CB9193DD411ACCD11F60049CA9273CED18",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-DB8B6DEFAE88：审阅Consumer供应协同候选的拒收段，对照已读SupplyRejectFromEcErpHandler、本地SupplyRejectApiImpl和SQL。真实顺序是拒收主/明细→入库关联或补充→入库累计→订单明细→订单汇总，与候选简图的省略/顺序不完全相同；增量SQL不等于幂等。仅拒收样例纳SP-REJECT-001；签章自动驳回、供应商名称跨表一致、ERP整链等仍需逐入口核验。",
+      "review_status": "promoted",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-974FE851C187": "82159659d05047848e5a16f6488e6e0ad22a683b34a5edf5be99668655ceef34"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "82159659d05047848e5a16f6488e6e0ad22a683b34a5edf5be99668655ceef34"
+    },
+    "COV-A946BD32CB79": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A946BD32CB793C63326F25194948F57429F930377AADC9685CCA0C3D08CBF6A1",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-0CBCA2FA7A86：审阅Web根页的统一校验、库存状态和运费复用图；这只是跨子模块导航，页面的完整采购入库→销售→退货及统一核心服务称谓不足以证明连接。现卡只承接Web仓库校验和超时批审样例，剩余图边需按具体provider/consumer独立追踪。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-A946BD32CB79": "4c78209a8f848c22812cd1866b37c90015112341742a790ddc6ad620c86bc963"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "4c78209a8f848c22812cd1866b37c90015112341742a790ddc6ad620c86bc963"
+    },
+    "COV-C3624E9E2F3D": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C3624E9E2F3DDFF7A6C23F6862A6EAB425475556755A444A1BBA5421BCCC27D9",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "CAND-2F108A0E6094：审阅Web批量采购页的BullProurementService.handleIdData/handleNameData、数据中台匹配、最低价与精麻资质；属于独立匹配链，现有6卡没有核验三方豁免/单行异常隔离。下一步读上述方法和远端/consumer回写链，补独立匹配决策及失败处理规则。 已保留候选导航；Owner待指派，复核日期2026-10-19，待确认优先级后按具名入口扩展；未以生成页代替源码结论。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C3624E9E2F3D": "ee0ff661def6c7f9285e8e7efa71d07d138a88ab952c6a25eab6a9b98a1e463a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ee0ff661def6c7f9285e8e7efa71d07d138a88ab952c6a25eab6a9b98a1e463a"
+    },
+    "COV-D12D25244B0F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D12D25244B0F61B1BB3DD19A77F5AB5021CC71E2B8FDE250B5DA7ACF5048E7BC",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "普通syncSend吞发送异常/失败状态，生产者true不能确认broker接受。价格批次、渠道与品牌局部catch可能终止本次剩余通知；本卡未找到统一补偿证明，需按变更入口补交付核验。 当前源码路径及风险边界已确认，未证明运行事故或修复。下一步执行对应矩阵场景并核对外围结果；Owner待指派，复核2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D12D25244B0F": "aeabff314d90e048264601f8667b964f690c81d40cafa1c49f02e101140e418a"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "aeabff314d90e048264601f8667b964f690c81d40cafa1c49f02e101140e418a"
+    },
+    "COV-E1B11158C7D7": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E1B11158C7D7FB2836CBB4D9B6E664AACE3C353FEA4EFC01BA9A80319BE41203",
+      "gap_type": "candidate_not_promoted",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "候选仅25个预售/到货文件索引，无已生成页面；当前六卡没有逐方法核验ItemPreSellApiImpl/ItemPresellService及到货监听、库存恢复，不把类清单当现成规则。下一步与inventory边界核对并建预售状态/补偿卡；Owner待指派，复核2026-10-19。",
+      "review_status": "deferred",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E1B11158C7D7": "fcde02b3008e68747a19386107aad91b307eae0574704770d1df24668460cd19"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "fcde02b3008e68747a19386107aad91b307eae0574704770d1df24668460cd19"
+    },
+    "COV-E7C377362D7F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E7C377362D7F18942DCB061752BF7F314BA7A51D747F6F3F12D2E5E521A36F6D",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "批审不再校验候选条件，存在筛选后状态变化风险。建单返回失败可被忽略，Web也不检查批审返回值；任务正常返回不能证明全部退库单生成。远端库存、框架调度和退库后续交付未验证。 当前源码路径及风险边界已确认，未证明运行事故或修复。下一步执行对应矩阵场景并核对外围结果；Owner待指派，复核2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E7C377362D7F": "09f1cd98d1073bf49ac4c328f592e4f6dbe0c0087bb430ea2ab176802af6f025"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "09f1cd98d1073bf49ac4c328f592e4f6dbe0c0087bb430ea2ab176802af6f025"
+    },
+    "COV-E8349259C06E": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E8349259C06ED35A72A2C2374B420590B3F168917BA600BE9C081195C25AF218",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "缺参数会跳过相应校验；反射执行异常进入循环外catch并形成通用错误，不能等同全部校验已完成。远端调用、空数据和调用前配置读取异常需分别验证。 当前源码路径及风险边界已确认，未证明运行事故或修复。下一步执行对应矩阵场景并核对外围结果；Owner待指派，复核2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E8349259C06E": "ff09c745f68905876ce3b947a3891719fb4c467c3077a7a719a88fc0e3cba28d"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "ff09c745f68905876ce3b947a3891719fb4c467c3077a7a719a88fc0e3cba28d"
+    },
+    "COV-F3AEAF2FF0F1": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "F3AEAF2FF0F119517815A7FEEC513AACC46B21CC5F8305F953080B839F00CFB0",
+      "gap_type": "open_item",
+      "history": [],
+      "needs_recheck": false,
+      "notes": "主体吞掉Exception并返回失败，先前写入是否回滚取决于实际事务/下层异常标记；方法前段try外异常另行传播。qry跨组复用，仅配置组setCheckUserId，未配置组没有清空该值，存在继承上组审核人风险；需混合分组测试，运行结果未验证。 当前源码路径及风险边界已确认，未证明运行事故或修复。下一步执行对应矩阵场景并核对外围结果；Owner待指派，复核2026-10-19。",
+      "review_status": "confirmed",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F3AEAF2FF0F1": "813f8513730ba683dd9ca1b9ea70ab4bd51743d2d649fd7816963c8bba0c0236"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "813f8513730ba683dd9ca1b9ea70ab4bd51743d2d649fd7816963c8bba0c0236"
+    }
+  },
+  "retired_gaps": {
+    "COV-05EFFFA2298B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "05EFFFA2298B98692C80F1E40D4AA65D93C3079D8C29E32300B6F3AE843F5174",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "05EFFFA2298B98692C80F1E40D4AA65D93C3079D8C29E32300B6F3AE843F5174",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-05EFFFA2298B": "4b5ea45650840b0919c963b939ff539773faebba8f6b103f6d3047fb77e5df6c",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java": "c407373d4964fc801be0a085c68acca4ef74411c005e7abb0baa7398d3dc859d",
+            "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "4b5ea45650840b0919c963b939ff539773faebba8f6b103f6d3047fb77e5df6c"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java'] 正式release后复查：revision 9 的 SP-RETURN-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-05EFFFA2298B": "4b5ea45650840b0919c963b939ff539773faebba8f6b103f6d3047fb77e5df6c",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanApiImpl.java": "c407373d4964fc801be0a085c68acca4ef74411c005e7abb0baa7398d3dc859d",
+        "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "4b5ea45650840b0919c963b939ff539773faebba8f6b103f6d3047fb77e5df6c"
+    },
+    "COV-0A74B3C3654C": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "0A74B3C3654C451033CBEAED083892E51328C8C33BE53E6C1114FA26037C4643",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "0A74B3C3654C451033CBEAED083892E51328C8C33BE53E6C1114FA26037C4643",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemBaseInfoSyncEsListener.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-0A74B3C3654C": "a29cdff9142991c814176425a02f2009b9caa790930720a32be10d8a6b45e28e",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemBaseInfoSyncEsListener.java": "27dfcfb761440b19eb753180cfccd75d8a0118c71da937b14c2dc4c375343e3a",
+            "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a29cdff9142991c814176425a02f2009b9caa790930720a32be10d8a6b45e28e"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemBaseInfoSyncEsListener.java'] 正式release后复查：revision 9 的 SP-NOTIFY-001 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemBaseInfoSyncEsListener.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-0A74B3C3654C": "a29cdff9142991c814176425a02f2009b9caa790930720a32be10d8a6b45e28e",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/core/ItemBaseInfoSyncEsListener.java": "27dfcfb761440b19eb753180cfccd75d8a0118c71da937b14c2dc4c375343e3a",
+        "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a29cdff9142991c814176425a02f2009b9caa790930720a32be10d8a6b45e28e"
+    },
+    "COV-1615448BF5AF": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "1615448BF5AFB09965A04E17B65E6C50C0C02A357CE01A73AA58B33B41D1A4F3",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "1615448BF5AFB09965A04E17B65E6C50C0C02A357CE01A73AA58B33B41D1A4F3",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-1615448BF5AF": "14ef8cb50e737465632b6ab0ca61ed6c348e9faa7e1bae152908d5a1db83782f",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml": "47702790416b570566d9b14706259171e5e05955abcd7f1181343cda840a2b7c",
+            "rules/SP-SUPPLY-001.md": "d615b36c005c142b21e1c752b0eecfb0eac87c8ed35049142c4ee9abee991aef"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "14ef8cb50e737465632b6ab0ca61ed6c348e9faa7e1bae152908d5a1db83782f"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml'] 正式release后复查：revision 9 的 SP-SUPPLY-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-1615448BF5AF": "14ef8cb50e737465632b6ab0ca61ed6c348e9faa7e1bae152908d5a1db83782f",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyAuditorMapper.xml": "47702790416b570566d9b14706259171e5e05955abcd7f1181343cda840a2b7c",
+        "rules/SP-SUPPLY-001.md": "d615b36c005c142b21e1c752b0eecfb0eac87c8ed35049142c4ee9abee991aef"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "14ef8cb50e737465632b6ab0ca61ed6c348e9faa7e1bae152908d5a1db83782f"
+    },
+    "COV-288E1A3971A0": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "288E1A3971A0311E4AD2DF03DAC7E7E6CCCB276552701BDCC898867557A4DE01",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "288E1A3971A0311E4AD2DF03DAC7E7E6CCCB276552701BDCC898867557A4DE01",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-002.md', 'item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidInvokeService.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-288E1A3971A0": "56b89cd584575ae3efe91bcf93a83dc82423d213b415c5df46f7edf4567f1597",
+            "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidInvokeService.java": "f87e614905ee91e3d782d5c2ae8d48f7af6bfe8eeb564be5957f3f681cbb2fb8",
+            "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "56b89cd584575ae3efe91bcf93a83dc82423d213b415c5df46f7edf4567f1597"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-002.md', 'item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidInvokeService.java'] 正式release后复查：revision 9 的 SP-SUPPLY-002 evidence已包含 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidInvokeService.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-288E1A3971A0": "56b89cd584575ae3efe91bcf93a83dc82423d213b415c5df46f7edf4567f1597",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidInvokeService.java": "f87e614905ee91e3d782d5c2ae8d48f7af6bfe8eeb564be5957f3f681cbb2fb8",
+        "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "56b89cd584575ae3efe91bcf93a83dc82423d213b415c5df46f7edf4567f1597"
+    },
+    "COV-317B013508E9": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "317B013508E94CC806086D6E152DE1853F4E0E748C27B9661FBC4E9FBB4D5E75",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "317B013508E94CC806086D6E152DE1853F4E0E748C27B9661FBC4E9FBB4D5E75",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-002.md', 'item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/supplyplanmanage/remote/SupplyValidApiClient.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-317B013508E9": "0064c81bd6e38283856b52d96ad83211f688367b95c5bbbb15e16b4c1fe4f955",
+            "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/supplyplanmanage/remote/SupplyValidApiClient.java": "e0418558ebe3ba859b504a5daa0062b531339e820daf4726bf05a79f56383b72",
+            "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "0064c81bd6e38283856b52d96ad83211f688367b95c5bbbb15e16b4c1fe4f955"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-002.md', 'item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/supplyplanmanage/remote/SupplyValidApiClient.java'] 正式release后复查：revision 9 的 SP-SUPPLY-002 evidence已包含 item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/supplyplanmanage/remote/SupplyValidApiClient.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-317B013508E9": "0064c81bd6e38283856b52d96ad83211f688367b95c5bbbb15e16b4c1fe4f955",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/supplyplanmanage/remote/SupplyValidApiClient.java": "e0418558ebe3ba859b504a5daa0062b531339e820daf4726bf05a79f56383b72",
+        "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "0064c81bd6e38283856b52d96ad83211f688367b95c5bbbb15e16b4c1fe4f955"
+    },
+    "COV-34E3064296B1": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "34E3064296B19E0A3E3D49E6FC69126E356039641FEA0CA46B13536B5B7C0AA6",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "34E3064296B19E0A3E3D49E6FC69126E356039641FEA0CA46B13536B5B7C0AA6",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-34E3064296B1": "dbf493a64f17a9d5491f95e9b8218c12ba21f870cb189d78f5ba6c2baad95721",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java": "f1fd1e13cb8f58ac13cd32c4c00f34a719d8dd0b6bc4c519163d3367f8983b5c",
+            "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "dbf493a64f17a9d5491f95e9b8218c12ba21f870cb189d78f5ba6c2baad95721"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java'] 正式release后复查：revision 9 的 SP-FREIGHT-001 evidence已包含 item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-34E3064296B1": "dbf493a64f17a9d5491f95e9b8218c12ba21f870cb189d78f5ba6c2baad95721",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/listener/ReadyEventListener.java": "f1fd1e13cb8f58ac13cd32c4c00f34a719d8dd0b6bc4c519163d3367f8983b5c",
+        "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "dbf493a64f17a9d5491f95e9b8218c12ba21f870cb189d78f5ba6c2baad95721"
+    },
+    "COV-3EAC587C241A": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "3EAC587C241A5CB04688405DC2470F4AD6C1A009183BE4245D90454D8CB317FF",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "3EAC587C241A5CB04688405DC2470F4AD6C1A009183BE4245D90454D8CB317FF",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-REJECT-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-3EAC587C241A": "3c05c3ef7fff3b6c0633e52ffc1787182714bea3bec1e7d3c3f3216111395f21",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java": "8dbc8373138b6b10429c8ca29caaa255d697dd14dc8961e1646609300ba2b5ef",
+            "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "3c05c3ef7fff3b6c0633e52ffc1787182714bea3bec1e7d3c3f3216111395f21"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-REJECT-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java'] 正式release后复查：revision 9 的 SP-REJECT-001 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-3EAC587C241A": "3c05c3ef7fff3b6c0633e52ffc1787182714bea3bec1e7d3c3f3216111395f21",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/supplyplanmanage/service/SupplyRejectApiImpl.java": "8dbc8373138b6b10429c8ca29caaa255d697dd14dc8961e1646609300ba2b5ef",
+        "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "3c05c3ef7fff3b6c0633e52ffc1787182714bea3bec1e7d3c3f3216111395f21"
+    },
+    "COV-43F1722738FF": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "43F1722738FFB3AEE29EC8DE61553E612CA702B9B20F3B4BDC82350ED006AD4E",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "43F1722738FFB3AEE29EC8DE61553E612CA702B9B20F3B4BDC82350ED006AD4E",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-43F1722738FF": "6603cafa10c42882c317f496c65a7280c44e1304d7f0799916723a9b216ab37f",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java": "a4298c17be5e1b9ad4c2ec2b41ae3c17bf6f8fc8d2c7b3d3b2a336b9d3c755bf",
+            "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "6603cafa10c42882c317f496c65a7280c44e1304d7f0799916723a9b216ab37f"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java'] 正式release后复查：revision 9 的 SP-NOTIFY-001 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-43F1722738FF": "6603cafa10c42882c317f496c65a7280c44e1304d7f0799916723a9b216ab37f",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java": "a4298c17be5e1b9ad4c2ec2b41ae3c17bf6f8fc8d2c7b3d3b2a336b9d3c755bf",
+        "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "6603cafa10c42882c317f496c65a7280c44e1304d7f0799916723a9b216ab37f"
+    },
+    "COV-4D6B03AAB1B3": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "4D6B03AAB1B36EE7797AAB4E177B58AFAD34DEF260237AB58756C53193F386C7",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "4D6B03AAB1B36EE7797AAB4E177B58AFAD34DEF260237AB58756C53193F386C7",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-002.md', 'item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/OrderValidMethodEnum.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-4D6B03AAB1B3": "427e7e5cee778fc66e39e2c0a7d4872df37e9bbfdfa939d88e3e8e7da0c831a3",
+            "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/OrderValidMethodEnum.java": "34af8cf0a106d744f9a3619c692ea9c04a2e4af3681e48baa806b15405792c9b",
+            "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "427e7e5cee778fc66e39e2c0a7d4872df37e9bbfdfa939d88e3e8e7da0c831a3"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-002.md', 'item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/OrderValidMethodEnum.java'] 正式release后复查：revision 9 的 SP-SUPPLY-002 evidence已包含 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/OrderValidMethodEnum.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-4D6B03AAB1B3": "427e7e5cee778fc66e39e2c0a7d4872df37e9bbfdfa939d88e3e8e7da0c831a3",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/OrderValidMethodEnum.java": "34af8cf0a106d744f9a3619c692ea9c04a2e4af3681e48baa806b15405792c9b",
+        "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "427e7e5cee778fc66e39e2c0a7d4872df37e9bbfdfa939d88e3e8e7da0c831a3"
+    },
+    "COV-594EB01CE04F": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "594EB01CE04FAC2C2BA7711F6F99E709185A27870863B82D6D2272FEF6D933B8",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "594EB01CE04FAC2C2BA7711F6F99E709185A27870863B82D6D2272FEF6D933B8",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-002.md', 'item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidService.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-594EB01CE04F": "47082becab367086529e5cb1658e7bf1830d56ce0256b98fc36521586f93b0f7",
+            "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidService.java": "71c0a1d62f6bc74233bd7e94b0d77c991e3ecbf9efbccec9425030484af3562d",
+            "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "47082becab367086529e5cb1658e7bf1830d56ce0256b98fc36521586f93b0f7"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-002.md', 'item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidService.java'] 正式release后复查：revision 9 的 SP-SUPPLY-002 evidence已包含 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidService.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-594EB01CE04F": "47082becab367086529e5cb1658e7bf1830d56ce0256b98fc36521586f93b0f7",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyValidService.java": "71c0a1d62f6bc74233bd7e94b0d77c991e3ecbf9efbccec9425030484af3562d",
+        "rules/SP-SUPPLY-002.md": "a676c71e237ab1601969685f7cf70e5a5df1476f6965f240ab614cc4336decac"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "47082becab367086529e5cb1658e7bf1830d56ce0256b98fc36521586f93b0f7"
+    },
+    "COV-5F5F15040E22": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "5F5F15040E22F33777C9175DD3D857BE6FDDD02BEE9B9CE7ABB7717808D02C88",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "5F5F15040E22F33777C9175DD3D857BE6FDDD02BEE9B9CE7ABB7717808D02C88",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-5F5F15040E22": "2529d118145015e498d6b56a971b004ded5252e4d7a0e72c6fd6632bcb37bf99",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java": "8ffe25f1bb20bee68dc73356233455bd4bdf3fc2b7ba4d049d15064921f8c4ca",
+            "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "2529d118145015e498d6b56a971b004ded5252e4d7a0e72c6fd6632bcb37bf99"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java'] 正式release后复查：revision 9 的 SP-RETURN-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-5F5F15040E22": "2529d118145015e498d6b56a971b004ded5252e4d7a0e72c6fd6632bcb37bf99",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnDetailApiImpl.java": "8ffe25f1bb20bee68dc73356233455bd4bdf3fc2b7ba4d049d15064921f8c4ca",
+        "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2529d118145015e498d6b56a971b004ded5252e4d7a0e72c6fd6632bcb37bf99"
+    },
+    "COV-7EA029282A20": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "7EA029282A20017747E74C821193C9A86656BA301A07B3002FE0D21D9D30353F",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "7EA029282A20017747E74C821193C9A86656BA301A07B3002FE0D21D9D30353F",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-7EA029282A20": "06553e3c0a99506f64044b7a41daf056034cfe75dfbc3e012001c6a957ba806a",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java": "c56d2cef99f5e04fd7f368438d04dbb5ed69cf1c829bbd4411fb899af62e84d8",
+            "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "06553e3c0a99506f64044b7a41daf056034cfe75dfbc3e012001c6a957ba806a"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java'] 正式release后复查：revision 9 的 SP-NOTIFY-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-7EA029282A20": "06553e3c0a99506f64044b7a41daf056034cfe75dfbc3e012001c6a957ba806a",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/MqSendMsgUtil.java": "c56d2cef99f5e04fd7f368438d04dbb5ed69cf1c829bbd4411fb899af62e84d8",
+        "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "06553e3c0a99506f64044b7a41daf056034cfe75dfbc3e012001c6a957ba806a"
+    },
+    "COV-867E17389C47": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "867E17389C473BBAA56A1C984601CE6D2B92C03DC86FA6DCAC49699D3CD7C963",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "867E17389C473BBAA56A1C984601CE6D2B92C03DC86FA6DCAC49699D3CD7C963",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-REJECT-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-867E17389C47": "5c3cd26cb398b7b09c60139191b68143a8c8022b9c894225c0b37d7abc09c99a",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml": "7a8b1f8c6f2498970e9b9a7fd24c6f3cef38fba82fbb1841e9b2dcb710172c99",
+            "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "5c3cd26cb398b7b09c60139191b68143a8c8022b9c894225c0b37d7abc09c99a"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-REJECT-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml'] 正式release后复查：revision 9 的 SP-REJECT-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-867E17389C47": "5c3cd26cb398b7b09c60139191b68143a8c8022b9c894225c0b37d7abc09c99a",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml": "7a8b1f8c6f2498970e9b9a7fd24c6f3cef38fba82fbb1841e9b2dcb710172c99",
+        "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "5c3cd26cb398b7b09c60139191b68143a8c8022b9c894225c0b37d7abc09c99a"
+    },
+    "COV-93749C0CB0E4": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "93749C0CB0E4B80996EA784B1B9BE19A8C237C2CA5B7FD73FC706E476374D2B9",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "93749C0CB0E4B80996EA784B1B9BE19A8C237C2CA5B7FD73FC706E476374D2B9",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-93749C0CB0E4": "62f75d07dc1491d4424d538d5a961db608a18b9cd5fb1e264d734ccfd8c5a643",
+            "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java": "aa287b054f70a05e3d20f4a764b5a0cd6bc7b361605c431fde8d338b04b524f7",
+            "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "62f75d07dc1491d4424d538d5a961db608a18b9cd5fb1e264d734ccfd8c5a643"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java'] 正式release后复查：revision 9 的 SP-RETURN-001 evidence已包含 item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-93749C0CB0E4": "62f75d07dc1491d4424d538d5a961db608a18b9cd5fb1e264d734ccfd8c5a643",
+        "item2/jzt-item-web/jzt-item-app/src/main/java/com/jzt/zhcai/item/returnOrder/service/ItemReturnPlanService.java": "aa287b054f70a05e3d20f4a764b5a0cd6bc7b361605c431fde8d338b04b524f7",
+        "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "62f75d07dc1491d4424d538d5a961db608a18b9cd5fb1e264d734ccfd8c5a643"
+    },
+    "COV-96FD52ACD915": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "96FD52ACD91541FFC2EC4D24846386E5AA30A73800DD9ECA51D4E9491F40D0E4",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "96FD52ACD91541FFC2EC4D24846386E5AA30A73800DD9ECA51D4E9491F40D0E4",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-96FD52ACD915": "09f5d93a1414a930631b15801de32e090e590ff0eedc7560cd3212711c22ec2c",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java": "3e19356a30b1f91388476ef7105acacd074d4fc5cb4ba7be6530bdde5a320bb6",
+            "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "09f5d93a1414a930631b15801de32e090e590ff0eedc7560cd3212711c22ec2c"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java'] 正式release后复查：revision 9 的 SP-FREIGHT-001 evidence已包含 item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-96FD52ACD915": "09f5d93a1414a930631b15801de32e090e590ff0eedc7560cd3212711c22ec2c",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/freight/service/impl/ItemStoreFreightStrategyServiceImpl.java": "3e19356a30b1f91388476ef7105acacd074d4fc5cb4ba7be6530bdde5a320bb6",
+        "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "09f5d93a1414a930631b15801de32e090e590ff0eedc7560cd3212711c22ec2c"
+    },
+    "COV-A34287CB7F18": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "A34287CB7F18799C167BA59F8AD2E8A497E00E58DF0B953E90922C49EEEC9DDD",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "A34287CB7F18799C167BA59F8AD2E8A497E00E58DF0B953E90922C49EEEC9DDD",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-A34287CB7F18": "c40209955a4cdc0233cbc6de5a18f636a641782f89272ce15a9dadb6ac125352",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java": "d3f80436be84e6d6dcd0cd6ef1736e5c7d1732f6e85559b18436787ef9da95d3",
+            "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "c40209955a4cdc0233cbc6de5a18f636a641782f89272ce15a9dadb6ac125352"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java'] 正式release后复查：revision 9 的 SP-NOTIFY-001 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-A34287CB7F18": "c40209955a4cdc0233cbc6de5a18f636a641782f89272ce15a9dadb6ac125352",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/MqSendMsgUtil.java": "d3f80436be84e6d6dcd0cd6ef1736e5c7d1732f6e85559b18436787ef9da95d3",
+        "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "c40209955a4cdc0233cbc6de5a18f636a641782f89272ce15a9dadb6ac125352"
+    },
+    "COV-B45332905597": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B45332905597C3DA4B4F05ED82B72BC946FF09D0FCD8893A352AC14605473911",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "B45332905597C3DA4B4F05ED82B72BC946FF09D0FCD8893A352AC14605473911",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-B45332905597": "cde52ad60ac24d8d698b31e16a54e70b43d6a3f67d6ba8920ad04162894ea525",
+            "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java": "fa0edb74523a1ba1bd73c346a96519f9c63e03fb6631b38e01f4f0fd10859d1d",
+            "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "cde52ad60ac24d8d698b31e16a54e70b43d6a3f67d6ba8920ad04162894ea525"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java'] 正式release后复查：revision 9 的 SP-FREIGHT-001 evidence已包含 item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-B45332905597": "cde52ad60ac24d8d698b31e16a54e70b43d6a3f67d6ba8920ad04162894ea525",
+        "item-front/item-front-server/item-front-service/src/main/java/com/jzt/zhcai/item/front/application/mq/handler/ItemStoreFreightStrateryToRedisFanoutHandler.java": "fa0edb74523a1ba1bd73c346a96519f9c63e03fb6631b38e01f4f0fd10859d1d",
+        "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "cde52ad60ac24d8d698b31e16a54e70b43d6a3f67d6ba8920ad04162894ea525"
+    },
+    "COV-B999B8A0D807": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "B999B8A0D80795CA1CFD7FBF7068C8433A3E79995CFC5B12333F8CACBEC22266",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "B999B8A0D80795CA1CFD7FBF7068C8433A3E79995CFC5B12333F8CACBEC22266",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-REJECT-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-B999B8A0D807": "9e78cef9e98361518640ae01593963bf581f9d8baa0d5f08e2cbdf4be07a8655",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml": "2e0c0965d66e03cbd996e17c66e551573961f71e0911ef90bbb5c51d809f0a68",
+            "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "9e78cef9e98361518640ae01593963bf581f9d8baa0d5f08e2cbdf4be07a8655"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-REJECT-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml'] 正式release后复查：revision 9 的 SP-REJECT-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-B999B8A0D807": "9e78cef9e98361518640ae01593963bf581f9d8baa0d5f08e2cbdf4be07a8655",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyStockDetailMapper.xml": "2e0c0965d66e03cbd996e17c66e551573961f71e0911ef90bbb5c51d809f0a68",
+        "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "9e78cef9e98361518640ae01593963bf581f9d8baa0d5f08e2cbdf4be07a8655"
+    },
+    "COV-BB5879EDA057": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "BB5879EDA057225884FFCCE4681D8C1B2D9B47D98B6EC16B2CDC7C4946AD8C55",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "BB5879EDA057225884FFCCE4681D8C1B2D9B47D98B6EC16B2CDC7C4946AD8C55",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-BB5879EDA057": "12de771f75afa8a14e5eb2d73bfb316219d4792ae0b27a13f6bccbada5557a01",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "12de771f75afa8a14e5eb2d73bfb316219d4792ae0b27a13f6bccbada5557a01"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java'] 正式release后复查：revision 9 的 SP-NOTIFY-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-BB5879EDA057": "12de771f75afa8a14e5eb2d73bfb316219d4792ae0b27a13f6bccbada5557a01",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+        "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "12de771f75afa8a14e5eb2d73bfb316219d4792ae0b27a13f6bccbada5557a01"
+    },
+    "COV-C3B5B65CA765": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C3B5B65CA7659ED28415A393D10827D9531F299D22329D42154C224113608FC4",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C3B5B65CA7659ED28415A393D10827D9531F299D22329D42154C224113608FC4",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-C3B5B65CA765": "e531677eecb395e5914ad1460151094b13456e46df8d627c58a68b46d2267ccd",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml": "7a8b1f8c6f2498970e9b9a7fd24c6f3cef38fba82fbb1841e9b2dcb710172c99",
+            "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "e531677eecb395e5914ad1460151094b13456e46df8d627c58a68b46d2267ccd"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml'] 正式release后复查：revision 9 的 SP-RETURN-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C3B5B65CA765": "e531677eecb395e5914ad1460151094b13456e46df8d627c58a68b46d2267ccd",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/supplyplanmanage/SupplyOrderMapper.xml": "7a8b1f8c6f2498970e9b9a7fd24c6f3cef38fba82fbb1841e9b2dcb710172c99",
+        "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "e531677eecb395e5914ad1460151094b13456e46df8d627c58a68b46d2267ccd"
+    },
+    "COV-C575C837ED11": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C575C837ED118A296F03AD1D805B85FD10C58351127BE4F2A12BD88CD299843C",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C575C837ED118A296F03AD1D805B85FD10C58351127BE4F2A12BD88CD299843C",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPriceChangeSendPurchaseRocketService.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-C575C837ED11": "3d67561f03093f827a0690adfd64524225eedec2027f654e205abb514b03f2f8",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPriceChangeSendPurchaseRocketService.java": "d897b150033b7306af1daa77180437fb48294403f4baf80455077515e8b2e7e0",
+            "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "3d67561f03093f827a0690adfd64524225eedec2027f654e205abb514b03f2f8"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPriceChangeSendPurchaseRocketService.java'] 正式release后复查：revision 9 的 SP-NOTIFY-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPriceChangeSendPurchaseRocketService.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C575C837ED11": "3d67561f03093f827a0690adfd64524225eedec2027f654e205abb514b03f2f8",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemPriceChangeSendPurchaseRocketService.java": "d897b150033b7306af1daa77180437fb48294403f4baf80455077515e8b2e7e0",
+        "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "3d67561f03093f827a0690adfd64524225eedec2027f654e205abb514b03f2f8"
+    },
+    "COV-C783D748C586": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "C783D748C5869F61570EFBE64C1EF207D87C220AA8EB96FB55B49C4D7E0C31CF",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "C783D748C5869F61570EFBE64C1EF207D87C220AA8EB96FB55B49C4D7E0C31CF",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-C783D748C586": "a3302b8febe8430ee0eaa600bd50f88c8354007b892fa57d1a3f49c079798eca",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java": "0fdb957f6bffb7e3e3d9c20c5a7cf0dcb7df6bbd67694c40637d01e8428acde2",
+            "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "a3302b8febe8430ee0eaa600bd50f88c8354007b892fa57d1a3f49c079798eca"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java'] 正式release后复查：revision 9 的 SP-FREIGHT-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-C783D748C586": "a3302b8febe8430ee0eaa600bd50f88c8354007b892fa57d1a3f49c079798eca",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/mq/service/ItemStoreFreightStrateryToRedisFanoutService.java": "0fdb957f6bffb7e3e3d9c20c5a7cf0dcb7df6bbd67694c40637d01e8428acde2",
+        "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "a3302b8febe8430ee0eaa600bd50f88c8354007b892fa57d1a3f49c079798eca"
+    },
+    "COV-D304F6422BA4": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D304F6422BA49A2927A3E0487210609BFB4689237A39AD3CF5B822977819D6D3",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D304F6422BA49A2927A3E0487210609BFB4689237A39AD3CF5B822977819D6D3",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-D304F6422BA4": "8203b6ad6d21563028c594dd93198fc6028a5d4aa3002bc16f7894f3da36df10",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml": "32914c6470a748992f9d4351c3afa0b585feb841d77d828ee1ce5cd2fff20153",
+            "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "8203b6ad6d21563028c594dd93198fc6028a5d4aa3002bc16f7894f3da36df10"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-FREIGHT-001.md', 'item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml'] 正式release后复查：revision 9 的 SP-FREIGHT-001 evidence已包含 item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D304F6422BA4": "8203b6ad6d21563028c594dd93198fc6028a5d4aa3002bc16f7894f3da36df10",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/resources/mapper/freight/ItemStoreFreightStrategyMapper.xml": "32914c6470a748992f9d4351c3afa0b585feb841d77d828ee1ce5cd2fff20153",
+        "rules/SP-FREIGHT-001.md": "bf9adc3c6ce23675124a7284c2bab6ea84ba9866d31225a8d9d39647aa6764ca"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "8203b6ad6d21563028c594dd93198fc6028a5d4aa3002bc16f7894f3da36df10"
+    },
+    "COV-D58AB98E8619": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D58AB98E861963DE63E0BA09C08F1C259B57F4EBD4032BD9551B48899C1F2431",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D58AB98E861963DE63E0BA09C08F1C259B57F4EBD4032BD9551B48899C1F2431",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-D58AB98E8619": "80b61081edfbff20087655a2e5ec4e96794e54866c38845519227a0d3493d96b",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java": "2b15e16baa8dbb114f56902600df046dc15a734d1dd592799593e6289da6b46b",
+            "rules/SP-SUPPLY-001.md": "d615b36c005c142b21e1c752b0eecfb0eac87c8ed35049142c4ee9abee991aef"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "80b61081edfbff20087655a2e5ec4e96794e54866c38845519227a0d3493d96b"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-SUPPLY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java'] 正式release后复查：revision 9 的 SP-SUPPLY-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D58AB98E8619": "80b61081edfbff20087655a2e5ec4e96794e54866c38845519227a0d3493d96b",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/supplyplanmanage/service/SupplyOrderGenerateApiImpl.java": "2b15e16baa8dbb114f56902600df046dc15a734d1dd592799593e6289da6b46b",
+        "rules/SP-SUPPLY-001.md": "d615b36c005c142b21e1c752b0eecfb0eac87c8ed35049142c4ee9abee991aef"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "80b61081edfbff20087655a2e5ec4e96794e54866c38845519227a0d3493d96b"
+    },
+    "COV-D77B39D0F4AE": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "D77B39D0F4AEC2EC96AD6CC3023C3E2E1D76D4A3C6599220697ED09C0D7180A1",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "D77B39D0F4AEC2EC96AD6CC3023C3E2E1D76D4A3C6599220697ED09C0D7180A1",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-D77B39D0F4AE": "2374bb5701b07f9b536afac8df3ad9e23ec2c1a81cec41062e7528de49bb4f7d",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java": "e501aef23b8276a0087c317673fd19631d789c60645d4d8d6486dd91ce8c76d2",
+            "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "2374bb5701b07f9b536afac8df3ad9e23ec2c1a81cec41062e7528de49bb4f7d"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java'] 正式release后复查：revision 9 的 SP-NOTIFY-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-D77B39D0F4AE": "2374bb5701b07f9b536afac8df3ad9e23ec2c1a81cec41062e7528de49bb4f7d",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStorePriceApiImpl.java": "e501aef23b8276a0087c317673fd19631d789c60645d4d8d6486dd91ce8c76d2",
+        "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "2374bb5701b07f9b536afac8df3ad9e23ec2c1a81cec41062e7528de49bb4f7d"
+    },
+    "COV-E484F3B0FE9B": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "E484F3B0FE9BBDC1FC45E9470013EAE5744EE04F5E1F69398FC35B24E23C6250",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "E484F3B0FE9BBDC1FC45E9470013EAE5744EE04F5E1F69398FC35B24E23C6250",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-REJECT-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-E484F3B0FE9B": "d8932712012c572c1acf9885d2ad8b58ef79dfab49f0ac1937c418632228751b",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java": "908974c6c79eadab5111002d5eb10366c4fd9ae7bb10f478a12791e29da52ed2",
+            "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "d8932712012c572c1acf9885d2ad8b58ef79dfab49f0ac1937c418632228751b"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-REJECT-001.md', 'jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java'] 正式release后复查：revision 9 的 SP-REJECT-001 evidence已包含 jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-E484F3B0FE9B": "d8932712012c572c1acf9885d2ad8b58ef79dfab49f0ac1937c418632228751b",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/mq/handler/SupplyRejectFromEcErpHandler.java": "908974c6c79eadab5111002d5eb10366c4fd9ae7bb10f478a12791e29da52ed2",
+        "rules/SP-REJECT-001.md": "2390f19ead397499d4001e6804794b5542822a78710b3501ff19c98ed7d32e30"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "d8932712012c572c1acf9885d2ad8b58ef79dfab49f0ac1937c418632228751b"
+    },
+    "COV-EBFA3C9359D8": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "EBFA3C9359D8C7383957582F496E7A99FFA3F4C601B92E85229F27198EA7312D",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "EBFA3C9359D8C7383957582F496E7A99FFA3F4C601B92E85229F27198EA7312D",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-EBFA3C9359D8": "02da6769a31b69c1aeb00e3ac0e809f10801492e61ff1e7df3c77f1a068600fc",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java": "d73e004cc94d630c961b43a7604a3165e4f88cf2e6a44dc063bd4cb50d7f5392",
+            "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "02da6769a31b69c1aeb00e3ac0e809f10801492e61ff1e7df3c77f1a068600fc"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-NOTIFY-001.md', 'item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java'] 正式release后复查：revision 9 的 SP-NOTIFY-001 evidence已包含 item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-EBFA3C9359D8": "02da6769a31b69c1aeb00e3ac0e809f10801492e61ff1e7df3c77f1a068600fc",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemInfoChangeSendPurchaseRocketService.java": "d73e004cc94d630c961b43a7604a3165e4f88cf2e6a44dc063bd4cb50d7f5392",
+        "rules/SP-NOTIFY-001.md": "a53d898f3d4ec5b77e1b0a26aa67387f3c58e534d2b987574d14b67d83deb1c3"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "02da6769a31b69c1aeb00e3ac0e809f10801492e61ff1e7df3c77f1a068600fc"
+    },
+    "COV-F668A1A08533": {
+      "basis": "code",
+      "drift_sources": [],
+      "gap_key": "F668A1A08533A27EF0B21EF58CC9B03E46F54CBD8561946865197F4732A34F83",
+      "gap_type": "evidence_not_in_wiki_state",
+      "history": [
+        {
+          "basis": "code",
+          "drift_sources": [],
+          "gap_key": "F668A1A08533A27EF0B21EF58CC9B03E46F54CBD8561946865197F4732A34F83",
+          "gap_type": "evidence_not_in_wiki_state",
+          "needs_recheck": false,
+          "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java']",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "coverage.json#COV-F668A1A08533": "45b8b2921d805cb3cfbcb332248c721ad8cd525dab641444d41a34c318e5ea88",
+            "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "981147e2bc21cac84bde19b03302f7f15aa818b1d30c5060ce8082385f670377",
+            "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+          },
+          "reviewer": "Codex",
+          "source_gap_fingerprint": "45b8b2921d805cb3cfbcb332248c721ad8cd525dab641444d41a34c318e5ea88"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "该证据已逐入口读取并加入规则及四维assessment；当前发布基线尚未更新，差异确实存在。由主线程统一release后复核，不提前伪造已同步。证据：['rules/SP-RETURN-001.md', 'item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java'] 正式release后复查：revision 9 的 SP-RETURN-001 evidence已包含 item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java；此映射缺口已修复，源码及运行风险仍分别保留。",
+      "review_status": "resolved",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "coverage.json#COV-F668A1A08533": "45b8b2921d805cb3cfbcb332248c721ad8cd525dab641444d41a34c318e5ea88",
+        "item2/jzt-item-web/jzt-item-api/src/main/java/com/jzt/zhcai/item/common/xxljob/handler/XxlJobHandler.java": "981147e2bc21cac84bde19b03302f7f15aa818b1d30c5060ce8082385f670377",
+        "rules/SP-RETURN-001.md": "eae6fd78524bf711122b0e4e00c8ff5d4fef59d1d284c7aa2112032a4365070b"
+      },
+      "reviewer": "Codex",
+      "source_gap_fingerprint": "45b8b2921d805cb3cfbcb332248c721ad8cd525dab641444d41a34c318e5ea88"
+    }
+  },
+  "schema_version": 2,
+  "updated_at": "2026-09-20"
+}

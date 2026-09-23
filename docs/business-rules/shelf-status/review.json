@@ -1,0 +1,1619 @@
+{
+  "capability": {
+    "slug": "shelf-status",
+    "wiki_revision": 18
+  },
+  "rules": {
+    "SS-SHELF-001": {
+      "assessment": {
+        "change_summary": "复读CC ItemStoreInfoApiImpl 1806–1841行和ItemOperationThirdStoreInfoApiImpl 340–350行，明确商品上下架的兼容委派/前置校验/实际写入三个角色；只补首段业务概述，保留V2条件及无统一事务边界。 声明源码指纹全部与前次一致，未变化的细节沿用前次审校范围。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "复读CC ItemStoreInfoApiImpl 1806–1841行和ItemOperationThirdStoreInfoApiImpl 340–350行，明确商品上下架的兼容委派/前置校验/实际写入三个角色；只补首段业务概述，保留V2条件及无统一事务边界。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "rule",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：已分别核实接口、CC门面和third writer。B2B目标3才调用V2，空有效集成功不写；其他直接委托。纠正所有路径统一经过检查、V2成本倒挂必拦截及无关配置。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：writer的@Transactional整行已注释，实际依次写渠道/日志/操作信息和发消息；CC日志ES方法仅Kafka发送，不能证明全部回滚或下游一致。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：V2有效IDs先筛再writer再次过滤特管和指定开票。正常DB日志后发ES事件再操作时间/B2B通知；独立聚合不在writer内。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：空集合无写入、异常包装RuntimeException，新ZYT改变QO会影响后续；整体原子性、发送投递和并发效果未验证。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+            ],
+            "result": "confirmed"
+          }
+        ],
+        "reviewed_at": "2026-09-20",
+        "rule_id": "SS-SHELF-001",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+          "rules/SS-SHELF-001.md": "8ea54952360b2dba5e1d3952a1f0cae8dc9456e6e99885a8f6dc7c15a0d64132"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验 updateShelfStatus 统一底层入口 6 步事务执行逻辑、渠道与主表聚合更新及 MQ 通知。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "所有上下架操作最终汇聚到 updateShelfStatus，在一个事务中完成渠道状态更新、主表状态聚合、变更日志记录及事务后 MQ 发送。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "渠道状态变更与主表聚合状态更新在同一数据库事务中执行，确保多渠道与主表聚合一致性。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先更新或新增渠道记录，再重新计算主表状态并更新，写入变更日志，最后在事务后发出 MQ 消息。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "事务中任一步骤发生数据库或业务异常触发回滚，不产生部分生效状态。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "SS-SHELF-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "5a83050852e8c02cc2a45eb3650dc1bdd43aed0c5773ac8a5eb1d09b172d3bd5",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "843986f7db897d72fb291cb9753a9ad9b988daa4cf8698c48ec687f29fb66454",
+              "rules/SS-SHELF-001.md": "bf3d9348a90f9ef412368bb6a5054e86752f96112ee75f4a28829c8320963f5f"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "5a83050852e8c02cc2a45eb3650dc1bdd43aed0c5773ac8a5eb1d09b172d3bd5",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "843986f7db897d72fb291cb9753a9ad9b988daa4cf8698c48ec687f29fb66454",
+            "rules/SS-SHELF-001.md": "bf3d9348a90f9ef412368bb6a5054e86752f96112ee75f4a28829c8320963f5f"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        },
+        {
+          "assessment": {
+            "change_summary": "已分别核实接口、CC门面和third writer。B2B目标3才调用V2，空有效集成功不写；其他直接委托。纠正所有路径统一经过检查、V2成本倒挂必拦截及无关配置。 Codex源码审校，未进行业务运行验收。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "已分别核实接口、CC门面和third writer。B2B目标3才调用V2，空有效集成功不写；其他直接委托。纠正所有路径统一经过检查、V2成本倒挂必拦截及无关配置。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "writer的@Transactional整行已注释，实际依次写渠道/日志/操作信息和发消息；CC日志ES方法仅Kafka发送，不能证明全部回滚或下游一致。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "V2有效IDs先筛再writer再次过滤特管和指定开票。正常DB日志后发ES事件再操作时间/B2B通知；独立聚合不在writer内。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "空集合无写入、异常包装RuntimeException，新ZYT改变QO会影响后续；整体原子性、发送投递和并发效果未验证。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "SS-SHELF-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "rules/SS-SHELF-001.md": "274f36a033efcf549ef82a29d656d618f562bb0e3f2eca2f9156596ca44418ae"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SS-SHELF-001.md": "274f36a033efcf549ef82a29d656d618f562bb0e3f2eca2f9156596ca44418ae"
+          },
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        {
+          "assessment": {
+            "change_summary": "已分别核实接口、CC门面和third writer。B2B目标3才调用V2，空有效集成功不写；其他直接委托。纠正所有路径统一经过检查、V2成本倒挂必拦截及无关配置。 Codex源码审校，未进行业务运行验收。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "已分别核实接口、CC门面和third writer。B2B目标3才调用V2，空有效集成功不写；其他直接委托。纠正所有路径统一经过检查、V2成本倒挂必拦截及无关配置。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "writer的@Transactional整行已注释，实际依次写渠道/日志/操作信息和发消息；CC日志ES方法仅Kafka发送，不能证明全部回滚或下游一致。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "V2有效IDs先筛再writer再次过滤特管和指定开票。正常DB日志后发ES事件再操作时间/B2B通知；独立聚合不在writer内。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "空集合无写入、异常包装RuntimeException，新ZYT改变QO会影响后续；整体原子性、发送投递和并发效果未验证。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "SS-SHELF-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "rules/SS-SHELF-001.md": "ae7a6b33d740c5653ad39e0226dc21fc4f1c0ce16ae1029543e070142ffc99ef"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SS-SHELF-001.md": "ae7a6b33d740c5653ad39e0226dc21fc4f1c0ce16ae1029543e070142ffc99ef"
+          },
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        {
+          "assessment": {
+            "change_summary": "已分别核实接口、CC门面和third writer。B2B目标3才调用V2，空有效集成功不写；其他直接委托。纠正所有路径统一经过检查、V2成本倒挂必拦截及无关配置。 Codex源码审校，未进行业务运行验收。 标题明确实际上下架业务词，重新核对当前卡片适用入口与原源码四维结论。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "已分别核实接口、CC门面和third writer。B2B目标3才调用V2，空有效集成功不写；其他直接委托。纠正所有路径统一经过检查、V2成本倒挂必拦截及无关配置。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "writer的@Transactional整行已注释，实际依次写渠道/日志/操作信息和发消息；CC日志ES方法仅Kafka发送，不能证明全部回滚或下游一致。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "V2有效IDs先筛再writer再次过滤特管和指定开票。正常DB日志后发ES事件再操作时间/B2B通知；独立聚合不在writer内。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "空集合无写入、异常包装RuntimeException，新ZYT改变QO会影响后续；整体原子性、发送投递和并发效果未验证。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "SS-SHELF-001",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "rules/SS-SHELF-001.md": "4896d5f3aab28e204d946082179d2942d1f27d752d21b8f5d144f5cda9b03274"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "根据实际上下架入口改标题，事实范围不扩展；重新核对原源码审校结论并保留历史。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SS-SHELF-001.md": "4896d5f3aab28e204d946082179d2942d1f27d752d21b8f5d144f5cda9b03274"
+          },
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前源码业务概述局部复核，不改行为范围与运行结论。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/api/ItemStoreInfoApi.java": "a376ca9a51be05d5bff45826e15e352860b61830f9af36137073be8e1dc48d2d",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+        "rules/SS-SHELF-001.md": "8ea54952360b2dba5e1d3952a1f0cae8dc9456e6e99885a8f6dc7c15a0d64132"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-20"
+    },
+    "SS-SHELF-002": {
+      "assessment": {
+        "change_summary": "核对实体、渠道枚举、聚合实现及展示组装：主表任一3优先，其次2，其余1；纠正混合=0、审核为全局不按渠道的断言。 Codex源码审校，未进行业务运行验收。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "核对实体、渠道枚举、聚合实现及展示组装：主表任一3优先，其次2，其余1；纠正混合=0、审核为全局不按渠道的断言。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "独立聚合方法无事务注解；读取渠道后分500更新主表，再发送采购消息；与渠道写入并非本方法证明的同一事务。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "按渠道名称排序后对请求渠道内存替换目标，distributionChannel只列已上架，channelShelfStatus列全部；OnOffShelfRule只处理B2B，ZYT块注释。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "无渠道记录跳过；失败、调用方漏聚合或延迟可能保留不一致。实体存在version字段不证明乐观锁生效，运行未验。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "SS-SHELF-002",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java": "68bebb7feb28f0dc81511d48025df4d79c12bcd3255bf2ea0282427473824559",
+          "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java": "a2fe546d543a935726e3fc94669d9fb5ebb30b50040def7c31eb45ad53c40208",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java": "08216188f2d3cc1c51337f6ec72ba0709fc7746eb0ed69e50668749a11c895e0",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+          "rules/SS-SHELF-002.md": "66e7bef25a368ea9f8320cd1c05eeb54a570108840140a42c1a9bf3152f83779"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验渠道级独立上下架状态（item_store_info_channel_status）与主表 shelfStatus 聚合规则。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "上下架状态按分销渠道（B2B、智药通）独立维护；主表 shelfStatus 为聚合冗余字段（任一上架即上架3，全待上架为1，全部下架为2）。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "渠道状态与主表状态在同一事务内同步更新。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先持久化具体渠道状态，随后根据该商品所有渠道最新记录计算主表聚合状态并更新。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "聚合计算与更新失败时回滚，避免主表与渠道产生裂变不一致。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "SS-SHELF-002",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java": "68bebb7feb28f0dc81511d48025df4d79c12bcd3255bf2ea0282427473824559",
+              "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java": "a2fe546d543a935726e3fc94669d9fb5ebb30b50040def7c31eb45ad53c40208",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java": "08216188f2d3cc1c51337f6ec72ba0709fc7746eb0ed69e50668749a11c895e0",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "rules/SS-SHELF-002.md": "f06b679e5506ecfdc19d5ed1cd9e46933988e3b809db29436f47bf4149ea3de3"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java": "68bebb7feb28f0dc81511d48025df4d79c12bcd3255bf2ea0282427473824559",
+            "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java": "a2fe546d543a935726e3fc94669d9fb5ebb30b50040def7c31eb45ad53c40208",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java": "08216188f2d3cc1c51337f6ec72ba0709fc7746eb0ed69e50668749a11c895e0",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SS-SHELF-002.md": "f06b679e5506ecfdc19d5ed1cd9e46933988e3b809db29436f47bf4149ea3de3"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/store/enums/DistributionChannelEnum.java": "68bebb7feb28f0dc81511d48025df4d79c12bcd3255bf2ea0282427473824559",
+        "item2/jzt-item-cc/jzt-item-infra/src/main/java/com/jzt/zhcai/item/store/entity/ItemStoreInfoChannelStatusDO.java": "a2fe546d543a935726e3fc94669d9fb5ebb30b50040def7c31eb45ad53c40208",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/v2/assembly/rule/OnOffShelfRule.java": "08216188f2d3cc1c51337f6ec72ba0709fc7746eb0ed69e50668749a11c895e0",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+        "rules/SS-SHELF-002.md": "66e7bef25a368ea9f8320cd1c05eeb54a570108840140a42c1a9bf3152f83779"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "SS-SHELF-003": {
+      "assessment": {
+        "change_summary": "复读checkTakeDownLog 740–798行：supplier非空豁免，isTakeDown=1且takeDownLimit>0才计数，旧数+请求IDs长度>上限抛异常，随后才查详情并Set去重。首段补真实单日下架数量上限主题，不恢复泛下架到takeDown的错误扩展。 声明源码指纹全部与前次一致，未变化的细节沿用前次审校范围。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "复读checkTakeDownLog 740–798行：supplier非空豁免，isTakeDown=1且takeDownLimit>0才计数，旧数+请求IDs长度>上限抛异常，随后才查详情并Set去重。首段补真实单日下架数量上限主题，不恢复泛下架到takeDown的错误扩展。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "rule",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：两Web client各自读公共字典首值item_take_down_num并设isTakeDown=1；CC supplier非空跳过，否则参数1且正阈值才计数。不是所有手动/自动概括门禁。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：checkTakeDownLog在无有效事务注解writer中读计数再写日志，无本地互斥锁；不能声称并发严格限额或全链回滚。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：先用旧计数+ids.size超限判断，再查详情合并Set写去重计数，纠正去重在限额判断之前的暗示；storeId取查得首商品。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+            ],
+            "result": "confirmed"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "全部声明源码指纹与前次一致，局部主题修订不改变原结论：字典失败catch后继续、没有固定正默认；重复IDs可先被误拒、并发和混店请求有边界。全部场景待运行，未读实际字典值。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+            ],
+            "result": "confirmed"
+          }
+        ],
+        "reviewed_at": "2026-09-20",
+        "rule_id": "SS-SHELF-003",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+          "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+          "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23",
+          "rules/SS-SHELF-003.md": "01905ecb3c43ee0b3e97460a94bbf8527837902d81018796434a9ce161de81ca"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验每个店铺每日下架数量上限控制（item_take_down_num）与九州合盈（合营）模式豁免规则。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "店铺每日下架商品数量受 base_data 配置限制；达到上限抛出 ItemException；合营模式（supplierId 非空）豁免下架上限限制。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "下架前置只读校验，无独立事务。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先检查是否为合营模式豁免，非合营统计当日下架总数，达到配置上限时抛出业务异常阻断。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "达到下架上限时抛出 ItemException 阻断操作，已达上限商品不得继续下架。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "SS-SHELF-003",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "rules/SS-SHELF-003.md": "f5a797d57ce46e3578f4f3906b4434fe6fd9eaa25fd1857922d16605eec51711"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SS-SHELF-003.md": "f5a797d57ce46e3578f4f3906b4434fe6fd9eaa25fd1857922d16605eec51711"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        },
+        {
+          "assessment": {
+            "change_summary": "两Web client各自读公共字典首值item_take_down_num并设isTakeDown=1；CC supplier非空跳过，否则参数1且正阈值才计数。不是所有手动/自动概括门禁。 Codex源码审校，未进行业务运行验收。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "两Web client各自读公共字典首值item_take_down_num并设isTakeDown=1；CC supplier非空跳过，否则参数1且正阈值才计数。不是所有手动/自动概括门禁。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "checkTakeDownLog在无有效事务注解writer中读计数再写日志，无本地互斥锁；不能声称并发严格限额或全链回滚。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先用旧计数+ids.size超限判断，再查详情合并Set写去重计数，纠正去重在限额判断之前的暗示；storeId取查得首商品。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "字典失败catch后继续、没有固定正默认；重复IDs可先被误拒、并发和混店请求有边界。全部场景待运行，未读实际字典值。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "SS-SHELF-003",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23",
+              "rules/SS-SHELF-003.md": "72254d7b5a48ea6aa5c162877c9c31890ad6ae9e810b4e943d51e0891097d300"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+            "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23",
+            "rules/SS-SHELF-003.md": "72254d7b5a48ea6aa5c162877c9c31890ad6ae9e810b4e943d51e0891097d300"
+          },
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        },
+        {
+          "assessment": {
+            "change_summary": "两Web client各自读公共字典首值item_take_down_num并设isTakeDown=1；CC supplier非空跳过，否则参数1且正阈值才计数。不是所有手动/自动概括门禁。 Codex源码审校，未进行业务运行验收。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "两Web client各自读公共字典首值item_take_down_num并设isTakeDown=1；CC supplier非空跳过，否则参数1且正阈值才计数。不是所有手动/自动概括门禁。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "checkTakeDownLog在无有效事务注解writer中读计数再写日志，无本地互斥锁；不能声称并发严格限额或全链回滚。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先用旧计数+ids.size超限判断，再查详情合并Set写去重计数，纠正去重在限额判断之前的暗示；storeId取查得首商品。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+                ],
+                "result": "corrected"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "字典失败catch后继续、没有固定正默认；重复IDs可先被误拒、并发和混店请求有边界。全部场景待运行，未读实际字典值。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java",
+                  "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java"
+                ],
+                "result": "corrected"
+              }
+            ],
+            "reviewed_at": "2026-09-19",
+            "rule_id": "SS-SHELF-003",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+              "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23",
+              "rules/SS-SHELF-003.md": "a54d47337b704cd9cc997b84118e3562b8e773b4b41f00e8c77d2a371224c196"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+          "override_summary": "",
+          "review_status": "corrected",
+          "reviewed_at": "2026-09-19",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+            "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23",
+            "rules/SS-SHELF-003.md": "a54d47337b704cd9cc997b84118e3562b8e773b4b41f00e8c77d2a371224c196"
+          },
+          "reviewer": "Codex",
+          "semantic_verified_at": "2026-09-19"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "当前源码业务概述局部复核，不改行为范围与运行结论。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-20",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/store/remote/ItemStoreInfoDubboApiClient.java": "b01adde1d87221f85d3daef3e1d50a38ce0f86383123f090a659565b487774b8",
+        "item2/jzt-item-web/jzt-item-infras/src/main/java/com/jzt/zhcai/item/third/store/remote/ItemThirdStoreInfoDubboApiClient.java": "d3114787ad54f05ce3624f7debda0f2781df0068984ee3e4575debd81880ff23",
+        "rules/SS-SHELF-003.md": "01905ecb3c43ee0b3e97460a94bbf8527837902d81018796434a9ce161de81ca"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-20"
+    },
+    "SS-SHELF-004": {
+      "assessment": {
+        "change_summary": "补齐真正Consumer、CC Redis读取和V2/V3评估证据；producer按商品顺序键发送，consumer扩展活动品增删原因。真实枚举无NO_LICENSE等虚构项。 Codex源码审校，未进行业务运行验收。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "补齐真正Consumer、CC Redis读取和V2/V3评估证据；producer按商品顺序键发送，consumer扩展活动品增删原因。真实枚举无NO_LICENSE等虚构项。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "consumer先DB变更再Redis set/del且无整体事务；CC读取无DB回源。删除原因不保证其他门禁全过。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "200条批量增删后查询全部剩余原因刷新；V2按显式码和模式例外，V3 B2B跳过12改实时校验，不是一切入口有任意码即阻断。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "空必要事件字段返回；重试次数恰等16记录结束，其余异常抛出。DB/Redis不同步及字符串序列化兼容保留运行风险，无自动修复证明。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "SS-SHELF-004",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java": "0a533016a3435188413ffd0ff6d63d3c3f42f857b20e2878daead64c9ed6404e",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java": "35019628832d45938dcfe5453d19227cfaabc1076afb0b2526c4f41d1ad91f1c",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java": "8d14f7ac2b5d597f6ed47d7eb8c90fe63a78eb38231175515d5a485c2d26d008",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java": "b3afbf6393c8e10057bf9e6a8ffef2d994dd791b7b5be5ecb365a894f466b902",
+          "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验商品不可上架原因（cannot-put-on reason）独立阻止上架机制与原因枚举有效性。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "门店商品存在任何不可上架原因时，putOnCheck 校验不通过并阻止上架；不可上架原因独立于上下架状态，即使商品处于下架态也受阻断。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/ItemStoreCannotPutonReasonEnum.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "上架前置只读状态校验，无数据库写操作。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/ItemStoreCannotPutonReasonEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "先调用 putOnCheck 检索商品是否存在不可上架原因，存在则聚合返回阻断上架原因列表。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/ItemStoreCannotPutonReasonEnum.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "存在不可上架原因时直接返回失败，流程短路，不进入上下架事务。",
+                "evidence": [
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/ItemStoreCannotPutonReasonEnum.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "SS-SHELF-004",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java": "35019628832d45938dcfe5453d19227cfaabc1076afb0b2526c4f41d1ad91f1c",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/ItemStoreCannotPutonReasonEnum.java": "a40d36ceaab9de1d6f913548838adf142d10bd9bf632326b4881d654a9893429",
+              "rules/SS-SHELF-004.md": "2e4fc0de4f98c3fab4c06c5c946e07d3f81769012a4127e6745259dfc08005b6"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java": "35019628832d45938dcfe5453d19227cfaabc1076afb0b2526c4f41d1ad91f1c",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/enums/ItemStoreCannotPutonReasonEnum.java": "a40d36ceaab9de1d6f913548838adf142d10bd9bf632326b4881d654a9893429",
+            "rules/SS-SHELF-004.md": "2e4fc0de4f98c3fab4c06c5c946e07d3f81769012a4127e6745259dfc08005b6"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ItemStoreCannotPutonReasonEnum.java": "0a533016a3435188413ffd0ff6d63d3c3f42f857b20e2878daead64c9ed6404e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/common/rocketmq/producer/ItemCannotPutonReasonRocketService.java": "35019628832d45938dcfe5453d19227cfaabc1076afb0b2526c4f41d1ad91f1c",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreCannotPutOnReasonApiImpl.java": "8d14f7ac2b5d597f6ed47d7eb8c90fe63a78eb38231175515d5a485c2d26d008",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/ItemCannotPutonReasonListener.java": "b3afbf6393c8e10057bf9e6a8ffef2d994dd791b7b5be5ecb365a894f466b902",
+        "rules/SS-SHELF-004.md": "7af9f7ad465af7c1aee43baa14d7a1d85dab736fa3c72d0b25c832886cb9b160"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "SS-SHELF-005": {
+      "assessment": {
+        "change_summary": "buildItemChangeLogDO明确null+3→19/null+2→29，changeCreateUser/name为0/系统，其他createUser保留QO。自动失败日志不由这个builder落DB。 Codex源码审校，未进行业务运行验收。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "buildItemChangeLogDO明确null+3→19/null+2→29，changeCreateUser/name为0/系统，其他createUser保留QO。自动失败日志不由这个builder落DB。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "builder纯赋值，调用方批量写DB但writer事务注释；日志归类确认不等于持久化与ES原子一致。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "writer可能按stopReason先清空changeLogType；只在QO状态2/3调用builder，新ZYT设置QO=1影响后续记录。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "未知非空类型可能不填type/content；状态写入异常和ZYT共享QO副作用待验证，不写无已知风险。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "SS-SHELF-005",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java": "a55a66c421d380a43a057a86f70245319a2a2a9829aa553750d5388b563599e5",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+          "rules/SS-SHELF-005.md": "d5f2102a812080535cb79b9fd8127a8f5b58c006f14fda83684593486d47befb"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验 changeLogType 为 null 时自动识别变更类型（PUT_ON->AUTO_PUT_ON/19, TAKE_DOWN->AUTO_TAKE_DOWN/20）与系统操作人赋值。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "updateShelfStatus 在记录变更日志时，调用方未传入 changeLogType 则自动判定：目标为上架设为 AUTO_PUT_ON(19)，下架设为 AUTO_TAKE_DOWN(20)，操作人设为系统。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "日志记录与上下架操作同事务持久化。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "在事务末尾构建 item_change_log 时检测参数，为空时根据目标状态赋默认枚举值与系统操作者。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "参数为空走默认兜底映射，不抛异常。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "SS-SHELF-005",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "rules/SS-SHELF-005.md": "07fad17ac0a33e2a6ca9c643250888541d05b1c4cbc9c8d6cefa69a63df9698e"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SS-SHELF-005.md": "07fad17ac0a33e2a6ca9c643250888541d05b1c4cbc9c8d6cefa69a63df9698e"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/config/enums/ChangeAuditCfgEnum.java": "a55a66c421d380a43a057a86f70245319a2a2a9829aa553750d5388b563599e5",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+        "rules/SS-SHELF-005.md": "d5f2102a812080535cb79b9fd8127a8f5b58c006f14fda83684593486d47befb"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "SS-SHELF-006": {
+      "assessment": {
+        "change_summary": "核实新ZYT强制1且修改QO，已有行和B2B新行先取原局部shelfStatus；不承诺自动补一次请求。 Codex源码审校，未进行业务运行验收。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "核实新ZYT强制1且修改QO，已有行和B2B新行先取原局部shelfStatus；不承诺自动补一次请求。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "同writer有效事务注解缺失；新渠道、日志、时间和消息分步执行，无原子提交保证。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "QO变化没有恢复；后续日志/操作时间/诊所灯塔及后置事件读取QO，而部分条件和比价使用原局部目标，多渠道多商品状态来源可分裂。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "空渠道/IDs提前返回，错误包装RuntimeException；重试已存在ZYT会走另一分支，需核验幂等/消息载荷，运行未验。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "SS-SHELF-006",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+          "rules/SS-SHELF-006.md": "150f18e7f6d1889e6239b35791538411c92ecdd952adf0f45993a6610953d46f"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验智药通（ZYT）渠道新建渠道记录时强制赋 WAIT_PUT_ON(1) 待上架状态的安全门禁。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "updateShelfStatus 发现渠道状态表中不存在对应记录时，针对智药通渠道强制设为 WAIT_PUT_ON(1) 待上架状态，而非调用方传入的目标状态。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "在渠道记录初次创建的数据库事务内执行。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "判断渠道为 ZYT 且数据库无历史记录，拦截传入状态，强制设为待上架 1 并插入数据库。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "业务规则强制约束，确保新渠道商品必须经过专门审核或上架流程。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "SS-SHELF-006",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "rules/SS-SHELF-006.md": "dcd842540e32e8b143c3ee7adf2155cf4f7201117755d2f0dcd62d09c41d763e"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "rules/SS-SHELF-006.md": "dcd842540e32e8b143c3ee7adf2155cf4f7201117755d2f0dcd62d09c41d763e"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+        "rules/SS-SHELF-006.md": "150f18e7f6d1889e6239b35791538411c92ecdd952adf0f45993a6610953d46f"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "SS-SHELF-007": {
+      "assessment": {
+        "change_summary": "已读取两Facade、两Validator及CC/Consumer调用处。null或close字段null阻断；closed1全部阻断、missing1合营豁免、canceled2全部阻断，名称按顿号连接。 Codex源码审校，未进行业务运行验收。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "已读取两Facade、两Validator及CC/Consumer调用处。null或close字段null阻断；closed1全部阻断、missing1合营豁免、canceled2全部阻断，名称按顿号连接。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "门禁是RPC查询和valid集合过滤，不写原因DB/Redis；不能从Facade本地代码宣称商户部署已完成。新品状态创建属于后续writer且非整体事务。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "CC V2/V3及三方V2/V3每次校验调用商户一次；缺storeId仅单一店铺时补齐；thirdPutOnItemStore已设置qry.storeId，自动Common按店铺/供应商分组。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "Facade异常/失败/空响应返回null；普通校验转店铺信息异常。新品isShelfByChannal阻断日志仍解引用null，可能抛NPE而不是正常待上架，记录风险与部署未验证。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "SS-SHELF-007",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java": "5a8669a66abed9b6c4120c9fd3d665853fffddc738905101f426335be1b0270e",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "f136c00744713d8d44e47e0357a96227afe3109218c9e15025d47186ba9ba043",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java": "7048d8f98e0cdb1513acb37784a059b07f1a00d74d6ec2c7ffc06f395337080e",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "7ec5068ef06dd603596a2d55e7deb4a564272447ad04917ec6708b54de1e617e",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java": "c1d5479834494ada3a4c0ada375819753dd9604823ac3e35853c09d62a584f05",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java": "0152860be3674f694c0940b29cdd52fef45ea407c3be5b868629d9bb8d372976",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "4fc2e47e494c693f1dab259cf6b910a979b4e9ea0bfdb5827f2a0a9d64bff21d",
+          "rules/SS-SHELF-007.md": "88eed5438e4a20cb0b39408566b16369b2a604abfc1ddeb1a76ac5b0525b8304"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验店铺开闭店（verifyStoreOpenAndCoreLicenseMissing）及核心证照实时门禁：关店阻断全部，证照缺失自营阻断合营三方放行。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "上架校验必须实时调用商户中心接口校验店铺状态：关店（storeCloseStatus=1）阻断所有经营模式；核心证照缺失（coreLicenseMissing=1）自营阻断、合营与三方放行。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "外部 RPC 预检门禁，在上下架事务开始前执行。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "按 storeId 缓存并单次调用商户中心验证接口，先判断关店状态，再根据模式判断核心证照状态。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "门禁不通过时抛出对应业务异常阻断上架；接口超时按安全策略拦截。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "SS-SHELF-007",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java": "5a8669a66abed9b6c4120c9fd3d665853fffddc738905101f426335be1b0270e",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "052afb5f3fd2dcb002723f0e40c2923e5803eb2782e158d58c4cb569aac41d67",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "bb93411309cf9aa8c0b7803a919b95b8b442a2a0a0d3c95777d528ec9cd75eaf",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "5a83050852e8c02cc2a45eb3650dc1bdd43aed0c5773ac8a5eb1d09b172d3bd5",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java": "7048d8f98e0cdb1513acb37784a059b07f1a00d74d6ec2c7ffc06f395337080e",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "7ec5068ef06dd603596a2d55e7deb4a564272447ad04917ec6708b54de1e617e",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java": "c1d5479834494ada3a4c0ada375819753dd9604823ac3e35853c09d62a584f05",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java": "0152860be3674f694c0940b29cdd52fef45ea407c3be5b868629d9bb8d372976",
+              "rules/SS-SHELF-007.md": "f749ae5859992447d5bf3499347eefdd37989af2c5da2ba84412b625318381aa"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java": "5a8669a66abed9b6c4120c9fd3d665853fffddc738905101f426335be1b0270e",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "052afb5f3fd2dcb002723f0e40c2923e5803eb2782e158d58c4cb569aac41d67",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "bb93411309cf9aa8c0b7803a919b95b8b442a2a0a0d3c95777d528ec9cd75eaf",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "5a83050852e8c02cc2a45eb3650dc1bdd43aed0c5773ac8a5eb1d09b172d3bd5",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java": "7048d8f98e0cdb1513acb37784a059b07f1a00d74d6ec2c7ffc06f395337080e",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "7ec5068ef06dd603596a2d55e7deb4a564272447ad04917ec6708b54de1e617e",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java": "c1d5479834494ada3a4c0ada375819753dd9604823ac3e35853c09d62a584f05",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java": "0152860be3674f694c0940b29cdd52fef45ea407c3be5b868629d9bb8d372976",
+            "rules/SS-SHELF-007.md": "f749ae5859992447d5bf3499347eefdd37989af2c5da2ba84412b625318381aa"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/facade/SaleFacade.java": "5a8669a66abed9b6c4120c9fd3d665853fffddc738905101f426335be1b0270e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/salesapply/service/ItemSalesApplyApiImpl.java": "8fc188d2db70f993a5e78aaada2de46f5cc23fde731dd00a001d25b6f4ec3291",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "f136c00744713d8d44e47e0357a96227afe3109218c9e15025d47186ba9ba043",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/util/StoreOpenAndCoreLicenseValidator.java": "7048d8f98e0cdb1513acb37784a059b07f1a00d74d6ec2c7ffc06f395337080e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "7ec5068ef06dd603596a2d55e7deb4a564272447ad04917ec6708b54de1e617e",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/third/store/service/ItemOperationThirdStoreInfoApiImpl.java": "f972c76b1f23b508a48b35feb4ee2f37158061ec64810a312430499743e0be40",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/util/StoreOpenAndCoreLicenseValidator.java": "c1d5479834494ada3a4c0ada375819753dd9604823ac3e35853c09d62a584f05",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/remote/SaleApiClient.java": "0152860be3674f694c0940b29cdd52fef45ea407c3be5b868629d9bb8d372976",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/third/store/service/ItemCheckThirdStoreInfoApiImpl.java": "4fc2e47e494c693f1dab259cf6b910a979b4e9ea0bfdb5827f2a0a9d64bff21d",
+        "rules/SS-SHELF-007.md": "88eed5438e4a20cb0b39408566b16369b2a604abfc1ddeb1a76ac5b0525b8304"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    },
+    "SS-SHELF-008": {
+      "assessment": {
+        "change_summary": "补充具体实现区分CC V2提示、V3移除valid、Consumer V2注释、指定开票Listener先过滤再checkAndUpdate。删除失败日志落DB虚假结论，当前只构造事件发Kafka/ES。 Codex源码审校，未进行业务运行验收。",
+        "checks": [
+          {
+            "aspect": "rule",
+            "conclusion": "补充具体实现区分CC V2提示、V3移除valid、Consumer V2注释、指定开票Listener先过滤再checkAndUpdate。删除失败日志落DB虚假结论，当前只构造事件发Kafka/ES。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "transaction",
+            "conclusion": "updateStatusByStopReason事务注释，两个失败日志helper均未调用DB Mapper；putChangeLogToES无等待投递确认。不存在卡片曾写的独立DB日志事务。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "ordering",
+            "conclusion": "CC自营分店500条，false/true参数；Consumer合并比较先本级再上级、活动品映射回原请求。Common未将传入渠道复制到PO；恢复失败日志只保留真实attempt IDs交集。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          },
+          {
+            "aspect": "exceptions",
+            "conclusion": "成本调用异常无helper降级，向上传播；固定文案解析脆弱，Common空数据分支不return且null仍可能stream异常。Kafka/ES效果和业务门禁运行均未验证。",
+            "evidence": [
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java"
+            ],
+            "result": "corrected"
+          }
+        ],
+        "reviewed_at": "2026-09-19",
+        "rule_id": "SS-SHELF-008",
+        "schema_version": 1,
+        "source_hashes": {
+          "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java": "e803c0a517c5b456da22347ef8c5ac56c46174bada440dfbae1e62c2ff51cfdb",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "f136c00744713d8d44e47e0357a96227afe3109218c9e15025d47186ba9ba043",
+          "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java": "008895da00d622de356166cbd6d2566840dfa578b4eea8622930489c259f3163",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java": "476ba94d367beb3376b33ee797c4d9a8e9b34929469964d7e25b201f69433e13",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "62954946d4356bb306ec83ff6b10d9631dc825a8605134493e723a1658f8a545",
+          "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+          "rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+        }
+      },
+      "basis": "code",
+      "change_signals": [],
+      "drift_sources": [],
+      "history": [
+        {
+          "assessment": {
+            "change_summary": "核验自营商品销售价低于核算成本价上架门禁与自动恢复上架失败记录（item_store_price_restore_log）持久化。",
+            "checks": [
+              {
+                "aspect": "rule",
+                "conclusion": "B2B 渠道自营商品发起上架时，核验生效销售价必须大于等于核算成本价；低于核算成本价阻断上架；自动恢复上架失败时沉淀失败明细记录。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java",
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java",
+                  "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java",
+                  "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "transaction",
+                "conclusion": "校验在提交前执行；自动恢复上架失败记录在独立事务中落库。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "ordering",
+                "conclusion": "获取有效销售价与核算成本价，比对销售价与成本价，倒挂则判定失败；自动恢复流程中记录失败日志表。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              },
+              {
+                "aspect": "exceptions",
+                "conclusion": "倒挂校验失败返回明确错误信息阻断上架；失败日志记录异常不影响系统稳定性。",
+                "evidence": [
+                  "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java"
+                ],
+                "result": "confirmed"
+              }
+            ],
+            "reviewed_at": "2026-09-12",
+            "rule_id": "SS-SHELF-008",
+            "schema_version": 1,
+            "source_hashes": {
+              "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java": "e803c0a517c5b456da22347ef8c5ac56c46174bada440dfbae1e62c2ff51cfdb",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "bb93411309cf9aa8c0b7803a919b95b8b442a2a0a0d3c95777d528ec9cd75eaf",
+              "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "5a83050852e8c02cc2a45eb3650dc1bdd43aed0c5773ac8a5eb1d09b172d3bd5",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java": "008895da00d622de356166cbd6d2566840dfa578b4eea8622930489c259f3163",
+              "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java": "476ba94d367beb3376b33ee797c4d9a8e9b34929469964d7e25b201f69433e13",
+              "rules/SS-SHELF-008.md": "0a8cc239d4f04c6eafe02d904ed66c5c407ddb983ffccf48eebb2f961d91aef3"
+            }
+          },
+          "basis": "code",
+          "change_signals": [],
+          "drift_sources": [],
+          "needs_recheck": false,
+          "notes": "",
+          "override_summary": "",
+          "review_status": "confirmed",
+          "reviewed_at": "2026-09-12",
+          "reviewed_source_hashes": {
+            "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java": "e803c0a517c5b456da22347ef8c5ac56c46174bada440dfbae1e62c2ff51cfdb",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "bb93411309cf9aa8c0b7803a919b95b8b442a2a0a0d3c95777d528ec9cd75eaf",
+            "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "5a83050852e8c02cc2a45eb3650dc1bdd43aed0c5773ac8a5eb1d09b172d3bd5",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java": "008895da00d622de356166cbd6d2566840dfa578b4eea8622930489c259f3163",
+            "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java": "476ba94d367beb3376b33ee797c4d9a8e9b34929469964d7e25b201f69433e13",
+            "rules/SS-SHELF-008.md": "0a8cc239d4f04c6eafe02d904ed66c5c407ddb983ffccf48eebb2f961d91aef3"
+          },
+          "reviewer": "antigravity",
+          "semantic_verified_at": "2026-09-12"
+        }
+      ],
+      "needs_recheck": false,
+      "notes": "GitNexus定位后核对当前方法及必要上下游源码；区分V2/V3与DB/事件边界。部署与业务运行未验证。",
+      "override_summary": "",
+      "review_status": "corrected",
+      "reviewed_at": "2026-09-19",
+      "reviewed_source_hashes": {
+        "item2/jzt-item-cc/jzt-item-client/src/main/java/com/jzt/zhcai/item/pricestrategy/api/ItemPriceCostaccountingRealApi.java": "e803c0a517c5b456da22347ef8c5ac56c46174bada440dfbae1e62c2ff51cfdb",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/change/service/ItemChangeLogApiImpl.java": "9823048f488fe1f41cabb43c582146643574630759037c3557396071c48eb548",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStopSaleApiImpl.java": "f136c00744713d8d44e47e0357a96227afe3109218c9e15025d47186ba9ba043",
+        "item2/jzt-item-cc/jzt-item-server/src/main/java/com/jzt/zhcai/item/store/service/ItemStoreInfoApiImpl.java": "4d2f6c4b7c5f91de0276d649cae56cb8d81cee66afb1bacef162a79941419fa7",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/common/rocketmq/consumer/nocore/AssignpersonAutoShelfStatusListener.java": "008895da00d622de356166cbd6d2566840dfa578b4eea8622930489c259f3163",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/ItemPriceCostaccountingRealService.java": "476ba94d367beb3376b33ee797c4d9a8e9b34929469964d7e25b201f69433e13",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/pricestrategy/service/impl/ItemPriceCostaccountingRealServiceImpl.java": "62954946d4356bb306ec83ff6b10d9631dc825a8605134493e723a1658f8a545",
+        "jzt-item-consumer/src/main/java/com/jzt/zhcai/item/batch/store/service/ItemStoreInfoApiImpl.java": "a0008af947b5c7d48521092c3c78a686e4966ce5df76802dcc45ddf069b1d505",
+        "rules/SS-SHELF-008.md": "d2031cb7e60d8b7c3191c1bb7b1a0b396d936f4138b013afcb452ce49d554641"
+      },
+      "reviewer": "Codex",
+      "semantic_verified_at": "2026-09-19"
+    }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-09-20"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "capability": "qualification-compliance",
+  "baseline": "../../governance/v3.7.0/baseline.json",
+  "original_gap_count": 1,
+  "reviewed_at": "2026-09-19",
+  "scope": "逐项对照原始Gap、当前源码审校和正式处置；消失不等于关闭，resolved仅表示对应文档或已完成审查缺口关闭。",
+  "entries": [
+    {
+      "id": "COV-F87875D77250",
+      "original_id": "COV-F87875D77250",
+      "original_gap": {
+        "description": "规则 QC-VALID-001 未被生命周期文档引用。",
+        "evidence": [
+          "rules/QC-VALID-001.md"
+        ],
+        "gap_key": "F87875D77250F5D7C688AF480DE7C435144179B9C6611CBA9DF57F891CF24FC5",
+        "id": "COV-F87875D77250",
+        "legacy_id": "COV-001",
+        "severity": "medium",
+        "status": "open",
+        "suggested_action": "补充生命周期文档的 ## 关联规则，或确认该规则是否应独立存在。",
+        "type": "rule_without_lifecycle"
+      },
+      "status": "resolved",
+      "disposition": "resolved",
+      "reviewed_at": "2026-09-19",
+      "basis": "code-and-documentation",
+      "reason": "QC-VALID-001已在medical-insurance-tracking生命周期关联规则显式引用；本轮源码已纠正效期写入/一次重发/空列表边界，解决的是文档关联缺口。",
+      "evidence": [
+        "rules/QC-VALID-001.md",
+        "lifecycle/medical-insurance-tracking.md",
+        "verification/QC-VALID-001-semantic-review-2026-09-19.json"
+      ],
+      "owner": "待确认",
+      "review_condition": "规则或生命周期引用移除/变更时重查。",
+      "current_candidate_id": null,
+      "runtime_verified": false
+    }
+  ]
+}

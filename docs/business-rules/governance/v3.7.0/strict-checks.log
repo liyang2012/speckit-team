@@ -1,0 +1,19 @@
+category-brand-tag PASS
+engineering-support PASS
+front-query-operations PASS
+integration-consistency PASS
+inventory PASS
+medical-insurance PASS
+multiple-code PASS
+price PASS
+product-admission PASS
+product-change-audit PASS
+product-master-data PASS
+product-pool PASS
+purchase-restriction PASS
+qualification-compliance PASS
+risk-control PASS
+sales-restriction PASS
+shelf-status PASS
+supply-procurement PASS
+ALL True ROOT [] AUDIT_PENDING 0
