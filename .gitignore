@@ -15,3 +15,5 @@ target/
 *.jar
 *.log
 .env*
+/AGENTS.md
+/九州众采item项目git.sh
