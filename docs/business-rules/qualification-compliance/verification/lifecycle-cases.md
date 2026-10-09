@@ -12,7 +12,7 @@
 | QC-V-008 | 自营OCR与DZSY成功分支 | `QC-CERT-002` | 自营商品OCR匹配，DZSY未明确返回flag=false，且命中待恢复缺证记录 | 上传并等待自动审核执行 | 审核记录、缺证/不可售记录及事务后通知 | 按成功分支生成或更新审核通过记录并清理符合条件的缺证/不可售；OCR匹配本身不保证通过，运行结果未验证 |
 | QC-V-009 | 自营商品上传注册证OCR不匹配 | `QC-CERT-002` | 自营商品 | 上传注册证 | 记录状态 | 非手签待人工审核；手签为签章中，不直接 FAIL |
 | QC-V-010 | 三方商品提交审核 | `QC-CERT-002` | 三方商品 | 提交审核 | audit_status=0 | 非手签待审核；手签先签章中；不走该 OCR |
-| QC-V-011 | 需要OCR的证照类型 | `QC-CERT-002` | 证照类型为SPZCBAZ/YLQXBAPZ/YLQXZCZ | 提交审核 | 日志确认OCR调用 | 补证 autoAuditLicense 使用首组证照图片；与证照修改流程的类型映射分开 |
+| QC-V-011 | 需要OCR的证照类型 | `QC-CERT-002` | 证照类型为BJZCBAZ/YLQXBAPZ/YLQXZCZ | 提交审核 | 日志确认OCR调用 | 补证 autoAuditLicense 使用首组证照图片；与证照修改流程的类型映射分开 |
 | QC-V-012 | 不需要OCR的证照类型 | `QC-CERT-002` | 其他证照类型 | 提交审核 | 日志确认无OCR调用 | 补证流程不能按“其他类型”推断跳过 OCR |
 | QC-V-013 | 同一记录并发提交审核 | `QC-CERT-002` | 并发提交 | 同时审核 | 只有一个审核记录 | 分别检查两秒锁、手签状态CAS和异步事务；不能仅由锁断言所有并发只成功一条 |
 | QC-V-014 | OCR通过但DZSY推送失败 | `QC-CERT-002` | DZSY推送失败 | 审核完成 | audit_status和qualification_status | 审核状态为FAIL，不合规记录保留 |
