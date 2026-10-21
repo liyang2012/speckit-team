@@ -1,14 +1,0 @@
-
-  GitNexus Analyzer (1.6.12)
-
-  GitNexus Analyzer (1.6.12)
-[2Kanalyzer runner identity changed (stamped schema 4, this build uses schema 4); forcing a full rebuild so the index provenance matches the analyzer and dependency/native runtime that produced it.
-[2Kembedding dimensions changed (index built with FLOAT[1024], this run embeds at 384); forcing a full rebuild so the vector column is recreated at the new width. Tip: set GITNEXUS_EMBEDDING_DIMS (or --embedding-dims) to pin it across runs.
-[2KRebuilt the graph and FTS while reusing cached parser output for 1 file(s) (parse cache 99+1.6.12). For same-version capture/query development changes, increment SCHEMA_BUMP in src/storage/parse-cache.ts to invalidate parser output.
-[2KEmbedding dimensions changed (1024d -> 384d), discarding cache
-
-  Repository indexed successfully (15.2s)
-
-  172 nodes | 339 edges | 1 clusters | 0 flows
-  /Users/liyang/dev/ziyws/dev2/datax-item-yjj
-

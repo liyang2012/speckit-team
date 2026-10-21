@@ -1,0 +1,847 @@
+diff --git a/dist/core/group/extractors/http-patterns/types.d.ts b/dist/core/group/extractors/http-patterns/types.d.ts
+--- a/dist/core/group/extractors/http-patterns/types.d.ts
++++ b/dist/core/group/extractors/http-patterns/types.d.ts
+@@ -20,6 +20,7 @@
+  * runs the appropriate normalizer for provider vs. consumer paths.
+  */
+ export interface HttpDetection {
++    requestEvidence?: import('../../../ingestion/route-extractors/frontend-http.js').FrontendHttpRequestEvidence;
+     role: HttpRole;
+     /** Short framework label, e.g. `'spring'`, `'nest'`, `'express'`. */
+     framework: string;
+diff --git a/dist/core/group/extractors/http-route-extractor.js b/dist/core/group/extractors/http-route-extractor.js
+--- a/dist/core/group/extractors/http-route-extractor.js
++++ b/dist/core/group/extractors/http-route-extractor.js
+@@ -1,6 +1,7 @@
+ import * as path from 'node:path';
+ import { glob } from 'glob';
+ import Parser from 'tree-sitter';
++import { scanFrontendHttp } from '../../ingestion/route-extractors/frontend-http.js';
+ import { createIgnoreFilter } from '../../../config/ignore-service.js';
+ import { readSafe } from './fs-utils.js';
+ import { parseSourceSafe } from '../../tree-sitter/safe-parse.js';
+@@ -361,7 +362,13 @@
+         const parser = new Parser();
+         const cachedDetections = new Map();
+         const cachedInputs = new Map();
++        const frontend = await scanFrontendHttp(repoPath);
+         const projectDetections = new Map();
++        for (const request of frontend.requests) {
++            const bucket = projectDetections.get(request.filePath) ?? [];
++            bucket.push(request);
++            projectDetections.set(request.filePath, bucket);
++        }
+         let projectScanComplete = false;
+         // Per-plugin cross-file context (e.g. Python's FastAPI router →
+         // include_router(prefix=...) map). Built lazily on first
+@@ -426,7 +433,8 @@
+             const ownDetections = scanInput
+                 ? scanInput.plugin.scan(scanInput.input.tree, scanInput.repoContext, rel)
+                 : [];
+-            const detections = [...ownDetections, ...(projectDetections.get(rel) ?? [])];
++            const extras = projectDetections.get(rel) ?? [];
++            const detections = [...ownDetections.filter((d) => !extras.some((e) => e.framework === 'frontend-http' && d.role === 'consumer' && d.line === e.line)), ...extras];
+             cachedDetections.set(rel, detections);
+             return detections;
+         };
+@@ -461,7 +469,7 @@
+             }
+             cachedDetections.clear();
+         };
+-        const files = await getScannedFiles();
++        const files = [...new Set([...await getScannedFiles(), ...frontend.requests.map((r) => r.filePath)])];
+         // Resolve an HTTP detection to the symbol it lives in — the containing
+         // function for a consumer / inline-arrow provider, or a named handler for
+         // a provider — addressed by repo-relative file path so the source-scan
+@@ -773,6 +781,7 @@
+                 meta: {
+                     method,
+                     path: pathNorm,
++                    rawPath: routePath,
+                     pathSegments: pathNorm.split('/').filter(Boolean),
+                     extractionStrategy: 'graph_assisted',
+                     routeSource,
+@@ -847,6 +856,7 @@
+                 meta: {
+                     method: d.method,
+                     path: pathNorm,
++                    rawPath: d.path,
+                     pathSegments: pathNorm.split('/').filter(Boolean),
+                     extractionStrategy: resolved ? 'source_scan_resolved' : 'source_scan',
+                     framework: d.framework,
+@@ -867,6 +877,9 @@
+             return [];
+         }
+         for (const row of rows) {
++            if (String(row.fetchReason ?? '').startsWith('frontend-http|')) {
++                continue; // Shared source evidence binds each call to its real containing symbol.
++            }
+             const filePath = String(row.filePath ?? '');
+             const routePath = String(row.routePath ?? '');
+             const pathNorm = normalizeHttpPath(routePath);
+@@ -954,6 +967,7 @@
+                         path: pathNorm,
+                         extractionStrategy: resolved ? 'source_scan_resolved' : 'source_scan',
+                         framework: d.framework,
++                        ...(d.requestEvidence ? { requestEvidence: d.requestEvidence, requestLine: d.line } : {}),
+                     },
+                 });
+             }
+@@ -976,7 +990,7 @@
+         const seenContractIds = new Set(graphContracts.map((c) => c.contractId));
+         const out = [...graphContracts];
+         for (const contract of sourceContracts) {
+-            if (seenContractIds.has(contract.contractId))
++            if (!contract.meta.requestEvidence?.frontend && seenContractIds.has(contract.contractId))
+                 continue;
+             seenContractIds.add(contract.contractId);
+             out.push(contract);
+diff --git a/dist/core/group/frontend-http-candidates.d.ts b/dist/core/group/frontend-http-candidates.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/frontend-http-candidates.d.ts
+@@ -0,0 +1,13 @@
++import type { StoredContract } from './types.js';
++export interface FrontendHttpCandidate {
++    consumer: { repo: string; symbolUid: string; symbolRef: { filePath: string; name: string } };
++    contractId: string;
++    method: string;
++    requestPath: string;
++    candidatePath: string;
++    status: 'gateway-unverified' | 'ambiguous-provider' | 'static-contract-match' | 'unmatched';
++    hypothesis: string | null;
++    requestEvidence: Record<string, unknown>;
++    providers: { repo: string; service?: string; symbolUid: string; symbolRef: { filePath: string; name: string }; contractId: string; rawPath: string | null }[];
++}
++export declare function buildFrontendHttpCandidates(contracts: StoredContract[]): FrontendHttpCandidate[];
+diff --git a/dist/core/group/frontend-http-candidates.js b/dist/core/group/frontend-http-candidates.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/frontend-http-candidates.js
+@@ -0,0 +1,37 @@
++import { normalizeHttpPath } from './extractors/http-route-extractor.js';
++
++/** Candidates never enter bridge cross-links or impact traversal. */
++export function buildFrontendHttpCandidates(contracts) {
++    const providers = new Map();
++    for (const contract of contracts) {
++        if (contract.type !== 'http' || contract.role !== 'provider') {
++            continue;
++        }
++        const key = normalizeHttpPath(contract.meta.path ?? contract.contractId.split('::').at(-1));
++        const bucket = providers.get(key) ?? [];
++        bucket.push(contract);
++        providers.set(key, bucket);
++    }
++    return contracts.filter((c) => c.role === 'consumer' && c.meta.requestEvidence?.frontend).map((consumer) => {
++        const requestPath = consumer.meta.requestEvidence.fullPath;
++        const needsGateway = requestPath.startsWith('/item/api/');
++        const candidatePath = needsGateway ? requestPath.slice('/item/api'.length) : requestPath;
++        const matches = (providers.get(normalizeHttpPath(candidatePath)) ?? []).filter((p) => p.repo !== consumer.repo &&
++            (!p.meta.rawPath || p.meta.rawPath === candidatePath) &&
++            (p.meta.method === consumer.meta.method || p.meta.method === '*'));
++        const status = needsGateway ? 'gateway-unverified' : matches.length > 1 ? 'ambiguous-provider'
++            : matches.length === 1 && consumer.symbolUid && matches[0].symbolUid && matches[0].meta.rawPath === requestPath ? 'static-contract-match' : 'unmatched';
++        return {
++            consumer: { repo: consumer.repo, symbolUid: consumer.symbolUid, symbolRef: consumer.symbolRef },
++            contractId: consumer.contractId,
++            method: consumer.meta.method,
++            requestPath: consumer.meta.requestEvidence.fullPath,
++            candidatePath,
++            status,
++            hypothesis: needsGateway ? 'Remove /item/api for candidate search only; gateway rewrite is unverified.'
++                : matches.some((p) => !p.meta.rawPath) ? 'Provider raw path is unavailable; normalized path equality does not prove an exact route.' : null,
++            requestEvidence: consumer.meta.requestEvidence,
++            providers: matches.map((p) => ({ repo: p.repo, service: p.service, symbolUid: p.symbolUid, symbolRef: p.symbolRef, contractId: p.contractId, rawPath: p.meta.rawPath ?? null })),
++        };
++    });
++}
+diff --git a/dist/core/group/matching.js b/dist/core/group/matching.js
+--- a/dist/core/group/matching.js
++++ b/dist/core/group/matching.js
+@@ -199,7 +199,15 @@
+         if (matchingKeys.length === 0)
+             continue;
+         const allMatchingProviders = matchingKeys.flatMap((k) => index.get(k) || []);
+-        for (const provider of allMatchingProviders) {
++        const frontendProviders = consumer.meta.requestEvidence?.frontend
++            ? allMatchingProviders.filter((p) => p.repo !== consumer.repo) : [];
++        if (consumer.meta.requestEvidence?.frontend &&
++            (consumer.meta.path.startsWith('/item/api/') || frontendProviders.length !== 1 ||
++                !consumer.symbolUid || !frontendProviders[0]?.symbolUid ||
++                frontendProviders[0].meta.rawPath !== consumer.meta.requestEvidence.fullPath)) {
++            continue; // Unverified gateway rewrites and ambiguous providers remain candidates.
++        }
++        for (const provider of consumer.meta.requestEvidence?.frontend ? frontendProviders : allMatchingProviders) {
+             if (provider.repo === consumer.repo) {
+                 if (!allowDataxSameRepoMatch(consumer, provider) &&
+                     (!provider.service || !consumer.service || provider.service === consumer.service)) {
+diff --git a/dist/core/group/sync.js b/dist/core/group/sync.js
+--- a/dist/core/group/sync.js
++++ b/dist/core/group/sync.js
+@@ -19,6 +19,7 @@
+ import { ManifestExtractor } from './extractors/manifest-extractor.js';
+ import { discoverWorkspaceLinks } from './extractors/workspace-extractor.js';
+ import { buildProviderIndex, runExactMatch, runWildcardMatch } from './matching.js';
++import { buildFrontendHttpCandidates } from './frontend-http-candidates.js';
+ import { detectServiceBoundaries, assignService } from './service-boundary-detector.js';
+ import { applyDegradedFlag } from './normalization.js';
+ import { getContractRegistryPath, readContractRegistry, writeContractRegistry } from './storage.js';
+@@ -548,6 +549,7 @@
+         suppressedMatchStages,
+         contracts: allContracts,
+         crossLinks,
++        frontendHttpCandidates: buildFrontendHttpCandidates(allContracts),
+     };
+     // Every repo we tried to read failed. There is no basis on which to replace
+     // the existing registry — the extraction produced nothing because nothing
+diff --git a/dist/core/group/types.d.ts b/dist/core/group/types.d.ts
+--- a/dist/core/group/types.d.ts
++++ b/dist/core/group/types.d.ts
+@@ -134,6 +134,8 @@
+     suppressedMatchStages?: MatchType[];
+     contracts: StoredContract[];
+     crossLinks: CrossLink[];
++    /** Static frontend candidates; excluded from bridge links and impact. */
++    frontendHttpCandidates?: import('./frontend-http-candidates.js').FrontendHttpCandidate[];
+ }
+ export interface StoredContract extends ExtractedContract {
+     repo: string;
+diff --git a/dist/core/ingestion/pipeline-phases/routes.js b/dist/core/ingestion/pipeline-phases/routes.js
+--- a/dist/core/ingestion/pipeline-phases/routes.js
++++ b/dist/core/ingestion/pipeline-phases/routes.js
+@@ -11,6 +11,7 @@
+  * @output  routeRegistry, handlerContents
+  */
+ import { getPhaseOutput } from './types.js';
++import { scanFrontendHttp, addFrontendHttpGraph } from '../route-extractors/frontend-http.js';
+ import { isBladeTemplateFilename } from '../../../_shared/index.js';
+ import { nextjsFileToRouteURL, normalizeFetchURL } from '../route-extractors/nextjs.js';
+ import { expoFileToRouteURL } from '../route-extractors/expo.js';
+@@ -499,6 +500,8 @@
+                 logger.info(`🔗 Processed ${allFetchCalls.length} fetch() calls against ${routeRegistry.size} routes`);
+             }
+         }
++        const frontend = await scanFrontendHttp(ctx.repoPath, allPaths);
++        addFrontendHttpGraph(ctx.graph, frontend.requests);
+         return { routeRegistry };
+     },
+ };
+diff --git a/dist/core/ingestion/route-extractors/frontend-http.d.ts b/dist/core/ingestion/route-extractors/frontend-http.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/ingestion/route-extractors/frontend-http.d.ts
+@@ -0,0 +1,32 @@
++import type { KnowledgeGraph } from '../../graph/types.js';
++export interface FrontendHttpRequestEvidence {
++    version: 1;
++    expression: string;
++    urlExpression: string;
++    requestPath: string;
++    baseURL: string | null;
++    fullPath: string;
++    clientSource: string;
++    clientProof: string;
++    configSources: string[];
++    limitations: string[];
++    frontend: true;
++}
++export interface FrontendHttpRequest {
++    role: 'consumer';
++    framework: 'frontend-http';
++    method: string;
++    path: string;
++    line: number;
++    name: null;
++    confidence: number;
++    filePath: string;
++    requestEvidence: FrontendHttpRequestEvidence;
++}
++export interface FrontendHttpScan {
++    requests: FrontendHttpRequest[];
++    unresolved: { filePath: string; line?: number; expression?: string; reason: string }[];
++    files: string[];
++}
++export declare function scanFrontendHttp(repoPath: string, suppliedFiles?: string[]): Promise<FrontendHttpScan>;
++export declare function addFrontendHttpGraph(graph: KnowledgeGraph, requests: FrontendHttpRequest[]): void;
+diff --git a/dist/core/ingestion/route-extractors/frontend-http.js b/dist/core/ingestion/route-extractors/frontend-http.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/ingestion/route-extractors/frontend-http.js
+@@ -0,0 +1,576 @@
++// Shared static HTTP evidence for Vue/Nuxt consumers. Never executes project code.
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import Parser from 'tree-sitter';
++import JavaScript from 'tree-sitter-javascript';
++import TypeScript from 'tree-sitter-typescript';
++import { extractVueScript } from '../vue-sfc-extractor.js';
++import { parseSourceSafe } from '../../tree-sitter/safe-parse.js';
++import { generateId } from '../../../lib/utils.js';
++
++const MAX_DEPTH = 12;
++const MAX_BYTES = 5 * 1024 * 1024;
++const VERBS = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options']);
++const FUNCTIONS = new Set(['function_declaration', 'function_expression', 'arrow_function', 'method_definition', 'generator_function_declaration']);
++const field = (n, key) => n?.childForFieldName(key);
++const children = (n) => n?.namedChildren ?? [];
++const literal = (n) => n && ['string', 'template_string'].includes(n.type) && !n.text.includes('${')
++    ? n.text.slice(1, -1).replace(/\\(['"`\\])/g, '$1') : null;
++const keyName = (n) => literal(n) ?? n?.text;
++const unwrap = (n) => ['parenthesized_expression', 'as_expression', 'satisfies_expression', 'non_null_expression'].includes(n?.type)
++    ? unwrap(children(n)[0]) : n;
++function visit(n, fn) {
++    fn(n);
++    for (const child of children(n)) {
++        visit(child, fn);
++    }
++}
++function member(n) {
++    n = unwrap(n);
++    if (n && ['identifier', 'shorthand_property_identifier'].includes(n.type)) {
++        return n.text;
++    }
++    if (n?.type === 'member_expression') {
++        const owner = member(field(n, 'object'));
++        const name = keyName(field(n, 'property'));
++        return owner && name ? `${owner}.${name}` : null;
++    }
++    return null;
++}
++function properties(n) {
++    const out = new Map();
++    if (unwrap(n)?.type !== 'object') {
++        return out;
++    }
++    for (const child of children(unwrap(n))) {
++        if (child.type === 'spread_element') {
++            // A spread may overwrite any earlier value. Later explicit keys remain usable.
++            out.clear();
++            out.set('*', child);
++        } else if (child.type === 'pair') {
++            out.set(keyName(field(child, 'key')), field(child, 'value'));
++        } else if (child.type === 'method_definition') {
++            out.set(keyName(field(child, 'name')), child);
++        } else if (child.type === 'shorthand_property_identifier') {
++            out.set(child.text, child);
++        }
++    }
++    return out;
++}
++function moduleFacts(file, tree, offset) {
++    const facts = { file, tree, offset, declarations: new Map(), imports: new Map(), exports: new Map(), stars: [], writes: new Set() };
++    visit(tree.rootNode, (node) => {
++        if (node.type === 'assignment_expression') {
++            const target = member(field(node, 'left'));
++            if (target) {
++                facts.writes.add(target);
++            }
++        }
++    });
++    for (const statement of children(tree.rootNode)) {
++        if (statement.type === 'import_statement') {
++            const source = literal(field(statement, 'source'));
++            const clause = children(statement).find((n) => n.type === 'import_clause');
++            for (const item of children(clause)) {
++                if (item.type === 'identifier') {
++                    facts.imports.set(item.text, { source, name: 'default' });
++                } else if (item.type === 'namespace_import') {
++                    facts.imports.set(children(item).at(-1)?.text, { source, name: '*' });
++                } else if (item.type === 'named_imports') {
++                    for (const spec of children(item)) {
++                        const name = field(spec, 'name')?.text;
++                        facts.imports.set(field(spec, 'alias')?.text ?? name, { source, name });
++                    }
++                }
++            }
++            continue;
++        }
++        const exported = statement.type === 'export_statement';
++        const declaration = exported ? field(statement, 'declaration') : statement;
++        if (declaration && ['lexical_declaration', 'variable_declaration'].includes(declaration.type)) {
++            for (const item of children(declaration)) {
++                if (item.type === 'variable_declarator' && field(item, 'name')?.type === 'identifier') {
++                    const name = field(item, 'name').text;
++                    facts.declarations.set(name, field(item, 'value'));
++                    if (exported) {
++                        facts.exports.set(name, name);
++                    }
++                }
++            }
++        } else if (declaration && FUNCTIONS.has(declaration.type) && field(declaration, 'name')) {
++            const name = field(declaration, 'name').text;
++            facts.declarations.set(name, declaration);
++            if (exported) {
++                facts.exports.set(name, name);
++            }
++        }
++        if (exported) {
++            const value = field(statement, 'value');
++            if (/^export\s+default\b/.test(statement.text)) {
++                facts.exports.set('default', value ?? declaration);
++            }
++            const source = literal(field(statement, 'source'));
++            const clause = children(statement).find((n) => n.type === 'export_clause');
++            for (const spec of children(clause)) {
++                const name = field(spec, 'name')?.text;
++                const alias = field(spec, 'alias')?.text ?? name;
++                facts.exports.set(alias, source ? { source, name } : name);
++            }
++            if (source && !clause) {
++                facts.stars.push(source);
++            }
++        }
++    }
++    return facts;
++}
++async function sourceFiles(root) {
++    const out = [];
++    const skip = new Set(['.git', '.gitnexus', 'node_modules', 'dist', 'build', '.nuxt', 'coverage']);
++    const pending = [''];
++    for (let i = 0; i < pending.length; i++) {
++        const dir = pending[i];
++        for (const entry of await fs.readdir(path.join(root, dir), { withFileTypes: true })) {
++            const rel = path.posix.join(dir, entry.name);
++            if (entry.isDirectory() && !skip.has(entry.name)) {
++                pending.push(rel);
++            } else if (entry.isFile() && /\.(vue|[cm]?[jt]sx?)$/.test(entry.name)) {
++                out.push(rel);
++            }
++        }
++    }
++    return out.sort();
++}
++async function readText(root, file) {
++    try {
++        const target = path.resolve(root, file);
++        const real = await fs.realpath(target);
++        if (!real.startsWith(`${await fs.realpath(root)}${path.sep}`)) {
++            return null;
++        }
++        if ((await fs.stat(real)).size > MAX_BYTES) {
++            return null;
++        }
++        return await fs.readFile(real, 'utf8');
++    } catch {
++        return null;
++    }
++}
++async function staticConfig(root, files) {
++    const aliases = new Map();
++    const vue = await readText(root, 'vue.config.js') ?? '';
++    const nuxt = await readText(root, 'nuxt.config.js') ?? '';
++    const configParser = new Parser();
++    configParser.setLanguage(JavaScript);
++    let srcDir = '.';
++    for (const [file, content] of [['vue.config.js', vue], ['nuxt.config.js', nuxt]]) {
++        const tree = parseSourceSafe(configParser, content);
++        visit(tree.rootNode, (node) => {
++            if (node.type !== 'pair') {
++                return;
++            }
++            const key = keyName(field(node, 'key'));
++            const value = field(node, 'value');
++            if (file === 'nuxt.config.js' && key === 'srcDir' && literal(value) !== null) {
++                srcDir = literal(value);
++            }
++            if (file === 'vue.config.js' && key?.startsWith('@') && value?.type === 'call_expression' &&
++                field(value, 'function')?.text === 'resolve' && literal(children(field(value, 'arguments'))[0]) !== null) {
++                aliases.set(key, literal(children(field(value, 'arguments'))[0]));
++            }
++        });
++        tree.delete?.();
++    }
++    configParser.delete?.();
++    if (nuxt) {
++        aliases.set('~', srcDir);
++        aliases.set('@', srcDir);
++    }
++    const env = new Map();
++    const envFiles = (await fs.readdir(root)).filter((f) => /^\.env(?:\.|$)/.test(f) && !f.endsWith('.local'));
++    for (const file of envFiles.sort()) {
++        const text = await readText(root, file) ?? '';
++        for (const m of text.matchAll(/^\s*(?:export\s+)?([A-Z][A-Z0-9_]*)\s*=\s*([^\r\n]*)/gm)) {
++            const value = m[2].trim().replace(/^(['"])(.*)\1$/, '$2');
++            const previous = env.get(m[1]);
++            env.set(m[1], previous && previous.value !== value ? { value: null, files: [...previous.files, file] }
++                : { value: previous?.value === null ? null : value, files: [...(previous?.files ?? []), file] });
++        }
++    }
++    const keys = new Set(files);
++    const resolveImport = (file, spec) => {
++        if (!spec) {
++            return null;
++        }
++        let target;
++        if (spec.startsWith('.')) {
++            target = path.posix.normalize(path.posix.join(path.posix.dirname(file), spec));
++        } else {
++            const alias = [...aliases.keys()].sort((a, b) => b.length - a.length)
++                .find((a) => spec === a || spec.startsWith(`${a}/`));
++            if (!alias) {
++                return null;
++            }
++            target = path.posix.normalize(path.posix.join(aliases.get(alias), spec.slice(alias.length)));
++        }
++        const candidates = [target, ...['.js', '.ts', '.jsx', '.tsx', '.mjs', '.cjs'].flatMap((ext) => [target + ext, `${target}/index${ext}`])];
++        return candidates.find((p) => keys.has(p)) ?? null;
++    };
++    return { aliases, env, resolveImport };
++}
++function shadowed(call, name) {
++    for (let parent = call.parent; parent && parent.type !== 'program'; parent = parent.parent) {
++        if (!FUNCTIONS.has(parent.type) && parent.type !== 'statement_block') {
++            continue;
++        }
++        if (FUNCTIONS.has(parent.type)) {
++            const params = field(parent, 'parameters') ?? field(parent, 'parameter');
++            if (params && new RegExp(`\\b${name.replace(/[$]/g, '\\$&')}\\b`).test(params.text)) {
++                return true;
++            }
++        }
++        for (const statement of children(parent)) {
++            if (['lexical_declaration', 'variable_declaration'].includes(statement.type) && children(statement)
++                .some((item) => new RegExp(`\\b${name.replace(/[$]/g, '\\$&')}\\b`).test(field(item, 'name')?.text ?? ''))) {
++                return true;
++            }
++            if (FUNCTIONS.has(statement.type) && field(statement, 'name')?.text === name) {
++                return true;
++            }
++        }
++    }
++    for (let parent = call.parent; parent && parent.type !== 'program'; parent = parent.parent) {
++        if (['catch_clause', 'for_in_statement', 'for_statement'].includes(parent.type)) {
++            const binding = field(parent, 'parameter') ?? field(parent, 'left') ?? field(parent, 'initializer');
++            if (binding && new RegExp(`\\b${name.replace(/[$]/g, '\\$&')}\\b`).test(binding.text)) {
++                return true;
++            }
++        }
++    }
++    return false;
++}
++function makeResolver(modules, config, nuxt) {
++    let nuxtBase;
++    let resolvingNuxtBase = false;
++    function resolveNuxtBase() {
++        if (nuxtBase !== undefined || resolvingNuxtBase) {
++            return nuxtBase ?? null;
++        }
++        resolvingNuxtBase = true;
++        const bases = [];
++        for (const mod of modules.values()) {
++            visit(mod.tree.rootNode, (node) => {
++                if (node.type === 'assignment_expression' && /^\$axios\.defaults\.baseURL$|^\$nuxt\.\$axios\.defaults\.baseURL$/.test(member(field(node, 'left')) ?? '')) {
++                    bases.push(reference(mod, field(node, 'right')));
++                }
++            });
++        }
++        nuxtBase = bases.length && bases.every((base) => base && base.text === bases[0]?.text) ? bases[0] : null;
++        resolvingNuxtBase = false;
++        return nuxtBase;
++    }
++    function exported(mod, name, tail, depth) {
++        if (!mod || depth > MAX_DEPTH) {
++            return null;
++        }
++        const value = mod.exports.get(name);
++        if (value?.source) {
++            return exported(modules.get(config.resolveImport(mod.file, value.source)), value.name, tail, depth + 1);
++        }
++        if (value !== undefined) {
++            return reference(mod, value, tail, depth + 1);
++        }
++        const found = mod.stars.map((source) => exported(modules.get(config.resolveImport(mod.file, source)), name, tail, depth + 1)).filter(Boolean);
++        return found.length === 1 ? found[0] : null;
++    }
++    function reference(mod, value, tail = [], depth = 0) {
++        if (!mod || !value || depth > MAX_DEPTH) {
++            return null;
++        }
++        let node = typeof value === 'string' ? null : unwrap(value);
++        const ref = typeof value === 'string' ? value : member(node);
++        if (ref) {
++            const [first, ...rest] = ref.split('.');
++            if (first === 'process' && ref.startsWith('process.env.') && !tail.length) {
++                const entry = config.env.get(ref.slice(12));
++                return entry?.value !== null && entry?.value !== undefined ? { text: entry.value, evidence: entry.files } : null;
++            }
++            const targetRef = [...ref.split('.'), ...tail].join('.');
++            if ([...mod.writes].some((written) => targetRef === written || targetRef.startsWith(`${written}.`) || written === `${targetRef}.defaults.baseURL`)) {
++                return null;
++            }
++            const imported = mod.imports.get(first);
++            if (imported) {
++                if (imported.source === 'axios') {
++                    const defaultImport = imported.name === 'default' && rest.length === 0 && tail.length === 0;
++                    const namespaceDefault = imported.name === '*' && [...rest, ...tail].join('.') === 'default';
++                    return defaultImport || namespaceDefault ? { axios: true, file: mod.file } : null;
++                }
++                const target = modules.get(config.resolveImport(mod.file, imported.source));
++                return imported.name === '*' ? exported(target, rest[0], [...rest.slice(1), ...tail], depth + 1)
++                    : exported(target, imported.name, [...rest, ...tail], depth + 1);
++            }
++            node = mod.declarations.get(first);
++            if (!node) {
++                return null;
++            }
++            return reference(mod, node, [...rest, ...tail], depth + 1);
++        }
++        if (tail.length) {
++            const property = properties(node).get(tail[0]);
++            return reference(mod, property, tail.slice(1), depth + 1);
++        }
++        const text = literal(node);
++        if (text !== null) {
++            return { text, evidence: [mod.file] };
++        }
++        if (node?.type === 'binary_expression' && field(node, 'operator')?.text === '+') {
++            const left = reference(mod, field(node, 'left'), [], depth + 1);
++            const right = reference(mod, field(node, 'right'), [], depth + 1);
++            return left?.text !== undefined && right?.text !== undefined ? { text: left.text + right.text,
++                originUnknown: left.originUnknown || right.originUnknown, evidence: [...left.evidence, ...right.evidence] } : null;
++        }
++        if (node?.type === 'template_string') {
++            let text = '';
++            for (const child of children(node)) {
++                if (child.type === 'string_fragment') {
++                    text += child.text;
++                } else if (child.type === 'template_substitution') {
++                    const value = reference(mod, children(child)[0], [], depth + 1);
++                    if (!value || value.text === undefined) {
++                        return null;
++                    }
++                    text += value.text;
++                }
++            }
++            return { text, evidence: [mod.file] };
++        }
++        if (node?.type === 'call_expression') {
++            const fn = field(node, 'function');
++            const args = children(field(node, 'arguments'));
++            if (fn?.type === 'member_expression' && keyName(field(fn, 'property')) === 'create') {
++                const owner = reference(mod, field(fn, 'object'), [], depth + 1);
++                if (owner?.axios) {
++                    const options = properties(args[0]);
++                    if ((args[0] && unwrap(args[0]).type !== 'object') || options.has('*') || options.has('allowAbsoluteUrls')) {
++                        return { client: true, base: null, unknownConfig: true, file: mod.file, proof: 'axios.create' };
++                    }
++                    const base = options.has('baseURL') ? reference(mod, options.get('baseURL'), [], depth + 1) : { text: '', evidence: [mod.file] };
++                    return { client: true, base, file: mod.file, proof: 'axios.create' };
++                }
++            }
++            const fnRef = member(fn);
++            const definition = fnRef && mod.declarations.get(fnRef);
++            if (definition && FUNCTIONS.has(definition.type)) {
++                const body = field(definition, 'body');
++                const urls = [];
++                const returns = [];
++                visit(body, (n) => {
++                    if (n.type === 'return_statement') {
++                        returns.push(children(n)[0]);
++                    }
++                });
++                const returnName = returns[0]?.type === 'identifier' && returns.every((n) => n?.text === returns[0].text) ? returns[0].text : null;
++                let dynamicAssignment = !returnName;
++                visit(body, (n) => {
++                    const assigned = n.type === 'assignment_expression' && field(n, 'left')?.text === returnName ? field(n, 'right')
++                        : n.type === 'variable_declarator' && field(n, 'name')?.text === returnName ? field(n, 'value') : null;
++                    if (assigned) {
++                        const value = literal(assigned);
++                        if (value && /^https?:\/\//.test(value)) {
++                            urls.push(value);
++                        } else if (value !== '') {
++                            dynamicAssignment = true;
++                        }
++                    }
++                });
++                // Host selection remains unknown; only retain a path shared by every literal host.
++                if (urls.length && !dynamicAssignment) {
++                    const paths = new Set(urls.map((url) => new URL(url).pathname.replace(/\/$/, '')));
++                    if (paths.size === 1) {
++                        return { text: [...paths][0], originUnknown: true, evidence: [mod.file] };
++                    }
++                }
++            }
++        }
++        if (nuxt && node?.type === 'method_definition') {
++            const urlParam = children(field(node, 'parameters'))[0]?.text;
++            const forwards = [];
++            visit(field(node, 'body'), (child) => {
++                if (child.type !== 'return_statement') {
++                    return;
++                }
++                const call = children(child)[0];
++                const fn = field(call, 'function');
++                const method = keyName(field(fn, 'property'))?.replace(/^\$/, '');
++                const receiver = field(fn, 'object')?.text;
++                if (call?.type === 'call_expression' && VERBS.has(method) && children(field(call, 'arguments'))[0]?.text === urlParam &&
++                    receiver && new RegExp(`(?:const|let)\\s+${receiver.replace(/[$]/g, '\\$&')}\\s*=[^;]*\\$nuxt\\.\\$axios\\s*;`).test(node.text)) {
++                    forwards.push(method.toUpperCase());
++                }
++            });
++            if (new Set(forwards).size === 1) {
++                return { wrapper: true, method: forwards[0], base: resolveNuxtBase(), file: mod.file, proof: 'nuxt-axios-forward' };
++            }
++        }
++        return node?.type === 'object' ? { object: node, mod } : null;
++    }
++    return { reference };
++}
++export async function scanFrontendHttp(repoPath, suppliedFiles) {
++    const pkg = JSON.parse(await readText(repoPath, 'package.json') ?? '{}');
++    const deps = { ...pkg.dependencies, ...pkg.devDependencies };
++    if (!deps.vue && !deps.nuxt) {
++        return { requests: [], unresolved: [], files: [] };
++    }
++    const files = (suppliedFiles ?? await sourceFiles(repoPath)).filter((file) => /\.(vue|[cm]?[jt]sx?)$/.test(file));
++    const config = await staticConfig(repoPath, files);
++    const parser = new Parser();
++    const modules = new Map();
++    const unresolved = [];
++    const requests = [];
++    try {
++        for (const file of files) {
++            const raw = await readText(repoPath, file);
++            if (raw === null) {
++                unresolved.push({ filePath: file, reason: 'unreadable-or-over-size-limit' });
++                continue;
++            }
++            let content = raw;
++            let offset = 0;
++            if (file.endsWith('.vue')) {
++                // The shared extractor merges blocks; multiple blocks lose their original offsets.
++                // Disclose and skip those rather than attach requests to the wrong function.
++                if ((raw.match(/<script(?:\s|>)/gi) ?? []).length > 1) {
++                    unresolved.push({ filePath: file, reason: 'multiple-vue-script-blocks' });
++                    continue;
++                }
++                const script = extractVueScript(raw);
++                if (!script) {
++                    continue;
++                }
++                content = script.scriptContent;
++                offset = script.lineOffset - 1;
++            }
++            parser.setLanguage(/\.tsx$/.test(file) ? TypeScript.tsx : /\.(?:ts|vue)$/.test(file) ? TypeScript.typescript : JavaScript);
++            try {
++                const tree = parseSourceSafe(parser, content);
++                modules.set(file, moduleFacts(file, tree, offset));
++            } catch {
++                unresolved.push({ filePath: file, reason: 'parse-failed' });
++            }
++        }
++        const resolver = makeResolver(modules, config, Boolean(deps.nuxt));
++        for (const mod of modules.values()) {
++            visit(mod.tree.rootNode, (call) => {
++                if (call.type !== 'call_expression') {
++                    return;
++                }
++                const fn = field(call, 'function');
++                const ref = member(fn);
++                if (!ref || shadowed(call, ref.split('.')[0])) {
++                    return;
++                }
++                const args = children(field(call, 'arguments'));
++                let descriptor = resolver.reference(mod, fn);
++                let method;
++                let url;
++                let options = new Map();
++                if (descriptor?.wrapper) {
++                    method = descriptor.method;
++                    url = args[0];
++                    options = properties(args[4]);
++                    if (args[4] && unwrap(args[4]).type !== 'object') {
++                        unresolved.push({ filePath: mod.file, line: call.startPosition.row + mod.offset + 1, expression: call.text, reason: 'runtime-request-config' });
++                        return;
++                    }
++                    if (args[3] && args[3].text !== 'undefined' && args[3].text !== 'null') {
++                        unresolved.push({ filePath: mod.file, line: call.startPosition.row + mod.offset + 1, expression: call.text, reason: 'runtime-client-override' });
++                        return;
++                    }
++                } else if (descriptor?.client || descriptor?.axios) {
++                    options = properties(args[0]);
++                    url = options.get('url');
++                    method = options.has('method') ? literal(options.get('method'))?.toUpperCase() : options.has('*') ? null : 'GET';
++                    descriptor = descriptor.client ? descriptor : { client: true, base: { text: '', evidence: [mod.file] }, file: mod.file, proof: 'axios-import' };
++                } else if (fn?.type === 'member_expression' && VERBS.has(keyName(field(fn, 'property')))) {
++                    descriptor = resolver.reference(mod, field(fn, 'object'));
++                    if (!descriptor?.client && !descriptor?.axios) {
++                        return;
++                    }
++                    method = keyName(field(fn, 'property')).toUpperCase();
++                    url = args[0];
++                    const configNode = args[method === 'GET' || method === 'DELETE' || method === 'HEAD' || method === 'OPTIONS' ? 1 : 2];
++                    if (configNode && unwrap(configNode).type !== 'object' && !['undefined', 'null'].includes(configNode.text)) {
++                        unresolved.push({ filePath: mod.file, line: call.startPosition.row + mod.offset + 1, expression: call.text, reason: 'runtime-request-config' });
++                        return;
++                    }
++                    options = properties(configNode);
++                    descriptor = descriptor.client ? descriptor : { client: true, base: { text: '', evidence: [mod.file] }, file: mod.file, proof: 'axios-import' };
++                } else {
++                    return;
++                }
++                const line = call.startPosition.row + mod.offset + 1;
++                const request = resolver.reference(mod, url);
++                const base = options.has('baseURL') ? resolver.reference(mod, options.get('baseURL')) : descriptor.base;
++                if (!method || !VERBS.has(method.toLowerCase()) || !request || request.text === undefined || descriptor.unknownConfig || options.has('*') || options.has('allowAbsoluteUrls') ||
++                    (!/^(?:https?:)?\/\//.test(request.text) && (!base || /[?#]/.test(base.text)))) {
++                    unresolved.push({ filePath: mod.file, line, expression: call.text, reason: 'unresolved-method-url-or-baseURL' });
++                    return;
++                }
++                let fullPath;
++                try {
++                    if (/^https?:\/\//.test(request.text)) {
++                        fullPath = new URL(request.text).pathname;
++                    } else if (request.text.startsWith('//')) {
++                        fullPath = new URL(`https:${request.text}`).pathname;
++                    } else {
++                        const basePath = /^(?:https?:)?\/\//.test(base.text) ? new URL(base.text.startsWith('//') ? `https:${base.text}` : base.text).pathname : base.text;
++                        fullPath = basePath ? `${basePath.replace(/\/+$/, '')}/${request.text.replace(/^\/+/, '')}` : request.text;
++                    }
++                } catch {
++                    unresolved.push({ filePath: mod.file, line, expression: call.text, reason: 'invalid-static-url' });
++                    return;
++                }
++                if (!fullPath.startsWith('/') || fullPath.length > 4096 || fullPath.includes('${')) {
++                    unresolved.push({ filePath: mod.file, line, expression: call.text, reason: 'unresolved-relative-path' });
++                    return;
++                }
++                fullPath = fullPath.split(/[?#]/)[0];
++                requests.push({ role: 'consumer', framework: 'frontend-http', method, path: fullPath, line, name: null, confidence: 0.9, filePath: mod.file,
++                    requestEvidence: { version: 1, expression: call.text, urlExpression: url.text, requestPath: request.text,
++                        baseURL: base?.text ?? null, fullPath, clientSource: descriptor.file, clientProof: descriptor.proof,
++                        configSources: [...new Set([...(request.evidence ?? []), ...(base?.evidence ?? [])])],
++                        limitations: base?.originUnknown ? ['gateway-origin-selected-at-runtime'] : [], frontend: true } });
++            });
++        }
++        return { requests, unresolved, files };
++    } finally {
++        for (const mod of modules.values()) {
++            mod.tree.delete?.();
++        }
++        parser.delete?.();
++    }
++}
++export function addFrontendHttpGraph(graph, requests) {
++    const symbols = new Map();
++    for (const node of graph.nodes) {
++        if (['Function', 'Method', 'CodeElement'].includes(node.label)) {
++            const items = symbols.get(node.properties.filePath) ?? [];
++            items.push(node);
++            symbols.set(node.properties.filePath, items);
++        }
++    }
++    for (const request of requests) {
++        const routeId = generateId('Route', `frontend-http::${request.method}::${request.path}`);
++        if (!graph.getNode(routeId)) {
++            graph.addNode({ id: routeId, label: 'Route', properties: { name: request.path, method: request.method, filePath: request.filePath } });
++        }
++        const enclosing = (symbols.get(request.filePath) ?? []).filter((node) => node.properties.startLine <= request.line - 1 && node.properties.endLine >= request.line - 1)
++            .sort((a, b) => (a.properties.endLine - a.properties.startLine) - (b.properties.endLine - b.properties.startLine));
++        const sourceIds = [generateId('File', request.filePath), ...(enclosing[0] ? [enclosing[0].id] : [])];
++        for (const sourceId of sourceIds) {
++            graph.addRelationship({ id: generateId('FETCHES', `${sourceId}->${routeId}`), sourceId, targetId: routeId,
++                type: 'FETCHES', confidence: 0.9, reason: `frontend-http|${request.method}|line:${request.line}` });
++        }
++    }
++}

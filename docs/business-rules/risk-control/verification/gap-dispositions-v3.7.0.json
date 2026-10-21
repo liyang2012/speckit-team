@@ -1,9 +1,0 @@
-{
-  "schema_version": 1,
-  "reviewed_at": "2026-09-19",
-  "reviewer": "Codex",
-  "original_count": 0,
-  "original_gaps": {},
-  "current_gap_count": 23,
-  "note": "原扫描没有Gap不代表不存在风险；本次逐卡发现6项实现/投影风险，均保留open/identified，新增证据映射待正式发布。"
-}

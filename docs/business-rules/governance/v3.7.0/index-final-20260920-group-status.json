@@ -1,5 +1,0 @@
-{
-  "exit_code": 0,
-  "stdout": "Group: item-domain (last sync: 2026-09-20T01:40:57.094Z)\n\n  Repo index / contracts staleness:\n  jzt-item-consumer         OK        \n  item2/jzt-item-web        OK        \n  item2/jzt-item-cc         OK        \n  item-front/item-front-server OK        \n  item-front/item-front-web OK        \n  datax-item-erp            OK        \n  datax-item-yjj            OK        \n\n  Last sync skipped matching stages: wildcard\n     Cross-links those stages would have found are absent by request.\n     Re-run `gitnexus group sync` without --exact-only for the complete set.\n",
-  "stderr": "\n  GitNexus Group Status (1.6.12)\n"
-}

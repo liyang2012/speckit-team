@@ -1,6 +1,0 @@
-{
-  "file": "docs/business-rules/integration-consistency/README.md",
-  "change": "remove extra blank line at EOF; facts unchanged",
-  "before_sha256": "50ab429c964421ac8d9bc19907fe9bd4a204cb86427a87d0d665df1701e1086a",
-  "after_sha256": "4cea24b12bd6b4d378a57a221b7ea5b3e52f2829b8a3542821e1cfb02d899fbf"
-}

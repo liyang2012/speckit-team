@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.jzt.zhcai.item.batch.multiplecode.ProductFissionCreationProjectionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-09-21T15:17:25" hostname="liyangdeMacBook-Pro-2.local" time="0.681">
-  <properties/>
-  <testcase name="clonedChannelsStartWaitingOnlyForFission" classname="com.jzt.zhcai.item.batch.multiplecode.ProductFissionCreationProjectionTest" time="0.681"/>
-  <system-out><![CDATA[2026-09-21 23:17:25.783 INFO   [Test worker] c.j.z.i.b.m.s.impl.ItemStoreInfoActiveMinApiImpl:1175 一品多码-新增商品渠道上下架信息表，commonQO:ItemStoreActiveCommonQO(originalItemStoreId=20, activeItemStoreIds=[30, 40], storeId=10, linkStr=null)
-]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

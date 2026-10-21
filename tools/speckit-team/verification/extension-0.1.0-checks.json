@@ -1,0 +1,186 @@
+{
+  "date": "2026-10-20",
+  "extension": {
+    "id": "team",
+    "version": "0.1.0",
+    "speckit_version": "1.2.2",
+    "source": "tools/speckit-team",
+    "installed": ".specify/extensions/team",
+    "enabled": true,
+    "generated_skills": 10
+  },
+  "tests": {
+    "team": {
+      "suite": "team-final",
+      "tests": 447,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 197.975,
+      "passed": true
+    },
+    "maintenance": {
+      "suite": "maintenance-final",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.687,
+      "passed": true
+    }
+  },
+  "rehearsal": {
+    "legacy": {
+      "result": "passed",
+      "steps": 20,
+      "expected_rejections": 15,
+      "artifacts": 50
+    },
+    "strict": {
+      "result": "passed",
+      "steps": 35,
+      "expected_rejections": 29,
+      "artifacts": 191
+    }
+  },
+  "workspace_read_only_audit": {
+    "entries": 42110,
+    "repositories": 10,
+    "seconds": 6.033,
+    "passed": true
+  },
+  "maintenance_check": {
+    "checked": 36,
+    "drift": []
+  },
+  "protected_files": {
+    "count": 1087,
+    "changes": []
+  },
+  "installation": {
+    "changed_existing_managed": [
+      ".specify/extensions.yml",
+      ".specify/extensions/.registry",
+      ".specify/scripts/python/sync-instruction-skills.py"
+    ],
+    "native_installation_changes": [
+      ".specify/extensions.yml",
+      ".specify/extensions/.registry"
+    ],
+    "maintenance_source_changed_after_preinstall_snapshot": ".specify/scripts/python/sync-instruction-skills.py",
+    "installed_payload_differences": [],
+    "native_excluded_install_control_file": ".extensionignore",
+    "actual_feature_preview": "contracts specs/1079765-qualification-list-optimize; no execute",
+    "existing_extension_metadata_and_hooks_preserved": true
+  },
+  "package": {
+    "archive": "outputs/speckit-team-extension-0.1.0/speckit-team-0.1.0.zip",
+    "sha256": "96236559abb18b59a31a90f84d6d9e13c7a72c9c855af00d1f442caa17e1fd3f",
+    "files": 46,
+    "installed_runtime_files": 45
+  },
+  "source_sha256": {
+    "tools/speckit-team/.extensionignore": "e9d08372352dc6d4b83a338b02304149ecbaf9b6905565e4b2cfdfa9b670fdeb",
+    "tools/speckit-team/README.md": "79e1d153c9e9b2a6e26f96c8e6d3ab680c28dcc115ca9b35c162cb4eb8a95030",
+    "tools/speckit-team/TUTORIAL.md": "97abf9f7aad4d17748668cabd1a2444f759c94ceb421813b6c43027579829a91",
+    "tools/speckit-team/audit.py": "a65464119d2b796960a3ea9ae20c55e7dca5036484997a0716f4c246e4f9f9cb",
+    "tools/speckit-team/commands/speckit.team.accept-contracts.md": "1f831a81697edae7a87d6db63f3d4a7ac34863148dbe1dcf3b83f949f38e7f51",
+    "tools/speckit-team/commands/speckit.team.configure-gates.md": "e844a20966141b76f25c2cfb4207558c473853fc557cf65223c3a80372d8dab0",
+    "tools/speckit-team/commands/speckit.team.contracts.md": "8e2dc484523dde91ed20ca7fbce9e2752c9b038f34af20a1fc8123e09040ddca",
+    "tools/speckit-team/commands/speckit.team.converge.md": "89ecb3a903794bd7df55b24fd3dee24642801e4b77c72f654863e459a9e83a11",
+    "tools/speckit-team/commands/speckit.team.handoff.md": "550aa5a4bfcef8ddfbefb5a4fe5736f56dca69192c3dd90e681e662f84772d40",
+    "tools/speckit-team/commands/speckit.team.implement.md": "19a296058ef924c68ea78ef2c9e27f662b38e2d42da06689f882f1975e60c75b",
+    "tools/speckit-team/commands/speckit.team.plan.md": "670108e0a76c8c32c0af3489ac43da7f4d8e766e6229f49b37152a2b324bbb6e",
+    "tools/speckit-team/commands/speckit.team.report.md": "d796709182bee3674b742b0fdd44fb41e26228b5bfdd3de1e87e6cc0eadeb927",
+    "tools/speckit-team/commands/speckit.team.review.md": "72a97f9bb8ce2d45355dccd56cd079dfb6eb861456b261fa147af1fd0b8e7aa1",
+    "tools/speckit-team/commands/speckit.team.tasks.md": "27f17de4e55b802a09163fd20548c2e8393bfc2018583fcf0577bf118f3f3208",
+    "tools/speckit-team/compatibility/README.md": "0d23ff33cb92398ff18b552d5b6a7d89eecf3eb90dccbc0c2dbd1dc501ff944e",
+    "tools/speckit-team/compatibility/plan-template-0.3.0.json": "a91a2c9aa494d9c4afcd40a863ad49ae18e979455efef37d71093fd9182e101b",
+    "tools/speckit-team/compatibility/plan-template-0.3.0.md": "a9c424f91e7b76ef9b3f1c8c140fb01ccbc0e799fb010786e90b07a4e3df73f3",
+    "tools/speckit-team/contracts.py": "c585e752f2f1dcddc5ed230c7e1481c7bfe39e8aebb60abb23004d07ef77abcd",
+    "tools/speckit-team/extension.yml": "028813a8c111e5b9611bd6ed45d4077ba608589b2b4dbd4e87b628b67ff1c326",
+    "tools/speckit-team/gates.py": "c0a6ee4bbf8a9618512501ccd171a792cecfca62aed6eea3f4faadd8bb896550",
+    "tools/speckit-team/requirements.txt": "ae22d8ca389245730663033cf166e0b76109470568004789fdcbb22d56940876",
+    "tools/speckit-team/roles/backend.md": "b4481f5b38e23d91769a2ef6975f2ce8397d24fa7b978c0267dd96fb3d3dd965",
+    "tools/speckit-team/roles/common.md": "d61e34c6cc6518d3482b3adce52113ae633c338c6ebddef3e226cfbf9f167f5f",
+    "tools/speckit-team/roles/frontend.md": "9839fe1e56d9060f044c5b710a025c518ad1de7f3acdc69e498b65a4797cbdba",
+    "tools/speckit-team/roles/product.md": "078cabaa018bb556c43aa8a5c6bb5286a9620950a313b41c44c5ae4708874ade",
+    "tools/speckit-team/roles/qa.md": "0bca88fa3c2d0687456a5e192bcd494ccf1a36375639d6a291d8042cd42b31bd",
+    "tools/speckit-team/run.py": "9badd4daca157a3e8b63df03cdb815a40443ff8091e141fce4e504960d81cc8e",
+    "tools/speckit-team/templates/backend/plan.md": "68f5bbf45f4aec9d13ee4bba6f4dca5586753089b9627f68bd2e4871b5221469",
+    "tools/speckit-team/templates/backend/tasks.md": "78da81c958c1983e3fdee4439db22504da3e2e9e56cda8292846b5e761c2788b",
+    "tools/speckit-team/templates/common/contracts.md": "38bb20f5a603a3712c889d2cae29ba6a73b5e339184a4cc87ed4b83b385d4243",
+    "tools/speckit-team/templates/common/coordination-plan.md": "6630993a0b85205bdf74c55c8284f1b71db22029271e5c97b668f1e7f5820b54",
+    "tools/speckit-team/templates/common/delivery.md": "c3355b4658fb2d6e8ea02b445086036ccccb60aa5c56f24fe73f9656095f2902",
+    "tools/speckit-team/templates/common/handoff.md": "3811879980961eb862173ed7a6cf8eb6cc0c25e18a0ed7e047b0a02c740fdca1",
+    "tools/speckit-team/templates/common/openapi.yaml": "e1dd0e114faf96ca77db3b9e3825661ac2ca6b0036f0de43a47e74158c31a001",
+    "tools/speckit-team/templates/common/plan.md": "f9e2724e854bff529ae65fb336f7cff3f9277008290cbd4b5f04298df03f6c1b",
+    "tools/speckit-team/templates/common/review.md": "f02466c2f2dc61d4fdd6e38b12919d18e1fb364b90ac34cfba158486aab5ee5a",
+    "tools/speckit-team/templates/common/strict-gates.md": "519f764a38a6a8ad6826a9ad0a9e37c9cafa31547550dd60f70dc494d50c42d9",
+    "tools/speckit-team/templates/common/strict-handoff.md": "dbd0ef0f914e53b39b3762cacefcccf9503755af117d53e1d67372bd35242a71",
+    "tools/speckit-team/templates/common/tasks.md": "9a768e9ccd35bfea838f49cfa6de497f51dd8310971ffac452f889f4904cab09",
+    "tools/speckit-team/templates/frontend/plan.md": "2d01a6efe195ce4c6ae598b7ff06bfdf74e18f430278d7bf541c00b2d8370719",
+    "tools/speckit-team/templates/frontend/tasks.md": "9c9f6d73da2ac99f3fda1c110e37bf2ceab332f6c6134c0b0373436f5e2f8bd6",
+    "tools/speckit-team/templates/qa/plan.md": "36617fdb9edcfad84dd0e7787871ef45ab54f7fbd67db45bc8ef7dd82081a5fc",
+    "tools/speckit-team/templates/qa/report.md": "f6a95e169f981cce137bc01fe5062ce63b157112955dc8cc0a8a6f0a830f89cf",
+    "tools/speckit-team/templates/qa/tasks.md": "c9bcaa8453b0ca60371a099122d6e2f267a511c42e2515c27c1157004bbb1c27",
+    "tools/speckit-team/templates/qa/test-cases.md": "81a8792a67649df07f168dd76703a06f89ed564203f92ef2ad5ee0a0f826b218",
+    "tools/speckit-team/workflow.yml": "80aa66f61cf03d592965ff66bcd8e9c0df91a415b6682e12dc720cfab092778f",
+    ".specify/scripts/python/sync-instruction-skills.py": "f572c24fc079da563dfc72c206ad2b01e260e89d673f319be1c49760868d885b",
+    "tools/speckit-team/test_native_cli.py": "378291c8b9a0179e2609a4a379393c5bbe504cb352b342cca0ef69789f4e5b8c",
+    "tools/speckit-team/test_contracts.py": "43414ce8cdf3ffc89ff34df3416b22fc6cd57a8c41de83352a8f00827d5078dc",
+    "tools/speckit-team/test_extension.py": "3be0ed2b268568299651bc78fa048e5c95b6b4c5bd2fd62389fef639a393b7f3",
+    "tools/speckit-team/test_coordination.py": "3d418fa208306ffc9d70c0c5d9acb8030f4bfc8c7e3d81ecc6a75acc169f224b",
+    "tools/speckit-team/test_execution_guards.py": "7e06facdef2593624c064bb8a379de48e72b2d54459279652d8ac83663329e9c",
+    "tools/speckit-team/test_run.py": "fb013584e469c72ec7c83f1ec5ceb98933c12dbb3ccaa9e554829a09f6c4c526",
+    "tools/speckit-team/test_openapi_workflow.py": "49e96f8fea966a2617d21797bf60b104f8981873ee0ed3b7427422e1315d049f",
+    "tools/speckit-team/test_audit.py": "3c75fa646e86a58b426224a5916b38d1313ad00db974d543128a64c63b38655d",
+    "tools/speckit-team/test_task_parsing.py": "b7b290ebe299fc380d5597d993c14ee38b3c809748002ddeaaf9fbf8a91ec9d2",
+    "tools/speckit-team/test_review_inputs.py": "794b6178a9bfa446449d6ce7e41eb0f98e26c8441ff84956742f0e91dc40d654",
+    "tools/speckit-team/test_gates.py": "e145f777dc800b6c4db8c6010f0a17cb247eedbcde0fbab53fd24632c8a6cab0",
+    "tools/speckit-team/test_summary_history.py": "8e48bb86fea2ebae09e881e277edfad36e1ef6825408fc96625c2ec3e116f058",
+    "tools/speckit-team/package.py": "381850aec5c9cb29ca7479285874cf5b725d7a0cc142a6af39a931ff24f077f1",
+    "tools/speckit-team/rehearse.py": "3decb0cd44f264a72e6bd784c05e4e1c050fad22d1c004cf0808b9664cdfbb7b"
+  },
+  "limits": [
+    "Codex was replaced by a local process in native CLI tests; no real model was called.",
+    "No business middleware, real dev tests, deployment, publication or current-project Git writes.",
+    "Review audit compares final states; ignored/untracked cache contents are excluded."
+  ],
+  "version_cleanup": {
+    "date": "2026-10-20",
+    "public_release_version": "extension.yml: extension.version = 0.1.0",
+    "removed": "independent executor release VERSION and public dual-version wording",
+    "template_identities_compared": 80,
+    "legacy_plan_identities_compared": 6,
+    "identity_changes": [],
+    "focused_suites": [
+      "test_coordination",
+      "test_extension",
+      "test_native_cli"
+    ],
+    "tests": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 31.489,
+      "passed": true
+    },
+    "prior_full_regression": "tests.team and tests.maintenance were run before this mechanical version cleanup and are reused as the regression baseline; this cleanup used the focused suites above",
+    "rehearsal": "legacy and strict rerun after cleanup; extension_version 0.1.0",
+    "initial_test_attempt": "A Python interpreter missing jsonschema_path rejected the first attempt; the same suites passed with the existing Python 3.14.3 dependency environment. No dependency installation was performed.",
+    "native_force_reinstall": true,
+    "installed_payload_differences": [],
+    "integration_status": "ok",
+    "maintenance_check": {
+      "checked": 36,
+      "drift": []
+    },
+    "protected_files": {
+      "count": 1087,
+      "changes": []
+    },
+    "real_models_or_business_environments_tested": false
+  }
+}

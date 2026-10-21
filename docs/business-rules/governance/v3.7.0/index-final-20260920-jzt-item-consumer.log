@@ -1,14 +1,0 @@
-COMMAND ["gitnexus", "analyze", "--index-only", "--pdg", "--workers", "4"]
-
-  GitNexus Analyzer (1.6.12)
-
-  GitNexus Analyzer (1.6.12)
-[2KIncremental: changed=0, added=0, deleted=0 (skipping wipe + 1383 unchanged file rows preserved)
-[2KEmbeddings skipped: 55,747 nodes exceeds the 50,000-node safety cap. Override with `--embeddings 0` to disable the cap, or `--embeddings <n>` to set a custom cap.
-{"level":30,"time":1789868352617,"name":"gitnexus","msg":"name-fallback resolution: 9 call sites (6 distinct caller-file/name pairs), 0 refused as impossible (guessed/refused by language: java 9/0)"}
-
-  Repository indexed successfully (5.8s)
-
-  55,747 nodes | 141,555 edges | 432 clusters | 643 flows
-  /Users/liyang/dev/ziyws/dev2/jzt-item-consumer
-

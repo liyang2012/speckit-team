@@ -1,0 +1,157 @@
+{
+  "mode": "offline_simulation",
+  "team_version": "0.3.0",
+  "result": "passed",
+  "steps": [
+    {
+      "stage": "contracts",
+      "role": "team",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "accept-contracts",
+      "role": "team",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "plan",
+      "role": "frontend",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "tasks",
+      "role": "frontend",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "plan",
+      "role": "backend",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "tasks",
+      "role": "backend",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "plan",
+      "role": "qa",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "tasks",
+      "role": "qa",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "review",
+      "role": "team",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "implement",
+      "role": "frontend",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "implement",
+      "role": "backend",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "implement",
+      "role": "qa",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "handoff",
+      "role": "frontend",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "handoff",
+      "role": "backend",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "report",
+      "role": "qa",
+      "result": "simulated_dispatch_completed"
+    },
+    {
+      "stage": "report",
+      "role": "qa",
+      "result": "simulated_dispatch_completed"
+    }
+  ],
+  "expected_rejections": [
+    "old_version_report_rejected",
+    "delivered_report_cannot_be_reused_for_changed_version",
+    "blocked_case_cannot_be_claimed_passed"
+  ],
+  "feature_pointer_preserved": true,
+  "temporary_feature_removed_after_run": true,
+  "artifact_manifest": {
+    "backend/.team-baseline.json": "a487c2d556e680ed58a564401e2fb5ec7620724cca3922eb442c8262b692077d",
+    "backend/plan.md": "683acc59eeddf7725046ffab3235f2f49ab764998a409d87bfd6f40f83f8290c",
+    "backend/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+    "backend/tasks.md": "90ba228639f89ae3dedbf860857df930a47a9a686dc2ddb0f0f1f5e6667f40f9",
+    "backend/verification/code-review.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+    "backend/verification/deployment.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+    "backend/verification/execution.md": "706a07e64c12d07589da771a7f469a56ea793046024c9449bd5dbb92c019f0a8",
+    "backend/verification/handoff-receipt.json": "c95adbd4b5b73372c9317659c5b630dc931feb21ea52b7d11e7fe2fedeea0fbf",
+    "backend/verification/handoff.json": "129816269db12504d86fcf14d990c9ba46df724b04e66c1b927affb2a769edb2",
+    "backend/verification/handoff.md": "d9442f1ececaa318645115a8b67fbc1a4493a2cc53b718f6211114ae06335f02",
+    "backend/verification/history/handoff/34520907a5b2ed078126f77b/handoff-receipt.json": "934b71ba9e4d287c09b0adf662e666aa428a3f9a8c271f56bb25db67e4450145",
+    "backend/verification/history/handoff/34520907a5b2ed078126f77b/handoff.md": "d9442f1ececaa318645115a8b67fbc1a4493a2cc53b718f6211114ae06335f02",
+    "backend/verification/history/handoff/34520907a5b2ed078126f77b/input.json": "129816269db12504d86fcf14d990c9ba46df724b04e66c1b927affb2a769edb2",
+    "backend/verification/self-test-results.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+    "contracts/README.md": "3e2eb7c0e3fb1f3c044098d614875dbc348788b23f693dd023b0f78762284394",
+    "contracts/approval.json": "a4ccd2ee8ec8899c33746c51bb421c10a11486cd0c9a86746cad69b094242946",
+    "delivery.md": "c6b591d36f1ded3a32ee0a128c507a2f592eec385b72135fd1083ce1825b4bed",
+    "frontend/.team-baseline.json": "fdac04ae0698c465e27439d06bc0c6110751f154642343505ea5a3c57f225be6",
+    "frontend/plan.md": "9202182e1134235b5dcee4c26ceee25e4e0b44dfa5b6ca64f6f2d97cd5cd3799",
+    "frontend/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+    "frontend/tasks.md": "9188373d4d0242b5cf61dd9b958d89271bcffe15c5917984f0b818e0b3e647ce",
+    "frontend/verification/code-review.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+    "frontend/verification/deployment.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+    "frontend/verification/execution.md": "706a07e64c12d07589da771a7f469a56ea793046024c9449bd5dbb92c019f0a8",
+    "frontend/verification/handoff-receipt.json": "a201b392884aa8afc3698213f6734c62cbd2da54fda35e9a6ad17e30f0e2d132",
+    "frontend/verification/handoff.json": "a782ef1ec5e2bbc5874fe5b6f64f62a8391963d41c1bb523ad80aa0e9881ecb2",
+    "frontend/verification/handoff.md": "d9442f1ececaa318645115a8b67fbc1a4493a2cc53b718f6211114ae06335f02",
+    "frontend/verification/history/handoff/784f93a272acfe47d36f47f3/handoff-receipt.json": "fde6faae1c53cd24ba7d9e8db1b4a2a23d007b7057d6c8476f4a49caa0fe3cc4",
+    "frontend/verification/history/handoff/784f93a272acfe47d36f47f3/handoff.md": "d9442f1ececaa318645115a8b67fbc1a4493a2cc53b718f6211114ae06335f02",
+    "frontend/verification/history/handoff/784f93a272acfe47d36f47f3/input.json": "a782ef1ec5e2bbc5874fe5b6f64f62a8391963d41c1bb523ad80aa0e9881ecb2",
+    "frontend/verification/self-test-results.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+    "plan.md": "9d13f980531d9177005fa60cf6b912b3a68500840420dd5a980ef044050e1545",
+    "qa/.team-baseline.json": "1dcf7eb2861fe1bbe1aa566fb7780ec78283b701301fe7f432ef6493c7387916",
+    "qa/plan.md": "24cf475d81a59182bdc8793fb0aaf3eeaa80f98b237689ade09b29e0405cbafb",
+    "qa/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+    "qa/tasks.md": "e117e338450004ed91f746355b102484f00c6fa7ed721f70a4be7088960f1e86",
+    "qa/test-cases.md": "88a6a9a16f7e890a642b92bd05890a6bd547914c3a3e4a4d929c70368ffe10ea",
+    "qa/verification/execution.md": "706a07e64c12d07589da771a7f469a56ea793046024c9449bd5dbb92c019f0a8",
+    "qa/verification/history/report/ede999c0e69a9b962bcaf5b4/input.json": "40ddb948e41577599d6ffadd812b42edee1ec235a7e85ae225f5c1bdf5b32e8a",
+    "qa/verification/history/report/ede999c0e69a9b962bcaf5b4/test-report.json": "f03a75a9b3d609ccb8891c2e8b3a103c8b6e904a1b2cd1f69ecdbd9b44d56246",
+    "qa/verification/history/report/ede999c0e69a9b962bcaf5b4/test-report.md": "46353bd9a1bee24e9c838487b190fabf39c500577d349220bb9fe205a26e7186",
+    "qa/verification/results.md": "60f89f650786456261c1ca0547b0fc4007dba52ce290be13a493cab8c364cd73",
+    "qa/verification/test-report.json": "bba7965c1b10d20075ab4701963683c578befdb42765ea981068fb29eef97366",
+    "qa/verification/test-report.md": "46353bd9a1bee24e9c838487b190fabf39c500577d349220bb9fe205a26e7186",
+    "qa/verification/test-results.json": "40ddb948e41577599d6ffadd812b42edee1ec235a7e85ae225f5c1bdf5b32e8a",
+    "spec.md": "635621dae80d25d2bd2453d2386d886d3503c2f719ee97984daba3d4c860dfa9"
+  },
+  "simulated_report": {
+    "report_delivered": true,
+    "test_finished": true,
+    "conclusion": "passed",
+    "validation_layer": "environment",
+    "versions": {
+      "frontend": "SIM-v1",
+      "backend": "SIM-v1"
+    }
+  },
+  "limits": [
+    "No AI process, external system, deployment or Git operation was started.",
+    "Fixture artifacts and evidence are fictional declarations.",
+    "This does not verify generative content quality, application mock tests, real environment behavior or business acceptance."
+  ]
+}

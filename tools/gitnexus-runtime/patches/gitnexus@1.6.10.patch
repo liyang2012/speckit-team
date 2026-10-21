@@ -1,0 +1,1447 @@
+diff --git a/dist/core/group/config-parser.js b/dist/core/group/config-parser.js
+index d5ad95ff85706dc0a5df82535d161a17778697d0..2edbffbe770d6116497db6fab29f207c43484355 100644
+--- a/dist/core/group/config-parser.js
++++ b/dist/core/group/config-parser.js
+@@ -24,9 +24,11 @@ const DEFAULT_DETECT = {
+     http: true,
+     grpc: true,
+     thrift: true,
++    dubbo: false,
+     topics: true,
+     includes: false,
+     workspace_deps: false,
++    datax: false,
+ };
+ const DEFAULT_MATCHING = {
+     exclude_links_paths: [],
+diff --git a/dist/core/group/extractors/datax-extractor.d.ts b/dist/core/group/extractors/datax-extractor.d.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..12916d93d0fa5ff0479510f20ef1e32cb729841a
+--- /dev/null
++++ b/dist/core/group/extractors/datax-extractor.d.ts
+@@ -0,0 +1,13 @@
++import type { ContractExtractor, CypherExecutor } from '../contract-extractor.js';
++import type { ExtractedContract, RepoHandle } from '../types.js';
++
++export declare class DataXExtractor implements ContractExtractor {
++    type: 'custom';
++    canExtract(repo: RepoHandle): Promise<boolean>;
++    extract(
++        dbExecutor: CypherExecutor | null,
++        repoPath: string,
++        repo: RepoHandle
++    ): Promise<ExtractedContract[]>;
++    private loadServiceDatasources;
++}
+diff --git a/dist/core/group/extractors/datax-extractor.js b/dist/core/group/extractors/datax-extractor.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..7deef9da4bf20d426e9e599b05831154a35cf022
+--- /dev/null
++++ b/dist/core/group/extractors/datax-extractor.js
+@@ -0,0 +1,780 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import { createRequire } from 'node:module';
++import { glob } from 'glob';
++import { createIgnoreFilter } from '../../../config/ignore-service.js';
++import { normalizeHttpPath } from './http-route-extractor.js';
++
++const require = createRequire(import.meta.url);
++const yaml = require('js-yaml');
++
++const MODES = ['initdata', 'realtime'];
++const REPO_GLOB = '**/*Repo.yml';
++const SCHEMA_GLOB = '**/*Schema*.yml';
++const PRODUCTION_DATASOURCE = 'DataSource-public-product.yml';
++
++function normalizePath(value) {
++    return String(value || '').replace(/\\/g, '/');
++}
++
++function normalizeTableName(value) {
++    return String(value || '')
++        .trim()
++        .replace(/^[`"\[]+|[`"\]]+$/g, '')
++        .replace(/\s+/g, '')
++        .toLowerCase();
++}
++
++function normalizeTopic(value) {
++    return String(value || '').trim();
++}
++
++function readReference(value, prefix) {
++    const raw = String(value || '').trim();
++    return raw.startsWith(prefix) ? raw.slice(prefix.length).trim() : '';
++}
++
++function stripSqlNoise(sql) {
++    const input = String(sql || '');
++    let output = '';
++    let state = 'normal';
++    for (let i = 0; i < input.length; i += 1) {
++        const ch = input[i];
++        const next = input[i + 1];
++        if (state === 'line-comment') {
++            if (ch === '\n') {
++                state = 'normal';
++                output += '\n';
++            }
++            else {
++                output += ' ';
++            }
++            continue;
++        }
++        if (state === 'block-comment') {
++            if (ch === '*' && next === '/') {
++                output += '  ';
++                i += 1;
++                state = 'normal';
++            }
++            else {
++                output += ch === '\n' ? '\n' : ' ';
++            }
++            continue;
++        }
++        if (state === 'single-quote') {
++            if (ch === "'" && next === "'") {
++                output += '  ';
++                i += 1;
++            }
++            else if (ch === "'") {
++                output += ' ';
++                state = 'normal';
++            }
++            else {
++                output += ch === '\n' ? '\n' : ' ';
++            }
++            continue;
++        }
++        if (ch === '-' && next === '-') {
++            output += '  ';
++            i += 1;
++            state = 'line-comment';
++            continue;
++        }
++        if (ch === '/' && next === '*') {
++            output += '  ';
++            i += 1;
++            state = 'block-comment';
++            continue;
++        }
++        if (ch === "'") {
++            output += ' ';
++            state = 'single-quote';
++            continue;
++        }
++        output += ch;
++    }
++    return output;
++}
++
++function extractSqlTables(sql) {
++    const clean = stripSqlNoise(sql);
++    const readTables = new Set();
++    const writeTables = new Map();
++    const tableToken = '([`"\\[]?[A-Za-z_][\\w$#]*(?:\\s*\\.\\s*[`"\\[]?[A-Za-z_][\\w$#]*[`"\\]]?)*[`"\\]]?)';
++    const readPattern = new RegExp(`\\b(?:from|join)\\s+${tableToken}`, 'gi');
++    const writePattern = new RegExp(`\\b(insert\\s+into|replace\\s+into|merge\\s+into|update|delete\\s+from)\\s+${tableToken}`, 'gi');
++    let match;
++    while ((match = readPattern.exec(clean)) !== null) {
++        const table = normalizeTableName(match[1]);
++        if (table && !table.startsWith('#{'))
++            readTables.add(table);
++    }
++    while ((match = writePattern.exec(clean)) !== null) {
++        const operation = String(match[1] || '').toLowerCase().replace(/\s+/g, ' ');
++        const table = normalizeTableName(match[2]);
++        if (table && !table.startsWith('#{'))
++            writeTables.set(table, operation === 'delete from' ? 'delete' : 'normal');
++    }
++    return {
++        readTables: [...readTables],
++        writeTables: [...writeTables].map(([tableName, event]) => ({ tableName, event })),
++    };
++}
++
++function tabNormalize(content) {
++    return content.replace(/^(\t+)/gm, (tabs) => '  '.repeat(tabs.length));
++}
++
++async function parseYamlFile(filePath) {
++    const content = await fs.readFile(filePath, 'utf8');
++    try {
++        return {
++            value: yaml.load(content, { schema: yaml.JSON_SCHEMA }) || {},
++            parseMode: 'strict',
++        };
++    }
++    catch (strictError) {
++        if (!/tab characters must not be used in indentation/i.test(String(strictError?.message || ''))) {
++            throw strictError;
++        }
++        const normalized = tabNormalize(content);
++        return {
++            value: yaml.load(normalized, { schema: yaml.JSON_SCHEMA }) || {},
++            parseMode: 'tab_normalized',
++        };
++    }
++}
++
++function httpPathFromUrl(value) {
++    const raw = String(value || '').trim();
++    if (!raw)
++        return '';
++    let path = '';
++    try {
++        path = normalizeHttpPath(new URL(raw).pathname || '/');
++    }
++    catch {
++        const withoutHost = raw.replace(/^https?:\/\/[^/]+/i, '');
++        path = withoutHost.startsWith('/') ? normalizeHttpPath(withoutHost) : '';
++    }
++    const gatewayMatch = path.match(/^\/[^/]+\/api\/(.+)$/);
++    return gatewayMatch ? normalizeHttpPath(`/${gatewayMatch[1]}`) : path;
++}
++
++function makeUid(repoPath, filePath, name, stage, ordinal) {
++    return `datax::${repoPath}::${normalizePath(filePath)}::${name}::${stage}::${ordinal}`;
++}
++
++function makeContract({
++    contractId,
++    type,
++    role,
++    repoPath,
++    filePath,
++    symbolName,
++    stage,
++    ordinal,
++    confidence = 0.95,
++    meta = {},
++}) {
++    return {
++        contractId,
++        type,
++        role,
++        symbolUid: makeUid(repoPath, filePath, symbolName, stage, ordinal),
++        symbolRef: { filePath: normalizePath(filePath), name: symbolName },
++        symbolName,
++        confidence,
++        meta: {
++            extractionStrategy: 'datax_yaml',
++            ...meta,
++        },
++    };
++}
++
++function repoContractId(repoPath, mode, sqlId) {
++    return `custom::datax::repo::${repoPath}::${mode}::${sqlId}`;
++}
++
++function tableContractId(tableName) {
++    return `custom::datax::table::${normalizeTableName(tableName)}`;
++}
++
++function unresolvedServiceContractId(repoPath, mode, datasourceName) {
++    return `custom::datax::service::${repoPath}::${mode}::${datasourceName}`;
++}
++
++function repoRefContract({
++    contracts,
++    repoPath,
++    mode,
++    filePath,
++    schemaName,
++    stage,
++    ordinal,
++    repoValue,
++    datasource,
++    parseMode,
++    event = 'normal',
++    sourceTable,
++}) {
++    const sqlId = readReference(repoValue, 'sql@');
++    if (!sqlId)
++        return;
++    contracts.push(makeContract({
++        contractId: repoContractId(repoPath, mode, sqlId),
++        type: 'custom',
++        role: 'consumer',
++        repoPath,
++        filePath,
++        symbolName: schemaName,
++        stage,
++        ordinal,
++        meta: {
++            dataxKind: 'repo-reference',
++            allowSameRepoMatch: true,
++            syncMode: mode,
++            schemaName,
++            stage,
++            sqlId,
++            datasource: String(datasource || ''),
++            event,
++            sourceTable: sourceTable ? normalizeTableName(sourceTable) : undefined,
++            parseMode,
++        },
++    }));
++}
++
++function tableConsumerContract({
++    contracts,
++    repoPath,
++    mode,
++    filePath,
++    schemaName,
++    stage,
++    ordinal,
++    table,
++    parseMode,
++    event = 'normal',
++}) {
++    const normalized = normalizeTableName(table);
++    if (!normalized)
++        return;
++    contracts.push(makeContract({
++        contractId: tableContractId(normalized),
++        type: 'custom',
++        role: 'consumer',
++        repoPath,
++        filePath,
++        symbolName: schemaName,
++        stage,
++        ordinal,
++        meta: {
++            dataxKind: 'table-reference',
++            allowSameRepoMatch: true,
++            syncMode: mode,
++            schemaName,
++            stage,
++            tableName: normalized,
++            event,
++            parseMode,
++        },
++    }));
++}
++
++function extractServiceContract({
++    contracts,
++    repoPath,
++    mode,
++    filePath,
++    schemaName,
++    stage,
++    ordinal,
++    datasourceValue,
++    serviceDatasources,
++    parseMode,
++    event = 'normal',
++    sourceTable,
++}) {
++    const datasourceName = readReference(datasourceValue, 'service@');
++    if (!datasourceName)
++        return;
++    const config = serviceDatasources.get(datasourceName);
++    const endpointPath = httpPathFromUrl(config?.url);
++    if (endpointPath) {
++        contracts.push(makeContract({
++            contractId: `http::*::${endpointPath}`,
++            type: 'http',
++            role: 'consumer',
++            repoPath,
++            filePath,
++            symbolName: schemaName,
++            stage,
++            ordinal,
++            meta: {
++                dataxKind: 'service-load',
++                syncMode: mode,
++                schemaName,
++                stage,
++                datasourceName,
++                url: String(config?.url || ''),
++                readTimeout: config?.read_timeout ?? config?.['read-timeout'],
++                connectTimeout: config?.connect_timeout ?? config?.['connect-timeout'],
++                charset: config?.charset,
++                event,
++                sourceTable: sourceTable ? normalizeTableName(sourceTable) : undefined,
++                parseMode,
++            },
++        }));
++        return;
++    }
++    contracts.push(makeContract({
++        contractId: unresolvedServiceContractId(repoPath, mode, datasourceName),
++        type: 'custom',
++        role: 'consumer',
++        repoPath,
++        filePath,
++        symbolName: schemaName,
++        stage,
++        ordinal,
++        confidence: 0.5,
++        meta: {
++            dataxKind: 'unresolved-service-load',
++            allowSameRepoMatch: false,
++            syncMode: mode,
++            schemaName,
++            stage,
++            datasourceName,
++            event,
++            sourceTable: sourceTable ? normalizeTableName(sourceTable) : undefined,
++            parseMode,
++        },
++    }));
++}
++
++function extractTopicContract({
++    contracts,
++    repoPath,
++    mode,
++    filePath,
++    schemaName,
++    stage,
++    ordinal,
++    topic,
++    broker,
++    parseMode,
++    event = 'normal',
++    meta = {},
++}) {
++    const normalized = normalizeTopic(topic);
++    if (!normalized)
++        return;
++    contracts.push(makeContract({
++        contractId: `topic::${normalized}`,
++        type: 'topic',
++        role: 'provider',
++        repoPath,
++        filePath,
++        symbolName: schemaName,
++        stage,
++        ordinal,
++        meta: {
++            dataxKind: 'mq-load',
++            syncMode: mode,
++            schemaName,
++            stage,
++            broker,
++            topicName: normalized,
++            event,
++            parseMode,
++            ...meta,
++        },
++    }));
++}
++
++function asObject(value) {
++    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
++}
++
++function asArray(value) {
++    return Array.isArray(value) ? value : [];
++}
++
++export class DataXExtractor {
++    type = 'custom';
++
++    async canExtract(repo) {
++        const base = path.join(repo.repoPath, 'product', 'jzzc-prod-ali');
++        try {
++            const stat = await fs.stat(base);
++            return stat.isDirectory();
++        }
++        catch {
++            return false;
++        }
++    }
++
++    async extract(_dbExecutor, repoPath, repo) {
++        const contracts = [];
++        const ignoreFilter = await createIgnoreFilter(repoPath);
++        let ordinal = 0;
++        for (const mode of MODES) {
++            const modeRoot = path.join(repoPath, 'product', 'jzzc-prod-ali', mode);
++            try {
++                const stat = await fs.stat(modeRoot);
++                if (!stat.isDirectory())
++                    continue;
++            }
++            catch {
++                continue;
++            }
++            const serviceDatasources = await this.loadServiceDatasources(modeRoot);
++            const repoFiles = await glob(REPO_GLOB, {
++                cwd: modeRoot,
++                nodir: true,
++                ignore: ignoreFilter,
++            });
++            for (const relativeToMode of repoFiles.sort()) {
++                const fullPath = path.join(modeRoot, relativeToMode);
++                const relativePath = normalizePath(path.relative(repoPath, fullPath));
++                let parsed;
++                try {
++                    parsed = await parseYamlFile(fullPath);
++                }
++                catch (error) {
++                    if (process.env.GITNEXUS_VERBOSE === '1') {
++                        console.warn(`[datax] skipped invalid YAML ${relativePath}: ${String(error?.message || error).split('\n')[0]}`);
++                    }
++                    continue;
++                }
++                const sqlMap = asObject(asObject(parsed.value.repo).sql);
++                for (const [sqlId, definitionValue] of Object.entries(sqlMap)) {
++                    const definition = asObject(definitionValue);
++                    const baseMeta = {
++                        dataxKind: 'repo-definition',
++                        allowSameRepoMatch: true,
++                        syncMode: mode,
++                        sqlId,
++                        sqlType: String(definition.type || ''),
++                        sqlDialect: String(definition.driect || definition.direct || ''),
++                        parseMode: parsed.parseMode,
++                    };
++                    contracts.push(makeContract({
++                        contractId: repoContractId(repo.path, mode, sqlId),
++                        type: 'custom',
++                        role: 'provider',
++                        repoPath: repo.path,
++                        filePath: relativePath,
++                        symbolName: sqlId,
++                        stage: 'repo-definition',
++                        ordinal: ordinal++,
++                        meta: baseMeta,
++                    }));
++                    const tables = extractSqlTables(definition.sql);
++                    for (const tableName of tables.readTables) {
++                        contracts.push(makeContract({
++                            contractId: tableContractId(tableName),
++                            type: 'custom',
++                            role: 'consumer',
++                            repoPath: repo.path,
++                            filePath: relativePath,
++                            symbolName: sqlId,
++                            stage: 'sql-read',
++                            ordinal: ordinal++,
++                            meta: {
++                                dataxKind: 'sql-table-read',
++                                allowSameRepoMatch: true,
++                                syncMode: mode,
++                                sqlId,
++                                tableName,
++                                event: 'normal',
++                                parseMode: parsed.parseMode,
++                            },
++                        }));
++                    }
++                    for (const { tableName, event } of tables.writeTables) {
++                        contracts.push(makeContract({
++                            contractId: tableContractId(tableName),
++                            type: 'custom',
++                            role: 'provider',
++                            repoPath: repo.path,
++                            filePath: relativePath,
++                            symbolName: sqlId,
++                            stage: 'sql-write',
++                            ordinal: ordinal++,
++                            meta: {
++                                dataxKind: 'sql-table-write',
++                                allowSameRepoMatch: true,
++                                syncMode: mode,
++                                sqlId,
++                                tableName,
++                                event,
++                                parseMode: parsed.parseMode,
++                            },
++                        }));
++                    }
++                }
++            }
++
++            const schemaFiles = await glob(SCHEMA_GLOB, {
++                cwd: modeRoot,
++                nodir: true,
++                ignore: ignoreFilter,
++            });
++            for (const relativeToMode of schemaFiles.sort()) {
++                const fullPath = path.join(modeRoot, relativeToMode);
++                const relativePath = normalizePath(path.relative(repoPath, fullPath));
++                let parsed;
++                try {
++                    parsed = await parseYamlFile(fullPath);
++                }
++                catch (error) {
++                    if (process.env.GITNEXUS_VERBOSE === '1') {
++                        console.warn(`[datax] skipped invalid YAML ${relativePath}: ${String(error?.message || error).split('\n')[0]}`);
++                    }
++                    continue;
++                }
++                const schemas = asObject(parsed.value.schema);
++                for (const [schemaName, taskValue] of Object.entries(schemas)) {
++                    const task = asObject(taskValue);
++                    for (const extractValue of asArray(task.extract)) {
++                        const extract = asObject(extractValue);
++                        repoRefContract({
++                            contracts,
++                            repoPath: repo.path,
++                            mode,
++                            filePath: relativePath,
++                            schemaName,
++                            stage: 'extract',
++                            ordinal: ordinal++,
++                            repoValue: extract.repo,
++                            datasource: extract.datasource,
++                            parseMode: parsed.parseMode,
++                        });
++                        if (extract.table) {
++                            tableConsumerContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'hermes',
++                                ordinal: ordinal++,
++                                table: extract.table,
++                                parseMode: parsed.parseMode,
++                            });
++                        }
++                        const transform = asObject(extract.transform);
++                        repoRefContract({
++                            contracts,
++                            repoPath: repo.path,
++                            mode,
++                            filePath: relativePath,
++                            schemaName,
++                            stage: 'transform',
++                            ordinal: ordinal++,
++                            repoValue: transform.repo,
++                            datasource: transform.datasource,
++                            parseMode: parsed.parseMode,
++                            sourceTable: extract.table,
++                        });
++                        const deleteTransform = asObject(extract.delete_transform);
++                        repoRefContract({
++                            contracts,
++                            repoPath: repo.path,
++                            mode,
++                            filePath: relativePath,
++                            schemaName,
++                            stage: 'delete-transform',
++                            ordinal: ordinal++,
++                            repoValue: deleteTransform.repo,
++                            datasource: deleteTransform.datasource,
++                            parseMode: parsed.parseMode,
++                            event: 'delete',
++                            sourceTable: extract.table,
++                        });
++                    }
++
++                    for (const loadValue of asArray(task.load)) {
++                        const load = asObject(loadValue);
++                        const loadType = String(load.type || '').toLowerCase();
++                        repoRefContract({
++                            contracts,
++                            repoPath: repo.path,
++                            mode,
++                            filePath: relativePath,
++                            schemaName,
++                            stage: 'load',
++                            ordinal: ordinal++,
++                            repoValue: load.repo,
++                            datasource: load.datasource,
++                            parseMode: parsed.parseMode,
++                        });
++                        if (loadType === 'service') {
++                            extractServiceContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'service-load',
++                                ordinal: ordinal++,
++                                datasourceValue: load.datasource,
++                                serviceDatasources,
++                                parseMode: parsed.parseMode,
++                            });
++                        }
++                        else if (loadType === 'kafka') {
++                            extractTopicContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'kafka-load',
++                                ordinal: ordinal++,
++                                topic: load.topic,
++                                broker: 'kafka',
++                                parseMode: parsed.parseMode,
++                            });
++                        }
++                        else if (loadType === 'rabbitmq') {
++                            const queueName = load.queue_name ?? load['queue-name'];
++                            if (queueName) {
++                                extractTopicContract({
++                                    contracts,
++                                    repoPath: repo.path,
++                                    mode,
++                                    filePath: relativePath,
++                                    schemaName,
++                                    stage: 'rabbitmq-load',
++                                    ordinal: ordinal++,
++                                    topic: queueName,
++                                    broker: 'rabbitmq',
++                                    parseMode: parsed.parseMode,
++                                    meta: {
++                                        exchange: load.exchange,
++                                        routeKey: load.route_key ?? load['route-key'],
++                                    },
++                                });
++                            }
++                            else if (load.exchange && (load.route_key ?? load['route-key'])) {
++                                extractTopicContract({
++                                    contracts,
++                                    repoPath: repo.path,
++                                    mode,
++                                    filePath: relativePath,
++                                    schemaName,
++                                    stage: 'rabbitmq-route-load',
++                                    ordinal: ordinal++,
++                                    topic: `rabbitmq::${load.exchange}::${load.route_key ?? load['route-key']}`,
++                                    broker: 'rabbitmq',
++                                    parseMode: parsed.parseMode,
++                                });
++                            }
++                            const deleteQueue = load.delete_queue_name ?? load['delete-queue-name'];
++                            if (deleteQueue) {
++                                extractTopicContract({
++                                    contracts,
++                                    repoPath: repo.path,
++                                    mode,
++                                    filePath: relativePath,
++                                    schemaName,
++                                    stage: 'rabbitmq-delete-load',
++                                    ordinal: ordinal++,
++                                    topic: deleteQueue,
++                                    broker: 'rabbitmq',
++                                    parseMode: parsed.parseMode,
++                                    event: 'delete',
++                                    meta: {
++                                        exchange: load.exchange,
++                                        routeKey: load.delete_route_key ?? load['delete-route-key'],
++                                    },
++                                });
++                            }
++                        }
++
++                        const deleteActions = asObject(load.delete_ext_action ?? load['delete-ext-action']);
++                        for (const [sourceTable, actionValue] of Object.entries(deleteActions)) {
++                            const action = asObject(actionValue);
++                            repoRefContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'delete-ext-action',
++                                ordinal: ordinal++,
++                                repoValue: action.repo,
++                                datasource: action.datasource,
++                                parseMode: parsed.parseMode,
++                                event: 'delete',
++                                sourceTable,
++                            });
++                            extractServiceContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'delete-ext-action-service',
++                                ordinal: ordinal++,
++                                datasourceValue: action.datasource,
++                                serviceDatasources,
++                                parseMode: parsed.parseMode,
++                                event: 'delete',
++                                sourceTable,
++                            });
++                        }
++
++                        const esDeleteDatasource = load.es_delete_datasource ?? load['es-delete-datasource'];
++                        if (esDeleteDatasource) {
++                            extractServiceContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'es-delete-service',
++                                ordinal: ordinal++,
++                                datasourceValue: esDeleteDatasource,
++                                serviceDatasources,
++                                parseMode: parsed.parseMode,
++                                event: 'delete',
++                            });
++                        }
++                        const esDeleteIds = asObject(load.es_delete_id ?? load['es-delete-id']);
++                        for (const sourceTable of Object.keys(esDeleteIds)) {
++                            tableConsumerContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'es-delete-id',
++                                ordinal: ordinal++,
++                                table: sourceTable,
++                                parseMode: parsed.parseMode,
++                                event: 'delete',
++                            });
++                        }
++                    }
++                }
++            }
++        }
++        return contracts;
++    }
++
++    async loadServiceDatasources(modeRoot) {
++        const datasourcePath = path.join(modeRoot, PRODUCTION_DATASOURCE);
++        try {
++            const parsed = await parseYamlFile(datasourcePath);
++            return new Map(Object.entries(asObject(asObject(parsed.value.datasource).service)));
++        }
++        catch {
++            return new Map();
++        }
++    }
++}
+diff --git a/dist/core/group/extractors/dubbo-extractor.d.ts b/dist/core/group/extractors/dubbo-extractor.d.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d44f3950da820db22f4394cc5aa98cc3ce4c675
+--- /dev/null
++++ b/dist/core/group/extractors/dubbo-extractor.d.ts
+@@ -0,0 +1,8 @@
++import type { ContractExtractor, CypherExecutor } from '../contract-extractor.js';
++import type { ExtractedContract, RepoHandle } from '../types.js';
++export declare class DubboExtractor implements ContractExtractor {
++    type: "custom";
++    canExtract(_repo: RepoHandle): Promise<boolean>;
++    extract(_dbExecutor: CypherExecutor | null, repoPath: string, _repo: RepoHandle): Promise<ExtractedContract[]>;
++    private dedupe;
++}
+diff --git a/dist/core/group/extractors/dubbo-extractor.js b/dist/core/group/extractors/dubbo-extractor.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..9edba0ea839af9ba483a5eb9c5748c8a08d23a03
+--- /dev/null
++++ b/dist/core/group/extractors/dubbo-extractor.js
+@@ -0,0 +1,207 @@
++import { glob } from 'glob';
++import { createIgnoreFilter } from '../../../config/ignore-service.js';
++import { readSafe } from './fs-utils.js';
++
++const JAVA_SCAN_GLOB = '**/*.java';
++
++function contractIdFor(interfaceName) {
++    return `custom::dubbo::${interfaceName}`;
++}
++
++function parsePackage(content) {
++    const m = content.match(/^\s*package\s+([A-Za-z_][\w.]*)\s*;/m);
++    return m ? m[1] : '';
++}
++
++function parseImports(content) {
++    const imports = new Map();
++    const wildcardPackages = [];
++    const re = /^\s*import\s+(?!static\s+)([A-Za-z_][\w.]*(?:\.\*)?)\s*;/gm;
++    let m;
++    while ((m = re.exec(content)) !== null) {
++        const imported = m[1];
++        if (imported.endsWith('.*')) {
++            wildcardPackages.push(imported.slice(0, -2));
++            continue;
++        }
++        const simpleName = imported.slice(imported.lastIndexOf('.') + 1);
++        imports.set(simpleName, imported);
++    }
++    return { imports, wildcardPackages };
++}
++function indexJavaInterfaces(files) {
++    const interfaceNames = new Set();
++    for (const file of files) {
++        if (!file.content || !file.packageName)
++            continue;
++        const re = /\b(?:public\s+)?interface\s+([A-Za-z_]\w*)\b/g;
++        let m;
++        while ((m = re.exec(file.content)) !== null) {
++            interfaceNames.add(`${file.packageName}.${m[1]}`);
++        }
++    }
++    return interfaceNames;
++}
++
++function cleanTypeName(raw) {
++    return String(raw || '')
++        .replace(/<[\s\S]*>/g, '')
++        .replace(/\[\]/g, '')
++        .trim();
++}
++
++function resolveType(raw, packageName, parsedImports, interfaceNames) {
++    const type = cleanTypeName(raw);
++    if (!type)
++        return null;
++    if (type.includes('.'))
++        return type;
++    const imported = parsedImports.imports.get(type);
++    if (imported)
++        return imported;
++    const samePackage = packageName ? `${packageName}.${type}` : '';
++    if (samePackage && interfaceNames.has(samePackage))
++        return samePackage;
++    const wildcardMatches = parsedImports.wildcardPackages
++        .map((wildcardPackage) => `${wildcardPackage}.${type}`)
++        .filter((candidate) => interfaceNames.has(candidate));
++    return wildcardMatches.length === 1 ? wildcardMatches[0] : null;
++}
++
++function classAnnotations(content) {
++    const out = [];
++    const re = /((?:\s*@[\w.]+(?:\s*\([^)]*\))?\s*)+)\s*(?:public\s+)?class\s+([A-Za-z_]\w*)([^{]*)\{/g;
++    let m;
++    while ((m = re.exec(content)) !== null) {
++        out.push({
++            annotations: m[1],
++            className: m[2],
++            header: m[3] || '',
++        });
++    }
++    return out;
++}
++
++function extractDubboServiceInterfaces(annotations, header) {
++    const interfaces = [];
++    const serviceMatch = annotations.match(/@(?:[\w.]+\.)?DubboService\s*(?:\(([^)]*)\))?/);
++    if (!serviceMatch)
++        return interfaces;
++    const args = serviceMatch[1] || '';
++    const explicit = args.match(/\binterfaceClass\s*=\s*([A-Za-z_][\w.]*)\.class\b/);
++    if (explicit) {
++        interfaces.push(explicit[1]);
++        return interfaces;
++    }
++    const impl = header.match(/\bimplements\s+([^{]+)/);
++    if (!impl)
++        return interfaces;
++    for (const part of impl[1].split(',')) {
++        const type = cleanTypeName(part);
++        if (type)
++            interfaces.push(type);
++    }
++    return interfaces;
++}
++
++function extractDubboConsumerFields(content) {
++    const out = [];
++    const re = /@(?:[\w.]+\.)?DubboConsumer(?:\s*\([^)]*\))?\s*(?:\r?\n\s*@[\w.]+(?:\s*\([^)]*\))?\s*)*\s*(?:private|protected|public)?\s+([A-Za-z_][\w.<>?,\s]*)\s+([A-Za-z_]\w*)\s*(?:=[^;]*)?;/g;
++    let m;
++    while ((m = re.exec(content)) !== null) {
++        out.push({ typeName: cleanTypeName(m[1]), fieldName: m[2] });
++    }
++    return out;
++}
++
++function providerContract(interfaceName, filePath, className) {
++    return {
++        contractId: contractIdFor(interfaceName),
++        type: 'custom',
++        role: 'provider',
++        symbolUid: '',
++        symbolRef: { filePath: filePath.replace(/\\/g, '/'), name: className },
++        symbolName: className,
++        confidence: 0.9,
++        meta: {
++            framework: 'dubbo',
++            annotation: 'DubboService',
++            interfaceName,
++            extractionStrategy: 'source_scan',
++        },
++    };
++}
++
++function consumerContract(interfaceName, filePath, fieldName) {
++    return {
++        contractId: contractIdFor(interfaceName),
++        type: 'custom',
++        role: 'consumer',
++        symbolUid: '',
++        symbolRef: { filePath: filePath.replace(/\\/g, '/'), name: fieldName },
++        symbolName: fieldName,
++        confidence: 0.9,
++        meta: {
++            framework: 'dubbo',
++            annotation: 'DubboConsumer',
++            interfaceName,
++            extractionStrategy: 'source_scan',
++        },
++    };
++}
++
++export class DubboExtractor {
++    type = 'custom';
++    async canExtract(_repo) {
++        return true;
++    }
++    async extract(_dbExecutor, repoPath, _repo) {
++        const ignoreFilter = await createIgnoreFilter(repoPath);
++        const files = await glob(JAVA_SCAN_GLOB, {
++            cwd: repoPath,
++            ignore: ignoreFilter,
++            nodir: true,
++        });
++        const javaFiles = files.map((rel) => {
++            const content = readSafe(repoPath, rel);
++            return {
++                rel,
++                content,
++                packageName: content ? parsePackage(content) : '',
++            };
++        });
++        const interfaceNames = indexJavaInterfaces(javaFiles);
++        const out = [];
++        for (const file of javaFiles) {
++            const { rel, content, packageName } = file;
++            if (!content)
++                continue;
++            const imports = parseImports(content);
++            for (const cls of classAnnotations(content)) {
++                for (const iface of extractDubboServiceInterfaces(cls.annotations, cls.header)) {
++                    const resolved = resolveType(iface, packageName, imports, interfaceNames);
++                    if (resolved)
++                        out.push(providerContract(resolved, rel, cls.className));
++                }
++            }
++            for (const field of extractDubboConsumerFields(content)) {
++                const resolved = resolveType(field.typeName, packageName, imports, interfaceNames);
++                if (resolved)
++                    out.push(consumerContract(resolved, rel, field.fieldName));
++            }
++        }
++        return this.dedupe(out);
++    }
++    dedupe(items) {
++        const seen = new Set();
++        const out = [];
++        for (const c of items) {
++            const k = `${c.contractId}|${c.role}|${c.symbolRef.filePath}|${c.symbolRef.name}`;
++            if (seen.has(k))
++                continue;
++            seen.add(k);
++            out.push(c);
++        }
++        return out;
++    }
++}
+diff --git a/dist/core/group/extractors/topic-extractor.js b/dist/core/group/extractors/topic-extractor.js
+index b13c05462914056d83fde13bfd7bc0f88763c0ea..73d9a9f29720095d7a0b00f24c2d0a5bf97aa7ab 100644
+--- a/dist/core/group/extractors/topic-extractor.js
++++ b/dist/core/group/extractors/topic-extractor.js
+@@ -35,6 +35,274 @@ function makeContract(topicName, meta, filePath) {
+         },
+     };
+ }
++function parseJavaPackage(content) {
++    const m = content.match(/^\s*package\s+([A-Za-z_][\w.]*)\s*;/m);
++    return m ? m[1] : '';
++}
++function parseJavaClassName(content) {
++    const m = content.match(/\b(?:class|interface|enum)\s+([A-Za-z_]\w*)\b/);
++    return m ? m[1] : '';
++}
++function parseJavaImports(content) {
++    const imports = new Map();
++    const staticImports = new Map();
++    const re = /^\s*import\s+(static\s+)?([A-Za-z_][\w.]*\.([A-Za-z_]\w*))\s*;/gm;
++    let m;
++    while ((m = re.exec(content)) !== null) {
++        if (m[1]) {
++            staticImports.set(m[3], m[2]);
++        }
++        else {
++            imports.set(m[3], m[2]);
++        }
++    }
++    return { imports, staticImports };
++}
++function splitJavaConcat(expr) {
++    const parts = [];
++    let current = '';
++    let quote = null;
++    let escaped = false;
++    for (const ch of String(expr || '')) {
++        if (quote) {
++            current += ch;
++            if (escaped) {
++                escaped = false;
++            }
++            else if (ch === '\\') {
++                escaped = true;
++            }
++            else if (ch === quote) {
++                quote = null;
++            }
++            continue;
++        }
++        if (ch === '"' || ch === "'") {
++            quote = ch;
++            current += ch;
++            continue;
++        }
++        if (ch === '+') {
++            parts.push(current.trim());
++            current = '';
++            continue;
++        }
++        current += ch;
++    }
++    if (current.trim())
++        parts.push(current.trim());
++    return parts;
++}
++function stripJavaParens(expr) {
++    let out = String(expr || '').trim();
++    while (out.startsWith('(') && out.endsWith(')')) {
++        out = out.slice(1, -1).trim();
++    }
++    return out;
++}
++function resolveJavaStringExpression(expr, className, classKey, constants) {
++    const parts = splitJavaConcat(expr);
++    if (!parts.length)
++        return null;
++    let out = '';
++    for (const rawPart of parts) {
++        const part = stripJavaParens(rawPart);
++        if (!part)
++            return null;
++        if (isStringLiteral(part)) {
++            const literal = unquoteLiteral(part);
++            if (literal === null)
++                return null;
++            out += literal;
++            continue;
++        }
++        if (/^[A-Za-z_]\w*$/.test(part)) {
++            const value = constants.get(`${className}.${part}`) ?? constants.get(`${classKey}.${part}`);
++            if (value === undefined)
++                return null;
++            out += value;
++            continue;
++        }
++        if (/^[A-Za-z_][\w.]*\.[A-Za-z_]\w*$/.test(part)) {
++            const value = constants.get(part);
++            if (value === undefined)
++                return null;
++            out += value;
++            continue;
++        }
++        return null;
++    }
++    return out;
++}
++function collectJavaStringConstants(repoPath, files) {
++    const constants = new Map();
++    const declarations = [];
++    for (const rel of files) {
++        if (!rel.endsWith('.java'))
++            continue;
++        const content = readSafe(repoPath, rel);
++        if (!content)
++            continue;
++        const packageName = parseJavaPackage(content);
++        const className = parseJavaClassName(content);
++        if (!className)
++            continue;
++        const classKey = packageName ? `${packageName}.${className}` : className;
++        const re = /\b(?:(?:public|protected|private)\s+)?(?:(?:static\s+final|final\s+static)\s+)String\s+([A-Za-z_]\w*)\s*=\s*([^;]+);/g;
++        let m;
++        while ((m = re.exec(content)) !== null) {
++            declarations.push({
++                className,
++                classKey,
++                constName: m[1],
++                expr: m[2],
++            });
++        }
++    }
++    const remaining = [...declarations];
++    for (let pass = 0; pass < 12 && remaining.length; pass += 1) {
++        for (let i = remaining.length - 1; i >= 0; i -= 1) {
++            const decl = remaining[i];
++            const value = resolveJavaStringExpression(decl.expr, decl.className, decl.classKey, constants);
++            if (value === null)
++                continue;
++            constants.set(`${decl.className}.${decl.constName}`, value);
++            constants.set(`${decl.classKey}.${decl.constName}`, value);
++            remaining.splice(i, 1);
++        }
++    }
++    const bySimpleName = new Map();
++    for (const decl of declarations) {
++        const value = constants.get(`${decl.classKey}.${decl.constName}`);
++        if (value === undefined)
++            continue;
++        const existing = bySimpleName.get(decl.constName);
++        if (existing === undefined) {
++            bySimpleName.set(decl.constName, value);
++        }
++        else if (existing !== value) {
++            bySimpleName.set(decl.constName, null);
++        }
++    }
++    return { constants, bySimpleName };
++}
++function isStringLiteral(expr) {
++    const first = expr[0];
++    return (first === '"' || first === "'" || first === '`') && expr[expr.length - 1] === first;
++}
++function resolveConstantTopic(raw, imports, staticImports, constantIndex) {
++    const expr = String(raw || '').trim().replace(/^\{|\}$/g, '').trim();
++    if (!expr)
++        return null;
++    if (isStringLiteral(expr)) {
++        const literal = unquoteLiteral(expr);
++        if (literal)
++            return literal;
++    }
++    const staticImported = staticImports.get(expr);
++    if (staticImported) {
++        const value = constantIndex.constants.get(staticImported);
++        if (value)
++            return value;
++    }
++    const direct = constantIndex.constants.get(expr);
++    if (direct)
++        return direct;
++    const parts = expr.split('.');
++    if (parts.length >= 2) {
++        const constName = parts.pop();
++        const className = parts.join('.');
++        const imported = imports.get(className);
++        if (imported) {
++            const value = constantIndex.constants.get(`${imported}.${constName}`);
++            if (value)
++                return value;
++        }
++    }
++    if (!expr.includes('.')) {
++        const simple = constantIndex.bySimpleName.get(expr);
++        if (simple)
++            return simple;
++    }
++    return null;
++}
++function extractJavaKafkaConstantContracts(content, rel, constantIndex) {
++    const out = [];
++    const { imports, staticImports } = parseJavaImports(content);
++    const sendRe = /\bkafkaTemplate\s*\.\s*send\s*\(\s*([A-Za-z_][\w.]*)\s*(?:,|\))/g;
++    let m;
++    while ((m = sendRe.exec(content)) !== null) {
++        const topic = resolveConstantTopic(m[1], imports, staticImports, constantIndex);
++        if (!topic)
++            continue;
++        out.push(makeContract(topic, {
++            role: 'provider',
++            broker: 'kafka',
++            confidence: 0.75,
++            symbolName: `kafkaTemplate.send:${topic}`,
++        }, rel));
++    }
++    const listenerRe = /@KafkaListener\s*\([\s\S]{0,1200}?\btopics\s*=\s*(?:\{([^}]*)\}|([A-Za-z_][\w.]*|"[^"]+"|'[^']+'))/g;
++    while ((m = listenerRe.exec(content)) !== null) {
++        const candidates = m[1] ? m[1].split(',') : [m[2]];
++        for (const candidate of candidates) {
++            const topic = resolveConstantTopic(candidate, imports, staticImports, constantIndex);
++            if (!topic)
++                continue;
++            out.push(makeContract(topic, {
++                role: 'consumer',
++                broker: 'kafka',
++                confidence: 0.75,
++                symbolName: `kafkaListener:${topic}`,
++            }, rel));
++        }
++    }
++    return out;
++}
++function extractJavaRocketMqContracts(content, rel, constantIndex) {
++    const out = [];
++    const { imports, staticImports } = parseJavaImports(content);
++    const listenerRe = /@RocketMQMessageListener\s*\([\s\S]{0,1600}?\btopic\s*=\s*([A-Za-z_][\w.]*|"[^"]+"|'[^']+')/g;
++    let m;
++    while ((m = listenerRe.exec(content)) !== null) {
++        const topic = resolveConstantTopic(m[1], imports, staticImports, constantIndex);
++        if (!topic)
++            continue;
++        out.push(makeContract(topic, {
++            role: 'consumer',
++            broker: 'rocketmq',
++            confidence: 0.8,
++            symbolName: `rocketMQListener:${topic}`,
++        }, rel));
++    }
++    const templateRe = /\b(?:rocketMQTemplate|coreBizRocketMQTemplate)\s*\.\s*(syncSend|syncSendOrderly|sendOneWay|asyncSend|convertAndSend|syncSendDelayTimeSeconds)\s*\(\s*([A-Za-z_][\w.]*|"[^"]+"|'[^']+')/g;
++    while ((m = templateRe.exec(content)) !== null) {
++        const method = m[1];
++        const topic = resolveConstantTopic(m[2], imports, staticImports, constantIndex);
++        if (!topic)
++            continue;
++        out.push(makeContract(topic, {
++            role: 'provider',
++            broker: 'rocketmq',
++            confidence: 0.78,
++            symbolName: `rocketMQTemplate.${method}:${topic}`,
++        }, rel));
++    }
++    const utilRe = /\bmqSendMsgUtil\s*\.\s*(syncSend|syncOrderlySend|oneWaySend|syncSendWithGzip)\s*\(\s*([A-Za-z_][\w.]*|"[^"]+"|'[^']+')/g;
++    while ((m = utilRe.exec(content)) !== null) {
++        const method = m[1];
++        const topic = resolveConstantTopic(m[2], imports, staticImports, constantIndex);
++        if (!topic)
++            continue;
++        out.push(makeContract(topic, {
++            role: 'provider',
++            broker: 'rocketmq',
++            confidence: 0.78,
++            symbolName: `mqSendMsgUtil.${method}:${topic}`,
++        }, rel));
++    }
++    return out;
++}
+ export class TopicExtractor {
+     type = 'topic';
+     async canExtract(_repo) {
+@@ -58,6 +326,7 @@ export class TopicExtractor {
+             ignore: ignoreFilter,
+             nodir: true,
+         });
++        const javaConstants = collectJavaStringConstants(repoPath, files);
+         // One parser reused across files; the scanner calls `setLanguage` per
+         // file based on which plugin the registry returns.
+         const parser = new Parser();
+@@ -69,6 +338,10 @@ export class TopicExtractor {
+             const content = readSafe(repoPath, rel);
+             if (!content)
+                 continue;
++            if (rel.endsWith('.java')) {
++                out.push(...extractJavaKafkaConstantContracts(content, rel, javaConstants));
++                out.push(...extractJavaRocketMqContracts(content, rel, javaConstants));
++            }
+             const matches = scanFile(parser, provider, content);
+             for (const match of matches) {
+                 const valueNode = match.captures.value;
+diff --git a/dist/core/group/matching.js b/dist/core/group/matching.js
+index 48cef7f884ab2dbb9bda648c61fc635486eed862..d4d64fcb6ea9d68f4c27e05c2c2846b2e9c9dcda 100644
+--- a/dist/core/group/matching.js
++++ b/dist/core/group/matching.js
+@@ -1,6 +1,14 @@
+ function isServiceWildcard(cid) {
+     return (cid.startsWith('grpc::') || cid.startsWith('thrift::')) && cid.endsWith('/*');
+ }
++function allowDataxSameRepoMatch(consumer, provider) {
++    return consumer.type === 'custom' &&
++        provider.type === 'custom' &&
++        consumer.contractId.startsWith('custom::datax::') &&
++        provider.contractId.startsWith('custom::datax::') &&
++        consumer.meta?.allowSameRepoMatch === true &&
++        provider.meta?.allowSameRepoMatch === true;
++}
+ /**
+  * Detect HTTP contracts that are too generic or infrastructure-level to
+  * produce meaningful cross-repo links. These are still extracted (useful
+@@ -186,7 +194,8 @@ export function runExactMatch(contracts, providerIndex, matchingConfig) {
+         const allMatchingProviders = matchingKeys.flatMap((k) => index.get(k) || []);
+         for (const provider of allMatchingProviders) {
+             if (provider.repo === consumer.repo) {
+-                if (!provider.service || !consumer.service || provider.service === consumer.service) {
++                if (!allowDataxSameRepoMatch(consumer, provider) &&
++                    (!provider.service || !consumer.service || provider.service === consumer.service)) {
+                     continue;
+                 }
+             }
+diff --git a/dist/core/group/sync.js b/dist/core/group/sync.js
+index c0bc2217d8123f044396f52a94e0bf4e3aaf1884..5c15b4c8a66de9e0c4da5d07ce9f9d6e99e33efe 100644
+--- a/dist/core/group/sync.js
++++ b/dist/core/group/sync.js
+@@ -8,6 +8,8 @@ import { GrpcExtractor } from './extractors/grpc-extractor.js';
+ import { ThriftExtractor } from './extractors/thrift-extractor.js';
+ import { TopicExtractor } from './extractors/topic-extractor.js';
+ import { IncludeExtractor } from './extractors/include-extractor.js';
++import { DubboExtractor } from './extractors/dubbo-extractor.js';
++import { DataXExtractor } from './extractors/datax-extractor.js';
+ import { ManifestExtractor } from './extractors/manifest-extractor.js';
+ import { discoverWorkspaceLinks } from './extractors/workspace-extractor.js';
+ import { buildProviderIndex, runExactMatch, runWildcardMatch } from './matching.js';
+@@ -157,6 +159,8 @@ export async function syncGroup(config, opts) {
+             const thriftEx = new ThriftExtractor();
+             const topicEx = new TopicExtractor();
+             const includeEx = new IncludeExtractor();
++            const dubboEx = new DubboExtractor();
++            const dataxEx = new DataXExtractor();
+             for (const [groupPath, regName] of Object.entries(config.repos)) {
+                 const handle = await resolve(regName, groupPath);
+                 if (!handle) {
+@@ -214,6 +218,16 @@ export async function syncGroup(config, opts) {
+                             });
+                         }
+                     }
++                    if (config.detect.dubbo) {
++                        const extracted = await dubboEx.extract(executor, handle.repoPath, handle);
++                        for (const c of extracted) {
++                            autoContracts.push({
++                                ...c,
++                                repo: groupPath,
++                                service: assignService(c.symbolRef.filePath, boundaries),
++                            });
++                        }
++                    }
+                     if (config.detect.topics) {
+                         const extracted = await topicEx.extract(executor, handle.repoPath, handle);
+                         for (const c of extracted) {
+@@ -224,6 +238,16 @@ export async function syncGroup(config, opts) {
+                             });
+                         }
+                     }
++                    if (config.detect.datax && await dataxEx.canExtract(handle)) {
++                        const extracted = await dataxEx.extract(executor, handle.repoPath, handle);
++                        for (const c of extracted) {
++                            autoContracts.push({
++                                ...c,
++                                repo: groupPath,
++                                service: assignService(c.symbolRef.filePath, boundaries),
++                            });
++                        }
++                    }
+                     if (config.detect.includes) {
+                         const extracted = await includeEx.extract(executor, handle.repoPath, handle);
+                         for (const c of extracted) {
+diff --git a/dist/core/group/types.d.ts b/dist/core/group/types.d.ts
+index 7a578e83014ec1a756223b4ff7b597b809d7a926..e2803cbfc1dad936f5ff8f23a836b074e0438edc 100644
+--- a/dist/core/group/types.d.ts
++++ b/dist/core/group/types.d.ts
+@@ -22,9 +22,11 @@ export interface DetectConfig {
+     http: boolean;
+     grpc: boolean;
+     thrift: boolean;
++    dubbo: boolean;
+     topics: boolean;
+     includes: boolean;
+     workspace_deps: boolean;
++    datax: boolean;
+ }
+ export interface MatchingConfig {
+     /**

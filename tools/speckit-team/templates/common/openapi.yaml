@@ -1,0 +1,81 @@
+# 模板身份：speckit-team/common/openapi；模板版本：0.4.1。
+# 这是 OpenAPI 3.1.0 的虚构格式示例，不代表任何现有接口或业务规则。
+# 生成实际 contracts/openapi.yaml 时，按当前需求与源码证据重写路径、字段、鉴权及错误；
+# 不得原样复制示例 API，也不能把有效格式示例当作已经完成设计或实际确认。
+openapi: 3.1.0
+info:
+  title: 虚构导出接口格式示例
+  version: 0.0.0-example
+  description: |
+    仅展示契约结构。实际业务规则在共享 spec.md 维护，由实际接口定义引用。
+    以下路径、鉴权、参数及响应均是示例，不能推断已有系统能力。
+paths:
+  /example-only/export-jobs:
+    post:
+      operationId: exampleOnlyCreateExportJob
+      summary: 虚构示例：创建导出任务
+      description: 本操作仅用于模板说明；实际接口按已核验的本轮 FR/AC 设计。
+      security:
+        - ExampleBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExampleExportRequest'
+            example:
+              keyword: 示例关键字
+      responses:
+        '202':
+          description: 虚构示例：任务已受理
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExampleExportAccepted'
+              example:
+                jobId: example-job-id
+                status: accepted
+        '400':
+          description: 虚构示例：请求不合法
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExampleError'
+              example:
+                code: EXAMPLE_INVALID_REQUEST
+                message: 示例错误说明
+components:
+  securitySchemes:
+    ExampleBearerAuth:
+      type: http
+      scheme: bearer
+      description: 虚构鉴权示例；实际认证及权限隔离须独立核验。
+  schemas:
+    ExampleExportRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        keyword:
+          type: [string, 'null']
+          description: 虚构筛选条件；空值含义应由实际业务规则定义。
+    ExampleExportAccepted:
+      type: object
+      required: [jobId, status]
+      properties:
+        jobId:
+          type: string
+          description: 虚构任务标识。
+        status:
+          type: string
+          enum: [accepted]
+          description: 虚构受理状态；实际异步状态转换引用需求规则。
+    ExampleError:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: 虚构业务错误码。
+        message:
+          type: string
+          description: 虚构错误说明。
