@@ -132,7 +132,7 @@ class ProjectAssetsTests(StrictFixture):
     def test_project_config_uses_the_actual_four_skills_and_original_templates(self):
         project = Path(__file__).resolve().parents[2]
         if not (project / ".specify/team-assets.json").exists():
-            for candidate in (Path(__file__).resolve().parent / "qa-kit", project / "tools/qa-kit"):
+            for candidate in (project / "tools/qa-kit", Path(__file__).resolve().parent.parent / "qa-kit"):
                 if (candidate / ".specify/team-assets.json").exists():
                     project = candidate
                     break

@@ -18,7 +18,7 @@ FILES = (
     "project_assets.py", "qa_results.py", "qa-results-protocol.md",
     "workflow.yml", "requirements.txt", "README.md", "TUTORIAL.md",
 )
-DIRECTORIES = ("commands", "roles", "templates", "compatibility", "qa-kit")
+DIRECTORIES = ("commands", "roles", "templates", "compatibility")
 IGNORED_NAMES = {"__pycache__", ".DS_Store"}
 
 

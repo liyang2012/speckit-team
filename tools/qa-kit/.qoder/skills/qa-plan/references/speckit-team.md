@@ -1,6 +1,10 @@
 # speckit-team 团队模式规范与阶段衔接
 
-本项目以 `speckit-team` 团队模式为唯一主线规范（入口为 `.specify/extensions/team/run.py` 或源码 `tools/speckit-team/run.py`，资产配置为 `.specify/team-assets.json`）。单独调用 QA 技能时同样默认采用团队产物路径与编号规范，不再维护两套文档布局；对已有 `qa/cases.md` 或 `QAT` 编号的历史需求，脚本与技能保持只读向后兼容，不自动迁移或改写历史结果。
+QA 能力由独立 `qa-kit` 包提供，项目中的 `.qoder/skills/qa-*` 与 QA 模板是安装副本；`speckit-team` 通过 `.specify/team-assets.json` 加载这些资产，负责阶段调度、门禁与团队结果协议。升级 QA Kit 不安装或升级 team，升级 team 不覆盖项目 QA 技能。
+
+先按本次任务检查是否使用团队入口。团队模式读取项目中实际存在的 `.specify/extensions/team/run.py`，仅在源码开发项目中才回退到 `tools/speckit-team/run.py`；下文 `<team-runtime>` 指该入口所在目录。团队清单/结果适配器是 `<team-runtime>/qa_results.py`，固定协议是同目录 `qa-results-protocol.md`，不要假设每个目标项目都有 `tools/speckit-team/` 源码。
+
+单独调用 QA 技能可完成需求评审、计划、用例、数据调查及诊断，沿用相同产物路径和编号。当前团队 manifest 生成与固定结果投影仍依赖上述适配器；未安装时明确这一具体缺口，不自行复制整套 team、不伪造阶段回执。对历史 `qa/cases.md` 或 `QAT` 编号保持只读兼容，不自动迁移历史结果。
 
 ## 阶段职责与标准产物
 
@@ -30,4 +34,4 @@
    - 执行前由 `qa_results.py` 从已登记 `C1` 的 `qa/test-cases.md`（支持文末 `## 关联索引` 表及旧行内格式）生成批次 `manifest.json`；
    - 执行产出断言级 `run.json`（无论通过 CLI/API 还是 IDE 浏览器交互运行，均直接落入 `qa/verification/runs/<run-id>/`，不再导出外部多版 `dist/` 工单包）；
    - 汇总任务直接使用 `python3 .specify/extensions/team/qa_results.py --feature <feature> --run <run.json> --manifest <manifest.json> --export-team-results <feature>/qa/verification/test-results.json` 一键导出 `qa/verification/test-results.json`（所有必查断言及必要人工复验通过才映射 `passed`；`needs_review / pending_human / inconclusive` 保守映射 `blocked`；多需求用例展开为 `<TC-ID>:<FR-ID>`，无需 AI 临时手写转换脚本）；
-   - `report` 入口强制调用 `qa_results.py` 与 `summarize_results.py --manifest` 核验基线哈希、批次范围、断言与版本投影，见 [项目结果协议](../../../../tools/speckit-team/qa-results-protocol.md)。
+   - `report` 入口强制调用 `qa_results.py` 与 `summarize_results.py --manifest` 核验基线哈希、批次范围、断言与版本投影，读取实际 `<team-runtime>/qa-results-protocol.md`，不另维护一份协议副本。

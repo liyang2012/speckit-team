@@ -15,3 +15,5 @@ GATES-PLAN.md
 dist/
 *.zip
 *.sha256
+# QA skills are distributed and installed independently.
+qa-kit/

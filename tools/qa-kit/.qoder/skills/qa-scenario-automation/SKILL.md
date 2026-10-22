@@ -1,6 +1,6 @@
 ---
 name: qa-scenario-automation
-description: 按 qa/plan.md 的批次与门禁 D-xx、qa/data-model.md 的数据配方 S-xx 落实准备（写入 qa/verification/preparation.md），按 qa/test-cases.md 实现脚本、执行采证、核验结果并诊断异常，结果写入 qa/verification/runs/<run-id>/、qa/verification/test-results.json 和 qa/verification/test-report.md。用于“准备依赖和数据”“造测试数据”“生成接口脚本”“场景自动化”“AI执行测试”“运行用例”“核验结果”“排查脚本/接口异常”；不替人员确认。
+description: 按 qa/plan.md 的批次与门禁 D-xx、qa/data-model.md 的数据配方 S-xx 落实准备（写入 qa/verification/preparation.md），按 qa/test-cases.md 实现脚本、执行采证、核验结果并诊断异常，结果写入 qa/verification/runs/ 下的运行目录、qa/verification/test-results.json 和 qa/verification/test-report.md。用于“准备依赖和数据”“造测试数据”“生成接口脚本”“场景自动化”“AI执行测试”“运行用例”“核验结果”“排查脚本/接口异常”；不替人员确认。
 ---
 
 # qa-scenario-automation：数据准备、场景执行与结果核验
@@ -19,7 +19,7 @@ description: 按 qa/plan.md 的批次与门禁 D-xx、qa/data-model.md 的数据
 |---|---|---|
 | `qa/verification/preparation.md` | `.specify/templates/qa-data-preparation-template.md` | `prepare`：按 `qa/data-model.md`（`S-xx`）绑定真实商品 ID、源值快照、部署版本与 `D-xx` 就绪状态（不改动 `plan/data-model` 基线） |
 | `qa/verification/runs/<run-id>/` | `.specify/templates/qa-run-template.md` + [执行与结果契约](references/execution-contract.md) | `run`：存放批次独立清单 `manifest.json`、逐断言结果 `run.json`、`run.md` 及 `evidence/`（每次执行/复测新建目录） |
-| `qa/verification/test-results.json` | `tools/speckit-team/qa-results-protocol.md` | `verify`（汇总任务）：从原始 `run.json` 与 `manifest.json` 投影生成的团队固定交换记录 |
+| `qa/verification/test-results.json` | 团队适配中实际 `<team-runtime>/qa-results-protocol.md` | `verify`（汇总任务）：从原始 `run.json` 与 `manifest.json` 投影生成的团队固定交换记录 |
 | `qa/verification/test-report.md` | `.specify/templates/qa-report-template.md` | `report`：经 `qa_results.py` 与 `summarize_results.py --manifest` 强校验后输出的测试报告 |
 
 实际准备、变更复评、带副作用执行或跨轮报告时，按阶段读 [材料、准备与证据衔接](../qa-plan/references/evidence-and-invalidation.md)、[结合代码的核验](../qa-spec-review/references/code-grounded-review.md)、[固定脚本执行](references/fixed-script-execution.md) 及 [诊断与非功能验证](references/diagnostics-and-nonfunctional.md)。
@@ -47,7 +47,7 @@ description: 按 qa/plan.md 的批次与门禁 D-xx、qa/data-model.md 的数据
 
 ## run：生成独立清单、执行采证并留痕
 
-1. **生成批次独立清单**：在已登记 `C1` 的前提下，运行 `tools/speckit-team/qa_results.py` 生成 `qa/verification/runs/<run-id>/manifest.json`，锁定 `spec.md` 与 `qa/test-cases.md` 的 SHA256 基线及必查断言范围。
+1. **生成批次独立清单**：在已登记 `C1` 的前提下，按团队适配定位实际 `<team-runtime>/qa_results.py`，生成 `qa/verification/runs/<run-id>/manifest.json`，锁定 `spec.md` 与 `qa/test-cases.md` 的 SHA256 基线及必查断言范围。
 2. **真实执行与逐断言记录**：无论通过无界面 CLI/API 执行器还是 IDE 浏览器交互执行，均在 `qa/verification/runs/<run-id>/` 下生成符合 [执行与结果契约](references/execution-contract.md) 的 `run.json`、`run.md` 与 `evidence/`。中断或阻塞的断言如实记为 `not_run` 或 `blocked`，严禁删断言、改预期或跳过失败凑通过。
 3. **失败分类与副作用清理**：失败分类为产品、脚本、环境/数据、待核实；涉及造数或导出任务创建的操作按约定清理并记录恢复证据。
 

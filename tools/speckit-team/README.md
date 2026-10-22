@@ -35,6 +35,12 @@ specify extension remove team
 
 卸载由原生管理器删除安装包和生成命令，不删除源码、业务 feature 或历史证据。`--keep-config` 仅保留顶层 `*-config.yml` / `*-config.local.yml`；默认卸载将此类配置备份到 `.specify/extensions/.backup/team/`。不在安装目录保存独立人工资料。项目维护同步只处理已安装的 team，不因源码保留而重新安装。
 
+## 可选 QA Kit 接入
+
+QA 技能与增强模板独立维护、独立发布，本扩展不内置 `qa-kit/`。源码仓的 QA 包位于同级 `tools/qa-kit/`；按其 README 将固定版本安装到目标项目。安装器只同步 QA 资产，通过 `.specify/team-assets.json` 挂载；team 继续负责阶段调度、门禁和结果协议校验。
+
+team 更新不覆盖项目的 `.qoder/skills/qa-*` 和 QA 模板；QA Kit 更新不安装或更新 team。项目安装版本记录在 `.specify/qa-kit.lock.json`，运行基线继续按现有资产指纹规则核对。未配置 QA Kit 的项目仍使用扩展原有模板。
+
 ## 协作顺序与交付边界
 
 **共享需求 → 共同设计 OpenAPI / 非 HTTP 契约 → 格式与引用校验 → 实际确认接口 → 各角色 plan/tasks → 角色及团队评审 → 研发实施、审查和 mock 自测 / QA 准备 → 部署并提测 → QA 执行、复测和回归 → 测试报告 → 产品验收与发布决策。**

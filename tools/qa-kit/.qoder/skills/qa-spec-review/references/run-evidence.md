@@ -1,6 +1,6 @@
 # Codex 技能使用与量化证据
 
-Codex 技能由 `SKILL.md`、按需参考和脚本组成，模型读取后执行；不需编译为另一套引擎。当前仓库通过 `.agents/skills` 链接发现四个自有QA技能，源文件在 `.qoder/skills`。推荐用 `$qa-spec-review` 等显式调用，便于本次范围与记录对应；保留自动选择能力，不承诺自然语言每次必定命中。
+Codex 技能由 `SKILL.md`、按需参考和脚本组成，模型读取后执行；不需编译为另一套引擎。四个 QA 技能在独立 `qa-kit` 包中维护（本源码仓为 `tools/qa-kit`），安装到目标项目 `.qoder/skills`，由 `.agents/skills` 链接发现。`.specify/qa-kit.lock.json` 记录安装版本和文件指纹；安装副本不作为第二套维护源。推荐用 `$qa-spec-review` 等显式调用，便于本次范围与记录对应；保留自动选择能力，不承诺自然语言每次必定命中。
 
 ## 独立调用
 

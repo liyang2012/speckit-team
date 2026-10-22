@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "name": "qa-kit",
+  "version": "0.1.0",
+  "description": "Project QA skills, templates and optional Spec Kit Team asset bindings.",
+  "python_requires": ">=3.10",
+  "team_assets_schema": "1.0"
+}

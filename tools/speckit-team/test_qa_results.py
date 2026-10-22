@@ -36,7 +36,6 @@ class QaResultsTests(StrictFixture):
         source = repo_root / ".qoder/skills/qa-scenario-automation/scripts/summarize_results.py"
         if not source.exists():
             for candidate in (
-                Path(__file__).resolve().parent / "qa-kit/.qoder/skills/qa-scenario-automation/scripts/summarize_results.py",
                 repo_root / "tools/qa-kit/.qoder/skills/qa-scenario-automation/scripts/summarize_results.py",
             ):
                 if candidate.exists():
