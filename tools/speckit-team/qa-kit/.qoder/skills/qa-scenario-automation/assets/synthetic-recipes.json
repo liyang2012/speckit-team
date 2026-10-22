@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "samples": [
+    {
+      "instance_id": "text10",
+      "data_ref": "S-01",
+      "input": {"text": {"$repeat": {"text": "x", "count": 10}}},
+      "expected": {"text": "xxxxxxxxxx"},
+      "expected_source": "离线格式样例；真实需求需替换为已确认Case及独立预期"
+    },
+    {
+      "instance_id": "empty-and-duplicate",
+      "data_ref": "S-02",
+      "input": {"names": ["名称A", null, "", " ", "名称B", "名称A"]},
+      "expected": {"names": ["名称A", "名称B"]},
+      "expected_source": "离线格式样例，不自动成为业务去重规则"
+    }
+  ]
+}

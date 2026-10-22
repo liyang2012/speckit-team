@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA 用例设计"
+  short_description: "基于规格和契约生成可判定的用例及断言，核对引用覆盖与待确认项"
+  default_prompt: "使用 $qa-design 基于确认规格和测试计划设计用例，运行覆盖检查并记录产物。"
+policy:
+  allow_implicit_invocation: true

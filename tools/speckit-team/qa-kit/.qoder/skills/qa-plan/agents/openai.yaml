@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA 计划与任务"
+  short_description: "基于确认规格规划测试批次、依赖、数据与任务，记录实际工作产物"
+  default_prompt: "使用 $qa-plan 结合确认规格、契约及已有前后端plan/tasks生成测试计划与任务，并记录输入版本和实际产物。"
+policy:
+  allow_implicit_invocation: true

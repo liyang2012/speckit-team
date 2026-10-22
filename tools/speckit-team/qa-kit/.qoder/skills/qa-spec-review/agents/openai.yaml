@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA 综合需求评审"
+  short_description: "结合产品与研发规格收敛疑问，区分业务澄清、技术事实与执行依赖"
+  default_prompt: "使用 $qa-spec-review 综合评审产品和研发材料，输出最新问题及可追溯的执行记录。"
+policy:
+  allow_implicit_invocation: true

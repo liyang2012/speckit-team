@@ -1,0 +1,156 @@
+"""Resolve project-owned templates and skills without changing team protocols."""
+
+import hashlib
+import json
+from pathlib import Path
+
+CONFIG = ".specify/team-assets.json"
+STAGES = {"contracts", "plan", "tasks", "implement", "review", "converge", "handoff", "report"}
+ROLES = {"team", "frontend", "backend", "qa"}
+SLOTS = {f"{role}.{stage}" for role in ROLES for stage in STAGES} | {"qa.cases", "qa.run"}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def local_file(root, relative):
+    """Configuration paths are real, nonempty files under this project."""
+    if not isinstance(relative, str) or not relative or Path(relative).is_absolute() or ".." in Path(relative).parts:
+        raise ValueError(f"项目资产路径必须为工作区相对路径：{relative}")
+    path = root / relative
+    if not path.resolve().is_relative_to(root):
+        raise ValueError(f"项目资产超出工作区：{relative}")
+    for part in (path, *path.parents):
+        if part == root:
+            break
+        if part.is_symlink():
+            raise ValueError(f"项目资产不接受符号链接：{relative}；请配置真实源路径")
+    if not path.is_file() or not path.read_bytes().strip():
+        raise ValueError(f"项目资产缺失或为空：{relative}")
+    return path
+
+
+def load(feature):
+    if feature is None:
+        return None
+    root = Path(feature).resolve().parent.parent
+    config_path = root / CONFIG
+    if not config_path.exists() and not config_path.is_symlink():
+        return None
+    local_file(root, CONFIG)
+    try:
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeError) as error:
+        raise ValueError("无法读取项目资产配置 team-assets.json") from error
+    if not isinstance(config, dict) or config.get("schema_version") != "1.0" or set(config) - {"schema_version", "templates", "skills", "context", "qa_results"}:
+        raise ValueError("不支持的项目资产配置格式")
+    for key, allowed in (("templates", SLOTS), ("skills", {f"{r}.{s}" for r in ROLES for s in STAGES})):
+        mapping = config.get(key, {})
+        if not isinstance(mapping, dict) or set(mapping) - allowed:
+            raise ValueError(f"未知项目资产配置项：{key}")
+        for slot, values in mapping.items():
+            if not isinstance(values, list) or not values or len(set(str(v) for v in values)) != len(values):
+                raise ValueError(f"项目资产 {slot} 必须是非空且不重复的路径列表")
+            for value in values:
+                path = local_file(root, value)
+                if key == "skills" and path.name != "SKILL.md":
+                    raise ValueError("技能入口必须指向 SKILL.md")
+    if "context" in config:
+        local_file(root, config["context"])
+    if "qa_results" in config:
+        policy = config["qa_results"]
+        if not isinstance(policy, dict) or set(policy) != {"mode", "summarizer"} or policy["mode"] != "assertion_manifest":
+            raise ValueError("qa_results 必须指定 assertion_manifest 模式与 summarizer 源路径")
+        local_file(root, policy["summarizer"])
+    return root, config
+
+
+def templates(feature, slot):
+    loaded = load(feature)
+    if loaded is None or slot not in loaded[1].get("templates", {}):
+        return None
+    root, config = loaded
+    return [local_file(root, p) for p in config["templates"][slot]]
+
+
+def _role_configured(config, role):
+    prefix = f"{role}."
+    if any(k.startswith(prefix) for k in (*config.get("templates", {}), *config.get("skills", {}))):
+        return True
+    return role == "qa" and bool(config.get("qa_results"))
+
+
+def identity(feature, stage=None, role=None):
+    """Bind configuration and supporting skill resources, not just their names.
+
+    When stage/role are provided (for template_identity), roles without configured
+    project assets (e.g. frontend/backend) return None so R&D baselines remain
+    untouched, and helper scripts under scripts/ are decoupled from plan/tasks
+    template baselines while remaining protected in full identity(feature) checks.
+    """
+    loaded = load(feature)
+    if loaded is None:
+        return None
+    root, config = loaded
+    if role is not None and not _role_configured(config, role):
+        return None
+    include_scripts = stage is None and role is None
+    paths = {local_file(root, CONFIG)}
+    if include_scripts and config.get("qa_results"):
+        paths.add(local_file(root, config["qa_results"]["summarizer"]))
+    for slot, values in config.get("templates", {}).items():
+        if role is None or slot.startswith(f"{role}."):
+            paths.update(local_file(root, p) for p in values)
+    for slot, values in config.get("skills", {}).items():
+        if role is None or slot.startswith(f"{role}."):
+            for value in values:
+                entry = local_file(root, value)
+                paths.add(entry)
+                for resource in entry.parent.rglob("*"):
+                    if "__pycache__" in resource.parts or resource.name.startswith("test_") or resource.suffix == ".pyc":
+                        continue
+                    rel_parts = resource.relative_to(entry.parent).parts
+                    if not include_scripts and "scripts" in rel_parts:
+                        continue
+                    if resource.is_file() or resource.is_symlink():
+                        paths.add(local_file(root, resource.relative_to(root).as_posix()))
+    if config.get("context"):
+        paths.add(local_file(root, config["context"]))
+    return {p.relative_to(root).as_posix(): digest(p) for p in sorted(paths)}
+
+
+def context(feature, stage, role, team_dir):
+    loaded = load(feature)
+    if loaded is None:
+        return ""
+    root, config = loaded
+    if not _role_configured(config, role):
+        return ""
+    slot_skills = config.get("skills", {}).get(f"{role}.{stage}", [])
+    if role == "team" and not slot_skills and f"team.{stage}" not in config.get("templates", {}):
+        return ""
+    chunks = [f"项目资产配置：{root / CONFIG}。本阶段={stage}，角色={role}；仅执行入口选定阶段和任务。"]
+    for relative in slot_skills:
+        path = local_file(root, relative)
+        chunks.append(f"技能源：{path}\n{path.read_text(encoding='utf-8').strip()}")
+    if config.get("context"):
+        path = local_file(root, config["context"])
+        chunks.append(f"团队模式适配（用于解释上述技能的阶段、路径和格式）：{path}\n{path.read_text(encoding='utf-8').strip()}")
+    if role == "qa" and stage == "implement":
+        for slot, default in (("qa.cases", "qa/test-cases.md"), ("qa.run", None)):
+            paths = templates(feature, slot)
+            if paths is None:
+                paths = [team_dir / "templates" / default] if default else []
+            for path in paths:
+                chunks.append(f"执行产物模板：{path}\n{path.read_text(encoding='utf-8').strip()}")
+    if role == "qa" and stage in ("implement", "report"):
+        # This JSON interchange protocol is enforced by run.py, independently of
+        # replaceable document layouts. Keep its schema in the dispatched input.
+        protocol = (team_dir / "templates/qa/report.md").read_text(encoding="utf-8")
+        protocol = protocol.split("## 固定输入协议", 1)[1].split("## 版本、输入与执行范围", 1)[0]
+        chunks.append("团队 test-results.json 固定交换协议（不作为业务报告模板）：\n" + protocol.strip())
+        if config.get("qa_results"):
+            path = team_dir / "qa-results-protocol.md"
+            chunks.append("项目断言清单校验协议（报告入口强制执行）：\n" + path.read_text(encoding="utf-8"))
+    return "\n\n".join(chunks)

@@ -15,9 +15,10 @@ import zipfile
 SOURCE = Path(__file__).resolve().parent
 FILES = (
     "extension.yml", ".extensionignore", "run.py", "gates.py", "contracts.py", "audit.py",
+    "project_assets.py", "qa_results.py", "qa-results-protocol.md",
     "workflow.yml", "requirements.txt", "README.md", "TUTORIAL.md",
 )
-DIRECTORIES = ("commands", "roles", "templates", "compatibility")
+DIRECTORIES = ("commands", "roles", "templates", "compatibility", "qa-kit")
 IGNORED_NAMES = {"__pycache__", ".DS_Store"}
 
 
@@ -47,7 +48,7 @@ def package_files(source):
                 raise ValueError(f"Symlinks are not packaged: {path.relative_to(source)}")
             if any(part in IGNORED_NAMES for part in path.relative_to(directory).parts):
                 continue
-            if path.is_file() and path.suffix not in (".pyc", ".pyo"):
+            if path.is_file() and path.suffix not in (".pyc", ".pyo") and not path.name.startswith("test_"):
                 files.append(path)
     return sorted(files, key=lambda path: path.relative_to(source).as_posix())
 

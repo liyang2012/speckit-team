@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA 场景自动化与核验"
+  short_description: "准备数据依赖、实现脚本并按必查断言执行采证，区分失败和人工复验"
+  default_prompt: "使用 $qa-scenario-automation 在授权范围完成选定测试工作，保留原始结果和工作记录。"
+policy:
+  allow_implicit_invocation: true

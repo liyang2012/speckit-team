@@ -1,0 +1,52 @@
+# 项目 QA 断言清单协议（适配器 1.1.0）
+
+仅当 `.specify/team-assets.json` 配置 `qa_results.mode=assertion_manifest` 时强制启用。本项目已启用；删除或改错文件不能降级放行。文档布局可替换，机器协议仍需遵守。
+
+## 执行前
+
+1. `qa/test-cases.md` 使用自有正式模板（正文只写前置条件、步骤和 `A1/A2…` 必查断言，批次、需求引用、人工复核范围统一写在文末 `## 关联索引` 表，头部登记 `- C1：已确认（实际人员，YYYY-MM-DD）`；同时兼容历史行内字段格式）。占位姓名或无效日期不能通过生成检查；不能由结果反推预期或补签 C1。
+2. 人员确认后，从用例正文生成独立清单。可以选一批或多批，必须包含所选批次全部用例；要做部分批次，先在计划/用例中明确新的独立批次并重新评审，不能在报告时删除失败项。
+3. 在运行前保存清单；原始运行引用同一清单。复测用新目录，保留失败运行。输出文件已存在时生成器拒绝覆盖。
+
+```bash
+.venv-team/bin/python tools/speckit-team/qa_results.py specs/<实际需求> \
+  --batch B1 --manifest-id <实际运行标识> \
+  --output qa/verification/runs/<实际运行标识>/manifest.json
+```
+
+生成器只提取已登记的期望，不验证确认人身份，也不证明确认已实际发生。
+
+## 原始运行与报告
+
+`run.json` 沿用自有 `summarize_results.py` 协议。`baseline.spec/cases` 必须与清单一致，为当前文件内容的 `sha256:<64位摘要>`；`target` 额外携带与报告完全相同的 `versions` 和 `validation_layer`，`environment` 也相同。
+
+```json
+{
+  "execution": {
+    "run": "qa/verification/runs/<实际运行标识>/run.json",
+    "manifest": "qa/verification/runs/<实际运行标识>/manifest.json",
+    "batches": ["B1"]
+  }
+}
+```
+
+以上 `execution` 加到固定 `test-results.json` 顶层，其余固定字段保留。可直接通过 CLI 从原始运行与独立清单投影导出：
+
+```bash
+.venv-team/bin/python tools/speckit-team/qa_results.py specs/<实际需求> \
+  --run qa/verification/runs/<实际运行标识>/run.json \
+  --manifest qa/verification/runs/<实际运行标识>/manifest.json \
+  --export-team-results qa/verification/test-results.json
+```
+
+- 清单每条用例增加 `requirements`，与用例正文引用完全一致。
+- `test-results.json.cases` 使用 `TC-001:FR-001` 作为 id；同一 TC 关联多个需求时各有一行，引用同一运行的证据，均保留原始 TC 身份。
+- scope 是所选批次用例引用需求的并集。每条投影必须与独立汇总状态一致；`needs_review/pending_human` 投影 `blocked`，缺少记录或断言投影 `not_run`。缺失不是通过。
+- 人工复核默认覆盖该用例全部必查断言。仅需一部分时，用例增加 `- 人工复核断言：A1, A2`，由确认人确定，不由运行结果缩减范围。
+- 当前一次报告绑定一个 run（可覆盖多批）。分次运行各保留记录、分别报告；需要汇总时生成保留各实例和来源证据的完整运行，不得仅取最后一次通过覆盖历史失败。
+
+## 入口校验与边界
+
+report 入口实际调用配置的自有汇总工具，核对当前 spec/用例哈希、批次完整范围、需求映射、必查断言、人工复核范围、原始运行版本和报告状态；同时绑定原始输入及证据指纹。漏清单、漏断言、遗漏用例、待必要人工复核而报 passed 均拒绝。
+
+失败、未运行、阻塞可以如实出报告；不得把“拒绝假通过”解释为不能记录失败。`conditional` 仍遵守原团队的实际风险接受人和证据协议。内容哈希不证明预期正确或执行真实；截图/日志内容、实际确认人和业务接受仍需核验，AI 不签 C1/C2/C3。

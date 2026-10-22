@@ -26,6 +26,8 @@ except ImportError:
 sys.dont_write_bytecode = True
 TEAM_DIR = Path(__file__).resolve().parent
 STRICT_TEMPLATE_VERSION = "0.4.0"
+VERSION = STRICT_TEMPLATE_VERSION  # Legacy API: strict template version, not extension version.
+PROJECT_ADAPTER_VERSION = "1.2.0"
 TEMPLATE_VERSION = "0.3.0"
 COORDINATION_TEMPLATE_VERSION = "0.4.2"
 STAGES = ("configure-gates", "contracts", "accept-contracts", "plan", "tasks", "implement", "review", "converge", "handoff", "report")
@@ -38,6 +40,22 @@ GATES_SPEC.loader.exec_module(gates)
 CONTRACTS_SPEC = importlib.util.spec_from_file_location("speckit_team_contracts", TEAM_DIR / "contracts.py")
 contract_tools = importlib.util.module_from_spec(CONTRACTS_SPEC)
 CONTRACTS_SPEC.loader.exec_module(contract_tools)
+if (TEAM_DIR / "project_assets.py").is_file():
+    ASSETS_SPEC = importlib.util.spec_from_file_location("speckit_team_project_assets", TEAM_DIR / "project_assets.py")
+    project_assets = importlib.util.module_from_spec(ASSETS_SPEC)
+    ASSETS_SPEC.loader.exec_module(project_assets)
+else:
+    class project_assets:  # Fallback for isolated R&D test fixtures that copy only core 4 .py files
+        CONFIG = ".specify/team-assets.json"
+        load = templates = identity = staticmethod(lambda *a, **kw: None)
+        context = staticmethod(lambda *a, **kw: "")
+if (TEAM_DIR / "qa_results.py").is_file():
+    QA_RESULTS_SPEC = importlib.util.spec_from_file_location("speckit_team_qa_results", TEAM_DIR / "qa_results.py")
+    qa_results = importlib.util.module_from_spec(QA_RESULTS_SPEC)
+    QA_RESULTS_SPEC.loader.exec_module(qa_results)
+else:
+    class qa_results:
+        verify = staticmethod(lambda *a, **kw: None)
 AUDIT_SPEC = importlib.util.spec_from_file_location("speckit_team_audit", TEAM_DIR / "audit.py")
 audit = importlib.util.module_from_spec(AUDIT_SPEC)
 AUDIT_SPEC.loader.exec_module(audit)
@@ -121,7 +139,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def template_sources(stage, role, mode="legacy"):
+def template_sources(stage, role, mode="legacy", feature=None):
     if stage in ("plan", "tasks") and role in ("frontend", "backend", "qa"):
         names = [f"common/{stage}.md", f"{role}/{stage}.md"]
     elif stage == "contracts" and role == "team":
@@ -132,30 +150,44 @@ def template_sources(stage, role, mode="legacy"):
         names = ["qa/report.md"]
     else:
         names = []
+    # A project override replaces the document layout; host protocols remain.
+    override = project_assets.templates(feature, f"{role}.{stage}")
+    paths = override if override is not None else [TEAM_DIR / "templates" / name for name in names]
     if mode == "strict":
         if stage == "review":
-            names = ["common/review.md"]
+            protocol = TEAM_DIR / "templates/common/review.md"
+            paths = [protocol] if override is None else paths + [protocol]
         elif stage == "handoff":
-            names = ["common/strict-handoff.md"]
+            protocol = TEAM_DIR / "templates/common/strict-handoff.md"
+            paths = [protocol] if override is None else paths + [protocol]
         elif stage in ("contracts", "plan", "tasks", "implement", "report"):
-            names.append("common/strict-gates.md")
-    paths = [TEAM_DIR / "templates" / name for name in names]
+            paths.append(TEAM_DIR / "templates/common/strict-gates.md")
     for path in paths:
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
             raise ValueError(f"角色模板缺失或为空：{path}")
     return paths
 
 
-def compose_template(stage, role, mode="legacy"):
-    return "\n\n".join(path.read_text(encoding="utf-8").strip() for path in template_sources(stage, role, mode))
+def compose_template(stage, role, mode="legacy", feature=None):
+    return "\n\n".join(path.read_text(encoding="utf-8").strip() for path in template_sources(stage, role, mode, feature))
 
 
-def template_identity(stage, role, mode="legacy"):
-    return {
-        "version": COORDINATION_TEMPLATE_VERSION if stage in ("contracts", "plan") else (STRICT_TEMPLATE_VERSION if mode == "strict" else TEMPLATE_VERSION),
-        "sources": {str(path.relative_to(TEAM_DIR)): digest(path) for path in template_sources(stage, role, mode)},
-        "sha256": hashlib.sha256(compose_template(stage, role, mode).encode()).hexdigest(),
+def template_identity(stage, role, mode="legacy", feature=None):
+    def source_name(path):
+        if path.is_relative_to(TEAM_DIR):
+            return str(path.relative_to(TEAM_DIR))
+        return "project:" + path.relative_to(feature.parent.parent).as_posix()
+    record = {
+        "version": COORDINATION_TEMPLATE_VERSION if stage in ("contracts", "plan") else (VERSION if mode == "strict" else TEMPLATE_VERSION),
+        "sources": {source_name(path): digest(path) for path in template_sources(stage, role, mode, feature)},
+        "sha256": hashlib.sha256(compose_template(stage, role, mode, feature).encode()).hexdigest(),
     }
+    assets = project_assets.identity(feature, stage=stage, role=role)
+    if assets is not None:
+        record["project_adapter_version"] = PROJECT_ADAPTER_VERSION
+        record["project_assets"] = assets
+        record["project_context_sha256"] = hashlib.sha256(project_assets.context(feature, stage, role, TEAM_DIR).encode()).hexdigest()
+    return record
 
 
 def legacy_plan_template_identity(role, mode="legacy"):
@@ -189,7 +221,7 @@ def strict_gates(feature):
 
 
 def feature_template_identity(feature, stage, role):
-    return template_identity(stage, role, gate_config(feature)["mode"])
+    return template_identity(stage, role, gate_config(feature)["mode"], feature)
 
 
 def task_definition_digest(feature, role):
@@ -455,6 +487,7 @@ def validate_report(feature):
             raise ValueError("有未执行用例或未修复缺陷，不能标记通过")
         if conclusion == "conditional" and not conditions:
             raise ValueError("有条件通过需要实际条件接受人与证据")
+    qa_results.validate(feature, record, project_assets.load(feature), evidence_fingerprint)
     return record
 
 
@@ -472,6 +505,9 @@ def report_fingerprint(feature):
         "evidence": evidence_fingerprint(feature, references) if references else {},
         "handoffs": {role: current_handoff(feature, role) for role in record["versions"]} if record["validation_layer"] == "environment" else {},
     }
+    assertion_baseline = qa_results.validate(feature, record, project_assets.load(feature), evidence_fingerprint)
+    if assertion_baseline is not None:
+        fingerprint["assertion_baseline"] = assertion_baseline
     if strict_gates(feature):
         fingerprint["tasks"] = task_definition_digest(feature, "qa")
         fingerprint["role_review"] = current_review(feature, "qa")["fingerprint"]
@@ -622,6 +658,9 @@ def record_evidence_result(feature, role, stage, expected):
 def protected_fingerprint(root, feature, role, stage):
     paths = [root / ".specify/feature.json", root / ".specify/team-gates/legacy-features.json",
              feature / "contracts/gates.json"]
+    assets = project_assets.identity(feature)
+    if assets is not None:
+        paths.extend(root / relative for relative in assets)
     coordination = coordination_path(feature, required=False)
     paths.extend(feature / name for name in ("coordination.md", "plan.md")
                  if stage != "contracts" or feature / name != coordination)
@@ -780,7 +819,7 @@ def check_role(feature, role, stage, current):
     if strict_gates(feature) and baseline.get("governance") != digest(require_file(feature, f"{role}/governance.json")):
         raise ValueError(f"{role} 治理登记尚未基于当前 plan 记录，请重新运行该角色 plan")
     if "plan_template" in baseline and baseline["plan_template"] != feature_template_identity(feature, "plan", role):
-        compatible = (coordination_path(feature).name == "plan.md"
+        compatible = (project_assets.load(feature) is None and coordination_path(feature).name == "plan.md"
                       and baseline["plan_template"] == legacy_plan_template_identity(role, gate_config(feature)["mode"]))
         if not compatible:
             raise ValueError(f"{role} 方案模板已变化，请先审阅并重新 plan")
@@ -994,11 +1033,12 @@ def main():
         mode = gate_config(feature)["mode"] if args.stage != "configure-gates" else "strict"
         context = review_context(feature, args.role) if args.stage == "review" and mode == "strict" else None
         coordination = coordination_path(feature, required=False)
+        template = compose_template(args.stage, args.role, mode, feature)
+        identity = template_identity(args.stage, args.role, mode, feature)
+        asset_context = project_assets.context(feature, args.stage, args.role, TEAM_DIR)
     except ValueError as error:
         parser.error(str(error))
     workflow = TEAM_DIR / "workflow.yml"
-    template = compose_template(args.stage, args.role, mode)
-    identity = template_identity(args.stage, args.role, mode)
     command = [
         "specify", "workflow", "run", str(workflow),
         "-i", f"stage={args.stage}", "-i", f"feature_dir={feature}",
@@ -1008,6 +1048,7 @@ def main():
         "-i", f"template_content={template}",
         "-i", f"template_identity={json.dumps(identity, ensure_ascii=False)}",
         "-i", f"gate_mode={mode}",
+        "-i", f"project_context={asset_context}",
         "-i", f"review_context={json.dumps(context, ensure_ascii=False) if context else ''}",
     ]
     print(f"共享需求：{feature}\n阶段：{args.stage}\n角色：{args.role}", flush=True)
@@ -1016,6 +1057,8 @@ def main():
     print(f"门禁模式：{mode}", flush=True)
     if identity["sources"]:
         print(f"模板：{', '.join(identity['sources'])}；版本：{identity['version']}；SHA256：{identity['sha256']}", flush=True)
+    if asset_context:
+        print(f"项目技能/模板：{root / project_assets.CONFIG}；适配版本：{PROJECT_ADAPTER_VERSION}", flush=True)
     if not args.execute:
         print("仅预览，未写文件或调用 AI；追加 --execute 执行。")
         if args.stage == "accept-contracts":

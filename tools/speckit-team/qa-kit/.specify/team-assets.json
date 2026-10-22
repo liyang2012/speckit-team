@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "qa_results": {
+    "mode": "assertion_manifest",
+    "summarizer": ".qoder/skills/qa-scenario-automation/scripts/summarize_results.py"
+  },
+  "context": ".qoder/skills/qa-plan/references/speckit-team.md",
+  "templates": {
+    "qa.plan": [
+      ".specify/templates/qa-plan-template.md",
+      ".specify/templates/qa-research-template.md",
+      ".specify/templates/qa-data-model-template.md"
+    ],
+    "qa.tasks": [".specify/templates/qa-tasks-template.md"],
+    "qa.cases": [".specify/templates/qa-cases-template.md"],
+    "qa.run": [".specify/templates/qa-run-template.md", ".specify/templates/qa-data-preparation-template.md"],
+    "qa.report": [".specify/templates/qa-report-template.md"]
+  },
+  "skills": {
+    "team.contracts": [".qoder/skills/qa-spec-review/SKILL.md"],
+    "team.review": [".qoder/skills/qa-spec-review/SKILL.md"],
+    "qa.plan": [".qoder/skills/qa-plan/SKILL.md"],
+    "qa.tasks": [".qoder/skills/qa-plan/SKILL.md"],
+    "qa.review": [".qoder/skills/qa-plan/SKILL.md", ".qoder/skills/qa-design/SKILL.md"],
+    "qa.implement": [".qoder/skills/qa-design/SKILL.md", ".qoder/skills/qa-scenario-automation/SKILL.md"],
+    "qa.converge": [".qoder/skills/qa-plan/SKILL.md", ".qoder/skills/qa-scenario-automation/SKILL.md"],
+    "qa.report": [".qoder/skills/qa-scenario-automation/SKILL.md"]
+  }
+}
