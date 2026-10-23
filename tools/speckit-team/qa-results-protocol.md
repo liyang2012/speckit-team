@@ -1,6 +1,6 @@
 # 项目 QA 断言清单协议（适配器 1.1.0）
 
-仅当 `.specify/team-assets.json` 配置 `qa_results.mode=assertion_manifest` 时强制启用。本项目已启用；删除或改错文件不能降级放行。文档布局可替换，机器协议仍需遵守。
+仅当 `.specify/team-assets.json` 配置 `qa_results.mode=assertion_manifest` 时强制启用。独立导出也要求此有效配置；缺失或无效时拒绝执行。文档布局可替换，机器协议仍需遵守。
 
 ## 执行前
 
@@ -9,7 +9,7 @@
 3. 在运行前保存清单；原始运行引用同一清单。复测用新目录，保留失败运行。输出文件已存在时生成器拒绝覆盖。
 
 ```bash
-.venv-team/bin/python tools/speckit-team/qa_results.py specs/<实际需求> \
+python3 -B .specify/extensions/team/qa_results.py specs/<实际需求> \
   --batch B1 --manifest-id <实际运行标识> \
   --output qa/verification/runs/<实际运行标识>/manifest.json
 ```
@@ -30,12 +30,17 @@
 }
 ```
 
-以上 `execution` 加到固定 `test-results.json` 顶层，其余固定字段保留。可直接通过 CLI 从原始运行与独立清单投影导出：
+以上 `execution` 加到固定 `test-results.json` 顶层，其余固定字段保留。导出前，在需求目录内保存实际评估 JSON，例如 `qa/verification/assessment.json`，包含且仅包含 `defects`、`regression`、`conditions` 三个字段，类型与 [固定输入协议](templates/qa/report.md) 一致。
+
+这三项必须显式提供：空缺陷列表表示已核对当前缺陷情况，回归不适用必须写明实际依据，有条件通过必须引用真实接受人和证据；未知情况不能用空列表或不适用代替。缺少评估文件、字段、有效状态或证据时拒绝导出。导出函数同样要求调用者提供三项事实，不自动补齐；用例通过不能覆盖未关闭阻塞缺陷、未通过回归或未经接受的风险。
+
+通过 CLI 从原始运行、独立清单和实际评估投影导出：
 
 ```bash
-.venv-team/bin/python tools/speckit-team/qa_results.py specs/<实际需求> \
+python3 -B .specify/extensions/team/qa_results.py specs/<实际需求> \
   --run qa/verification/runs/<实际运行标识>/run.json \
   --manifest qa/verification/runs/<实际运行标识>/manifest.json \
+  --assessment qa/verification/assessment.json \
   --export-team-results qa/verification/test-results.json
 ```
 
@@ -50,3 +55,5 @@
 report 入口实际调用配置的自有汇总工具，核对当前 spec/用例哈希、批次完整范围、需求映射、必查断言、人工复核范围、原始运行版本和报告状态；同时绑定原始输入及证据指纹。漏清单、漏断言、遗漏用例、待必要人工复核而报 passed 均拒绝。
 
 失败、未运行、阻塞可以如实出报告；不得把“拒绝假通过”解释为不能记录失败。`conditional` 仍遵守原团队的实际风险接受人和证据协议。内容哈希不证明预期正确或执行真实；截图/日志内容、实际确认人和业务接受仍需核验，AI 不签 C1/C2/C3。
+
+导出和报告入口均接受非空本地证据文件或合法 HTTPS 引用。HTTPS 仅作为引用记录，不下载、不核验远端内容；引用存在不代表执行事实已核验。

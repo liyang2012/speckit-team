@@ -130,29 +130,37 @@ class ProjectAssetsTests(StrictFixture):
             with self.assertRaises(ValueError):
                 runner.project_assets.load(self.feature)
 
-    def test_project_config_uses_the_actual_four_skills_and_original_templates(self):
-        project = Path(__file__).resolve().parents[2]
-        if not (project / ".specify/team-assets.json").exists():
-            for candidate in (project / "tools/qa-kit", Path(__file__).resolve().parent.parent / "qa-kit"):
-                if (candidate / ".specify/team-assets.json").exists():
-                    project = candidate
-                    break
-        feature = project / "specs/001-medical-code-display"
-        loaded = runner.project_assets.load(feature)
+    def test_four_project_skills_and_templates_are_bound_in_isolated_fixture(self):
+        # Exercise the adapter contract, not an optional external QA Kit release.
+        stages = ("plan", "tasks", "implement", "report")
+        skills = {f".qoder/skills/fixture-qa-{stage}/SKILL.md" for stage in stages}
+        for skill in skills:
+            self.write_root(skill, "# Synthetic project skill\nUse only fictional offline evidence.\n")
+            self.write_root(str(Path(skill).parent / "references/rules.md"), "# Fictional case rules\n")
+        plan_templates = [f".specify/templates/fixture-qa-{name}.md" for name in ("plan", "research", "data-model")]
+        task_template = ".specify/templates/fixture-qa-tasks.md"
+        for template in [*plan_templates, task_template]:
+            self.write_root(template, "# Synthetic project template\nNot product evidence.\n")
+        helper = ".qoder/skills/fixture-qa-implement/scripts/helper.py"
+        self.write_root(helper, "# Synthetic helper bound by full identity; never executed.\n")
+        self.write_root(runner.project_assets.CONFIG, json.dumps({
+            "schema_version": "1.0",
+            "templates": {"qa.plan": plan_templates, "qa.tasks": [task_template]},
+            "skills": {f"qa.{stage}": [f".qoder/skills/fixture-qa-{stage}/SKILL.md"] for stage in stages},
+        }))
+        loaded = runner.project_assets.load(self.feature)
         self.assertIsNotNone(loaded)
         _, config = loaded
-        self.assertEqual(config["templates"]["qa.plan"], [
-            ".specify/templates/qa-plan-template.md",
-            ".specify/templates/qa-research-template.md",
-            ".specify/templates/qa-data-model-template.md",
-        ])
-        self.assertEqual(config["templates"]["qa.tasks"], [".specify/templates/qa-tasks-template.md"])
-        skills = {p for values in config["skills"].values() for p in values}
-        self.assertEqual(len(skills), 4)
-        identity = runner.project_assets.identity(feature)
+        self.assertEqual(config["templates"]["qa.plan"], plan_templates)
+        self.assertEqual(config["templates"]["qa.tasks"], [task_template])
+        self.assertEqual({p for values in config["skills"].values() for p in values}, skills)
+        identity = runner.project_assets.identity(self.feature)
         for skill in skills:
             self.assertIn(skill, identity)
-        self.assertIn(".qoder/skills/qa-scenario-automation/scripts/summarize_results.py", identity)
+            self.assertIn(str(Path(skill).parent / "references/rules.md"), identity)
+        self.assertIn(helper, identity)
+        for template in [*plan_templates, task_template]:
+            self.assertIn(template, identity)
         self.assertNotIn("templates/qa/plan.md", identity)
 
 

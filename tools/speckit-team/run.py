@@ -40,22 +40,12 @@ GATES_SPEC.loader.exec_module(gates)
 CONTRACTS_SPEC = importlib.util.spec_from_file_location("speckit_team_contracts", TEAM_DIR / "contracts.py")
 contract_tools = importlib.util.module_from_spec(CONTRACTS_SPEC)
 CONTRACTS_SPEC.loader.exec_module(contract_tools)
-if (TEAM_DIR / "project_assets.py").is_file():
-    ASSETS_SPEC = importlib.util.spec_from_file_location("speckit_team_project_assets", TEAM_DIR / "project_assets.py")
-    project_assets = importlib.util.module_from_spec(ASSETS_SPEC)
-    ASSETS_SPEC.loader.exec_module(project_assets)
-else:
-    class project_assets:  # Fallback for isolated R&D test fixtures that copy only core 4 .py files
-        CONFIG = ".specify/team-assets.json"
-        load = templates = identity = staticmethod(lambda *a, **kw: None)
-        context = staticmethod(lambda *a, **kw: "")
-if (TEAM_DIR / "qa_results.py").is_file():
-    QA_RESULTS_SPEC = importlib.util.spec_from_file_location("speckit_team_qa_results", TEAM_DIR / "qa_results.py")
-    qa_results = importlib.util.module_from_spec(QA_RESULTS_SPEC)
-    QA_RESULTS_SPEC.loader.exec_module(qa_results)
-else:
-    class qa_results:
-        verify = staticmethod(lambda *a, **kw: None)
+ASSETS_SPEC = importlib.util.spec_from_file_location("speckit_team_project_assets", TEAM_DIR / "project_assets.py")
+project_assets = importlib.util.module_from_spec(ASSETS_SPEC)
+ASSETS_SPEC.loader.exec_module(project_assets)
+QA_RESULTS_SPEC = importlib.util.spec_from_file_location("speckit_team_qa_results", TEAM_DIR / "qa_results.py")
+qa_results = importlib.util.module_from_spec(QA_RESULTS_SPEC)
+QA_RESULTS_SPEC.loader.exec_module(qa_results)
 AUDIT_SPEC = importlib.util.spec_from_file_location("speckit_team_audit", TEAM_DIR / "audit.py")
 audit = importlib.util.module_from_spec(AUDIT_SPEC)
 AUDIT_SPEC.loader.exec_module(audit)

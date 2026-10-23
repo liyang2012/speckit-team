@@ -104,7 +104,8 @@ class NativeCliTests(StrictFixture):
         self.team = self.root / "tools/speckit-team"
         self.team.mkdir(parents=True)
         source = Path(__file__).parent
-        for name in ("run.py", "gates.py", "contracts.py", "audit.py", "workflow.yml"):
+        for name in ("run.py", "gates.py", "contracts.py", "audit.py", "project_assets.py",
+                     "qa_results.py", "qa-results-protocol.md", "workflow.yml"):
             shutil.copy2(source / name, self.team / name)
         for name in ("roles", "templates", "compatibility"):
             shutil.copytree(source / name, self.team / name)

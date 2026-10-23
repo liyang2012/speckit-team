@@ -3,7 +3,7 @@ schema_version: "1.0"
 extension:
   id: team
   name: "Spec Kit Team"
-  version: "0.2.0"
+  version: "0.2.1"
   description: "Role-specific planning, version-bound reviews and evidence handoffs for a shared Spec Kit feature."
   effect: read-write
 

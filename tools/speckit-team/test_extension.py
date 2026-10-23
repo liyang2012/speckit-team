@@ -55,7 +55,7 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(len([name for name in names if name.startswith("commands/")]), 10)
                 self.assertNotIn("package.py", names)
                 self.assertNotIn("rehearse.py", names)
-                self.assertFalse(any(name.startswith(("test_", "verification/")) for name in names))
+                self.assertFalse(any(name.startswith(("test_", "test_fixtures/", "verification/")) for name in names))
                 self.assertFalse(any("__pycache__" in name or name.endswith(".pyc") for name in names))
                 for name in names:
                     self.assertFalse(Path(name).is_absolute())
@@ -76,7 +76,7 @@ class PackageTests(unittest.TestCase):
     def test_manifest_exposes_ten_namespaced_stages_without_global_overrides(self):
         manifest = yaml.safe_load((SOURCE / "extension.yml").read_text())
         self.assertEqual(manifest["extension"]["id"], "team")
-        self.assertEqual(manifest["extension"]["version"], "0.2.0")
+        self.assertEqual(manifest["extension"]["version"], "0.2.1")
         self.assertEqual(manifest["requires"]["speckit_version"], ">=1.2.2")
         self.assertEqual({item["name"] for item in manifest["provides"]["commands"]},
                          {"speckit.team." + stage for stage in STAGES})
@@ -172,7 +172,7 @@ class NativeExtensionTests(unittest.TestCase):
 
     def test_native_install_renders_all_ten_skills_and_preserves_core_state(self):
         registry = json.loads((self.root / ".specify/extensions/.registry").read_text())
-        self.assertEqual(registry["extensions"]["team"]["version"], "0.2.0")
+        self.assertEqual(registry["extensions"]["team"]["version"], "0.2.1")
         self.assertEqual(set(registry["extensions"]["team"]["registered_commands"]["codex"]),
                          {"speckit.team." + stage for stage in STAGES})
         for stage in STAGES:
@@ -184,6 +184,7 @@ class NativeExtensionTests(unittest.TestCase):
             self.assertNotIn("{SCRIPT}", body)
             self.assertNotIn("tools/speckit-team/run.py", body)
         self.assertFalse((self.installed / "test_gates.py").exists())
+        self.assertFalse((self.installed / "test_fixtures").exists())
         self.assertFalse((self.installed / "rehearse.py").exists())
         self.assertFalse((self.installed / "package.py").exists())
         self.assertFalse((self.installed / "verification").exists())
@@ -204,6 +205,26 @@ class NativeExtensionTests(unittest.TestCase):
         self.assertEqual(before, after)
         self.assertEqual(self.calls(), [])
         self.assert_protected()
+
+    def test_missing_runtime_module_rejects_execution_without_writes_or_dispatch(self):
+        before = {path.relative_to(self.feature).as_posix(): path.read_bytes()
+                  for path in self.feature.rglob("*") if path.is_file()}
+        for filename in ("project_assets.py", "qa_results.py"):
+            with self.subTest(filename=filename):
+                path = self.installed / filename
+                content = path.read_bytes()
+                path.unlink()
+                try:
+                    result = self.entry("contracts", "--execute", expected=None)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(filename, result.stdout + result.stderr)
+                    after = {item.relative_to(self.feature).as_posix(): item.read_bytes()
+                             for item in self.feature.rglob("*") if item.is_file()}
+                    self.assertEqual(before, after)
+                    self.assertEqual(self.calls(), [])
+                    self.assert_protected()
+                finally:
+                    path.write_bytes(content)
 
     def test_all_generated_stage_invocations_run_help_without_execution(self):
         for stage in STAGES:

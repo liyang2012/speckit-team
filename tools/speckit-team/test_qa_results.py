@@ -1,4 +1,7 @@
-"""Synthetic offline reports only; no real requirement or C1 confirmation."""
+"""Synthetic bridge regressions using a protocol stand-in, not QA Kit integration.
+
+No real requirement, execution evidence or C1 confirmation is represented here.
+"""
 
 import copy
 import json
@@ -32,15 +35,7 @@ CASES = """# Fictional cases, not product evidence
 class QaResultsTests(StrictFixture):
     def setUp(self):
         super().setUp()
-        repo_root = Path(__file__).resolve().parents[2]
-        source = repo_root / ".qoder/skills/qa-scenario-automation/scripts/summarize_results.py"
-        if not source.exists():
-            for candidate in (
-                repo_root / "tools/qa-kit/.qoder/skills/qa-scenario-automation/scripts/summarize_results.py",
-            ):
-                if candidate.exists():
-                    source = candidate
-                    break
+        source = Path(__file__).with_name("test_fixtures") / "summarizer.py"
         self.write_root("fixtures/summarizer.py", source.read_text())
         self.write_root(runner.project_assets.CONFIG, json.dumps({"schema_version": "1.0", "qa_results": {
             "mode": "assertion_manifest", "summarizer": "fixtures/summarizer.py"}}))
@@ -65,6 +60,27 @@ class QaResultsTests(StrictFixture):
                                 "evidence": ["qa/verification/case.md"]} for aid in item["expected_assertions"]],
                 "human_review": {"required": False, "status": "not_required", "reason": "synthetic fixture"}})
         self.save()
+
+    def assessment(self):
+        return {"defects": [], "regression": {"status": "not_applicable", "reason": "Synthetic fixture scope only"},
+                "conditions": []}
+
+    def export(self, assessment):
+        return runner.qa_results.export_team_results(
+            self.feature, self.record["execution"]["run"], self.record["execution"]["manifest"], **assessment)
+
+    def export_command(self):
+        return [runner.sys.executable, "-B", str(runner.TEAM_DIR / "qa_results.py"), str(self.feature),
+                "--run", self.record["execution"]["run"], "--manifest", self.record["execution"]["manifest"],
+                "--export-team-results", "qa/verification/exported-results.json"]
+
+    def defect(self, status="open", blocking=True, retest="not_run"):
+        return {"id": "SIM-BUG-001", "owner": "Fixture", "status": status, "blocking": blocking,
+                "retest": retest, "evidence": ["qa/verification/case.md"]}
+
+    def condition(self):
+        return {"description": "Synthetic accepted limitation", "accepted_by": "Fixture only",
+                "evidence": ["qa/verification/case.md"]}
 
     def save(self):
         self.write_json(self.record["execution"]["manifest"], self.manifest)
@@ -290,11 +306,9 @@ class QaResultsTests(StrictFixture):
 
     def test_export_team_results_projects_valid_record_and_cli_writes_file(self):
         exported = self.feature / "qa/verification/exported-results.json"
+        self.write_json("qa/verification/assessment.json", self.assessment())
         result = subprocess.run(
-            [runner.sys.executable, "-B", str(runner.TEAM_DIR / "qa_results.py"), str(self.feature),
-             "--run", self.record["execution"]["run"],
-             "--manifest", self.record["execution"]["manifest"],
-             "--export-team-results", "qa/verification/exported-results.json"],
+            self.export_command() + ["--assessment", "qa/verification/assessment.json"],
             capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -304,5 +318,137 @@ class QaResultsTests(StrictFixture):
         self.assertEqual(record["execution"]["batches"], ["B1"])
         self.write_json("qa/verification/test-results.json", record)
         self.validate()
+
+    def test_export_requires_all_assessment_facts_and_cli_does_not_create_output(self):
+        for omitted in ("defects", "regression", "conditions"):
+            assessment = self.assessment()
+            assessment.pop(omitted)
+            with self.subTest(omitted=omitted), self.assertRaisesRegex(ValueError, "必须显式提供"):
+                self.export(assessment)
+        result = subprocess.run(self.export_command(), capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--assessment", result.stderr)
+        self.assertFalse((self.feature / "qa/verification/exported-results.json").exists())
+
+    def test_assessment_cli_rejects_missing_extra_duplicate_and_escaping_inputs(self):
+        for value in ({"defects": [], "regression": {}}, {**self.assessment(), "conclusion": "passed"}, []):
+            self.write_json("qa/verification/assessment.json", value)
+            result = subprocess.run(self.export_command() + ["--assessment", "qa/verification/assessment.json"],
+                                    capture_output=True, text=True)
+            with self.subTest(value=value):
+                self.assertEqual(result.returncode, 2, result.stderr)
+        self.write("qa/verification/assessment.json", '{"defects": [], "defects": [], "regression": {}, "conditions": []}')
+        result = subprocess.run(self.export_command() + ["--assessment", "qa/verification/assessment.json"],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("duplicate", result.stderr)
+        for reference in ("../assessment.json", str(self.feature / "qa/verification/assessment.json")):
+            result = subprocess.run(self.export_command() + ["--assessment", reference], capture_output=True, text=True)
+            with self.subTest(reference=reference):
+                self.assertEqual(result.returncode, 2)
+        self.assertFalse((self.feature / "qa/verification/exported-results.json").exists())
+
+    def test_export_retains_explicit_defect_and_regression_failures(self):
+        facts = [
+            {"defects": [self.defect()]},
+            {"defects": [self.defect("fixed", retest="passed")]},
+            {"defects": [self.defect("closed", retest="not_run")]},
+            {"regression": {"status": "failed", "evidence": ["qa/verification/case.md"]}},
+            {"regression": {"status": "not_run", "reason": "Synthetic required regression pending"}},
+        ]
+        for overrides in facts:
+            assessment = {**self.assessment(), **overrides}
+            record = self.export(assessment)
+            with self.subTest(overrides=overrides):
+                self.assertEqual(record["conclusion"], "failed")
+                self.assertEqual(record["defects"], assessment["defects"])
+                self.assertEqual(record["regression"], assessment["regression"])
+                self.write_json("qa/verification/test-results.json", record)
+                self.validate()
+
+    def test_export_closed_retested_defect_and_explicit_regression_can_pass(self):
+        assessment = self.assessment()
+        assessment.update(defects=[self.defect("closed", retest="passed")],
+                          regression={"status": "passed", "evidence": ["qa/verification/case.md"]})
+        record = self.export(assessment)
+        self.assertEqual(record["conclusion"], "passed")
+        self.write_json("qa/verification/test-results.json", record)
+        self.validate()
+
+    def test_export_conditional_requires_actual_acceptance_fields(self):
+        assessment = self.assessment()
+        assessment.update(defects=[self.defect(blocking=False)], conditions=[self.condition()])
+        record = self.export(assessment)
+        self.assertEqual(record["conclusion"], "conditional")
+        self.assertTrue(record["test_finished"])
+        self.write_json("qa/verification/test-results.json", record)
+        self.validate()
+        for key in ("description", "accepted_by", "evidence"):
+            changed = copy.deepcopy(assessment)
+            changed["conditions"][0].pop(key)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.export(changed)
+
+    def test_export_rejects_malformed_assessment_and_missing_evidence(self):
+        malformed = [
+            {"defects": {}}, {"conditions": {}}, {"regression": {}},
+            {"defects": [self.defect(), self.defect()]},
+            {"defects": [{**self.defect(), "owner": ""}]},
+            {"defects": [{**self.defect(), "blocking": "false"}]},
+            {"defects": [{**self.defect(), "status": "unknown"}]},
+            {"defects": [{**self.defect(), "retest": "unknown"}]},
+            {"defects": [{**self.defect(), "evidence": ["qa/missing.log"]}]},
+            {"regression": {"status": "not_applicable"}},
+            {"regression": {"status": "passed", "evidence": []}},
+        ]
+        for overrides in malformed:
+            with self.subTest(overrides=overrides), self.assertRaises(ValueError):
+                self.export({**self.assessment(), **overrides})
+
+    def test_export_summarizer_requires_valid_project_local_configuration(self):
+        config_path = self.root / runner.project_assets.CONFIG
+        config = json.loads(config_path.read_text())
+        config_path.unlink()
+        with self.assertRaisesRegex(ValueError, "显式配置"):
+            self.export(self.assessment())
+        invalid = [{"schema_version": "1.0"}, {**config, "schema_version": "WRONG"},
+                   {**config, "qa_results": {"mode": "WRONG", "summarizer": "fixtures/summarizer.py"}}]
+        for value in invalid:
+            self.write_root(runner.project_assets.CONFIG, json.dumps(value))
+            with self.subTest(config=value), self.assertRaises(ValueError):
+                self.export(self.assessment())
+        marker = self.root / "imported-marker"
+        outside = self.root / "outside.py"
+        outside.write_text(f"from pathlib import Path\nPath({str(marker)!r}).write_text('unexpected import')\n")
+        link = self.root / "fixtures/linked.py"
+        link.symlink_to(outside)
+        for relative in (str(outside), "../outside.py", "fixtures/linked.py"):
+            value = copy.deepcopy(config)
+            value["qa_results"]["summarizer"] = relative
+            self.write_root(runner.project_assets.CONFIG, json.dumps(value))
+            with self.subTest(path=relative), self.assertRaises(ValueError):
+                self.export(self.assessment())
+            self.assertFalse(marker.exists())
+
+    def test_export_https_evidence_matches_report_policy_without_fetching(self):
+        from unittest.mock import patch
+        remote = "https://example.com/synthetic-evidence"
+        self.run["cases"][0]["assertions"][0]["evidence"] = [remote]
+        self.save()
+        assessment = self.assessment()
+        assessment["regression"] = {"status": "passed", "evidence": [remote]}
+        with patch("urllib.request.urlopen", side_effect=AssertionError("No network access")) as fetch:
+            record = self.export(assessment)
+            fetch.assert_not_called()
+        self.assertIn(remote, record["cases"][0]["evidence"])
+        refs = [remote, "qa/verification/case.md"]
+        self.assertEqual(runner.qa_results._evidence_fingerprint(self.feature, refs),
+                         runner.evidence_fingerprint(self.feature, refs))
+        self.write_json("qa/verification/test-results.json", record)
+        self.validate()
+        for reference in ("http://example.com/evidence", "https://user:secret@example.com/evidence", "../outside.log"):
+            assessment["regression"]["evidence"] = [reference]
+            with self.subTest(reference=reference), self.assertRaises(ValueError):
+                self.export(assessment)
 
 

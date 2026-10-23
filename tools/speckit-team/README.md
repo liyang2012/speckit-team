@@ -1,6 +1,6 @@
 # Spec Kit Team 扩展
 
-扩展 ID 为 **team**，版本 **0.2.0**。要求 **Spec Kit >=1.2.2、Codex、POSIX、Python >=3.10**，当前验证目标为本机 Spec Kit 1.2.2 / Codex。其他集成、操作系统或后续版本须另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
+扩展 ID 为 **team**，版本 **0.2.1**。要求 **Spec Kit >=1.2.2、Codex、POSIX、Python >=3.10**，当前验证目标为本机 Spec Kit 1.2.2 / Codex。其他集成、操作系统或后续版本须另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
 
 角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。扩展提供十个 Codex 命令，均调用本项目安装副本的 `run.py`，保留原生 Spec Kit 工作流和现有团队门禁。源码仍位于 `tools/speckit-team/`，旧 CLI 保留。私有 `workflow.yml` 按路径执行，不另外注册 workflow，不覆盖核心命令或公共 plan/tasks 模板。
 
@@ -34,6 +34,13 @@ specify extension remove team
 ```
 
 卸载由原生管理器删除安装包和生成命令，不删除源码、业务 feature 或历史证据。`--keep-config` 仅保留顶层 `*-config.yml` / `*-config.local.yml`；默认卸载将此类配置备份到 `.specify/extensions/.backup/team/`。不在安装目录保存独立人工资料。项目维护同步只处理已安装的 team，不因源码保留而重新安装。
+
+## 0.2.1 修复
+
+- QA 结果导出要求显式提供缺陷、回归和风险接受记录；缺少这些事实时拒绝导出，不再自动声明无缺陷或回归不适用。CLI 使用需求内 `--assessment` JSON，详见 [QA 结果协议](qa-results-protocol.md)。
+- 独立导出与团队入口共用项目资产配置和脚本路径校验；HTTPS 证据保留引用语义，不访问远端内容。
+- 运行包缺少资产或结果校验模块时直接失败，不静默省略门禁。
+- QA 桥接单测使用包内明确标识的测试替身，运行包不包含替身。无需安装可选 QA Kit 即可验证桥接协议；真实 QA Kit 的兼容性和实际 QA 执行需另行验证。
 
 ## 可选 QA Kit 接入
 
@@ -120,7 +127,7 @@ Link 的 `operationRef` / `operationId` 限制为本契约真实声明的 paths�
 
 产品复用共享规格模板，不另外生成产品实现 plan/tasks。研发计划必须安排代码审查的时点、范围、执行者、检查项和 `verification/code-review.md` 落点，任务必须拆出审查；审查标准由目标项目 AGENTS / Constitution 指定，项目已有的 Java 等专项规则继续适用。QA 计划不机械套用 Java/DataX 实现、数据库建模和研发 mock 自测要求。
 
-团队 `plan/tasks` 是专用生成步骤，直接读取公共和对应角色模板，预览显示模板身份，基线记录模板版本与指纹。团队产物边界与目标项目 Constitution 一同检查；普通 Spec Kit feature 继续使用公共 overrides，团队角色方案与任务使用本目录的专用模板。`implement/converge` 继续采用原生 Skill 所需的 plan/tasks 协议；严格 `review` 使用专用提示并产出可校验报告，旧模式角色 `review` 保留原生 analyze。模板身份与扩展版本分开维护：`common/plan.md` 和 `common/coordination-plan.md` 为 0.4.2；`common/contracts.md`、`common/openapi.yaml` 保持 0.4.1；其余未变的原模板保持 0.3.0，严格补充、评审、协议 1.1 提测模板保留各自身份。扩展版本以 extension.yml 为唯一来源，当前为 0.1.0。首版通用化更新了公共/后端角色说明与后端方案模板，内容指纹变化会使对应旧基线或评审失效；未变模板不自动失效。
+团队 `plan/tasks` 是专用生成步骤，直接读取公共和对应角色模板，预览显示模板身份，基线记录模板版本与指纹。团队产物边界与目标项目 Constitution 一同检查；普通 Spec Kit feature 继续使用公共 overrides，团队角色方案与任务使用本目录的专用模板。`implement/converge` 继续采用原生 Skill 所需的 plan/tasks 协议；严格 `review` 使用专用提示并产出可校验报告，旧模式角色 `review` 保留原生 analyze。模板身份与扩展版本分开维护：`common/plan.md` 和 `common/coordination-plan.md` 为 0.4.2；`common/contracts.md`、`common/openapi.yaml` 保持 0.4.1；其余未变的原模板保持 0.3.0，严格补充、评审、协议 1.1 提测模板保留各自身份。扩展版本以 extension.yml 为唯一来源，当前为 0.2.1。首版通用化更新了公共/后端角色说明与后端方案模板，内容指纹变化会使对应旧基线或评审失效；未变模板不自动失效。
 
 模板升级不自动覆盖旧方案、任务编号、完成勾选、人工内容或历史证据。执行前检查现有产物，保留有效内容并协调差异。
 

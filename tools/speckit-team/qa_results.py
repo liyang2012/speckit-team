@@ -11,6 +11,13 @@ import json
 from pathlib import Path
 import re
 from datetime import date
+from urllib.parse import urlsplit
+
+
+ASSETS_SPEC = importlib.util.spec_from_file_location(
+    "speckit_team_qa_project_assets", Path(__file__).with_name("project_assets.py"))
+project_assets = importlib.util.module_from_spec(ASSETS_SPEC)
+ASSETS_SPEC.loader.exec_module(project_assets)
 
 
 def require(condition, message):
@@ -224,25 +231,70 @@ def validate(feature, record, loaded, evidence_fingerprint):
 
 
 def _load_summarizer(feature):
-    root = Path(feature).resolve().parent.parent
-    config_path = root / ".specify/team-assets.json"
-    rel = ".qoder/skills/qa-scenario-automation/scripts/summarize_results.py"
-    if config_path.is_file():
-        cfg = json.loads(config_path.read_text(encoding="utf-8"))
-        if isinstance(cfg.get("qa_results"), dict) and cfg["qa_results"].get("summarizer"):
-            rel = cfg["qa_results"]["summarizer"]
-    module_path = root / rel
-    require(module_path.is_file(), f"未找到汇总脚本：{rel}")
+    loaded = project_assets.load(feature)
+    require(loaded is not None and bool(loaded[1].get("qa_results")),
+            "导出需要 team-assets.json 显式配置 qa_results")
+    root, config = loaded
+    module_path = project_assets.local_file(root, config["qa_results"]["summarizer"])
     spec = importlib.util.spec_from_file_location("project_qa_summarizer", module_path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return root, {"qa_results": {"mode": "assertion_manifest", "summarizer": rel}}, module
+    return root, config, module
+
+
+def _evidence_fingerprint(feature, references):
+    """Use the report entry's local-file / HTTPS-reference policy; never fetch URLs."""
+    require(isinstance(references, list) and bool(references), "必须提供实际证据引用")
+    result = {}
+    for reference in references:
+        require(isinstance(reference, str) and bool(reference.strip()), "证据引用必须为非空文本")
+        url = urlsplit(reference)
+        if url.scheme == "https" and url.netloc and not url.username and not url.password:
+            result[reference] = "remote-reference-only"
+        else:
+            require(not url.scheme and not Path(reference).is_absolute(),
+                    "证据须使用需求目录内相对路径或 HTTPS 制品链接")
+            result[reference] = digest(local(feature, reference))
+    return result
+
+
+def _assessment(feature, defects, regression, conditions):
+    """Validate explicitly supplied report facts before calculating a conclusion."""
+    require(isinstance(defects, list) and isinstance(regression, dict) and isinstance(conditions, list),
+            "必须显式提供 defects 数组、regression 对象和 conditions 数组")
+
+    def text(record, key):
+        require(isinstance(record.get(key), str) and bool(record[key].strip()),
+                f"评估记录缺少非空文本：{key}")
+
+    ids = set()
+    for defect in defects:
+        require(isinstance(defect, dict), "缺陷必须为对象")
+        text(defect, "id")
+        text(defect, "owner")
+        require(defect["id"] not in ids, "缺陷编号重复")
+        ids.add(defect["id"])
+        require(defect.get("status") in ("open", "fixed", "closed")
+                and type(defect.get("blocking")) is bool, "缺陷状态/阻塞标记无效")
+        require(defect.get("retest") in ("passed", "failed", "not_run", "not_applicable"), "缺陷复测状态无效")
+        _evidence_fingerprint(feature, defect.get("evidence"))
+    require(regression.get("status") in ("passed", "failed", "not_run", "not_applicable"), "回归状态无效")
+    if regression["status"] in ("passed", "failed"):
+        _evidence_fingerprint(feature, regression.get("evidence"))
+    else:
+        text(regression, "reason")
+    for condition in conditions:
+        require(isinstance(condition, dict), "风险接受条件必须为对象")
+        text(condition, "description")
+        text(condition, "accepted_by")
+        _evidence_fingerprint(feature, condition.get("evidence"))
 
 
 def export_team_results(feature, run_rel, manifest_rel, batches=None, *, batch_id=None,
                         regression=None, defects=None, conditions=None):
     """Project validated raw run.json + manifest.json into team test-results.json."""
     feature = Path(feature).resolve()
+    _assessment(feature, defects, regression, conditions)
     root, cfg, module = _load_summarizer(feature)
     run_path, manifest_path = local(feature, run_rel), local(feature, manifest_rel)
     run = json.loads(run_path.read_text(encoding="utf-8"), object_pairs_hook=module.unique_object,
@@ -283,14 +335,13 @@ def export_team_results(feature, run_rel, manifest_rel, batches=None, *, batch_i
                 entry["reason"] = reason
             cases.append(entry)
     target = run.get("target", {})
-    defects = list(defects or [])
-    conditions = list(conditions or [])
-    regression = dict(regression or {"status": "not_applicable", "reason": "本次为所选批次基线验证，无额外历史回归范围"})
     statuses = [c["status"] for c in cases]
     has_open_blocking = any(d.get("blocking") and d.get("status") != "closed" for d in defects)
     has_unretested = any(d.get("status") in ("fixed", "closed") and d.get("retest") != "passed" for d in defects)
     reg_ok = regression.get("status") in ("passed", "not_applicable")
-    if statuses and all(s == "passed" for s in statuses) and not any(d.get("status") == "open" for d in defects) and not has_unretested and reg_ok:
+    if (statuses and all(s == "passed" for s in statuses)
+            and not any(d.get("status") == "open" for d in defects)
+            and not has_open_blocking and not has_unretested and reg_ok):
         test_finished, conclusion = True, "passed"
     elif statuses and "failed" not in statuses and not has_open_blocking and not has_unretested and reg_ok and conditions:
         test_finished, conclusion = True, "conditional"
@@ -312,7 +363,7 @@ def export_team_results(feature, run_rel, manifest_rel, batches=None, *, batch_i
         "test_finished": test_finished,
         "conditions": conditions,
     }
-    validate(feature, record, (root, cfg), lambda f, refs: {r: digest(local(f, r)) for r in refs})
+    validate(feature, record, (root, cfg), _evidence_fingerprint)
     return record
 
 
@@ -337,15 +388,22 @@ def main():
     parser.add_argument("--output", default="", help="需求内相对路径；已有文件拒绝覆盖")
     parser.add_argument("--run", default="", help="导出团队结果时指定的需求内 run.json 相对路径")
     parser.add_argument("--manifest", default="", help="导出团队结果时指定的需求内 manifest.json 相对路径")
+    parser.add_argument("--assessment", default="", help="需求内 JSON，显式提供 defects、regression、conditions")
     parser.add_argument("--export-team-results", default="", help="导出 qa/verification/test-results.json 的需求内相对路径")
     parser.add_argument("--batch-id", default="", help="可选批次标识，默认取 run_id 或 manifest_id")
     args = parser.parse_args()
     try:
         feature = args.feature_dir.resolve()
         if args.export_team_results:
-            require(bool(args.run and args.manifest), "--export-team-results 需要同时提供 --run 和 --manifest")
+            require(bool(args.run and args.manifest and args.assessment),
+                    "--export-team-results 需要同时提供 --run、--manifest 和 --assessment")
+            _, _, module = _load_summarizer(feature)
+            assessment = json.loads(local(feature, args.assessment).read_text(encoding="utf-8"),
+                                    object_pairs_hook=module.unique_object, parse_constant=module.reject_constant)
+            require(isinstance(assessment, dict) and set(assessment) == {"defects", "regression", "conditions"},
+                    "assessment 必须且只能包含 defects、regression、conditions")
             payload = export_team_results(feature, args.run, args.manifest, args.batch or None,
-                                          batch_id=args.batch_id or None)
+                                          batch_id=args.batch_id or None, **assessment)
             output = _safe_output(feature, args.export_team_results)
         else:
             require(bool(args.batch and args.manifest_id and args.output), "生成清单需要 --batch、--manifest-id 和 --output")
