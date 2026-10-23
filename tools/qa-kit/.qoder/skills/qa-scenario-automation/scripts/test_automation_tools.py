@@ -78,6 +78,46 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(summary['counts']['failed'], 1)
         self.assertEqual([i['checks'][1]['status'] for i in run['instances']], ['failed','passed'])
 
+    def test_explicit_snapshot_reuse_keeps_all_instances_and_measures_calls(self):
+        for request in self.config['cases'][0]['requests']:
+            request['observation_group'] = 'same-query'
+        summary, run = self.execute([{'id':'isolated-1','value':'expected'}])
+        self.assertTrue(summary['all_records_passed'])
+        self.assertEqual(len(run['instances']), 2)
+        self.assertEqual(run['metrics']['requests_sent'], 1)
+        self.assertEqual(run['metrics']['observations_reused'], 1)
+        self.assertGreaterEqual(run['metrics']['execution_seconds'], 0)
+        second = api.read(self.root/'qa/runs/fixture/evidence/TC-001-second.json')
+        self.assertTrue(second['observation_reused'])
+
+    def test_reuse_is_not_implicit_and_does_not_cross_runs(self):
+        _, run = self.execute([{'id':'isolated-1','value':'expected'}] * 2)
+        self.assertEqual(run['metrics']['requests_sent'], 2)
+        for request in self.config['cases'][0]['requests']:
+            request['observation_group'] = 'same-query'
+        count = []
+        def send(*args):
+            count.append(args)
+            return {'http_status':200,'body':{'id':'isolated-1','value':'expected'}}
+        for name in ('second-run', 'third-run'):
+            api.execute(self.config,self.manifest,self.root/'qa/runs'/name,send=send)
+        self.assertEqual(len(count), 2)
+
+    def test_reuse_with_different_input_rejected_before_execution(self):
+        for request in self.config['cases'][0]['requests']:
+            request['observation_group'] = 'same-query'
+        self.config['cases'][0]['requests'][1]['body'] = {'id':'different'}
+        with self.assertRaisesRegex(ValueError, '不同请求'):
+            api.validate(self.config, self.manifest)
+
+    def test_reused_failure_is_not_retried_or_hidden(self):
+        for request in self.config['cases'][0]['requests']:
+            request['observation_group'] = 'same-query'
+        summary, run = self.execute([OSError('secret')])
+        self.assertEqual(summary['counts']['blocked'], 1)
+        self.assertEqual(run['metrics']['requests_sent'], 1)
+        self.assertEqual(len(run['instances']), 2)
+
     def test_wrong_object_fails(self):
         summary, _ = self.execute([{'id':'other','value':'expected'}] * 2)
         self.assertEqual(summary['counts']['failed'], 1)

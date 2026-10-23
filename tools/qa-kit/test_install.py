@@ -91,6 +91,20 @@ class InstallTests(unittest.TestCase):
             install.install(self.target, execute=True)
         self.assertEqual(json.loads((self.target / install.CONFIG).read_text()), config)
 
+    def test_old_installed_team_rejected_before_writing_assets(self):
+        self.put(".specify/extensions/team/extension.yml", 'extension:\n  version: "0.1.0"\n')
+        with self.assertRaisesRegex(ValueError, "team >=0.2.0"):
+            install.install(self.target, execute=True)
+        self.assertFalse((self.target / install.CONFIG).exists())
+        self.assertFalse((self.target / ".qoder").exists())
+
+    def test_custom_task_context_is_preserved_until_force(self):
+        config = {"schema_version":"1.0", "contexts":{"qa.implement.prepare":{"resources":["custom.md"],"templates":[]}}}
+        self.put(install.CONFIG, json.dumps(config))
+        with self.assertRaisesRegex(ValueError, "contexts.qa.implement.prepare"):
+            install.install(self.target, execute=True)
+        self.assertEqual(json.loads((self.target / install.CONFIG).read_text()), config)
+
     def test_matching_configuration_preserves_original_bytes(self):
         config = json.loads((SOURCE / install.CONFIG).read_text())
         raw = json.dumps(config, ensure_ascii=False, separators=(",", ":")) + "\n"

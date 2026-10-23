@@ -36,7 +36,7 @@ python3 <skills_dir>/qa-scenario-automation/scripts/data_catalog.py \
 
 ```bash
 python3 <skills_dir>/qa-scenario-automation/scripts/api_scenarios.py draft \
-  <实际feature路径> --batch B1 --cases-file qa/cases.md \
+  <实际feature路径> --batch B1 --cases-file qa/test-cases.md \
   --output <新的配置草案.json>
 ```
 
@@ -66,7 +66,7 @@ python3 <skills_dir>/qa-scenario-automation/scripts/api_scenarios.py check \
 
 python3 <skills_dir>/qa-scenario-automation/scripts/api_scenarios.py run \
   --config <实际配置.json> --manifest <独立manifest.json> \
-  --output <feature/qa/runs/新run-id> --allow-network
+  --output <feature/qa/verification/runs/新run-id> --allow-network
 ```
 
 `check`只核对本地配置、引用、基线、C1记录、人工复核范围及完整实例/断言，不证明C2就绪或人员身份。`--allow-network`是显式网络执行开关，不能扩大人已授权的范围；只在任务本身要求实际执行且C2成立时使用。
@@ -91,3 +91,9 @@ python3 -B -m unittest discover -s <skills_dir>/qa-spec-review/scripts -p 'test_
 ```
 
 回归使用隔离临时目录和注入的虚构transport，覆盖错误对象、漏断言/实例、版本变化、网络阻塞、人工复验、证据脱敏和输出保护；它不是产品测试。具体缺陷修复继续复用同条件反例，不能以改预期、删除反例或降低断言作为优化。
+
+## 同轮查询复用与计时
+
+请求可显式增加 `observation_group: "当前快照名"`。仅当身份、请求内容及观察时点相同且业务允许共享快照时使用；工具在发送前拒绝同组不同请求。默认不复用，状态转换、刷新、缓存一致性和时效性验证不能共享旧响应。缓存只活在本次进程/运行内；同组失败同样保留给各实例，不暗中重试。每个实例仍逐断言比较独立预期并留证。
+
+`run.json.metrics` 记录 requests_sent、observations_reused、execution_seconds；每份实例证据保留 observed_at、observation_group、observation_reused。这是脚本实际耗时，不是模型或人工节省时间。

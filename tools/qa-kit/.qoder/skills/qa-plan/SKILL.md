@@ -55,7 +55,7 @@ description: 综合已确认spec、契约、知识库/源码调查及已有前�
 
 1. **格式（团队严格单行协议）**：
    ```text
-   - [ ] T001 [B1] 负责人=qa 目标=[具体动作与对象]；文件=[实际产物路径]；依赖=[无 或 qa:Txxx/backend:Txxx/frontend:Txxx/D-xx/S-xx/EXT:说明]；验证=[具体核验方式]；证据=[qa/verification/实际位置]；完成条件=[可核验结果]
+   - [ ] T001 [B1] 负责人=qa 类型=[design/prepare/run/verify] 目标=[具体动作与对象]；文件=[实际产物路径]；依赖=[无 或 qa:Txxx/backend:Txxx/frontend:Txxx/D-xx/S-xx/EXT:说明]；验证=[具体核验方式]；证据=[qa/verification/实际位置]；完成条件=[可核验结果]
    ```
    - 新增按最大编号递增，每行恰好一个 `负责人=qa`，同角色或跨角色任务依赖均带角色前缀；删除每条任务下重复的通用套话。
 2. **四类标准任务收敛**（不按每条用例拆任务，不每批固定复制 4 项模板任务）：
@@ -69,3 +69,5 @@ description: 综合已确认spec、契约、知识库/源码调查及已有前�
 
 - 前后端 `plan/tasks` 到达或变更时增量对齐受影响的批次、依赖、数据模型和任务。
 - 交付前按 [规模收敛规则](../qa-design/references/risk-coverage.md#生成前收敛与用例粒度) 与 [产物内容收敛](references/output-review.md) 复核：是否重复承担研发内部自测、是否把 `C1/S-xx` 混入 `D-xx`、是否残留空泛套话任务。
+
+新增 QA 任务明确 `类型=design`（用例设计）、`类型=prepare`（样本/条件/适配器准备）、`类型=run`（正式执行）或 `类型=verify`（结果汇总）。标记用于按需加载，不改变完成条件和已有门禁；旧任务兼容。小需求的 research/data-model 可用简短依据或无新增说明，已有事实未变化时不重复调查。

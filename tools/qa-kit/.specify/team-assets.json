@@ -11,19 +11,88 @@
       ".specify/templates/qa-research-template.md",
       ".specify/templates/qa-data-model-template.md"
     ],
-    "qa.tasks": [".specify/templates/qa-tasks-template.md"],
-    "qa.cases": [".specify/templates/qa-cases-template.md"],
-    "qa.run": [".specify/templates/qa-run-template.md", ".specify/templates/qa-data-preparation-template.md"],
-    "qa.report": [".specify/templates/qa-report-template.md"]
+    "qa.tasks": [
+      ".specify/templates/qa-tasks-template.md"
+    ],
+    "qa.cases": [
+      ".specify/templates/qa-cases-template.md"
+    ],
+    "qa.run": [
+      ".specify/templates/qa-run-template.md",
+      ".specify/templates/qa-data-preparation-template.md"
+    ],
+    "qa.report": [
+      ".specify/templates/qa-report-template.md"
+    ]
   },
   "skills": {
-    "team.contracts": [".qoder/skills/qa-spec-review/SKILL.md"],
-    "team.review": [".qoder/skills/qa-spec-review/SKILL.md"],
-    "qa.plan": [".qoder/skills/qa-plan/SKILL.md"],
-    "qa.tasks": [".qoder/skills/qa-plan/SKILL.md"],
-    "qa.review": [".qoder/skills/qa-plan/SKILL.md", ".qoder/skills/qa-design/SKILL.md"],
-    "qa.implement": [".qoder/skills/qa-design/SKILL.md", ".qoder/skills/qa-scenario-automation/SKILL.md"],
-    "qa.converge": [".qoder/skills/qa-plan/SKILL.md", ".qoder/skills/qa-scenario-automation/SKILL.md"],
-    "qa.report": [".qoder/skills/qa-scenario-automation/SKILL.md"]
+    "team.contracts": [
+      ".qoder/skills/qa-spec-review/SKILL.md"
+    ],
+    "team.review": [
+      ".qoder/skills/qa-spec-review/SKILL.md"
+    ],
+    "qa.plan": [
+      ".qoder/skills/qa-plan/SKILL.md"
+    ],
+    "qa.tasks": [
+      ".qoder/skills/qa-plan/SKILL.md"
+    ],
+    "qa.review": [
+      ".qoder/skills/qa-plan/SKILL.md",
+      ".qoder/skills/qa-design/SKILL.md"
+    ],
+    "qa.implement": [
+      ".qoder/skills/qa-design/SKILL.md",
+      ".qoder/skills/qa-scenario-automation/SKILL.md"
+    ],
+    "qa.converge": [
+      ".qoder/skills/qa-plan/SKILL.md",
+      ".qoder/skills/qa-scenario-automation/SKILL.md"
+    ],
+    "qa.report": [
+      ".qoder/skills/qa-scenario-automation/SKILL.md"
+    ]
+  },
+  "contexts": {
+    "qa.implement.design": {
+      "resources": [
+        ".qoder/skills/qa-design/SKILL.md"
+      ],
+      "templates": [
+        ".specify/templates/qa-cases-template.md"
+      ]
+    },
+    "qa.implement.prepare": {
+      "resources": [
+        ".qoder/skills/qa-scenario-automation/SKILL.md",
+        ".qoder/skills/qa-scenario-automation/references/prepare.md"
+      ],
+      "templates": [
+        ".specify/templates/qa-data-preparation-template.md"
+      ]
+    },
+    "qa.implement.run": {
+      "resources": [
+        ".qoder/skills/qa-scenario-automation/SKILL.md",
+        ".qoder/skills/qa-scenario-automation/references/run.md"
+      ],
+      "templates": [
+        ".specify/templates/qa-run-template.md"
+      ]
+    },
+    "qa.implement.verify": {
+      "resources": [
+        ".qoder/skills/qa-scenario-automation/SKILL.md",
+        ".qoder/skills/qa-scenario-automation/references/verify.md"
+      ],
+      "templates": []
+    },
+    "qa.report": {
+      "resources": [
+        ".qoder/skills/qa-scenario-automation/references/verify.md"
+      ],
+      "templates": []
+    }
   }
 }

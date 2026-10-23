@@ -1,37 +1,12 @@
-# speckit-team 团队模式规范与阶段衔接
+# QA Kit 与团队入口
 
-QA 能力由独立 `qa-kit` 包提供，项目中的 `.qoder/skills/qa-*` 与 QA 模板是安装副本；`speckit-team` 通过 `.specify/team-assets.json` 加载这些资产，负责阶段调度、门禁与团队结果协议。升级 QA Kit 不安装或升级 team，升级 team 不覆盖项目 QA 技能。
+QA Kit 独立维护技能和模板，团队通过 `.specify/team-assets.json` 加载固定版本的项目副本。当前阶段和选定任务决定工作范围；技能不授予额外访问或写入权限。
 
-先按本次任务检查是否使用团队入口。团队模式读取项目中实际存在的 `.specify/extensions/team/run.py`，仅在源码开发项目中才回退到 `tools/speckit-team/run.py`；下文 `<team-runtime>` 指该入口所在目录。团队清单/结果适配器是 `<team-runtime>/qa_results.py`，固定协议是同目录 `qa-results-protocol.md`，不要假设每个目标项目都有 `tools/speckit-team/` 源码。
+- 团队运行目录优先为当前项目 `.specify/extensions/team/`；仅源码开发项目可使用实际存在的 `tools/speckit-team/`。先定位真实入口，`qa_results.py` 和结果协议均从该目录读取。
+- 正式 Plan、Task、Case 分别使用 `qa/plan.md`、`qa/tasks.md`、`qa/test-cases.md`。调查/数据定义为 `qa/research.md`、`qa/data-model.md`；动态样本与状态写 `qa/verification/preparation.md`；运行证据写 `qa/verification/runs/<run-id>/`。历史路径只读兼容。
+- 新 QA 任务在单行中增加 `类型=design/prepare/run/verify` 之一：设计、准备（含脚本建设）、执行、汇总。此标记仅用于按需加载，授权及准入继续按既有门禁判断。混合任务加载所需内容的并集；旧任务或未知类型保留完整上下文。
+- implement 不改已评审的 plan/research/data-model/governance；纯动态绑定不触发重新规划。review 只写指定评审报告；report 只汇总固定输入。范围/规则改变才回相应阶段。
+- C1 确认用例预期，C2 确认本批执行条件，C3 确认结论，沿用真实人员决定；不补签、不反复要求仍有效的确认。缺条件仅影响相关范围。
+- 安装、生成、观察、正式验证分别记录。研发复用不计入 QA 实测；失败/未测/待复核保留原始证据，不通过缩减清单消除。
 
-单独调用 QA 技能可完成需求评审、计划、用例、数据调查及诊断，沿用相同产物路径和编号。当前团队 manifest 生成与固定结果投影仍依赖上述适配器；未安装时明确这一具体缺口，不自行复制整套 team、不伪造阶段回执。对历史 `qa/cases.md` 或 `QAT` 编号保持只读兼容，不自动迁移历史结果。
-
-## 阶段职责与标准产物
-
-完整顺序：PRD → `speckit-specify` → `qa-spec-review`（独立理解、知识库与代码调查、提澄清及 `checklists/` 阻塞项）→ `speckit-clarify` 写真实答复 → `team contracts` 与 `accept-contracts` → 三方 `plan` → `tasks` → `review` → `implement` → `report`。
-
-| 阶段 | 注入技能与模板 | 唯一规范产物与边界 |
-|---|---|---|
-| `team contracts` / `team review` | `qa-spec-review` | 核对契约、代码调用链、跨服务字段归属与可测性；`review` 只写入口指定评审报告 |
-| `qa plan` | `qa-plan` + `qa-plan/research/data-model` 模板 | 产出三件套：`qa/plan.md`（范围、风险、批次 `B`、门禁前置 `D-xx`）、`qa/research.md`（代码/知识库/表结构事实 `R-xx`）、`qa/data-model.md`（测试数据定义与筛数/造数配方 `S-xx`）；严格模式含 `qa/governance.json` |
-| `qa tasks` | `qa-plan` + `qa-tasks` 模板 | 产出 `qa/tasks.md`：严格单行格式 `T001 [B1] 负责人=qa`，按 `[设计] → [准备] → [批次执行] → [汇总]` 收敛工作 |
-| `qa review` | `qa-plan` + `qa-design` | 审查职责边界、覆盖安排、数据配方、独立预期与人工确认点；只写指定 `review.md/json` |
-| `qa implement` | `qa-design` + `qa-scenario-automation` | 按所选任务执行：<br>1. **设计任务** → `qa/test-cases.md`（纯业务正文 + 文末 `## 关联索引` 表）及 `qa/coverage.md`；<br>2. **准备任务** → 按 `qa/data-model.md` 筛数/造数，将绑定的真实样本 ID、源值快照与版本写入 `qa/verification/preparation.md`；<br>3. **执行任务** → 无界面 CLI/API 或 IDE 浏览器执行，统一写入 `qa/verification/runs/<run-id>/{manifest.json,run.json,run.md,evidence/}`；<br>4. **汇总任务** → 生成固定交换记录 `qa/verification/test-results.json` |
-| `qa converge` | `qa-plan` + `qa-scenario-automation` | 只追加实际未完成工作的任务，不重写既有任务正文 |
-| `qa report` | `qa-scenario-automation` + `qa_results.py` 强校验 | 只读 `test-results.json`、原始运行与 `manifest.json`，输出 `qa/verification/test-report.md` |
-
-团队 `plan / research / data-model / governance / tasks` 定义绑定已评审基线。`implement` 阶段不修改它们（动态样本 ID、就绪状态与运行结果全部写 `qa/verification/`）；若需改变测试策略、批次或数据定义，回到 `plan / tasks` 并重新 `review`。
-
-## 任务、确认与结果协议
-
-1. **任务格式**：统一使用 `T001`，每行恰好一个 `负责人=qa`，任务依赖带角色前缀（`qa:T001`、`backend:T002`、`frontend:T003`）；`D-xx / S-xx` 是前置与数据条件，外部事项写 `EXT:` 及提供方：
-   ```text
-   - [ ] T001 [B1] 负责人=qa 目标=按B1范围执行接口与页面验证；文件=qa/verification/runs/；依赖=qa:T002, backend:T003, D-01, S-01；验证=独立manifest与summarize_results核验；证据=qa/verification/runs/<run-id>/；完成条件=所选TC必查断言与证据完整落盘
-   ```
-2. **人员确认（C1 / C2 / C3）**：
-   - `C1`（确认用例与预期，记录于 `qa/test-cases.md` 头部 `已确认（姓名，YYYY-MM-DD）`）、`C2`（确认批次版本、环境与数据就绪）、`C3`（确认结果与残余风险）均只记录真实人员决定，不混入 `D-xx`，AI review 与接口 `approval.json` 不代替 C1/C2/C3。
-3. **原始运行与团队报告强校验（`assertion_manifest`）**：
-   - 执行前由 `qa_results.py` 从已登记 `C1` 的 `qa/test-cases.md`（支持文末 `## 关联索引` 表及旧行内格式）生成批次 `manifest.json`；
-   - 执行产出断言级 `run.json`（无论通过 CLI/API 还是 IDE 浏览器交互运行，均直接落入 `qa/verification/runs/<run-id>/`，不再导出外部多版 `dist/` 工单包）；
-   - 汇总任务直接使用 `python3 .specify/extensions/team/qa_results.py --feature <feature> --run <run.json> --manifest <manifest.json> --export-team-results <feature>/qa/verification/test-results.json` 一键导出 `qa/verification/test-results.json`（所有必查断言及必要人工复验通过才映射 `passed`；`needs_review / pending_human / inconclusive` 保守映射 `blocked`；多需求用例展开为 `<TC-ID>:<FR-ID>`，无需 AI 临时手写转换脚本）；
-   - `report` 入口强制调用 `qa_results.py` 与 `summarize_results.py --manifest` 核验基线哈希、批次范围、断言与版本投影，读取实际 `<team-runtime>/qa-results-protocol.md`，不另维护一份协议副本。
+任务行格式、完整阶段表及清单/报告命令按需读取 [团队阶段细则](team-stages.md)。团队入口是唯一阶段记录，不再生成独立技能调用台账。单独调用 QA 技能可做评审、设计和调查；正式团队清单与结果投影需要实际 team 适配器。

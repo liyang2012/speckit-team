@@ -27,7 +27,7 @@ sys.dont_write_bytecode = True
 TEAM_DIR = Path(__file__).resolve().parent
 STRICT_TEMPLATE_VERSION = "0.4.0"
 VERSION = STRICT_TEMPLATE_VERSION  # Legacy API: strict template version, not extension version.
-PROJECT_ADAPTER_VERSION = "1.2.0"
+PROJECT_ADAPTER_VERSION = "1.3.0"
 TEMPLATE_VERSION = "0.3.0"
 COORDINATION_TEMPLATE_VERSION = "0.4.2"
 STAGES = ("configure-gates", "contracts", "accept-contracts", "plan", "tasks", "implement", "review", "converge", "handoff", "report")
@@ -1035,7 +1035,14 @@ def main():
         coordination = coordination_path(feature, required=False)
         template = compose_template(args.stage, args.role, mode, feature)
         identity = template_identity(args.stage, args.role, mode, feature)
-        asset_context = project_assets.context(feature, args.stage, args.role, TEAM_DIR)
+        selected_rows = []
+        if args.stage == "implement":
+            selected_rows = [m[0] for m in gates.TASK_LINE.finditer(require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8")) if m[4] in args.tasks]
+        asset_context = project_assets.context(feature, args.stage, args.role, TEAM_DIR, task_rows=selected_rows)
+        # Keep baseline identity stable while recording the exact selected payload.
+        dispatch_identity = dict(identity)
+        if asset_context:
+            dispatch_identity["dispatched_project_context_sha256"] = hashlib.sha256(asset_context.encode()).hexdigest()
     except ValueError as error:
         parser.error(str(error))
     workflow = TEAM_DIR / "workflow.yml"
@@ -1046,7 +1053,7 @@ def main():
         "-i", f"coordination_file={coordination}",
         "-i", f"role={args.role}", "-i", f"task_ids={','.join(args.tasks)}",
         "-i", f"template_content={template}",
-        "-i", f"template_identity={json.dumps(identity, ensure_ascii=False)}",
+        "-i", f"template_identity={json.dumps(dispatch_identity, ensure_ascii=False)}",
         "-i", f"gate_mode={mode}",
         "-i", f"project_context={asset_context}",
         "-i", f"review_context={json.dumps(context, ensure_ascii=False) if context else ''}",

@@ -37,3 +37,19 @@
 在具体特性的 `qa/automation/browser/`（或团队允许的脚本目录）中沉淀固定页面查询批量采集适配器：复用一次会话、响应关联、门店/主体上下文及分页核对、字段/列头采集，输出观察和错误，不直接伪造验收通过。离线单元测试只证明脚本控制流，不证明当前页面定位和登录已绑定；首次实际运行应核对真实输出。
 
 Cursor官方支持项目`.agents/skills/`发现技能；本项目已链接到自有源目录，无须再复制一套`.cursor/skills/`。用`/qa-scenario-automation`或明确附本地SKILL.md；仅将所选工单及必要数据交给它。来源：[Cursor Skills](https://cursor.com/docs/skills)。登录复用和事件等待参考：[Playwright认证](https://playwright.dev/docs/auth)、[响应等待](https://playwright.dev/docs/api/class-page#page-wait-for-response)；这些文档不证明本项目脚本已经在线运行。
+
+## 可调用的页面批量组件
+
+`../scripts/browser_batch.mjs` 提供 `runReadOnlyBatch`，使用 Node 内置模块，无需为组件新装依赖。具体项目的已核验脚本导入它，并传入现有浏览器适配器；组件不自行启动浏览器、导出用户 Chrome 登录态或寻找页面。适配器约定 `readOnly: true`、`identity()` 返回当前主体标识、`observe(input)` 返回 `{identity, data}`。主体标识应包含必要账号/店铺/租户边界；真实只读性质由首次绑定及代码审查核验，声明本身不是授权证明。
+
+```javascript
+// 在实际项目脚本中，用绝对路径或已解析路径导入本组件。
+const result = await runReadOnlyBatch({
+  adapter: boundAdapter, expectedIdentity: confirmedIdentity,
+  cases: boundCases, outputDir: freshEvidenceDirectory,
+});
+```
+
+每项 boundCases 为 `{id:"TC-001", instanceId:"sample-1", input:{...}, checks:[{id:"TC-001-A1",pointer:"/name",expected:"独立已确认值"}]}`。相同快照可显式加 observationGroup；输入不一致会在浏览器操作前拒绝。未指定则重新观察。先在项目的一条真实路径绑定 adapter，再复用同一会话批量执行；不要让模型循环生成每次点击。
+
+输出 observations.json 和逐实例证据、确定性字段断言及计时；身份变化停止后续交互，字段缺失/对象错误失败，旧目录拒绝覆盖。中断已写证据保留。仅把必要业务字段放入 data/checks，不传令牌或完整敏感响应。输出仍是观察证据，正式执行脚本需与独立 manifest 对齐并生成 run.json，再用现有汇总器核验；该组件不代签、不自动投影正式通过。

@@ -91,11 +91,11 @@ def merge_config(current, incoming, previous, conflicts):
             conflicts.append(label)
         destination[key] = copy.deepcopy(value)
 
-    for section in ("templates", "skills"):
+    for section in ("templates", "skills", "contexts"):
         mapping = result.setdefault(section, {})
         if not isinstance(mapping, dict):
             raise ValueError(f"team-assets.json 的 {section} 必须为对象")
-        for slot, values in incoming[section].items():
+        for slot, values in incoming.get(section, {}).items():
             if section == "skills" and slot in ("team.contracts", "team.review"):
                 existing = mapping.get(slot, [])
                 if not isinstance(existing, list):
@@ -145,6 +145,12 @@ def prepare(target, source=KIT_DIR):
     if target == source or not local(target, ".specify").is_dir():
         raise ValueError("目标须是含 .specify/ 的项目，不能是 QA Kit 源目录")
     meta = manifest(source)
+    team_manifest = target / ".specify/extensions/team/extension.yml"
+    if (source / CONFIG).is_file() and json.loads((source / CONFIG).read_text()).get("contexts") and team_manifest.is_file():
+        text = local(target, ".specify/extensions/team/extension.yml").read_text()
+        version = re.search(r'^  version: "([0-9]+)\.([0-9]+)\.([0-9]+)"$', text, re.M)
+        if not version or tuple(map(int, version.groups())) < (0, 2, 0):
+            raise ValueError("按任务加载需要 team >=0.2.0；请先更新已安装 team，QA 资产未写入")
     assets = source_assets(source)
     source_hash = digest(json_bytes({p: digest(b) for p, b in sorted(assets.items())}))
     lock_path = local(target, LOCK)

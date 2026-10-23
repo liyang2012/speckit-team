@@ -1,5 +1,7 @@
 # QA Research：[需求名称]
 
+小需求按需填写：无新增调查/数据定义时用一段话说明理由并引用已核实来源，不填空表、不生成占位 R/S 项。只调查会影响当前预期、数据取得或执行入口的事实。
+
 状态：[草案/已评审] · 基线：[spec、契约及调查时点] · 产出文件：`qa/research.md`
 
 本文记录 `qa plan` 阶段一次性完成的**知识库（WeKnora）、源码（Codebase）与数据库表结构**只读调查事实（编号 `R-xx`）。下游 `qa/data-model.md`、`qa/test-cases.md` 与 `qa/verification/preparation.md` 直接引用本文编号，避免跨阶段重复检索代码与知识库。填写时删除说明。

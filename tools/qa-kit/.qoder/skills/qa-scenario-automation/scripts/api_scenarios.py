@@ -5,6 +5,7 @@ No model, browser, business writes, arbitrary code, automatic retries or signing
 Uses existing assertion run/manifest protocol and keeps every parameter instance.
 """
 import argparse
+from time import perf_counter
 import copy
 from datetime import datetime, timezone
 import hashlib
@@ -227,6 +228,7 @@ def validate(config, manifest):
     if set(instance_scope) != set(ids):
         raise ValueError('参数清单与当前用例范围不一致')
     expected_values = {}
+    observation_groups = {}
     for c in cases:
         cid, planned = c['id'], mids[c['id']]
         definition = definitions_by_id.get(cid)
@@ -257,6 +259,14 @@ def validate(config, manifest):
             if req['method'] == 'GET' and req.get('body') is not None:
                 raise ValueError('GET不接受body')
             env_values(req.get('query_env', {}))
+            group = req.get('observation_group')
+            if group is not None:
+                if not isinstance(group, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', group):
+                    raise ValueError('observation_group必须为明确的有界标识')
+                signature = json.dumps([req['method'], path, req.get('body'), env_values(req.get('query_env', {}))], sort_keys=True, ensure_ascii=False)
+                if group in observation_groups and observation_groups[group] != signature:
+                    raise ValueError('同一observation_group不能包含不同请求或身份参数')
+                observation_groups[group] = signature
             checks = req.get('checks', [])
             if len(checks) != len({a['id'] for a in checks}) or {a['id'] for a in checks} != set(planned['expected_assertions']):
                 raise ValueError('每个参数实例必须承接全部必查断言')
@@ -300,6 +310,9 @@ def execute(config, manifest, output, *, send=transport):
                        'transport': 'http' if send is transport else 'injected'},
            'validation_layer': layer,
            'cleanup': {'status': 'not_needed', 'reason': '本工具仅执行声明的只读查询'}}
+    started = perf_counter()
+    cache = {}
+    metrics = {'requests_sent': 0, 'observations_reused': 0}
     planned = {c['id']: c for c in manifest['cases']}
     headers = env_values(config.get('headers_env', {}))
     for c in config['cases']:
@@ -310,11 +323,21 @@ def execute(config, manifest, output, *, send=transport):
             secrets = list(headers.values()) + list(query.values())
             url = config['base_url'].rstrip('/') + req['path'] + ('?' + urlencode(query) if query else '')
             observation, issue = None, None
-            try:
-                observation = send(url, req['method'], req.get('body'), headers, config.get('timeout_seconds', 10))
-            except (OSError, ValueError, URLError) as error:
-                # Never persist raw transport exceptions/URLs (credentials may be present).
-                issue = type(error).__name__
+            group = req.get('observation_group')
+            reused = group is not None and group in cache
+            if reused:
+                observation, issue, observed_at = cache[group]
+                metrics['observations_reused'] += 1
+            else:
+                metrics['requests_sent'] += 1
+                observed_at = datetime.now(timezone.utc).isoformat()
+                try:
+                    observation = send(url, req['method'], req.get('body'), headers, config.get('timeout_seconds', 10))
+                except (OSError, ValueError, URLError) as error:
+                    # Never persist raw transport exceptions/URLs (credentials may be present).
+                    issue = type(error).__name__
+                if group is not None:
+                    cache[group] = observation, issue, observed_at
             checks = []
             for check in req['checks']:
                 aid = check['id']
@@ -337,7 +360,7 @@ def execute(config, manifest, output, *, send=transport):
                             'body': redact(req.get('body'), secrets),
                             'header_names': sorted(headers), 'query_env_names': req.get('query_env', {}),
                             'http_status': observation.get('http_status') if observation else None,
-                            'transport_issue': issue, 'checks': checks})
+                            'transport_issue': issue, 'observed_at': observed_at, 'observation_group': group, 'observation_reused': reused, 'checks': checks})
             ref = str(evidence.relative_to(root))
             for result in checks:
                 result['evidence'] = [ref]
@@ -360,6 +383,7 @@ def execute(config, manifest, output, *, send=transport):
                                               'declared HTTP mock boundary' if send is transport else 'injected test transport']},
                              'data_refs': c.get('data_refs', []), 'expected_assertions': item['expected_assertions'],
                              'assertions': assertions, 'human_review': review})
+    run['metrics'] = {**metrics, 'execution_seconds': round(perf_counter() - started, 6)}
     run['finished_at'] = datetime.now(timezone.utc).isoformat()
     save(output / 'run.json', run)
     summary = results.summarize(run, manifest)

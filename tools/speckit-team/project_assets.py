@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 CONFIG = ".specify/team-assets.json"
@@ -43,7 +44,7 @@ def load(feature):
         config = json.loads(config_path.read_text(encoding="utf-8"))
     except (ValueError, UnicodeError) as error:
         raise ValueError("无法读取项目资产配置 team-assets.json") from error
-    if not isinstance(config, dict) or config.get("schema_version") != "1.0" or set(config) - {"schema_version", "templates", "skills", "context", "qa_results"}:
+    if not isinstance(config, dict) or config.get("schema_version") != "1.0" or set(config) - {"schema_version", "templates", "skills", "context", "qa_results", "contexts"}:
         raise ValueError("不支持的项目资产配置格式")
     for key, allowed in (("templates", SLOTS), ("skills", {f"{r}.{s}" for r in ROLES for s in STAGES})):
         mapping = config.get(key, {})
@@ -56,6 +57,19 @@ def load(feature):
                 path = local_file(root, value)
                 if key == "skills" and path.name != "SKILL.md":
                     raise ValueError("技能入口必须指向 SKILL.md")
+    contexts = config.get("contexts", {})
+    allowed_contexts = {"qa.implement." + m for m in ("design", "prepare", "run", "verify")} | {"qa.report"}
+    if not isinstance(contexts, dict) or set(contexts) - allowed_contexts:
+        raise ValueError("未知按任务加载配置")
+    for name, profile in contexts.items():
+        if not isinstance(profile, dict) or set(profile) != {"resources", "templates"}:
+            raise ValueError("任务上下文须包含 resources/templates")
+        for field in ("resources", "templates"):
+            values = profile[field]
+            if not isinstance(values, list) or (field == "resources" and not values) or any(not isinstance(v, str) for v in values) or len(values) != len(set(values)):
+                raise ValueError("任务上下文路径列表无效")
+            for value in values:
+                local_file(root, value)
     if "context" in config:
         local_file(root, config["context"])
     if "qa_results" in config:
@@ -78,7 +92,7 @@ def _role_configured(config, role):
     prefix = f"{role}."
     if any(k.startswith(prefix) for k in (*config.get("templates", {}), *config.get("skills", {}))):
         return True
-    return role == "qa" and bool(config.get("qa_results"))
+    return role == "qa" and bool(config.get("qa_results") or config.get("contexts"))
 
 
 def identity(feature, stage=None, role=None):
@@ -115,12 +129,34 @@ def identity(feature, stage=None, role=None):
                         continue
                     if resource.is_file() or resource.is_symlink():
                         paths.add(local_file(root, resource.relative_to(root).as_posix()))
+    if role in (None, "qa"):
+        for profile in config.get("contexts", {}).values():
+            for value in profile["resources"] + profile["templates"]:
+                paths.add(local_file(root, value))
     if config.get("context"):
         paths.add(local_file(root, config["context"]))
     return {p.relative_to(root).as_posix(): digest(p) for p in sorted(paths)}
 
 
-def context(feature, stage, role, team_dir):
+def selected_profiles(config, stage, role, task_rows):
+    """Explicit task type only; legacy/unknown tasks keep the complete context."""
+    if role != "qa":
+        return None
+    contexts = config.get("contexts", {})
+    if stage == "report":
+        return [contexts["qa.report"]] if "qa.report" in contexts else None
+    if stage != "implement" or not task_rows:
+        return None
+    names = []
+    for row in task_rows:
+        modes = re.findall(r"(?:^|[ ;；])类型=([a-z]+)(?=[ ;；]|$)", row)
+        if len(modes) != 1 or "qa.implement." + modes[0] not in contexts:
+            return None
+        names.append("qa.implement." + modes[0])
+    return [contexts[name] for name in dict.fromkeys(names)]
+
+
+def context(feature, stage, role, team_dir, task_rows=()):
     loaded = load(feature)
     if loaded is None:
         return ""
@@ -131,20 +167,28 @@ def context(feature, stage, role, team_dir):
     if role == "team" and not slot_skills and f"team.{stage}" not in config.get("templates", {}):
         return ""
     chunks = [f"项目资产配置：{root / CONFIG}。本阶段={stage}，角色={role}；仅执行入口选定阶段和任务。"]
+    profiles = selected_profiles(config, stage, role, task_rows)
+    if profiles is not None:
+        slot_skills = list(dict.fromkeys(p for profile in profiles for p in profile["resources"]))
     for relative in slot_skills:
         path = local_file(root, relative)
         chunks.append(f"技能源：{path}\n{path.read_text(encoding='utf-8').strip()}")
     if config.get("context"):
         path = local_file(root, config["context"])
         chunks.append(f"团队模式适配（用于解释上述技能的阶段、路径和格式）：{path}\n{path.read_text(encoding='utf-8').strip()}")
-    if role == "qa" and stage == "implement":
+    if profiles is not None:
+        for relative in dict.fromkeys(p for profile in profiles for p in profile["templates"]):
+            path = local_file(root, relative)
+            chunks.append(f"当前任务产物模板：{path}\n{path.read_text(encoding='utf-8').strip()}")
+    if role == "qa" and stage == "implement" and profiles is None:
         for slot, default in (("qa.cases", "qa/test-cases.md"), ("qa.run", None)):
             paths = templates(feature, slot)
             if paths is None:
                 paths = [team_dir / "templates" / default] if default else []
             for path in paths:
                 chunks.append(f"执行产物模板：{path}\n{path.read_text(encoding='utf-8').strip()}")
-    if role == "qa" and stage in ("implement", "report"):
+    needs_result_protocol = stage == "report" or profiles is None or any("类型=verify" in row for row in task_rows)
+    if role == "qa" and stage in ("implement", "report") and needs_result_protocol:
         # This JSON interchange protocol is enforced by run.py, independently of
         # replaceable document layouts. Keep its schema in the dispatched input.
         protocol = (team_dir / "templates/qa/report.md").read_text(encoding="utf-8")

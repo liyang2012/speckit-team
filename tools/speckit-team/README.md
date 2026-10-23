@@ -1,6 +1,6 @@
 # Spec Kit Team 扩展
 
-扩展 ID 为 **team**，版本 **0.1.0**。要求 **Spec Kit >=1.2.2、Codex、POSIX、Python >=3.10**，当前验证目标为本机 Spec Kit 1.2.2 / Codex。其他集成、操作系统或后续版本须另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
+扩展 ID 为 **team**，版本 **0.2.0**。要求 **Spec Kit >=1.2.2、Codex、POSIX、Python >=3.10**，当前验证目标为本机 Spec Kit 1.2.2 / Codex。其他集成、操作系统或后续版本须另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
 
 角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。扩展提供十个 Codex 命令，均调用本项目安装副本的 `run.py`，保留原生 Spec Kit 工作流和现有团队门禁。源码仍位于 `tools/speckit-team/`，旧 CLI 保留。私有 `workflow.yml` 按路径执行，不另外注册 workflow，不覆盖核心命令或公共 plan/tasks 模板。
 
@@ -250,3 +250,5 @@ python3 -B -m unittest discover -s tools/speckit-team -p 'test_*.py'
 该命令仅在完整源码检出中运行，发现并运行全部 `test_*.py`，包括原流程、严格门禁及后续补充回归；单独运行 `test_run.py` 只包含原有的 70 项，不是全部门禁回归。
 
 该验证支持入口与协议行为，虚构需求演练支持模板装配和阶段交接；二者不能证明 AI 最终内容质量、真实部署、外部链路或业务验收。实际验证范围与未执行项以 `verification/` 中的记录为准。
+
+QA Kit 0.2.0 可配置 `contexts` 按选定任务的 `类型=design/prepare/run/verify` 加载内容。该标记只减少提示上下文，不改变任务、确认和结果门禁；旧任务保留完整上下文。更新 QA Kit 0.2.0 前先将已安装 team 升级到本版。

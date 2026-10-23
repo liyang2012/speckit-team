@@ -55,5 +55,7 @@ description: 依据已确认的 spec、接口契约、qa/plan.md、qa/research.m
 python3 <skills_dir>/qa-design/scripts/coverage.py specs/<feature> --cases-file qa/test-cases.md --output specs/<feature>/qa/coverage.md --check
 ```
 
-- `--check` 返回 `0` 表示需求、批次、`D-xx / S-xx` 引用无缺口且无未定义引用；返回 `1` 表示存在覆盖缺口；返回 `2` 表示格式或文件错误。
+- `--check` 返回 `0` 表示需求已有 Case 或已核对的研发证据承接，批次、`D-xx / S-xx` 引用无缺口且无未定义引用；返回 `1` 表示存在覆盖缺口；返回 `2` 表示格式或文件错误。
 - 输出：新增/修改/退役的用例及依据、`qa/coverage.md`、待确认项、需补充到 `qa/plan.md` 或 `qa/data-model.md` 的依赖与数据。“C1”只记录真实人员确认，AI 不代签。
+
+对已由研发原层充分验证的完整需求，在 Plan 的“研发验证复用”表登记范围、匹配版本、现有 handoff.json 与实际核对人。coverage 单列复用；部分覆盖/证据待提供继续保留缺口或必要 Case，不创建仅用于凑引用的占位用例。详见 Plan 模板；登记和哈希不替代真实证据审读。

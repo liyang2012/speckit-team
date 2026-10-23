@@ -16,6 +16,9 @@ from pathlib import Path
 _fmt_spec = importlib.util.spec_from_file_location('qa_case_format', Path(__file__).with_name('case_format.py'))
 _fmt = importlib.util.module_from_spec(_fmt_spec)
 _fmt_spec.loader.exec_module(_fmt)
+_reuse_spec = importlib.util.spec_from_file_location('qa_reuse_coverage', Path(__file__).with_name('reuse_coverage.py'))
+_reuse = importlib.util.module_from_spec(_reuse_spec)
+_reuse_spec.loader.exec_module(_reuse)
 
 REQ_ID = re.compile(r"\b(?:FR|NFR|SC)-\d+\b")
 REQ_DEF = re.compile(r"^[ \t]*(?:[-*][ \t]+|\d+\.[ \t]+)?(?:\*\*)?((?:FR|NFR|SC)-\d+)(?:\*\*)?[ \t]*[:：]", re.M)
@@ -118,7 +121,8 @@ def build_report(feature: Path, cases_relative: str = "qa/cases.md") -> tuple[st
         for ref in case["deps"] + case["data"]:
             by_ref[ref].append(case["id"])
 
-    uncovered = [req for req in defined if req not in by_req]
+    reused, reuse_errors = _reuse.read_reuse(feature, without_fences(plan_file.read_text(encoding="utf-8")), set(defined))
+    uncovered = [req for req in defined if req not in by_req and req not in reused]
     unknown_reqs = sorted({req for req in by_req if defined and req not in defined})
     no_req = [case["id"] for case in cases if not case["reqs"]]
     undefined_refs = sorted(ref for ref in by_ref if ref not in plan_ids)
@@ -130,7 +134,16 @@ def build_report(feature: Path, cases_relative: str = "qa/cases.md") -> tuple[st
     lines = [f"# 覆盖报告：{feature.name}", "", f"用例 {len(cases)} 条；spec 定义需求 {len(defined)} 条。", ""]
     lines += ["## 需求 → 用例", "", "| 需求 | 用例 |", "|---|---|"]
     for req in defined or sorted(by_req):
-        lines.append(f"| {req} | {', '.join(by_req.get(req, [])) or '**未覆盖**'} |")
+        label = ', '.join(by_req.get(req, []))
+        if req in reused:
+            label = (label + '；' if label else '') + '研发证据复用（不计入QA实测）'
+        lines.append(f"| {req} | {label or '**未覆盖**'} |")
+    if reused:
+        lines += ["", "## 研发复用证据", "", "以下为已登记复用及本次读取指纹；不证明人员身份、证据内容真实性或QA环境实测通过。"]
+        for req, row in reused.items():
+            lines.append(f"- {req}：{row['scope']}；{row['role']} {row['version']}；{row['reviewer']}")
+            for name, sha in row['inputs'].items():
+                lines.append(f"  - {name}：sha256:{sha}")
     lines += ["", "## 批次 → 用例", "", "| 批次 | 用例 |", "|---|---|"]
     for batch in sorted(by_batch):
         lines.append(f"| {batch} | {', '.join(by_batch[batch])} |")
@@ -140,6 +153,7 @@ def build_report(feature: Path, cases_relative: str = "qa/cases.md") -> tuple[st
     lines += ["", "## 问题", ""]
     problems = [
         ("未覆盖的需求", uncovered),
+        ("研发复用未核实", reuse_errors),
         ("spec 中不存在的需求引用", unknown_reqs),
         ("没有需求引用的用例", no_req),
         ("plan 中未定义的依赖/数据", undefined_refs),

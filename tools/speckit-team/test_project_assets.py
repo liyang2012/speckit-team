@@ -1,6 +1,7 @@
 """Offline substitution and baseline regressions; no AI or product execution."""
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -153,3 +154,72 @@ class ProjectAssetsTests(StrictFixture):
             self.assertIn(skill, identity)
         self.assertIn(".qoder/skills/qa-scenario-automation/scripts/summarize_results.py", identity)
         self.assertNotIn("templates/qa/plan.md", identity)
+
+
+class TaskContextTests(StrictFixture):
+    def configure_modes(self):
+        self.write_root(".qoder/skills/fixture/SKILL.md", "# ALL MODES FALLBACK")
+        self.write_root(".specify/templates/design.md", "# DESIGN ONLY")
+        self.write_root(".specify/templates/prepare.md", "# PREPARE ONLY")
+        self.write_root(".specify/templates/run.md", "# RUN ONLY")
+        config = {"schema_version":"1.0", "skills":{"qa.implement":[".qoder/skills/fixture/SKILL.md"]},
+                  "contexts": {f"qa.implement.{mode}": {"resources":[f".specify/templates/{mode}.md"], "templates":[]}
+                               for mode in ("design","prepare","run")}}
+        self.write_root(runner.project_assets.CONFIG, json.dumps(config))
+        return config
+
+    def test_task_types_choose_only_requested_resources_and_mixed_union(self):
+        self.configure_modes()
+        def context(rows):
+            return runner.project_assets.context(self.feature,"implement","qa",runner.TEAM_DIR,task_rows=rows)
+        row = "- [ ] T001 [B1] 负责人=qa 类型=prepare 目标=准备"
+        text = context([row])
+        self.assertIn("PREPARE ONLY", text)
+        self.assertNotIn("DESIGN ONLY", text)
+        self.assertNotIn("ALL MODES FALLBACK", text)
+        self.assertNotIn("test_finished", text)
+        text = context([row, row.replace("prepare", "run")])
+        self.assertIn("PREPARE ONLY", text)
+        self.assertIn("RUN ONLY", text)
+        for rows in ([], [row.replace("类型=prepare ", "")], [row.replace("prepare", "unknown")]):
+            self.assertIn("ALL MODES FALLBACK", context(rows))
+            self.assertIn("test_finished", context(rows))
+
+    def test_mode_assets_are_fingerprinted_and_foreign_paths_rejected(self):
+        config = self.configure_modes()
+        before = runner.project_assets.identity(self.feature, stage="plan", role="qa")
+        self.write_root(".specify/templates/prepare.md", "# changed preparation")
+        self.assertNotEqual(before, runner.project_assets.identity(self.feature, stage="plan", role="qa"))
+        config["contexts"]["qa.implement.prepare"]["resources"] = ["../outside.md"]
+        self.write_root(runner.project_assets.CONFIG,json.dumps(config))
+        with self.assertRaises(ValueError):
+            runner.project_assets.load(self.feature)
+
+    def test_context_only_configuration_is_not_ignored(self):
+        config = self.configure_modes()
+        del config["skills"]
+        self.write_root(runner.project_assets.CONFIG, json.dumps(config))
+        text = runner.project_assets.context(self.feature, "implement", "qa", runner.TEAM_DIR,
+                                              task_rows=["类型=prepare"])
+        self.assertIn("PREPARE ONLY", text)
+        self.assertIsNotNone(runner.project_assets.identity(self.feature, stage="implement", role="qa"))
+
+
+    def test_real_dispatch_uses_selected_task_mode(self):
+        self.configure_modes()
+        path = self.feature / "qa/tasks.md"
+        path.write_text(path.read_text().replace("T001 负责人=qa；", "T001 负责人=qa；类型=prepare；"))
+        runner.record_baseline(self.feature, "qa", "plan")
+        runner.record_baseline(self.feature, "qa", "tasks")
+        self.approve()
+        def simulated(command, **kwargs):
+            content = workflow_inputs(command)["project_context"]
+            identity = json.loads(workflow_inputs(command)["template_identity"])
+            self.assertEqual(identity["dispatched_project_context_sha256"], hashlib.sha256(content.encode()).hexdigest())
+            self.assertIn("PREPARE ONLY", content)
+            self.assertNotIn("ALL MODES FALLBACK", content)
+            self.assertNotIn("test_finished", content)
+            return subprocess.CompletedProcess(command, 0)
+        result, dispatch, output = self.invoke("implement", "qa", ("--tasks", "T001"), agent=simulated)
+        self.assertEqual(result, 0, output)
+        self.assertEqual(dispatch.call_count, 1)
