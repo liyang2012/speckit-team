@@ -1,6 +1,6 @@
 # QA Kit
 
-QA Kit 独立维护测试技能、参考资料、脚本和八份 QA 模板。当前版本为 **0.2.0**，见 `manifest.json`。本源码仓中它与 `speckit-team` 同级：
+QA Kit 独立维护测试技能、参考资料、脚本和八份 QA 模板。当前版本为 **0.2.1**，见 `manifest.json`。本源码仓中它与 `speckit-team` 同级：
 
 ```text
 tools/

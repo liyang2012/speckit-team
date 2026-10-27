@@ -8,6 +8,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -60,14 +61,26 @@ def change_candidates(inventory, requirement, related_bugs):
     return selected, unresolved
 
 
-def list_files(root,kind):
-    command = ['rg', '--files', '--hidden']
-    extensions=EXTENSIONS if kind=='source' else DOCUMENT_EXTENSIONS
+def list_files(root, kind):
+    # The caller explicitly authorises this root, even when its parent ignores
+    # the checkout cache. Keep dependency/build exclusions in both backends.
+    root = Path(root).resolve(strict=True)
+    extensions = EXTENSIONS if kind == 'source' else DOCUMENT_EXTENSIONS
+    command = ['rg', '--files', '--hidden', '--no-ignore-vcs']
     for ext in sorted(extensions):
         command += ['-g', '*' + ext]
     for folder in sorted(EXCLUDED):
         command += ['-g', '!**/' + folder + '/**']
-    result = subprocess.run(command + [str(root)], capture_output=True, text=True, timeout=30)
+    try:
+        result = subprocess.run(command + [str(root)], capture_output=True, text=True, timeout=30)
+    except FileNotFoundError:
+        paths = []
+        for directory, folders, files in os.walk(root, followlinks=False):
+            folders[:] = sorted(name for name in folders
+                                if name not in EXCLUDED and not (Path(directory) / name).is_symlink())
+            paths.extend(Path(directory) / name for name in sorted(files)
+                         if Path(name).suffix in extensions and not (Path(directory) / name).is_symlink())
+        return paths
     if result.returncode not in (0, 1):
         raise ValueError('源码文件索引失败')
     return [Path(p) for p in result.stdout.splitlines() if p]
@@ -132,10 +145,10 @@ def discover(root, terms, requirement=None, inventory=None, related_bugs=(), *, 
         if path.suffix not in extensions or not path.is_file():
             skipped.append(str(path.relative_to(root)))
             continue
-        body = path.read_bytes()
-        if len(body) > 2_000_000:
+        if path.stat().st_size > 2_000_000:
             skipped.append(str(path.relative_to(root)))
             continue
+        body = path.read_bytes()
         try:
             lines = body.decode('utf-8').splitlines()
         except UnicodeError:

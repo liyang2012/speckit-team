@@ -33,5 +33,5 @@ QA 能力由独立 `qa-kit` 包提供，项目中的 `.qoder/skills/qa-*` 与 QA
 3. **原始运行与团队报告强校验（`assertion_manifest`）**：
    - 执行前由 `qa_results.py` 从已登记 `C1` 的 `qa/test-cases.md`（支持文末 `## 关联索引` 表及旧行内格式）生成批次 `manifest.json`；
    - 执行产出断言级 `run.json`（无论通过 CLI/API 还是 IDE 浏览器交互运行，均直接落入 `qa/verification/runs/<run-id>/`，不再导出外部多版 `dist/` 工单包）；
-   - 汇总任务直接使用 `python3 .specify/extensions/team/qa_results.py --feature <feature> --run <run.json> --manifest <manifest.json> --export-team-results <feature>/qa/verification/test-results.json` 一键导出 `qa/verification/test-results.json`（所有必查断言及必要人工复验通过才映射 `passed`；`needs_review / pending_human / inconclusive` 保守映射 `blocked`；多需求用例展开为 `<TC-ID>:<FR-ID>`，无需 AI 临时手写转换脚本）；
+   - 汇总任务直接使用 `python3 -B .specify/extensions/team/qa_results.py <feature> --run qa/verification/runs/<run-id>/run.json --manifest qa/verification/runs/<run-id>/manifest.json --assessment qa/verification/assessment.json --export-team-results qa/verification/test-results.json` 导出 `qa/verification/test-results.json`（`<feature>` 为需求目录位置参数，其余路径相对于该目录；assessment 必须记录真实缺陷、回归与风险接受情况）（所有必查断言及必要人工复验通过才映射 `passed`；`needs_review / pending_human / inconclusive` 保守映射 `blocked`；多需求用例展开为 `<TC-ID>:<FR-ID>`，无需 AI 临时手写转换脚本）；
    - `report` 入口强制调用 `qa_results.py` 与 `summarize_results.py --manifest` 核验基线哈希、批次范围、断言与版本投影，读取实际 `<team-runtime>/qa-results-protocol.md`，不另维护一份协议副本。

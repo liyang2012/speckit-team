@@ -78,12 +78,44 @@ def resolve_project_root(explicit=None):
     raise ValueError("无法定位项目根；请指定 --project-root，或从已初始化项目内运行")
 
 
-def check_runtime():
+def check_runtime(project_root=None):
     if sys.version_info < (3, 10):
         raise ValueError("speckit-team 扩展需要 Python >=3.10；请使用已安装依赖的解释器")
     if os.name != "posix" or fcntl is None:
         raise ValueError("speckit-team 首版仅支持 macOS/Linux（需要 POSIX 文件锁）")
-    contract_tools._dependencies()
+    try:
+        contract_tools._dependencies()
+    except ValueError:
+        # Only missing imports permit fallback; other validation errors remain errors.
+        error = sys.exc_info()[1]
+        if (not isinstance(error.__cause__, ImportError) or project_root is None
+                or sys.flags.no_site or os.environ.get("SPECKIT_TEAM_REEXEC") == "1"):
+            raise
+        root = Path(project_root)
+        configured = os.environ.get("SPECKIT_TEAM_PYTHON", "").strip()
+        candidates = ([Path(configured).expanduser()] if configured else
+                      [root / ".venv-team/bin/python", root / ".venv/bin/python"])
+        probe = ("import importlib.util; "
+                 "s=importlib.util.spec_from_file_location('runtime_contracts', "
+                 + repr(str(TEAM_DIR / "contracts.py")) + "); "
+                 "m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m._dependencies()")
+        for candidate in candidates:
+            candidate = candidate.absolute()
+            # Do not resolve symlinks: venv and system Python can share one binary.
+            if str(candidate) == os.path.abspath(sys.executable) or not candidate.is_file():
+                continue
+            try:
+                checked = subprocess.run([str(candidate), "-B", "-c", probe],
+                                         capture_output=True, timeout=15)
+            except (OSError, subprocess.TimeoutExpired):
+                continue
+            if checked.returncode != 0:
+                continue
+            os.environ["SPECKIT_TEAM_REEXEC"] = "1"
+            print(f"speckit-team 使用项目 Python：{candidate}", file=sys.stderr)
+            os.execv(str(candidate), [str(candidate), "-B", str(Path(__file__).absolute()), *sys.argv[1:]])
+            return
+        raise
 
 
 def safe_path(root, path):
@@ -1005,8 +1037,8 @@ def main():
     parser.add_argument("--execute", action="store_true", help="实际执行；默认只预览")
     args = parser.parse_args()
     try:
-        check_runtime()
         root = resolve_project_root(args.project_root)
+        check_runtime(root)
         feature = validate_scope(root, args.feature, args.stage, args.role, args.tasks)
         if args.reviewer and args.stage != "accept-contracts":
             raise ValueError("只有 accept-contracts 接受评审人参数")
