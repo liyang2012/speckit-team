@@ -1,6 +1,6 @@
 # speckit-team 使用教程：从共享需求到测试交付
 
-适用于扩展 `team 0.2.1`，要求 Spec Kit `>=1.2.2`、Codex、POSIX 和 Python `>=3.10`。当前验证目标为本机 Spec Kit 1.2.2 / Codex；其他集成与平台未验证。
+适用于扩展 `team 0.2.2`，要求 Spec Kit `>=1.2.2`、Codex、POSIX 和 Python `>=3.10`。当前验证目标为本机 Spec Kit 1.2.3 / Codex；其他集成与平台未验证。
 
 本教程用虚构的“筛选结果导出”需求说明操作。它不代表任何现有需求、业务规则、接口能力或已执行结果。需求目录、任务编号、版本、环境、人员和证据路径均应替换为实际值；JSON 示例只展示协议，不能原样提交为完成证据。
 
@@ -35,7 +35,7 @@ flowchart TD
 | --- | --- | --- |
 | 产品 | 共享 `spec.md`，业务接受与发布决定 | 交接明确需求、验收标准及未决事项；最终决定业务是否接受 |
 | 前端 | `frontend/plan.md`、`tasks.md`，实现、自测、审查及提测证据 | 完成适用自测和审查；指定版本部署后满足提测条件，继续负责缺陷修复 |
-| 后端 | `backend/plan.md`、`tasks.md`，实现、自测、审查及提测证据 | 单元 mock 与接口 mock 实际执行通过；完成审查和部署，继续负责缺陷修复 |
+| 后端 | `backend/plan.md`、`tasks.md`，实现、自测、审查及提测证据 | 适用的单元 mock 与接口 mock 实际执行通过；完成审查和部署，继续负责缺陷修复 |
 | QA | `qa/plan.md`、`tasks.md`，用例/脚本、批次结果及报告 | 对指定版本给出有证据的质量结论、缺陷复测与回归结果和未覆盖风险 |
 
 新需求默认严格门禁，QA 默认必需并在需求阶段参与可验收性评审。只有调用者显式登记不适用、理由和替代检查后才可裁剪；不能用缺少 QA 目录免除。升级兼容清单内的旧短流程在明确迁移前仍可使用，不要求普通实现自动进行真实环境测试。
@@ -61,7 +61,7 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" --help
 
 本教程后续终端例子复用 `TEAM_ENTRY` 与 `TEAM_PROJECT_ROOT`。从子目录运行时仍传已定位根的绝对路径，不能根据 feature 参数选择另一个项目。源码旧 CLI 可将 `TEAM_ENTRY` 改为源码检出的 `tools/speckit-team/run.py`；不改变 feature 或门禁。
 
-Codex 中可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend`，以及同名十阶段 Skill。默认预览；只有明确参数 `--execute` 才实际执行。`$speckit-specify`、`$speckit-clarify` 继续负责共享需求。Skill 名称不是终端命令；直接普通 `$speckit-plan` 不提供团队角色模板。
+Codex 中可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend`，以及同名十阶段 Skill。CLI 默认预览；Codex 可以把当前项目、feature、阶段及角色任务范围的明确自然语言要求或有效会话授权转换为 `--execute`。只读、预览、授权撤回或范围不明时不加入该参数，授权不自动跨阶段。接口接受仍需要当前版本的真实确认与实际人员，QA 不适用仍需要明确选择及理由，不据阶段执行授权推断真实环境或 Git 操作授权。`$speckit-specify`、`$speckit-clarify` 继续负责共享需求。Skill 名称不是终端命令；直接普通 `$speckit-plan` 不提供团队角色模板。
 
 执行时显示原生运行状态与编号。只有 `completed` 且产物检查通过才登记结果；`paused`、失败或坏结果保留现场，不自动回滚或直接绕过团队入口 resume。进程完成不代表真实环境或业务验收通过。
 
@@ -283,7 +283,7 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" converge "$TEAM_FEA
 
 converge 只按角色职责追加缺口任务，不实施新任务、不替代 QA 报告或全局验收。严格模式新增任务后重新进行角色及团队 review，再用实际编号 implement。只勾选任务不使评审失效，任务定义、方案或依赖变化会使回执失效；执行证据放 verification，不往任务正文追加执行日志。
 
-Mock 通过只支持对应验证层。后端单元和接口 mock 实际通过可标记自测完成；未部署时不能标记提测完成。真实访问按项目环境和数据授权执行，`--execute` 不是部署、数据写入或真实测试授权。
+Mock 通过只支持对应验证层。后端适用的单元和接口 mock 实际通过、不适用层有依据与替代检查后可标记自测完成；未部署时不能标记提测完成。真实访问按项目环境和数据授权执行，`--execute` 不是部署、数据写入或真实测试授权。
 
 ## 8. 实际部署后，研发提测
 

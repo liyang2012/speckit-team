@@ -1,6 +1,6 @@
 # Spec Kit Team 扩展
 
-扩展 ID 为 **team**，版本 **0.2.2**。要求 **Spec Kit >=1.2.2、Codex、POSIX、Python >=3.10**，当前验证目标为本机 Spec Kit 1.2.2 / Codex。其他集成、操作系统或后续版本须另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
+扩展 ID 为 **team**，版本 **0.2.2**。要求 **Spec Kit >=1.2.2、Codex、POSIX、Python >=3.10**，当前验证目标为本机 Spec Kit 1.2.3 / Codex。其他集成、操作系统或后续版本须另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
 
 角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。扩展提供十个 Codex 命令，均调用本项目安装副本的 `run.py`，保留原生 Spec Kit 工作流和现有团队门禁。源码仍位于 `tools/speckit-team/`，旧 CLI 保留。私有 `workflow.yml` 按路径执行，不另外注册 workflow，不覆盖核心命令或公共 plan/tasks 模板。
 
@@ -35,9 +35,11 @@ specify extension remove team
 
 卸载由原生管理器删除安装包和生成命令，不删除源码、业务 feature 或历史证据。`--keep-config` 仅保留顶层 `*-config.yml` / `*-config.local.yml`；默认卸载将此类配置备份到 `.specify/extensions/.backup/team/`。不在安装目录保存独立人工资料。项目维护同步只处理已安装的 team，不因源码保留而重新安装。
 
-## 0.2.2 修复
+## 0.2.2 入口授权调整
 
-原生 Python 入口缺少 OpenAPI 依赖时，优先复用目标项目已安装依赖的 `.venv-team/bin/python` 或 `.venv/bin/python`；可用 `SPECKIT_TEAM_PYTHON` 显式指定解释器。候选需通过依赖探测，不自动安装依赖；`python -S` 不自动切换，切换失败仍报出原缺依赖错误。源码、分发包与安装副本使用同一 Python 入口，无需另改命令模板为 shell。
+- Codex 阶段命令可以复用明确且仍有效的会话授权，将自然语言执行要求转换为 `--execute`；只读或预览要求继续优先，不自动推进下一阶段。
+- CLI 保持默认预览；接口接受、QA 不适用、真实环境及 Git 操作仍分别遵循其授权与证据要求。模板、角色、运行状态机和回执协议不变。
+- 源码与安装副本由工作区维护入口的 `--check --check-team-source` 只读比较；差异通过原生安装器重装处理，不由同步器部署。
 
 ## 0.2.1 修复
 
@@ -60,7 +62,7 @@ team 更新不覆盖项目的 `.qoder/skills/qa-*` 和 QA 模板；QA Kit 更新
 | --- | --- | --- |
 | 产品 | PRD/来源、业务目标、范围、规则、验收标准；共享 `spec.md` | 交接确认的需求和未决事项；最终记录业务接受结论 |
 | 前端 | 共同设计接口；`frontend/plan.md`、`tasks.md`，页面、交互和验证证据 | 完成适用自测、代码审查，版本部署到约定测试环境且满足提测条件；继续负责缺陷修复 |
-| 后端 | 共同设计接口；`backend/plan.md`、`tasks.md`，服务、数据和验证证据 | 单元 mock 与接口 mock 实际通过，完成审查，版本部署并满足提测条件；继续负责缺陷修复 |
+| 后端 | 共同设计接口；`backend/plan.md`、`tasks.md`，服务、数据和验证证据 | 适用的单元 mock 与接口 mock 实际通过，完成审查，版本部署并满足提测条件；继续负责缺陷修复 |
 | QA | 提前检查可验收性；`qa/plan.md`、`tasks.md`、用例/脚本、执行结果和报告 | 对指定版本交付有证据的质量结论，列明缺陷、回归和未覆盖风险 |
 
 研发“自测完成”和“提测完成”分别判断；QA“报告已交付”“测试结束”和“测试通过”分别判断；产品及相关负责人决定业务接受和发布。进程退出成功、任务勾选或指纹一致均不能代替这些结论。
@@ -149,9 +151,9 @@ python3 -B "$TEAM_ENTRY" contracts "$TEAM_FEATURE_DIR" --project-root "$TEAM_PRO
 
 源码旧入口 `python3 tools/speckit-team/run.py ... --project-root /实际项目根` 仍可用。项目根优先采用显式参数，再采用已有项目环境/当前目录发现；歧义或不能定位时拒绝，不从 feature 参数跳转项目。
 
-Codex 可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend` 等十个阶段 Skill；Skill 名称不是终端命令。扩展命令保留用户参数，只有显式带 `--execute` 才执行。
+Codex 可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend` 等十个阶段 Skill；Skill 名称不是终端命令。扩展命令保留用户参数；当前项目、feature、阶段和角色任务范围已有明确执行授权时，Codex 可以加入 `--execute`。只读、预览或评估请求不加入，授权不自动延伸到其他阶段。
 
-默认只预览，不写文件、不启动 AI；追加 `--execute` 才执行当前阶段。预览也检查前置条件，不能用空文件冒充已经完成的产物。AI 阶段需要终端可找到 `specify` 和 `codex`；OpenAPI 校验依赖见 [requirements.txt](requirements.txt)，由开发者在执行入口的 Python 环境中显式安装，缺失时入口明确拒绝且不会自动安装。Python 要求及安装方式见教程。
+终端 CLI 默认只预览，不写文件、不启动 AI；传入 `--execute` 才执行当前阶段。Codex 可根据上述有效授权传入该参数，不要求用户重复输入。预览也检查前置条件，不能用空文件冒充已经完成的产物。AI 阶段需要终端可找到 `specify` 和 `codex`；OpenAPI 校验依赖见 [requirements.txt](requirements.txt)，由开发者在执行入口的 Python 环境中显式安装，缺失时入口明确拒绝且不会自动安装。Python 要求及安装方式见教程。
 
 | 阶段 | 作用与边界 |
 | --- | --- |
