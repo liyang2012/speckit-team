@@ -13,6 +13,8 @@ description: 从测试视角综合评审产品 PRD/spec、前后端规格与契�
 
 正式产出或试点量化时按 [Codex 调用与执行证据](references/run-evidence.md) 记录技能版本、实际输入、步骤和产物。独立运行先 start 后 finish；团队运行复用入口原记录。
 
+调查规模按 [关键依赖最小调查](references/readonly-discovery.md#先判断调查是否必要) 选择：先形成候选场景，只补会影响预期或执行的关键未知项。需求清楚时，缺样本或上游入口只影响相关准备与执行，不作为整个需求不能设计的理由。
+
 ## 首次需求与过程变更
 
 - **首次接入**：先审查共享 `spec.md`、集中提问，真实业务答复交 `speckit-clarify` 回写；存在阻塞后续实施的未决澄清或可测性缺口时，可同步登记到 `checklists/` 阻塞项。需求确认后才生成正式 `qa/plan.md`、`qa/research.md`、`qa/data-model.md` 与 `qa/tasks.md`。

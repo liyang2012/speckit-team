@@ -24,6 +24,8 @@ description: 依据已确认的 spec、接口契约、qa/plan.md、qa/research.m
 - 涉及历史规则、跨仓调用或数据衔接时，读 [材料、准备与证据衔接](../qa-plan/references/evidence-and-invalidation.md)、[代码依据到测试场景](../qa-spec-review/references/code-grounded-review.md) 与 [跨技能证据承接](../qa-spec-review/references/evidence-handoff.md)。
 - 衔接执行配置或合成样本时，读 [执行适配](../qa-scenario-automation/references/automation-adapters.md)。接收新的准备/执行事实或范围调整时，按 [当前准备更新](../qa-plan/references/evidence-and-invalidation.md#继续已有需求时先更新当前准备) 判断：纯样本 ID 绑定变化留在 `qa/verification/preparation.md`，不改动用例文件（避免触发 `qa/test-cases.md` 内容哈希失效）。
 
+设计就绪与执行就绪分别判断：业务规则和预期已确认即可设计相关用例；样本、登录态或页面未就绪时写清业务前置并关联准备任务，不能虚构具体按钮、ID 或可执行状态。按 [关键依赖最小调查](../qa-spec-review/references/readonly-discovery.md#先判断调查是否必要) 处理未知项，页面可用后补齐真实操作；缺预期的相关用例保持草案。
+
 ## 用例格式（纯业务正文 + 文末关联索引表）
 
 先读 [易读用例与首次执行](references/readable-cases.md) 与 [层级、触发与执行范围](references/risk-coverage.md#层级触发与执行范围)，使用 `.specify/templates/qa-cases-template.md`。

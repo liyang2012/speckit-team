@@ -11,6 +11,8 @@ description: 综合已确认spec、契约、知识库/源码调查及已有前�
 - **plan**：维护三件套——`qa/plan.md`（范围、风险、批次 `Bn`、门禁前置 `D-xx`、准入退出）、`qa/research.md`（代码/知识库/表字段调查事实 `R-xx`）、`qa/data-model.md`（测试数据定义与筛数/造数配方 `S-xx`）；严格模式同步维护 `qa/governance.json`。
 - **tasks**：维护 `qa/tasks.md`（团队严格单行格式 `T001 [B1] 负责人=qa`）。`tasks` 依赖 `plan` 与 `data-model` 的批次、依赖和数据定义；缺失时先做 `plan`。
 
+按 [关键依赖最小调查](../qa-spec-review/references/readonly-discovery.md#先判断调查是否必要) 先判断样本获取路径与关键入口是否有依据，再收敛计划；没有实际样本时明确准备工作，允许设计与准备并行。只把改变范围或预期的未知项返回澄清，不要求全量数据就绪后才生成计划。
+
 小范围需求默认精简 Plan，只展开本次适用风险、交付和准备条件；Task 写具体动作、对象、产物与完成条件，不把研发任务逐条翻译成测试任务。生成后在同轮按 [产物内容收敛](references/output-review.md) 审读并修正重复、空泛任务、无依据异常和不明确的执行入口；review 模式只报告，不改输入。
 
 正式产出或试点量化按 [Codex 调用与执行证据](../qa-spec-review/references/run-evidence.md) 记录输入、技能版本及产物。
