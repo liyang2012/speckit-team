@@ -91,7 +91,7 @@ def _texts(value, name, nonempty=False):
 
 
 def _validate_config(config):
-    _keys(config, ("schema_version", "mode", "qa"))
+    _keys(config, ("schema_version", "mode", "qa"), ("contracts",))
     if config["schema_version"] != SCHEMA_VERSION or config["mode"] != "strict":
         raise ValueError("显式门禁配置只支持 schema_version=1.0、mode=strict")
     qa = config["qa"]
@@ -105,6 +105,16 @@ def _validate_config(config):
         for key in ("reason", "alternative"):
             if key in qa:
                 _text(qa[key], f"qa.{key}")
+    if "contracts" in config:
+        contracts = config["contracts"]
+        _keys(contracts, ("status",), ("reason", "alternative"))
+        if contracts["status"] not in ("required", "not_applicable"):
+            raise ValueError("契约适用性必须为 required/not_applicable")
+        if contracts["status"] == "not_applicable":
+            _text(contracts.get("reason"), "contracts.reason")
+            _text(contracts.get("alternative"), "contracts.alternative")
+        elif set(contracts) != {"status"}:
+            raise ValueError("契约 required 不接受不适用理由或替代检查")
     return config
 
 
@@ -133,10 +143,24 @@ def gate_config(root, feature):
             "qa": {"status": "required"}}
 
 
-def configure_gates(root, feature, qa, reason="", alternative=""):
+def configure_gates(root, feature, qa=None, reason="", alternative="", *, contracts=None,
+                    contracts_reason="", contracts_alternative=""):
     feature = Path(feature)
     safe_path(root, feature)
-    config = {"schema_version": SCHEMA_VERSION, "mode": "strict", "qa": {"status": qa}}
+    previous = gate_config(root, feature)
+    config = {"schema_version": SCHEMA_VERSION, "mode": "strict", "qa": dict(previous["qa"])}
+    if qa is not None:
+        config["qa"] = {"status": qa}
+    if "contracts" in previous:
+        config["contracts"] = dict(previous["contracts"])
+    if contracts is not None:
+        config["contracts"] = {"status": contracts}
+        if contracts == "not_applicable":
+            config["contracts"].update({"reason": contracts_reason, "alternative": contracts_alternative})
+        elif contracts_reason or contracts_alternative:
+            raise ValueError("契约 required 不接受不适用理由或替代检查")
+    elif contracts_reason or contracts_alternative:
+        raise ValueError("契约不适用理由须同时指定 --contracts not_applicable")
     if qa == "not_applicable":
         config["qa"].update({"reason": reason, "alternative": alternative})
     elif reason or alternative:

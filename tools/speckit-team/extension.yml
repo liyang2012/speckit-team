@@ -3,7 +3,7 @@ schema_version: "1.0"
 extension:
   id: team
   name: "Spec Kit Team"
-  version: "0.2.2"
+  version: "0.3.0"
   description: "Role-specific planning, version-bound reviews and evidence handoffs for a shared Spec Kit feature."
   effect: read-write
 
@@ -14,8 +14,8 @@ requires:
       required: true
       description: "Python >=3.10 on POSIX, with requirements.txt explicitly installed in the same interpreter."
     - name: codex
-      required: true
-      description: "Codex integration for explicitly executed AI stages; preview and local configuration do not start a model."
+      required: false
+      description: "Required only for executor=codex. Qoder executes in the current session without Codex CLI."
 
 provides:
   commands:

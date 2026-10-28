@@ -42,6 +42,12 @@ flowchart TD
 
 “研发自测通过”“研发提测完成”“QA 报告交付”“QA 测试通过”“业务接受”“发布”分别判断。QA 可以交付不通过报告；产品和相关负责人决定风险接受及发布，AI 不代签。
 
+## Qoder 直接执行与无契约需求
+
+Qoder 接入、当前会话执行和契约不适用配置见 [README 对应用法](README.md#qoder-当前会话用法)。以下未指定执行器的示例保留默认 Codex 路径；Qoder 的 AI 阶段追加 `--executor qoder`，按返回文件执行后调用 `--finish`，不能在准备指令后就报告完成。配置与实际接口接受仍为本地入口操作，不启动 AI。
+
+当用户明确本次没有接口或跨边界协议变化时，可 `configure-gates --contracts not_applicable --contracts-reason '实际理由' --contracts-alternative '实际替代检查' --execute`，然后跳过下面的 contracts 和 accept-contracts，直接各角色 plan。无需空契约、共享协作说明或前后端确认人；现有人工资料不删除，角色边界记入角色方案。QA、评审、依赖、自测和交付证据独立判断。仅无 HTTP 但仍有 Dubbo/MQ 等协议时继续原流程。恢复 `--contracts required` 后实际设计和确认，不能沿用配置变更前的通过回执。
+
 ## 2. 首次准备
 
 在已初始化 Codex 集成的目标项目根运行，先核实当前目录含 `.specify/`。安装方式和 ZIP / SHA256 分发见 [README](README.md)。本地源码安装及显式依赖安装：
@@ -53,7 +59,7 @@ TEAM_PROJECT_ROOT="$PWD"
 TEAM_ENTRY="$TEAM_PROJECT_ROOT/.specify/extensions/team/run.py"
 python3 --version
 specify version
-command -v codex
+command -v codex  # 仅默认 Codex 执行器需要
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" --help
 ```
 

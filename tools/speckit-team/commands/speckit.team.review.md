@@ -1,6 +1,6 @@
 ---
 description: Run the review stage for an identified Spec Kit team feature through its installed preview-first entry point.
-argument-hint: FEATURE [stage options] [--execute]
+argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py review --project-root . {ARGS}
 ---
@@ -35,3 +35,15 @@ $ARGUMENTS
 
 预览也会检查前置条件。缺参数时说明所需参数，不创建占位 feature、人员或完成证据。执行失败保留现场并报告，不自动重跑下一阶段或回滚文件。接口接受仍须有当前版本的真实确认及实际人员；QA 不适用仍须用户明确选择、实际理由和替代检查；implement 只执行已授权的角色与任务集合。
 
+
+## 当前 Qoder 会话执行
+
+若当前客户端为 Qoder，在上面的入口参数中追加 `--executor qoder`（预览也一样）；Codex 保持原有默认，不追加即可。根据用户明确的当前阶段要求或会话已有授权决定 `--execute`，不因用户只补充业务信息就撤销仍有效的执行授权，不要求重复 go/no-go。
+
+- `configure-gates`、`accept-contracts` 为本地操作，入口直接校验并记录，仍须真实适用性决定及实际确认人。
+- 其他阶段加 `--execute` 后，入口返回本轮执行编号和完整指令文件；这只表示准备就绪。完整读取该文件，在当前 Qoder 会话按其中的模板、环境上下文、角色和任务范围完成阶段；不启动 Codex，也不调用 `specify workflow run`。
+- 涉及原生 implement/converge/analyze 时，读取指令指定的本项目 Qoder 原生 Skill；缺失时报告安装缺口，不改用 Codex。
+- 阶段工作结束后，原样运行指令中的 `--finish <执行编号>` 命令，让入口核对本轮输入、保护范围、任务历史和结果并生成基线/回执。校验失败不能报告完成，不能手写这些记录。无法完成时使用本轮 `--cancel`，保留现场，不自动进入下一阶段。
+- 待完成执行期间，同一需求不能另开 Team 阶段；编号不可用于另一需求、角色或任务集合。只读评审仍只允许写本轮指定的评审正文和结果。
+
+当前需求如已显式登记 `contracts.status=not_applicable`，跳过共同契约设计及接口确认，可直接角色 plan。不存在的共享协作说明或契约不要求补空文件；完整需求、角色边界、治理、评审与适用验证仍执行。实际出现接口或跨边界协议变化时，先恢复契约适用性。
