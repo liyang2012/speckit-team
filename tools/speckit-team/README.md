@@ -1,19 +1,19 @@
 # Spec Kit Team 扩展
 
-扩展 ID 为 **team**，版本 **0.2.2**。要求 **Spec Kit >=1.2.2、Codex、POSIX、Python >=3.10**，当前验证目标为本机 Spec Kit 1.2.2 / Codex。其他集成、操作系统或后续版本须另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
+扩展 ID 为 **team**，版本 **0.3.0**。要求 **POSIX、Python >=3.10** 及 requirements.txt 中的依赖。安装使用 **Spec Kit >=1.2.2**；Codex 执行器需要 Spec Kit 和 Codex CLI，Qoder 当前会话执行不依赖这两个命令。当前兼容验证针对 Spec Kit 1.2.3；Qoder 的实际模型内容质量另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
 
-角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。扩展提供十个 Codex 命令，均调用本项目安装副本的 `run.py`，保留原生 Spec Kit 工作流和现有团队门禁。源码仍位于 `tools/speckit-team/`，旧 CLI 保留。私有 `workflow.yml` 按路径执行，不另外注册 workflow，不覆盖核心命令或公共 plan/tasks 模板。
+角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。扩展提供十个 Codex / Qoder 阶段入口，均调用本项目安装副本的 `run.py`，Codex 保留原生 Spec Kit 工作流，两种执行器共用现有团队门禁及结果校验。源码仍位于 `tools/speckit-team/`，旧 CLI 保留。私有 `workflow.yml` 按路径执行，不另外注册 workflow，不覆盖核心命令或公共 plan/tasks 模板。
 
 ## 安装、分发与更新
 
-在已初始化 Codex 集成的目标项目根运行。先核实它包含 `.specify/`；不要根据 feature 参数切换项目。本机源码安装：
+在已初始化 Spec Kit 并安装 Codex 或 Qoder 集成的目标项目根运行。先核实它包含 `.specify/`；不要根据 feature 参数切换项目。本机源码安装：
 
 ```bash
 specify extension add /实际源码目录/tools/speckit-team --dev
 python3 -m pip install -r .specify/extensions/team/requirements.txt
 ```
 
-`--dev` 复制包到 `.specify/extensions/team/`，Codex 生成 `.agents/skills/speckit-team-*/SKILL.md`；它不链接源码、不热加载。Python 依赖须在运行入口的同一解释器中显式安装，扩展安装不会安装 pip 依赖。清单中的工具声明不代替运行时检查。只读预览不会自动调用 AI；真实执行 AI 阶段还要求 `specify` 与 `codex` 可用。
+`--dev` 复制包到 `.specify/extensions/team/`，安装器按已安装集成生成 Codex `.agents/skills/speckit-team-*/SKILL.md` / Qoder `.qoder/skills/speckit-team-*/SKILL.md`；它不链接源码、不热加载。Python 依赖须在运行入口的同一解释器中显式安装，扩展安装不会安装 pip 依赖。清单中的工具声明不代替运行时检查。只读预览不会自动调用 AI；Codex 执行 AI 阶段要求 `specify` 与 `codex` 可用；Qoder 读取入口生成的指令并在当前会话执行。
 
 原生生成的命令可能优先选择项目 `.venv/bin/python`；以生成 Skill 中实际展开的解释器为准。若它与终端的 `python3` 不同，使用该解释器执行上面的依赖安装步骤。
 
@@ -35,9 +35,20 @@ specify extension remove team
 
 卸载由原生管理器删除安装包和生成命令，不删除源码、业务 feature 或历史证据。`--keep-config` 仅保留顶层 `*-config.yml` / `*-config.local.yml`；默认卸载将此类配置备份到 `.specify/extensions/.backup/team/`。不在安装目录保存独立人工资料。项目维护同步只处理已安装的 team，不因源码保留而重新安装。
 
-## 0.2.2 修复
+## 0.3.0 Qoder 与契约适用性
 
-原生 Python 入口缺少 OpenAPI 依赖时，优先复用目标项目已安装依赖的 `.venv-team/bin/python` 或 `.venv/bin/python`；可用 `SPECKIT_TEAM_PYTHON` 显式指定解释器。候选需通过依赖探测，不自动安装依赖；`python -S` 不自动切换，切换失败仍报出原缺依赖错误。源码、分发包与安装副本使用同一 Python 入口，无需另改命令模板为 shell。
+- 新增 `--executor qoder`：准备本轮指令和输入快照 → 当前 Qoder 会话执行 → `--finish <执行编号>` 共用结果校验。默认执行器仍为 `codex`，原有命令和 Workflow 调用保留。
+- Qoder 不启动另一个模型或 CLI。implement/converge/旧模式角色 review 读取本项目 `.qoder/skills/` 中对应原生 Skill；缺失即报告安装缺口，不退回 Codex。其余阶段直接复用 workflow.yml 的完整阶段提示和模板。
+- 同一需求待完成时，入口拒绝执行其他阶段；`--cancel <执行编号>` 释放当前执行，保留现场和历史，不登记成功。记录位于当前用户临时目录的 `speckit-team-<uid>/`，仅支持同机交回校验；系统清理临时目录后不能续用旧编号，应核对现场并重新准备。
+- 无接口或跨边界协议变化时，用户显式 `configure-gates --contracts not_applicable --contracts-reason ... --contracts-alternative ...`，跳过契约设计与接口确认，不要求空契约、coordination.md 或前后端确认人。角色边界在角色方案中说明；现有文件不删除，完整共享 spec 和适用性配置仍绑定基线及评审。
+- 仅配置 QA 时保留契约配置，仅配置契约时保留 QA；默认契约 required、QA required。恢复 `--contracts required` 后重新走实际设计/确认和后续门禁。无 HTTP 但存在 Dubbo/MQ 协议仍采用原契约流程。
+- 角色模板及结果协议保留；严格补充模板只调整契约适用性说明，角色/团队评审仍必需。变更的模板及角色指纹按原规则要求重新核对基线与评审，不批量修改历史需求或确认。
+
+## 0.2.2 入口授权调整
+
+- Codex 阶段命令可以复用明确且仍有效的会话授权，将自然语言执行要求转换为 `--execute`；只读或预览要求继续优先，不自动推进下一阶段。
+- CLI 保持默认预览；接口接受、QA 不适用、真实环境及 Git 操作仍分别遵循其授权与证据要求。模板、角色、运行状态机和回执协议不变。
+- 源码与安装副本由工作区维护入口的 `--check --check-team-source` 只读比较；差异通过原生安装器重装处理，不由同步器部署。
 
 ## 0.2.1 修复
 
@@ -60,12 +71,12 @@ team 更新不覆盖项目的 `.qoder/skills/qa-*` 和 QA 模板；QA Kit 更新
 | --- | --- | --- |
 | 产品 | PRD/来源、业务目标、范围、规则、验收标准；共享 `spec.md` | 交接确认的需求和未决事项；最终记录业务接受结论 |
 | 前端 | 共同设计接口；`frontend/plan.md`、`tasks.md`，页面、交互和验证证据 | 完成适用自测、代码审查，版本部署到约定测试环境且满足提测条件；继续负责缺陷修复 |
-| 后端 | 共同设计接口；`backend/plan.md`、`tasks.md`，服务、数据和验证证据 | 单元 mock 与接口 mock 实际通过，完成审查，版本部署并满足提测条件；继续负责缺陷修复 |
+| 后端 | 共同设计接口；`backend/plan.md`、`tasks.md`，服务、数据和验证证据 | 适用的单元 mock 与接口 mock 实际通过，完成审查，版本部署并满足提测条件；继续负责缺陷修复 |
 | QA | 提前检查可验收性；`qa/plan.md`、`tasks.md`、用例/脚本、执行结果和报告 | 对指定版本交付有证据的质量结论，列明缺陷、回归和未覆盖风险 |
 
 研发“自测完成”和“提测完成”分别判断；QA“报告已交付”“测试结束”和“测试通过”分别判断；产品及相关负责人决定业务接受和发布。进程退出成功、任务勾选或指纹一致均不能代替这些结论。
 
-**新需求默认严格门禁，QA 默认必需。** 纯文档、无对应验证职责等情况由调用者显式 `configure-gates --qa not_applicable --reason ... --alternative ...` 登记，不根据 QA 目录缺失自动裁剪。升级时一次性清单中的旧需求保留原流程，明确配置后迁移为严格模式；不自动增加真实环境测试门禁。性能、安全、兼容等验证按实际风险确定适用范围。
+**新需求默认严格门禁，契约和 QA 默认必需。** 纯文档、无对应验证职责等情况由调用者显式 `configure-gates --qa not_applicable --reason ... --alternative ...` 登记，不根据 QA 目录缺失自动裁剪。升级时一次性清单中的旧需求保留原流程，明确配置后迁移为严格模式；不自动增加真实环境测试门禁。性能、安全、兼容等验证按实际风险确定适用范围。
 
 接口确认后，前后端、QA 都读取同一共享需求和契约，独立设计；前端无需等待后端详细方案。角色提示不是文件权限沙箱，生成内容仍需审阅。同一需求保留本机串行锁，入口不自动启动多个 Agent。
 
@@ -109,7 +120,7 @@ specs/<实际需求>/
 
 HTTP 接口默认使用 [OpenAPI 3.1.0](https://spec.openapis.org/oas/v3.1.0.html) YAML；入口也支持已有 3.0/3.1 契约。`contracts/openapi.yaml` 维护请求、响应、字段、鉴权、错误和示例，README 引用定义，复杂业务规则继续维护在共享 spec。Dubbo、MQ 等采用对应协议文档；混合协议可以并存，不把非 HTTP 接口写成虚构 HTTP API。
 
-严格模式必须具有有效 OpenAPI，或明确的 `http-not-applicable.json`：`schema_version=1.0`、实际 `reason`、非空 `alternative_contracts`，后者引用 contracts 内真实非空的协议/协作约定文档。README、确认记录、门禁配置和声明自身不能充当替代契约。无 HTTP 声明与 OpenAPI 同时存在会拒绝；HTTP 不适用与 QA 不适用分别判断。旧模式未选择上述文件时仍兼容原 Markdown 契约；选择任一新格式后同样执行校验。新运行 contracts 阶段，两种模式都采用 YAML / 明确不适用的产物约定。
+契约 required 时，严格模式必须具有有效 OpenAPI，或明确的 `http-not-applicable.json`：`schema_version=1.0`、实际 `reason`、非空 `alternative_contracts`，后者引用 contracts 内真实非空的协议/协作约定文档。README、确认记录、门禁配置和声明自身不能充当替代契约。无 HTTP 声明与 OpenAPI 同时存在会拒绝；HTTP 不适用与 QA 不适用分别判断。旧模式未选择上述文件时仍兼容原 Markdown 契约；选择任一新格式后同样执行校验。新运行 contracts 阶段，两种模式都采用 YAML / 明确不适用的产物约定。
 
 入口在 contracts 执行成功后、实际确认前和后续读取当前确认回执时校验格式及本地引用。`$ref` 只允许 contracts 内 YAML/JSON 文件和 JSON Pointer；禁止远程 URI、目录逃逸和符号链接，不联网获取文件。JSON Schema 的 `$id`、`$anchor`、`$dynamicRef`、`$dynamicAnchor` 暂不支持，应改用普通本地 `$ref`。这些校验检查格式和关联，业务语义仍由共同设计、评审和实际人员确认负责。
 
@@ -131,7 +142,7 @@ Link 的 `operationRef` / `operationId` 限制为本契约真实声明的 paths�
 
 产品复用共享规格模板，不另外生成产品实现 plan/tasks。研发计划必须安排代码审查的时点、范围、执行者、检查项和 `verification/code-review.md` 落点，任务必须拆出审查；审查标准由目标项目 AGENTS / Constitution 指定，项目已有的 Java 等专项规则继续适用。QA 计划不机械套用 Java/DataX 实现、数据库建模和研发 mock 自测要求。
 
-团队 `plan/tasks` 是专用生成步骤，直接读取公共和对应角色模板，预览显示模板身份，基线记录模板版本与指纹。团队产物边界与目标项目 Constitution 一同检查；普通 Spec Kit feature 继续使用公共 overrides，团队角色方案与任务使用本目录的专用模板。`implement/converge` 继续采用原生 Skill 所需的 plan/tasks 协议；严格 `review` 使用专用提示并产出可校验报告，旧模式角色 `review` 保留原生 analyze。模板身份与扩展版本分开维护：`common/plan.md` 和 `common/coordination-plan.md` 为 0.4.2；`common/contracts.md`、`common/openapi.yaml` 保持 0.4.1；其余未变的原模板保持 0.3.0，严格补充、评审、协议 1.1 提测模板保留各自身份。扩展版本以 extension.yml 为唯一来源，当前为 0.2.2。首版通用化更新了公共/后端角色说明与后端方案模板，内容指纹变化会使对应旧基线或评审失效；未变模板不自动失效。
+团队 `plan/tasks` 是专用生成步骤，直接读取公共和对应角色模板，预览显示模板身份，基线记录模板版本与指纹。团队产物边界与目标项目 Constitution 一同检查；普通 Spec Kit feature 继续使用公共 overrides，团队角色方案与任务使用本目录的专用模板。`implement/converge` 继续采用原生 Skill 所需的 plan/tasks 协议；严格 `review` 使用专用提示并产出可校验报告，旧模式角色 `review` 保留原生 analyze。模板身份与扩展版本分开维护：`common/plan.md` 和 `common/coordination-plan.md` 为 0.4.2；`common/contracts.md`、`common/openapi.yaml` 保持 0.4.1；其余未变的原模板保持 0.3.0，严格补充、评审、协议 1.1 提测模板保留各自身份。扩展版本以 extension.yml 为唯一来源，当前为 0.3.0。严格补充模板为 0.4.1，增加契约适用性说明。首版通用化更新了公共/后端角色说明与后端方案模板，内容指纹变化会使对应旧基线或评审失效；未变模板不自动失效。
 
 模板升级不自动覆盖旧方案、任务编号、完成勾选、人工内容或历史证据。执行前检查现有产物，保留有效内容并协调差异。
 
@@ -149,9 +160,9 @@ python3 -B "$TEAM_ENTRY" contracts "$TEAM_FEATURE_DIR" --project-root "$TEAM_PRO
 
 源码旧入口 `python3 tools/speckit-team/run.py ... --project-root /实际项目根` 仍可用。项目根优先采用显式参数，再采用已有项目环境/当前目录发现；歧义或不能定位时拒绝，不从 feature 参数跳转项目。
 
-Codex 可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend` 等十个阶段 Skill；Skill 名称不是终端命令。扩展命令保留用户参数，只有显式带 `--execute` 才执行。
+Codex 可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend` 等十个阶段 Skill；Skill 名称不是终端命令。扩展命令保留用户参数；当前项目、feature、阶段和角色任务范围已有明确执行授权时，Codex 可以加入 `--execute`。只读、预览或评估请求不加入，授权不自动延伸到其他阶段。
 
-默认只预览，不写文件、不启动 AI；追加 `--execute` 才执行当前阶段。预览也检查前置条件，不能用空文件冒充已经完成的产物。AI 阶段需要终端可找到 `specify` 和 `codex`；OpenAPI 校验依赖见 [requirements.txt](requirements.txt)，由开发者在执行入口的 Python 环境中显式安装，缺失时入口明确拒绝且不会自动安装。Python 要求及安装方式见教程。
+终端 CLI 默认只预览，不写文件、不启动 AI；传入 `--execute` 才执行当前阶段。Codex 可根据上述有效授权传入该参数，不要求用户重复输入。预览也检查前置条件，不能用空文件冒充已经完成的产物。默认 Codex AI 阶段需要终端可找到 `specify` 和 `codex`；Qoder 使用下述当前会话执行协议；OpenAPI 校验依赖见 [requirements.txt](requirements.txt)，由开发者在执行入口的 Python 环境中显式安装，缺失时入口明确拒绝且不会自动安装。Python 要求及安装方式见教程。
 
 | 阶段 | 作用与边界 |
 | --- | --- |
@@ -167,6 +178,33 @@ Codex 可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-pl
 | `handoff FEATURE --role frontend/backend` | 根据实际版本和证据准备/核对提测记录；不承担部署 |
 | `report FEATURE --role qa` | 基于指定批次和版本的实际结果交付测试报告；不自动判定可发布 |
 
+### Qoder 当前会话用法
+
+在目标项目安装 Qoder 集成，并通过原生入口选择 Qoder 注册阶段 Skills。Spec Kit 1.2.3 安装扩展只为当前默认集成生成入口；同时保留 Codex 时按下面顺序恢复默认集成，两套入口均保留：
+
+```bash
+specify integration install qodercli
+specify integration use qodercli
+specify extension add /实际源码目录/tools/speckit-team --dev --force
+specify integration use codex  # 同时使用 Codex 时恢复；只用 Qoder 可省略
+```
+
+Qoder 使用生成的 `speckit-team-plan` 等 Skill。命令源会指导 Qoder 追加 `--executor qoder`；它完整读取执行指令，在当前会话完成该阶段，再调用指令给出的 `--finish`。已有明确会话授权可复用，不要求反复确认。终端也可显式调用：
+
+```bash
+python3 -B .specify/extensions/team/run.py plan specs/实际需求 --project-root . --role backend --executor qoder --execute
+```
+
+入口返回指令路径、执行编号和完成命令。尚未 finish 时仅为准备就绪；失败不登记基线或通过回执。严格 review 与 Codex 路径一样比较整个工作区、Git 状态和指定输出范围；不要在评审期间同时修改其他工作。两阶段快照是最终状态检查，不是权限隔离，也不能识别改写后又完全恢复的操作。
+
+完全不涉及接口或跨边界协议变化时，先显式配置（可以预览，追加 --execute 才记录）：
+
+```bash
+python3 -B .specify/extensions/team/run.py configure-gates specs/实际需求 --project-root . --contracts not_applicable --contracts-reason '本次仅调整内部逻辑，无接口或跨边界协议变化' --contracts-alternative '按实际影响检查调用方并执行适用的隔离测试' --execute
+```
+
+随后直接 plan。此配置不代表前后端或 QA 角色可省略；角色适用性沿用原有规则。纯无 HTTP 场景和完全无协议变化分别判断，不能因没写契约文件就自动跳过。
+
 具体提测/报告参数和证据字段见 [教程](TUTORIAL.md)。CLI 没有 `--role product`；产品通过共享 spec 与业务验收记录参与。每次只运行选定阶段，不自动进入下一阶段、不部署、不发布、不执行 Git 写操作。
 
 任务使用本地 `T001` 等编号，同行只允许一个 `负责人=当前角色`。同一编号可在不同角色文件中出现；严格模式的明确任务依赖写 `backend:T001` 等形式，同角色也带前缀。任务不是测试用例：QA 任务跟踪设计、准备、执行和交接，用例描述数据、步骤和预期，报告记录实际结果。
@@ -175,10 +213,10 @@ Codex 可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-pl
 
 | 检查点 | 严格模式行为 |
 | --- | --- |
-| 共享接口 | 必须有有效 OpenAPI 或明确无 HTTP 声明及真实替代契约；格式/引用失败不能登记或复用确认 |
+| 共享接口 | 默认必须有有效 OpenAPI 或明确无 HTTP 声明及真实替代契约；格式/引用失败不能登记或复用确认。用户明确登记 contracts not_applicable 时跳过设计和确认，其他门禁保留 |
 | 角色/团队评审 | 必查需求、契约、治理、任务依赖、交付责任；研发还检查提测映射。缺项、格式错误、未完成、输入变化或阻塞问题不能放行 |
 | 实施 | 当前角色和团队通过回执缺失或失效时拒绝；角色通过但团队未通过仍拒绝 |
-| QA 参与 | 默认要求 QA plan/tasks 和角色评审；明确不适用必须登记理由、替代检查并实际重新确认接口 |
+| QA 参与 | 默认要求 QA plan/tasks 和角色评审；明确不适用必须登记理由、替代检查；契约 required 时实际重新确认接口 |
 | 提测任务 | 依据已通过评审的范围映射计算前置任务集合，协议 1.1 的 task_ids 必须完全一致，任务全部完成且依赖有效 |
 | 报告 | 当前评审有效；environment 层再匹配当前提测版本/环境，mock 层不要求部署 |
 | 执行后保护 | 评审只写指定 Markdown/JSON；入口在实际执行后检查允许范围；越界改写不登记成功，不自动回滚 |
@@ -231,12 +269,12 @@ QA 报告绑定实际版本、环境和测试批次，说明范围、实际执�
 | --- | --- |
 | `contracts/approval.json` | 保存实际前后端评审人、时间、共享输入指纹；通过 `accept-contracts` 更新 |
 | 各角色 `spec.md` | 工具生成的共享需求引用入口，适配原生 Skill；业务正文仍读取根 spec |
-| `contracts/gates.json` / `.specify/team-gates/legacy-features.json` | 调用者 QA 适用性与固定旧需求列表；不用目录缺失推断免除 |
+| `contracts/gates.json` / `.specify/team-gates/legacy-features.json` | 调用者 QA/契约适用性与固定旧需求列表；不用目录缺失推断免除 |
 | 角色/团队评审报告与回执 | 本轮运行身份、当前输入指纹、检查和阻塞结果；AI只写报告，入口写回执 |
 | 各角色 `.team-baseline.json` | 记录共享输入、方案/任务对应关系及模板身份；不手改绕过检查 |
 | 提测和测试报告记录 | 将版本、批次与实际证据关联；具体位置及字段见教程 |
 
-接口指纹包含根 `spec.md`、入口选定的共享协作说明（新文件 `coordination.md`，兼容旧根 `plan.md`）和共享 `contracts/` 中除确认记录以外的文件，严格模式还包含 QA 适用性配置。共享文件的路径和内容参与绑定，手工改名也需要重新确认及协调后续基线；新增、删除、修改或排版变化都会使旧确认失效。日志与报告不要放进 `contracts/`。重新运行角色 plan 后必须协调该角色 tasks，即使最终方案文本相同。
+接口指纹包含根 `spec.md`、入口选定的共享协作说明（新文件 `coordination.md`，兼容旧根 `plan.md`）和共享 `contracts/` 中除确认记录以外的文件，严格模式还包含 QA 与契约适用性配置。契约 not_applicable 时允许缺少共享协作说明和协议文件，但现有共享文件及适用性配置仍参与绑定。共享文件的路径和内容参与绑定，手工改名也需要重新确认及协调后续基线；新增、删除、修改或排版变化都会使旧确认失效。日志与报告不要放进 `contracts/`。重新运行角色 plan 后必须协调该角色 tasks，即使最终方案文本相同。
 
 入口明确设置 `SPECIFY_INIT_DIR` 为工作区、`SPECIFY_FEATURE_DIRECTORY` 为当前角色执行目录、`SPECIFY_FEATURE_NO_PERSIST=1`，保护现有活动 feature 指针。它只协调本机入口运行，没有跨机器锁或文件权限隔离。失败后核对原生 `.specify/workflows/runs/` 状态与已写文件，再通过入口重跑阶段；当前未封装安全恢复上下文，不脱离入口直接 resume。
 
@@ -247,7 +285,7 @@ QA 报告绑定实际版本、环境和测试批次，说明范围、实际执�
 ## 配置与验证
 
 - [workflow.yml](workflow.yml)：阶段、角色上下文、模板加载与写入范围。
-- [run.py](run.py)：路径、基线、证据检查和执行入口；[gates.py](gates.py) 负责严格门禁与评审协议，[contracts.py](contracts.py) 负责离线 OpenAPI 与明确无 HTTP 契约校验。
+- [run.py](run.py)：路径、基线、证据检查和执行入口；[direct.py](direct.py) 负责 Qoder 当前会话执行的指令、快照与交回校验；[gates.py](gates.py) 负责严格门禁与评审协议，[contracts.py](contracts.py) 负责离线 OpenAPI 与明确无 HTTP 契约校验。
 - [roles/](roles/)：公共约定及产品、前端、后端、QA 的职责。
 - [templates/](templates/)：公共和角色专用产物模板。
 - [extension.yml](extension.yml) 与 [commands/](commands/)：原生扩展清单和十个薄入口；无自动 hooks/events。

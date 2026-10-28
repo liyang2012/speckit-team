@@ -49,6 +49,9 @@ QA_RESULTS_SPEC.loader.exec_module(qa_results)
 AUDIT_SPEC = importlib.util.spec_from_file_location("speckit_team_audit", TEAM_DIR / "audit.py")
 audit = importlib.util.module_from_spec(AUDIT_SPEC)
 AUDIT_SPEC.loader.exec_module(audit)
+DIRECT_SPEC = importlib.util.spec_from_file_location("speckit_team_direct", TEAM_DIR / "direct.py")
+direct_tools = importlib.util.module_from_spec(DIRECT_SPEC)
+DIRECT_SPEC.loader.exec_module(direct_tools)
 ENTRY = "<!-- speckit-team:shared-spec -->\n# 共享需求入口\n\n业务需求唯一来源：[共享 spec.md](../spec.md)。\n必须读取完整共享需求及 ../contracts/ 接口约定；本目录只处理当前角色范围。\n不得复制或另行定义业务规则，不得修改共享来源。\n"
 
 
@@ -78,44 +81,12 @@ def resolve_project_root(explicit=None):
     raise ValueError("无法定位项目根；请指定 --project-root，或从已初始化项目内运行")
 
 
-def check_runtime(project_root=None):
+def check_runtime():
     if sys.version_info < (3, 10):
         raise ValueError("speckit-team 扩展需要 Python >=3.10；请使用已安装依赖的解释器")
     if os.name != "posix" or fcntl is None:
         raise ValueError("speckit-team 首版仅支持 macOS/Linux（需要 POSIX 文件锁）")
-    try:
-        contract_tools._dependencies()
-    except ValueError:
-        # Only missing imports permit fallback; other validation errors remain errors.
-        error = sys.exc_info()[1]
-        if (not isinstance(error.__cause__, ImportError) or project_root is None
-                or sys.flags.no_site or os.environ.get("SPECKIT_TEAM_REEXEC") == "1"):
-            raise
-        root = Path(project_root)
-        configured = os.environ.get("SPECKIT_TEAM_PYTHON", "").strip()
-        candidates = ([Path(configured).expanduser()] if configured else
-                      [root / ".venv-team/bin/python", root / ".venv/bin/python"])
-        probe = ("import importlib.util; "
-                 "s=importlib.util.spec_from_file_location('runtime_contracts', "
-                 + repr(str(TEAM_DIR / "contracts.py")) + "); "
-                 "m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m._dependencies()")
-        for candidate in candidates:
-            candidate = candidate.absolute()
-            # Do not resolve symlinks: venv and system Python can share one binary.
-            if str(candidate) == os.path.abspath(sys.executable) or not candidate.is_file():
-                continue
-            try:
-                checked = subprocess.run([str(candidate), "-B", "-c", probe],
-                                         capture_output=True, timeout=15)
-            except (OSError, subprocess.TimeoutExpired):
-                continue
-            if checked.returncode != 0:
-                continue
-            os.environ["SPECKIT_TEAM_REEXEC"] = "1"
-            print(f"speckit-team 使用项目 Python：{candidate}", file=sys.stderr)
-            os.execv(str(candidate), [str(candidate), "-B", str(Path(__file__).absolute()), *sys.argv[1:]])
-            return
-        raise
+    contract_tools._dependencies()
 
 
 def safe_path(root, path):
@@ -284,10 +255,15 @@ def record_review_result(feature, role, context):
 
 
 def shared_fingerprint(feature):
-    files = [require_file(feature, "spec.md"), coordination_path(feature)]
+    files = [require_file(feature, "spec.md")]
+    skip = gate_config(feature).get("contracts", {}).get("status") == "not_applicable"
+    coordination = coordination_path(feature, required=not skip)
+    if coordination.is_file():
+        files.append(coordination)
     contracts = safe_path(feature, feature / "contracts")
-    require_file(feature, "contracts/README.md")
-    contract_tools.validate_contracts(feature, required=strict_gates(feature))
+    if not skip:
+        require_file(feature, "contracts/README.md")
+        contract_tools.validate_contracts(feature, required=strict_gates(feature))
     for path in sorted(contracts.rglob("*")):
         safe_path(feature, path)
         if path.is_file() and path != feature / RECEIPT:
@@ -809,6 +785,8 @@ def check_implementation_tasks(feature, role, selected, before):
 
 def accepted_fingerprint(feature):
     current = shared_fingerprint(feature)
+    if gate_config(feature).get("contracts", {}).get("status") == "not_applicable":
+        return current
     receipt = read_json(require_file(feature, RECEIPT))
     reviewers = receipt.get("reviewers", {})
     if (
@@ -882,6 +860,8 @@ def validate_scope(root, feature_arg, stage, role, task_ids):
         return feature
     config = gate_config(feature)
     strict = config["mode"] == "strict"
+    if stage in ("contracts", "accept-contracts") and config.get("contracts", {}).get("status") == "not_applicable":
+        raise ValueError("本需求已显式登记契约不适用，可直接角色 plan；涉及协议变化时先 configure-gates --contracts required")
     if strict and role == "qa" and config["qa"]["status"] != "required":
         raise ValueError("QA 已登记不适用，请先 configure-gates --qa required 再运行 QA 阶段")
     if stage == "contracts":
@@ -1023,6 +1003,110 @@ def parse_reviewers(values):
     return reviewers
 
 
+def begin_stage(root, feature, args, mode, context, command, coordination, *, direct=False):
+    if args.role != "team":
+        prepare_role(feature, args.role)
+    if context is not None:
+        context = review_context(feature, args.role)
+        command[-1] = f"review_context={json.dumps(context, ensure_ascii=False)}"
+        gates.start_review(feature, args.role, context)
+    shared_before = accepted_fingerprint(feature) if args.role != "team" else None
+    evidence_before = None
+    summary_before = None
+    tasks_before = task_history(feature, args.role) if args.stage in ("tasks", "converge") else None
+    tasks_text_before = require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8") if args.stage == "converge" else None
+    if args.stage in ("handoff", "report"):
+        evidence_before = handoff_fingerprint(feature, args.role) if args.stage == "handoff" else report_fingerprint(feature)
+        archive = archive_existing_summary(feature, args.role, args.stage)
+        if archive is not None:
+            print(f"已保存执行前汇总正文及已有回执原文：{archive.relative_to(feature)}；备份不代表当前版本通过。")
+        summary_before = summary_state(feature, args.role, args.stage, evidence_before)
+    protected_before = protected_fingerprint(root, feature, args.role, args.stage)
+    implementation_before = review_fingerprint(feature, args.role) if args.stage == "implement" and mode == "strict" else None
+    task_states_before = implementation_tasks(feature, args.role) if args.stage == "implement" else None
+    remaining_tasks = None
+    env = build_environment(root, feature, args.role)
+    review_before = None
+    review_outputs = ()
+    native_run_id = None
+    if args.stage == "review":
+        native_run_id = None if direct else uuid4().hex
+        if native_run_id is not None:
+            run_path = safe_path(root, root / ".specify/workflows/runs" / native_run_id)
+            if run_path.exists() or run_path.is_symlink():
+                raise ValueError("本轮原生运行目录已存在，拒绝覆盖历史")
+            env["SPECKIT_WORKFLOW_RUN_ID"] = native_run_id
+        if mode == "strict":
+            paths = gates.review_paths(feature, args.role)
+            review_outputs = (paths["markdown"], paths["result"])
+        review_before = audit.workspace_manifest(root)
+    return {
+        "remaining_tasks": remaining_tasks,
+        "shared_before": shared_before,
+        "evidence_before": evidence_before,
+        "summary_before": summary_before,
+        "tasks_before": tasks_before,
+        "tasks_text_before": tasks_text_before,
+        "protected_before": protected_before,
+        "implementation_before": implementation_before,
+        "task_states_before": task_states_before,
+        "review_before": review_before,
+        "review_outputs": review_outputs,
+        "native_run_id": native_run_id,
+        "coordination": str(coordination), "context": context, "mode": mode,
+    }, env
+
+
+def check_execution(root, feature, args, state):
+    if state["review_before"] is not None:
+        changes = audit.compare(state["review_before"], audit.workspace_manifest(root),
+                                allowed_paths=[Path(path) for path in state["review_outputs"]], native_run_id=state["native_run_id"])
+        if changes:
+            details = "; ".join(f"{item['path']} ({item['kind']})" for item in changes)
+            raise ValueError(f"评审执行期间检测到范围外变化：{details}；未登记成功，请审阅现场")
+    validate_feature_paths(feature)
+    if coordination_path(feature, required=False) != Path(state["coordination"]):
+        raise ValueError("执行期间共享协作说明路径被切换；未记录成功，请审阅实际变更")
+    if protected_fingerprint(root, feature, args.role, args.stage) != state["protected_before"]:
+        raise ValueError("受保护的共享文件、其他角色产物或活动 feature 指针被改动；未记录成功，请审阅实际变更")
+    if state["task_states_before"] is not None:
+        state["remaining_tasks"] = check_implementation_tasks(feature, args.role, set(args.tasks), state["task_states_before"])
+
+
+def finish_stage(root, feature, args, state, returncode):
+    if returncode == 0 and args.stage == "contracts":
+        contract_tools.validate_contracts(feature, required=True)
+        shared_fingerprint(feature)
+        print("共享契约已通过离线格式与引用校验；仍须实际人员审阅并 accept-contracts。")
+    if returncode == 0 and state["context"] is not None:
+        receipt = record_review_result(feature, args.role, state["context"])
+        print("一致性评审通过，已记录当前版本回执。" if receipt["passed"] else "评审有阻塞，已保留报告；实施尚未放行。")
+        return 0 if receipt["passed"] else 1
+    if returncode == 0 and args.role != "team":
+        if accepted_fingerprint(feature) != state["shared_before"]:
+            raise ValueError("执行期间共享输入已变化，未更新角色基线；请重新核对并运行该阶段")
+        if state["implementation_before"] is not None and review_fingerprint(feature, args.role) != state["implementation_before"]:
+            raise ValueError("实施阶段改动了已评审任务定义或方案；未登记成功，请先协调并重新 review")
+        if state["remaining_tasks"] is not None:
+            if state["remaining_tasks"]:
+                print(f"工作流已完成；所选任务尚未全部完成：{', '.join(state['remaining_tasks'])}。", flush=True)
+            else:
+                print("本轮所选任务已全部标记完成；实际验证与交付仍按对应证据判断。", flush=True)
+        if state["tasks_before"] is not None:
+            preserve_task_history(feature, args.role, state["tasks_before"])
+            if state["mode"] == "strict":
+                gates.parse_tasks(feature, args.role)
+        if state["tasks_text_before"] is not None and not require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8").startswith(state["tasks_text_before"]):
+            raise ValueError("converge 必须追加缺口，不能重写既有任务或人工内容")
+        record_baseline(feature, args.role, args.stage)
+        if state["evidence_before"] is not None:
+            output_after, _ = summary_state(feature, args.role, args.stage, state["evidence_before"])
+            if output_after == state["summary_before"][0] and not state["summary_before"][1]:
+                raise ValueError("旧汇总未按当前输入更新，不能为新版本记录完成")
+            record_evidence_result(feature, args.role, args.stage, state["evidence_before"])
+    return returncode
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=STAGES)
@@ -1034,23 +1118,41 @@ def main():
     parser.add_argument("--qa", choices=("required", "not_applicable"))
     parser.add_argument("--reason", default="")
     parser.add_argument("--alternative", default="")
+    parser.add_argument("--contracts", choices=("required", "not_applicable"),
+                        help="仅 configure-gates：无接口或跨边界协议变化时显式登记不适用")
+    parser.add_argument("--contracts-reason", default="")
+    parser.add_argument("--contracts-alternative", default="")
+    parser.add_argument("--executor", choices=("codex", "qoder"), default="codex",
+                        help="codex 保留原生派发；qoder 由当前会话执行并交回入口校验")
+    parser.add_argument("--finish", help="校验并完成当前 Qoder 执行编号")
+    parser.add_argument("--cancel", help="终止当前 Qoder 执行编号，保留现场且不登记成功")
     parser.add_argument("--execute", action="store_true", help="实际执行；默认只预览")
     args = parser.parse_args()
     try:
+        check_runtime()
         root = resolve_project_root(args.project_root)
-        check_runtime(root)
+        if args.finish or args.cancel:
+            if args.executor != "qoder" or not args.execute or (args.finish and args.cancel):
+                raise ValueError("--finish/--cancel 须配合 --executor qoder --execute，且二选一")
+            return direct_tools.complete(root, args,
+                                         check_execution=check_execution, finish_stage=finish_stage,
+                                         validate_scope=validate_scope, template_identity=feature_template_identity)
         feature = validate_scope(root, args.feature, args.stage, args.role, args.tasks)
         if args.reviewer and args.stage != "accept-contracts":
             raise ValueError("只有 accept-contracts 接受评审人参数")
         if args.stage == "configure-gates":
-            if not args.qa:
-                raise ValueError("configure-gates 必须显式指定 --qa required/not_applicable")
+            if not args.qa and not args.contracts:
+                raise ValueError("configure-gates 必须显式指定 --qa 或 --contracts")
+            if args.contracts == "not_applicable" and (not args.contracts_reason.strip() or not args.contracts_alternative.strip()):
+                raise ValueError("契约不适用必须提供 --contracts-reason 和 --contracts-alternative")
+            if args.contracts != "not_applicable" and (args.contracts_reason or args.contracts_alternative):
+                raise ValueError("契约不适用理由和替代检查仅用于 --contracts not_applicable")
             if args.qa == "not_applicable" and (not args.reason.strip() or not args.alternative.strip()):
                 raise ValueError("QA 不适用必须提供 --reason 和 --alternative")
             if args.qa == "required" and (args.reason or args.alternative):
                 raise ValueError("QA required 不接受不适用理由或替代检查")
-        elif args.qa or args.reason or args.alternative:
-            raise ValueError("只有 configure-gates 接受 QA 适用性参数")
+        elif args.qa or args.reason or args.alternative or args.contracts or args.contracts_reason or args.contracts_alternative:
+            raise ValueError("只有 configure-gates 接受 QA/契约适用性参数")
         reviewers = parse_reviewers(args.reviewer) if args.stage == "accept-contracts" else {}
         mode = gate_config(feature)["mode"] if args.stage != "configure-gates" else "strict"
         context = review_context(feature, args.role) if args.stage == "review" and mode == "strict" else None
@@ -1061,11 +1163,19 @@ def main():
         if args.stage == "implement":
             selected_rows = [m[0] for m in gates.TASK_LINE.finditer(require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8")) if m[4] in args.tasks]
         asset_context = project_assets.context(feature, args.stage, args.role, TEAM_DIR, task_rows=selected_rows)
+        contract_config = gate_config(feature).get("contracts", {})
+        if contract_config.get("status") == "not_applicable":
+            asset_context += ("\n本需求契约适用性已由用户显式登记为 not_applicable："
+                              + json.dumps(contract_config, ensure_ascii=False)
+                              + "。跳过契约设计及接口确认；无需创建 coordination.md、contracts/README 或占位协议。"
+                              "不存在的共享协作说明/契约/确认无需读取；完整共享 spec、实际适用角色、治理、"
+                              "任务依赖、评审、自测及结果校验继续执行。角色方案说明本角色边界和协作责任。"
+                              "发现实际接口或跨边界协议变化时，先反馈并恢复契约 required，再继续依赖工作。")
         # Keep baseline identity stable while recording the exact selected payload.
         dispatch_identity = dict(identity)
         if asset_context:
             dispatch_identity["dispatched_project_context_sha256"] = hashlib.sha256(asset_context.encode()).hexdigest()
-    except ValueError as error:
+    except (ValueError, OSError) as error:
         parser.error(str(error))
     workflow = TEAM_DIR / "workflow.yml"
     command = [
@@ -1086,37 +1196,40 @@ def main():
     print(f"门禁模式：{mode}", flush=True)
     if identity["sources"]:
         print(f"模板：{', '.join(identity['sources'])}；版本：{identity['version']}；SHA256：{identity['sha256']}", flush=True)
-    if asset_context:
+    if project_assets.load(feature) is not None:
         print(f"项目技能/模板：{root / project_assets.CONFIG}；适配版本：{PROJECT_ADAPTER_VERSION}", flush=True)
     if not args.execute:
-        print("仅预览，未写文件或调用 AI；追加 --execute 执行。")
+        print(f"仅预览，执行器={args.executor}，未写文件或调用 AI；追加 --execute 执行。")
         if args.stage == "accept-contracts":
             print(f"将记录接口确认：{reviewers}")
         elif args.stage == "configure-gates":
-            print(f"将启用严格门禁，QA={args.qa}；未修改旧产物。")
+            print(f"将启用严格门禁，QA={args.qa or '保留当前配置'}，契约={args.contracts or '保留当前配置'}；未修改旧产物。")
+        elif args.executor == "qoder":
+            print("实际执行时由入口生成完整阶段指令，当前 Qoder 会话执行后通过 --finish 校验；不启动 Codex 或 specify workflow。")
         else:
             # Keep previews readable; the actual argv contains the complete template.
             print(shlex.join(command[:16]))
             print("实际调度会传入上述角色模板的完整正文及身份。")
         return 0
-    if args.stage not in ("accept-contracts", "configure-gates") and (shutil.which("specify") is None or shutil.which("codex") is None):
+    if args.executor == "codex" and args.stage not in ("accept-contracts", "configure-gates") and (shutil.which("specify") is None or shutil.which("codex") is None):
         parser.error("实际执行需要 PATH 中存在 specify 和 codex")
-    lock_dir = Path(tempfile.gettempdir()) / f"speckit-team-{os.getuid()}"
-    lock_dir.mkdir(mode=0o700, exist_ok=True)
-    lock_name = hashlib.sha256(str(feature).encode()).hexdigest()
+    lock_dir, lock_name = direct_tools.storage(feature)
     with (lock_dir / f"{lock_name}.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             parser.error("同一需求已有本机协作阶段运行")
         try:
+            direct_tools.ensure_idle(root, feature)
             # Re-check after acquiring the lock to avoid stale preflight decisions.
             validate_scope(root, args.feature, args.stage, args.role, args.tasks)
             if coordination_path(feature, required=False) != coordination:
                 raise ValueError("获取执行锁前共享协作说明路径发生变化，请重新预览并执行")
             if args.stage == "configure-gates":
-                gates.configure_gates(root, feature, args.qa, args.reason, args.alternative)
-                print("已登记严格门禁与 QA 适用性；配置变化后须重新确认接口和核对角色方案。")
+                gates.configure_gates(root, feature, args.qa, args.reason, args.alternative,
+                                      contracts=args.contracts, contracts_reason=args.contracts_reason,
+                                      contracts_alternative=args.contracts_alternative)
+                print("已登记严格门禁与适用性；契约 required 时须实际确认，后续角色方案及评审绑定当前配置。")
                 return 0
             if gate_config(feature)["mode"] != mode or feature_template_identity(feature, args.stage, args.role) != identity:
                 raise ValueError("获取执行锁前门禁配置或模板发生变化，请重新预览并执行")
@@ -1126,88 +1239,18 @@ def main():
                 write_json(feature / RECEIPT, record)
                 print("已记录指定人员对当前需求、协作说明和接口版本的确认；未调用 AI。")
                 return 0
-            if args.role != "team":
-                prepare_role(feature, args.role)
-            if context is not None:
-                context = review_context(feature, args.role)
-                command[-1] = f"review_context={json.dumps(context, ensure_ascii=False)}"
-                gates.start_review(feature, args.role, context)
-            shared_before = accepted_fingerprint(feature) if args.role != "team" else None
-            evidence_before = None
-            summary_before = None
-            tasks_before = task_history(feature, args.role) if args.stage in ("tasks", "converge") else None
-            tasks_text_before = require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8") if args.stage == "converge" else None
-            if args.stage in ("handoff", "report"):
-                evidence_before = handoff_fingerprint(feature, args.role) if args.stage == "handoff" else report_fingerprint(feature)
-                archive = archive_existing_summary(feature, args.role, args.stage)
-                if archive is not None:
-                    print(f"已保存执行前汇总正文及已有回执原文：{archive.relative_to(feature)}；备份不代表当前版本通过。")
-                summary_before = summary_state(feature, args.role, args.stage, evidence_before)
-            protected_before = protected_fingerprint(root, feature, args.role, args.stage)
-            implementation_before = review_fingerprint(feature, args.role) if args.stage == "implement" and mode == "strict" else None
-            task_states_before = implementation_tasks(feature, args.role) if args.stage == "implement" else None
-            remaining_tasks = None
-            env = build_environment(root, feature, args.role)
-            review_before = None
-            review_outputs = ()
-            native_run_id = None
-            if args.stage == "review":
-                native_run_id = uuid4().hex
-                run_path = safe_path(root, root / ".specify/workflows/runs" / native_run_id)
-                if run_path.exists() or run_path.is_symlink():
-                    raise ValueError("本轮原生运行目录已存在，拒绝覆盖历史")
-                env["SPECKIT_WORKFLOW_RUN_ID"] = native_run_id
-                if mode == "strict":
-                    paths = gates.review_paths(feature, args.role)
-                    review_outputs = (paths["markdown"], paths["result"])
-                review_before = audit.workspace_manifest(root)
+            if args.executor == "qoder":
+                direct_tools.render_request(command, root)
+            state, env = begin_stage(root, feature, args, mode, context, command, coordination,
+                                     direct=args.executor == "qoder")
+            if args.executor == "qoder":
+                direct_tools.prepare(root, feature, args, state, command, env, identity)
+                return 0
             try:
                 result = dispatch_workflow(command, cwd=root, env=env)
             finally:
-                if review_before is not None:
-                    changes = audit.compare(review_before, audit.workspace_manifest(root),
-                                            allowed_paths=review_outputs, native_run_id=native_run_id)
-                    if changes:
-                        details = "; ".join(f"{item['path']} ({item['kind']})" for item in changes)
-                        raise ValueError(f"评审执行期间检测到范围外变化：{details}；未登记成功，请审阅现场")
-                validate_feature_paths(feature)
-                if coordination_path(feature, required=False) != coordination:
-                    raise ValueError("执行期间共享协作说明路径被切换；未记录成功，请审阅实际变更")
-                if protected_fingerprint(root, feature, args.role, args.stage) != protected_before:
-                    raise ValueError("受保护的共享文件、其他角色产物或活动 feature 指针被改动；未记录成功，请审阅实际变更")
-                if task_states_before is not None:
-                    remaining_tasks = check_implementation_tasks(feature, args.role, set(args.tasks), task_states_before)
-            if result.returncode == 0 and args.stage == "contracts":
-                contract_tools.validate_contracts(feature, required=True)
-                shared_fingerprint(feature)
-                print("共享契约已通过离线格式与引用校验；仍须实际人员审阅并 accept-contracts。")
-            if result.returncode == 0 and context is not None:
-                receipt = record_review_result(feature, args.role, context)
-                print("一致性评审通过，已记录当前版本回执。" if receipt["passed"] else "评审有阻塞，已保留报告；实施尚未放行。")
-                return 0 if receipt["passed"] else 1
-            if result.returncode == 0 and args.role != "team":
-                if accepted_fingerprint(feature) != shared_before:
-                    raise ValueError("执行期间共享输入已变化，未更新角色基线；请重新核对并运行该阶段")
-                if implementation_before is not None and review_fingerprint(feature, args.role) != implementation_before:
-                    raise ValueError("实施阶段改动了已评审任务定义或方案；未登记成功，请先协调并重新 review")
-                if remaining_tasks is not None:
-                    if remaining_tasks:
-                        print(f"工作流已完成；所选任务尚未全部完成：{', '.join(remaining_tasks)}。", flush=True)
-                    else:
-                        print("本轮所选任务已全部标记完成；实际验证与交付仍按对应证据判断。", flush=True)
-                if tasks_before is not None:
-                    preserve_task_history(feature, args.role, tasks_before)
-                    if mode == "strict":
-                        gates.parse_tasks(feature, args.role)
-                if tasks_text_before is not None and not require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8").startswith(tasks_text_before):
-                    raise ValueError("converge 必须追加缺口，不能重写既有任务或人工内容")
-                record_baseline(feature, args.role, args.stage)
-                if evidence_before is not None:
-                    output_after, _ = summary_state(feature, args.role, args.stage, evidence_before)
-                    if output_after == summary_before[0] and not summary_before[1]:
-                        raise ValueError("旧汇总未按当前输入更新，不能为新版本记录完成")
-                    record_evidence_result(feature, args.role, args.stage, evidence_before)
-            return result.returncode
+                check_execution(root, feature, args, state)
+            return finish_stage(root, feature, args, state, result.returncode)
         except (ValueError, OSError) as error:
             parser.error(str(error))
 

@@ -15,7 +15,7 @@ import zipfile
 SOURCE = Path(__file__).resolve().parent
 FILES = (
     "extension.yml", ".extensionignore", "run.py", "gates.py", "contracts.py", "audit.py",
-    "project_assets.py", "qa_results.py", "qa-results-protocol.md",
+    "project_assets.py", "qa_results.py", "direct.py", "qa-results-protocol.md",
     "workflow.yml", "requirements.txt", "README.md", "TUTORIAL.md",
 )
 DIRECTORIES = ("commands", "roles", "templates", "compatibility")

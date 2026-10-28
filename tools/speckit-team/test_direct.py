@@ -1,0 +1,315 @@
+"""Exercise current-session execution with no Codex/specify process or real data."""
+
+import contextlib
+import hashlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from test_gates import StrictFixture, runner, workflow_inputs
+
+
+class QoderFixture(StrictFixture):
+    def setUp(self):
+        super().setUp()
+        self.sessions = tempfile.TemporaryDirectory(prefix="team-qoder-session-test-")
+        self.addCleanup(self.sessions.cleanup)
+        directory = Path(self.sessions.name)
+        self.storage_patch = patch.object(runner.direct_tools, "storage", side_effect=lambda feature: (
+            directory, hashlib.sha256(str(feature).encode()).hexdigest()))
+        self.storage_patch.start()
+        self.addCleanup(self.storage_patch.stop)
+
+    def invoke_direct(self, stage="plan", role="backend", extra=(), execute=True):
+        argv = ["run.py", stage, str(self.feature), "--project-root", str(self.root),
+                "--role", role, "--executor", "qoder", *extra]
+        if execute:
+            argv.append("--execute")
+        output = io.StringIO()
+        with patch("sys.argv", argv), patch.object(runner.shutil, "which", return_value=None), \
+                patch.object(runner, "dispatch_workflow") as dispatch, \
+                contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+            try:
+                result = runner.main()
+            except SystemExit as error:
+                result = error.code
+        dispatch.assert_not_called()
+        return result, output.getvalue()
+
+    def pending(self):
+        directory, key = runner.direct_tools.storage(self.feature)
+        pending = runner.read_json(directory / f"{key}.pending.json")
+        run_id = pending["run_id"]
+        return runner.read_json(directory / f"{key}-{run_id}.json")
+
+    def finish(self, record, **kwargs):
+        return self.invoke_direct(record["stage"], record["role"],
+                                  extra=(*(("--tasks", *record["tasks"]) if record["tasks"] else ()),
+                                         "--finish", record["run_id"], *kwargs.get("extra", ())))
+
+
+class DirectTests(QoderFixture):
+    def test_preview_has_no_writes_or_cli_dependency(self):
+        before = runner.audit.workspace_manifest(self.root)
+        code, output = self.invoke_direct(execute=False)
+        self.assertEqual(code, 0, output)
+        self.assertIn("执行器=qoder", output)
+        self.assertNotIn("specify workflow run", output)
+        self.assertEqual(before, runner.audit.workspace_manifest(self.root))
+        self.assertEqual(list(Path(self.sessions.name).iterdir()), [])
+
+    def test_plan_current_session_finishes_through_real_baseline_checks(self):
+        code, output = self.invoke_direct()
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        directory, key = runner.direct_tools.storage(self.feature)
+        request = (directory / f"{key}-{record['run_id']}.md").read_text()
+        self.assertIn(runner.compose_template("plan", "backend", "strict", self.feature), request)
+        self.assertIn("SPECIFY_FEATURE_NO_PERSIST=1", request)
+        self.assertNotIn("{{ inputs.", request)
+        self.write("backend/plan.md", "# Current Qoder plan\nSIMULATION ONLY")
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+        baseline = runner.read_json(self.feature / "backend/.team-baseline.json")
+        self.assertEqual(baseline["plan"], runner.digest(self.feature / "backend/plan.md"))
+        self.assertNotIn("tasks_plan", baseline)
+        code, _ = self.finish(record)
+        self.assertNotEqual(code, 0)  # completion is single-use
+
+    def test_pending_execution_blocks_other_stages_and_scope_mismatch(self):
+        self.assertEqual(self.invoke_direct()[0], 0)
+        record = self.pending()
+        self.assertNotEqual(self.invoke_direct()[0], 0)
+        self.assertNotEqual(self.invoke_direct(role="frontend", extra=("--finish", record["run_id"]))[0], 0)
+        self.assertEqual(self.pending()["run_id"], record["run_id"])
+        code, output = self.invoke_direct(extra=("--cancel", record["run_id"]))
+        self.assertEqual(code, 0, output)
+        self.assertEqual(self.invoke_direct()[0], 0)
+        self.invoke_direct(extra=("--cancel", self.pending()["run_id"]))
+
+    def test_shared_change_rejected_without_baseline_overwrite(self):
+        before = (self.feature / "backend/.team-baseline.json").read_bytes()
+        self.assertEqual(self.invoke_direct()[0], 0)
+        record = self.pending()
+        self.write("spec.md", "changed shared input")
+        self.assertNotEqual(self.finish(record)[0], 0)
+        self.assertEqual(before, (self.feature / "backend/.team-baseline.json").read_bytes())
+
+    def test_strict_review_generates_current_receipt(self):
+        code, output = self.invoke_direct("review")
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        context = record["state"]["context"]
+        paths = self.review_paths("backend")
+        paths["markdown"].write_text("# SIMULATION ONLY current Qoder review")
+        paths["result"].write_text(json.dumps(self.review_result(context, "backend")))
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+        self.assertTrue(runner.current_review(self.feature, "backend")["passed"])
+
+    def test_review_rejects_outside_write(self):
+        self.assertEqual(self.invoke_direct("review")[0], 0)
+        record = self.pending()
+        self.write_root("unexpected.py", "outside review scope")
+        code, output = self.finish(record)
+        self.assertNotEqual(code, 0)
+        self.assertIn("范围外变化", output)
+        self.assertFalse(self.review_paths("backend")["receipt"].exists())
+
+    def test_finish_rejects_modified_session_state(self):
+        self.assertEqual(self.invoke_direct()[0], 0)
+        record = self.pending()
+        directory, key = runner.direct_tools.storage(self.feature)
+        path = directory / f"{key}-{record['run_id']}.json"
+        original = path.read_bytes()
+        record["state"]["protected_before"] = {}
+        path.write_text(json.dumps(record))
+        self.assertNotEqual(self.finish(record)[0], 0)
+        path.write_bytes(original)
+        self.assertEqual(self.invoke_direct(extra=("--cancel", record["run_id"]))[0], 0)
+
+    def test_missing_native_qoder_skill_does_not_fall_back_to_codex(self):
+        code, output = self.invoke_direct("converge")
+        self.assertNotEqual(code, 0)
+        self.assertIn("Qoder 原生阶段 Skill 缺失", output)
+
+    def test_nested_workflow_rendering_selects_native_qoder_skill(self):
+        native = self.root / ".qoder/skills/speckit-converge/SKILL.md"
+        native.parent.mkdir(parents=True)
+        native.write_text("# SIMULATION ONLY native skill")
+        self.assertEqual(self.invoke_direct("converge")[0], 0)
+        record = self.pending()
+        text = (Path(self.sessions.name) / next(
+            p.name for p in Path(self.sessions.name).glob("*.md"))).read_text()
+        self.assertIn(str(native), text)
+        self.write("backend/tasks.md", (self.feature / "backend/tasks.md").read_text() +
+                   "\n- [ ] T007 负责人=backend；SIMULATION ONLY appended gap\n")
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+
+
+    def install_native(self, name):
+        path = self.root / f".qoder/skills/speckit-{name}/SKILL.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# SIMULATION ONLY native Qoder skill")
+
+    def test_tasks_cannot_erase_existing_completed_history(self):
+        self.mark("backend", "T001")
+        self.assertEqual(self.invoke_direct("tasks")[0], 0)
+        record = self.pending()
+        before = (self.feature / "backend/tasks.md").read_text()
+        self.write("backend/tasks.md", before.replace("- [x] T001", "- [ ] T001"))
+        code, output = self.finish(record)
+        self.assertNotEqual(code, 0)
+        self.assertIn("完成记录被覆盖", output)
+
+    def test_implementation_selected_task_only(self):
+        self.install_native("implement")
+        self.approve()
+        code, output = self.invoke_direct("implement", extra=("--tasks", "T001"))
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        self.mark("backend", "T001")
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+        self.assertIn("所选任务已全部标记完成", output)
+        self.assertFalse(runner.implementation_tasks(self.feature, "backend")["states"][1][1])
+
+    def test_implementation_rejects_unselected_checkbox(self):
+        self.install_native("implement")
+        self.approve()
+        self.assertEqual(self.invoke_direct("implement", extra=("--tasks", "T001"))[0], 0)
+        record = self.pending()
+        self.mark("backend", "T002")
+        code, output = self.finish(record)
+        self.assertNotEqual(code, 0)
+        self.assertIn("未选任务", output)
+
+    def test_handoff_and_report_reuse_summary_checks_and_archive_history(self):
+        self.approve()
+        self.mark("backend", "T001", "T002", "T003")
+        self.write_json("backend/verification/handoff.json", self.handoff_record())
+        self.write("backend/verification/handoff.md", "# SIMULATION ONLY original human summary")
+        code, output = self.invoke_direct("handoff")
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        self.write("backend/verification/handoff.md", "# SIMULATION ONLY current handoff")
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+        runner.current_handoff(self.feature, "backend")
+        self.assertTrue(runner.read_json(self.feature / "backend/verification/handoff-receipt.json")["handoff_completed"])
+        self.assertTrue(list((self.feature / "backend/verification/history/summary-attempts").rglob("handoff.md")))
+        self.write_json("qa/verification/test-results.json", self.report_record())
+        code, output = self.invoke_direct("report", "qa")
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        self.write("qa/verification/test-report.md", "# SIMULATION ONLY current mock report")
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+        self.assertTrue(runner.read_json(self.feature / "qa/verification/test-report.json")["report_delivered"])
+
+    def test_rendering_does_not_evaluate_nested_template_tokens_in_data(self):
+        command = ["specify", "workflow", "run", "unused"]
+        for name, value in {"stage": "plan", "feature_dir": str(self.feature), "role": "backend",
+                            "execution_dir": str(self.feature / "backend"), "gate_mode": "strict",
+                            "coordination_file": str(self.feature / "coordination.md"),
+                            "project_context": "literal {{ inputs.role }}", "template_identity": "{}",
+                            "template_content": "literal {{ inputs.feature_dir }}"}.items():
+            command += ["-i", name + "=" + value]
+        request = runner.direct_tools.render_request(command, self.root)
+        self.assertIn("literal {{ inputs.role }}", request)
+        self.assertIn("literal {{ inputs.feature_dir }}", request)
+
+
+class ContractApplicabilityTests(QoderFixture):
+    def configure(self, *extra):
+        return self.invoke_direct("configure-gates", "team", extra=extra)
+
+    def not_applicable(self):
+        code, output = self.configure("--contracts", "not_applicable", "--contracts-reason",
+                                      "SIMULATION ONLY no interface or protocol changes",
+                                      "--contracts-alternative", "SIMULATION ONLY unit and caller checks")
+        self.assertEqual(code, 0, output)
+
+    def test_no_contract_feature_plans_without_coordination_or_confirmation(self):
+        self.not_applicable()
+        for path in (self.feature / "contracts").iterdir():
+            if path.name != "gates.json":
+                path.unlink()
+        (self.feature / "coordination.md").unlink()
+        self.assertEqual(self.invoke_direct()[0], 0)
+        record = self.pending()
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+        self.assertFalse((self.feature / runner.RECEIPT).exists())
+        self.assertFalse((self.feature / "contracts/openapi.yaml").exists())
+        with self.assertRaises(ValueError):
+            runner.validate_scope(self.root, str(self.feature), "implement", "backend", ["T001"])
+
+    def test_no_contract_feature_keeps_role_and_team_reviews_before_implementation(self):
+        self.not_applicable()
+        for path in (self.feature / "contracts").iterdir():
+            if path.name != "gates.json":
+                path.unlink()
+        (self.feature / "coordination.md").unlink()
+        native = self.root / ".qoder/skills/speckit-implement/SKILL.md"
+        native.parent.mkdir(parents=True)
+        native.write_text("# SIMULATION ONLY native Qoder skill")
+        for role in ("frontend", "backend", "qa"):
+            self.prepare(role)
+        code, _ = self.invoke_direct("implement", extra=("--tasks", "T001"))
+        self.assertNotEqual(code, 0)
+        for role in ("frontend", "backend", "qa", "team"):
+            code, output = self.invoke_direct("review", role)
+            self.assertEqual(code, 0, output)
+            record = self.pending()
+            context = record["state"]["context"]
+            result = self.review_result(context, role if role != "team" else "qa")
+            result["role"] = role
+            paths = self.review_paths(role)
+            paths["markdown"].write_text("# SIMULATION ONLY no-contract review")
+            paths["result"].write_text(json.dumps(result))
+            code, output = self.finish(record)
+            self.assertEqual(code, 0, output)
+        code, output = self.invoke_direct("implement", extra=("--tasks", "T001"))
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        self.mark("backend", "T001")
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+        self.assertFalse((self.feature / runner.RECEIPT).exists())
+        self.assertFalse((self.feature / "coordination.md").exists())
+
+    def test_no_contract_mode_requires_explicit_reason_and_alternative(self):
+        self.assertNotEqual(self.configure("--contracts", "not_applicable")[0], 0)
+        self.assertNotIn("contracts", runner.gate_config(self.feature))
+
+    def test_qa_and_contract_updates_preserve_each_other(self):
+        self.configure("--qa", "not_applicable", "--reason", "no QA responsibility",
+                       "--alternative", "unit checks")
+        self.not_applicable()
+        self.assertEqual(runner.gate_config(self.feature)["qa"]["status"], "not_applicable")
+        self.configure("--qa", "required")
+        self.assertEqual(runner.gate_config(self.feature)["contracts"]["status"], "not_applicable")
+
+    def test_restoring_contract_requirement_requires_real_confirmation(self):
+        self.not_applicable()
+        (self.feature / runner.RECEIPT).unlink()
+        code, output = self.configure("--contracts", "required")
+        self.assertEqual(code, 0, output)
+        self.assertNotEqual(self.invoke_direct()[0], 0)
+
+    def test_not_applicable_does_not_fabricate_or_accept_reviewers(self):
+        self.not_applicable()
+        before = (self.feature / runner.RECEIPT).read_bytes()
+        code, _ = self.invoke_direct("accept-contracts", "team", extra=(
+            "--reviewer", "frontend=Fixture", "--reviewer", "backend=Fixture"))
+        self.assertNotEqual(code, 0)
+        self.assertEqual(before, (self.feature / runner.RECEIPT).read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

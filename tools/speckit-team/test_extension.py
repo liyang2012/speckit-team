@@ -76,7 +76,7 @@ class PackageTests(unittest.TestCase):
     def test_manifest_exposes_ten_namespaced_stages_without_global_overrides(self):
         manifest = yaml.safe_load((SOURCE / "extension.yml").read_text())
         self.assertEqual(manifest["extension"]["id"], "team")
-        self.assertEqual(manifest["extension"]["version"], "0.2.2")
+        self.assertEqual(manifest["extension"]["version"], "0.3.0")
         self.assertEqual(manifest["requires"]["speckit_version"], ">=1.2.2")
         self.assertEqual({item["name"] for item in manifest["provides"]["commands"]},
                          {"speckit.team." + stage for stage in STAGES})
@@ -172,7 +172,7 @@ class NativeExtensionTests(unittest.TestCase):
 
     def test_native_install_renders_all_ten_skills_and_preserves_core_state(self):
         registry = json.loads((self.root / ".specify/extensions/.registry").read_text())
-        self.assertEqual(registry["extensions"]["team"]["version"], "0.2.2")
+        self.assertEqual(registry["extensions"]["team"]["version"], "0.3.0")
         self.assertEqual(set(registry["extensions"]["team"]["registered_commands"]["codex"]),
                          {"speckit.team." + stage for stage in STAGES})
         for stage in STAGES:
@@ -309,6 +309,34 @@ class NativeExtensionTests(unittest.TestCase):
         after = {path.relative_to(self.feature).as_posix(): path.read_bytes()
                  for path in self.feature.rglob("*") if path.is_file()}
         self.assertEqual(before, after)
+        self.assertEqual(self.calls(), [])
+        self.assert_protected()
+
+
+    def test_qoder_install_and_direct_plan_without_codex_or_specify_on_path(self):
+        self.process([SPECIFY, "integration", "install", "qodercli"])
+        self.process([SPECIFY, "extension", "add", str(SOURCE), "--dev", "--force"])
+        self.process([SPECIFY, "integration", "use", "qodercli"])
+        self.process([SPECIFY, "integration", "use", "codex"])
+        skill = self.root / ".qoder/skills/speckit-team-plan/SKILL.md"
+        self.assertTrue(skill.is_file())
+        self.assertIn("--executor qoder", skill.read_text())
+        for stage in STAGES:
+            self.assertTrue((self.root / f".qoder/skills/speckit-team-{stage}/SKILL.md").is_file())
+        env = dict(self.env, PATH="")
+        command = [sys.executable, "-B", str(self.installed / "run.py")]
+        self.process([*command, "configure-gates", "specs/001-simulation", "--project-root", str(self.root),
+                      "--contracts", "not_applicable", "--contracts-reason", "No protocol changes in fixture",
+                      "--contracts-alternative", "Isolated fixture checks", "--execute"], env=env)
+        result = self.process([*command, "plan", "specs/001-simulation", "--project-root", str(self.root),
+                               "--role", "backend", "--executor", "qoder", "--execute"], env=env)
+        run_id = re.search(r"Qoder 执行已准备，尚未完成：([a-f0-9]{32})", result.stdout)[1]
+        self.write("specs/001-simulation/backend/plan.md", "# SIMULATION ONLY Qoder backend plan")
+        self.write("specs/001-simulation/backend/governance.json", json.dumps({
+            "schema_version": "1.0", "repositories": [], "no_repository_reason": "SIMULATION ONLY fixture"}))
+        self.process([*command, "plan", "specs/001-simulation", "--project-root", str(self.root),
+                      "--role", "backend", "--executor", "qoder", "--execute", "--finish", run_id], env=env)
+        self.assertTrue((self.feature / "backend/.team-baseline.json").is_file())
         self.assertEqual(self.calls(), [])
         self.assert_protected()
 
