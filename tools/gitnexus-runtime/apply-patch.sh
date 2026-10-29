@@ -153,14 +153,22 @@ patch_state() {
     return
   fi
 
-  # Recognize the complete, known pre-frontend release before accepting its
-  # upgrade. Arbitrary partial hunks still fail without writing anything.
+  # Recognize complete known releases before accepting a same-file upgrade.
+  # Arbitrary partial hunks still fail without writing anything.
+  local plus_legacy="$SCRIPT_DIR/patches/legacy/gitnexus@${GITNEXUS_VERSION}-before-mybatis-plus.patch"
+  local plus_upgrade="$SCRIPT_DIR/patches/gitnexus@${GITNEXUS_VERSION}-mybatis-plus-upgrade.patch"
+  if [ -f "$plus_legacy" ] && [ -f "$plus_upgrade" ] &&
+    (cd "$root" && git apply --reverse --check "$plus_legacy" >/dev/null 2>&1) &&
+    (cd "$root" && git apply --check "$plus_upgrade" >/dev/null 2>&1); then
+    printf 'upgrade-mybatis-plus\n'
+    return
+  fi
   local legacy_patch="$SCRIPT_DIR/patches/legacy/gitnexus@${GITNEXUS_VERSION}-before-frontend-http.patch"
   local upgrade_patch="$SCRIPT_DIR/patches/gitnexus@${GITNEXUS_VERSION}-frontend-http-upgrade.patch"
   if [ -f "$legacy_patch" ] && [ -f "$upgrade_patch" ] &&
     (cd "$root" && git apply --reverse --check "$legacy_patch" >/dev/null 2>&1) &&
     (cd "$root" && git apply --check "$upgrade_patch" >/dev/null 2>&1); then
-    printf 'upgrade\n'
+    printf 'upgrade-frontend-http\n'
     return
   fi
 
@@ -300,7 +308,7 @@ case "$STATE" in
     verify_patch "$GITNEXUS_ROOT_RESOLVED" "$PATCH_FILE"
     printf '补丁已经应用，无需重复修改。\n'
     ;;
-  applicable|upgrade)
+  applicable|upgrade-mybatis-plus|upgrade-frontend-http)
     if $CHECK_ONLY; then
       printf '补丁尚未全部应用，可以安全补齐；已应用的文件会跳过。\n'
       exit 2
@@ -311,8 +319,8 @@ case "$STATE" in
       printf '备份文件：%s\n' "$BACKUP_FILE"
     fi
 
-    if [ "$STATE" = upgrade ]; then
-      UPGRADE_PATCH="$SCRIPT_DIR/patches/gitnexus@${GITNEXUS_VERSION}-frontend-http-upgrade.patch"
+    if [[ "$STATE" == upgrade-* ]]; then
+      UPGRADE_PATCH="$SCRIPT_DIR/patches/gitnexus@${GITNEXUS_VERSION}-${STATE#upgrade-}-upgrade.patch"
       (cd "$GITNEXUS_ROOT_RESOLVED" && git apply --check "$UPGRADE_PATCH") ||
         fail "旧版升级补丁存在冲突，未写入补丁"
       (cd "$GITNEXUS_ROOT_RESOLVED" && git apply "$UPGRADE_PATCH")

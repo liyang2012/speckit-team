@@ -3,7 +3,7 @@
 该目录只负责给当前机器已经安装的 GitNexus 应用 `item-domain` 定制补丁，
 不安装 GitNexus，不固定 pnpm，也不提供 GitNexus 启动包装器。
 
-`1.6.12` 补丁包含 Dubbo、Kafka、RocketMQ、RabbitMQ、DataX、MyBatis 和 XXL-Job extractor
+`1.6.12` 补丁包含 Dubbo、Kafka、RocketMQ、RabbitMQ、DataX、MyBatis（含 MyBatis Plus 通用 CRUD）和 XXL-Job extractor
 扩展，以及 JavaScript、TypeScript、Vue Options API 的同名调用关系修复。
 还包含 Vue/Nuxt 前端 HTTP 请求来源、对象成员、路径拼接与函数 UID 提取；
 索引和 group 使用同一解析模块。需要网关改写或后端有歧义的请求只保留候选，
@@ -27,6 +27,61 @@ tools/gitnexus-runtime/apply-patch.sh
 5. 应用补丁，并执行反向补丁检查和 JavaScript 语法检查。
 
 重复执行是安全的；补丁已经存在时不会再次修改文件。
+
+## MyBatis Plus 表关系（1.6.12）
+
+维护源码位于 `../gitnexus-patches/enhanced-extractors/mybatis-plus.js`，由既有
+`MyBatisExtractor` 在 group 提取阶段调用。它复用 `custom::datax::table::<表名>`
+契约：查询作为 consumer，写入作为 provider，`saveOrUpdate` / `saveOrUpdateBatch`
+同时记录读写。每条关系绑定到**实际调用 CRUD 的 Java 方法**，附带实体、接收者类型、
+CRUD 方法名和调用行；不是为外部依赖制造虚拟 Mapper 方法。
+
+支持范围：
+
+- 本仓源码内的 `BaseMapper<T>`、`IService<T>`、`ServiceImpl<M,T>`，以及能确定实体的
+  本地泛型继承；通过全限定名、显式 import 或无歧义的通配 import 识别框架类型。
+- Mapper 常用方法：`insert`、`update`、`updateById`、`delete`、`deleteById`、
+  `deleteBatchIds`、`deleteByMap`，以及 `selectById`、`selectBatchIds`、`selectByMap`、
+  `selectOne`、`selectCount`、`selectList`、`selectPage`、`selectMaps`、`selectMapsPage`、`selectObjs`。
+- Service 常用方法：`save`、`saveBatch`、`saveOrUpdate`、`saveOrUpdateBatch`，
+  `update`、`updateById`、`updateBatchById`，`remove`、`removeById`、`removeByIds`、`removeByMap`，
+  以及 `getById`、`listByIds`、`listByMap`、`getOne`、`getMap`、`getObj`、`count`、
+  `list`、`page`、`listMaps`、`listObjs`、`pageMaps`。方法集合核对了本机缓存的官方 3.4.2 源码。
+- 类型明确的字段、参数、局部变量，以及 ServiceImpl 的隐式调用、`this`、
+  `baseMapper`、`this.baseMapper`、`getBaseMapper()`；保留局部、循环、catch、lambda 遮蔽。
+- 实体使用官方 `@TableName("表名")` 或 `@TableName(value="表名")` 的显式字面量；
+  表名按既有 XML/DataX 契约去 schema、转小写。`keepGlobalPrefix=true` 或无法静态确定时跳过。
+- 自定义同名方法和 XML 覆盖优先：不再假定它们执行 Plus 默认 CRUD；XML 沿用原提取方式。
+- 使用真实图谱的文件、方法名和 0 基起始行解析调用方 UID；重载分别绑定。
+  图谱没有对应方法时保留空 UID，不制造节点。group 去重仅为新增 Plus 契约扩展到方法和操作，
+  保留同一文件的不同 CRUD 入口，其他契约保持原去重规则。
+
+边界：不推测缺失 `@TableName` 时的命名策略或全局前缀，不解析注解常量、外部 JAR
+中的自定义泛型基类、嵌套/匿名类、构造器中的调用、显式 super 调用及方法引用，不还原 Wrapper 条件、链式 Wrapper、
+动态 SQL、字段映射、逻辑删除 SQL 或运行时拦截器改写。自定义同名重载按方法名保守排除。
+本阶段记录的是静态表访问关系，不是实际执行 SQL、物理删除或跨数据库隔离的运行证明。
+解析错误、读取失败和超过 GitNexus 现有文件大小限制会打印跳过警告，不静默当作完整覆盖。
+
+完整补丁同时支持官方基线安装、已有前端 HTTP 补丁升级、前端 HTTP 之前的旧补丁升级和重复执行。
+升级所需的 `patches/legacy/gitnexus@1.6.12-before-mybatis-plus.patch`、
+`patches/gitnexus@1.6.12-mybatis-plus-upgrade.patch` 和前端升级文件须随整个目录复制。
+未知冲突仍拒绝写入。旧版本补丁没有新增 Plus 能力。
+
+应用后重新连接 GitNexus MCP，使新进程加载运行时。**替换运行时不会更新已保存的 group 契约**；
+经用户明确要求后，执行 `gitnexus group sync item-domain --exact-only --verbose` 生成新表关系。
+仅此提取器变化不需要重建单仓基础索引；若调用方源码超出已有索引基准，UID 可能为空，
+基础索引刷新仍须按工作区授权及统一脚本处理。
+
+回归（`GITNEXUS_ROOT` 指向隔离测试安装或待验证安装）：
+
+```bash
+GITNEXUS_ROOT=/path/to/gitnexus node tools/gitnexus-patches/enhanced-extractors/test-mybatis-plus.mjs
+GITNEXUS_ROOT=/path/to/gitnexus node tools/gitnexus-patches/enhanced-extractors/test-enhanced-extractors.mjs
+GITNEXUS_ROOT=/path/to/gitnexus node tools/gitnexus-runtime/test-apply-patch.mjs
+```
+
+Plus 回归包含真实 Java 索引管线及临时 LadybugDB 的调用方绑定，临时文件和数据库会清理；
+安装回归在临时副本验证检查只读、备份、完整性、幂等和冲突拒绝，不修改提供的安装目录。
 
 ## 指定安装目录
 

@@ -1,0 +1,3086 @@
+diff --git a/dist/cli/ai-context.js b/dist/cli/ai-context.js
+--- a/dist/cli/ai-context.js
++++ b/dist/cli/ai-context.js
+@@ -106,59 +106,32 @@
+ | --- | --- |
+ ${tableBody}`
+         : '';
+-    // Docs reference the project-local runner `gitnexus analyze` writes (#1945):
+-    // a single, CLI-neutral, machine-independent command (no per-machine churn,
+-    // #1706) that auto-selects the available runner at call time. Kept terse to
+-    // stay under the CLAUDE.md block token budget (#856); the cli skill carries the
+-    // full bootstrap + npm-11 fallback (`node.target is null` npx install crash).
+-    const runner = `node ${runnerPath}`;
+-    // Bootstrap names every install-free one-shot rather than the one this machine
+-    // resolves to: the block is committed, so a host-specific command would make
+-    // two contributors on different package managers rewrite it at each other on
+-    // every analyze (the per-machine churn of #1706). `bunx` is listed because a
+-    // bun-only machine has no npm, npx or pnpm at all, and the npx-only note left
+-    // it with a bootstrap command it could not run.
+-    const bootstrapNote = `No \`${runnerPath}\` yet? Bootstrap with \`npx\`, \`bunx\`, or \`pnpm dlx\` — ` +
+-        'e.g. `bunx gitnexus@latest analyze` (npm 11 npx crash; #1939).';
+-    // This block is injected into every user's repo and its total size is capped
+-    // by test (ai-context.test.ts, #856) — a new bullet or clause has to be paid
+-    // for by trimming an existing one.
+-    //
+-    // The detect_changes bullet carries the degraded-result rule (#2915): a run
+-    // that sets `partial` (a graph query failed) or `truncated` (the changed-symbol
+-    // listing was capped) is not the pre-commit gate passing, and `partial` pairs
+-    // routinely with changed_count:0 — the exact shape that printed "No changes
+-    // detected." and exited 0 on a broken analysis. Same reasoning as the
+-    // `risk: UNKNOWN` bullet below: the tool could not answer, so its zero is not
+-    // an all-clear.
++    // Use the installed, repository-approved CLI. Instruction updates must not
++    // bootstrap a different analyzer or change the repository's index layout.
++    const runner = 'gitnexus';
+     return `${GITNEXUS_START_MARKER}
+ # GitNexus — Code Intelligence
+ 
+ This project is indexed by GitNexus as **${projectName}**${noStats ? '' : ` (${stats.nodes || 0} symbols, ${stats.edges || 0} relationships, ${stats.processes || 0} execution flows)`}.
+ 
+-> Index stale? Run \`${runner} analyze --index-only\` from the project root — it auto-selects an available runner. ${bootstrapNote}
+-
+-## Always Do
+-
+-- **MUST run impact before editing.** Use \`impact({target: "symbolName", direction: "upstream"})\` or \`${runner} impact "symbolName" --direction upstream --repo .\`; report callers, processes, and risk. Never substitute grep for graph analysis.${hasPdg
+-        ? ` For unified PDG impact, add \`mode: "pdg"\` with optional \`line: <N>\` — it returns statement-level \`affectedStatements\` over CDG + REACHING_DEF and inter-procedural symbols in \`interproceduralByDepth\`/\`byDepth\`; no-layer/degraded PDG results are UNKNOWN-risk notes (\`--pdg\` layer). CLI equivalent: \`${runner} impact "symbolName" --direction upstream --mode pdg --line <N> --repo .\`.`
++> For index maintenance, use the repository's documented installed CLI and storage settings. Java repositories use \`gitnexus analyze --pdg\`; configuration repositories may require \`--index-only\`. Do not bootstrap another version just because an index is stale.
++
++## Task-scoped graph checks
++
++- Before changing business behavior, shared interfaces, or cross-module calls, use \`impact({target: "symbolName", direction: "upstream"})\` for the relevant symbols and review current source. Documentation, comments, formatting, and known-file local reads do not require graph analysis.${hasPdg
++        ? ' Use PDG impact only when the question depends on control or data dependencies; degraded or missing layers remain unresolved evidence.'
+         : ''}
+-- **MUST analyze graph changes before committing.** Use \`detect_changes({scope: "all"})\` (MCP) or \`${runner} detect-changes --scope all --repo .\` (CLI fallback). \`partial: true\` or \`truncated: true\` is not a clean check — a zero means unseen, not unaffected; re-run it. For regression review: \`detect_changes({scope: "compare", base_ref: ${JSON.stringify(markdownSafeBranch(defaultBranch))}})\` or \`${runner} detect-changes --scope compare --base-ref ${JSON.stringify(markdownSafeBranch(defaultBranch))} --repo .\`.
+-- MUST warn on HIGH/CRITICAL \`risk\` pre-edit; never use \`riskSharedAxes\` to waive a HIGH/CRITICAL \`risk\` warning. Compare File/symbol: MCP File omits axes; Graph-RAG expands File.
+-- **MUST treat \`risk: UNKNOWN\` as unresolved, not as low.** An empty caller set is not evidence the symbol is unused — it can also mean the callers are not resolvable by the index (plain-object property access, dynamic dispatch, cross-language calls). \`impact\` pairs \`UNKNOWN\` with a \`riskNote\` saying so. Confirm with a text search before treating the symbol as safe to change or delete; do not proceed on the strength of a zero.
+-- **MUST use \`query({search_query: "concept"})\` for concepts/flows, \`context({name: "symbolName"})\` for a named symbol, or \`impact\` for blast radius, on read-only callers, dependencies, imports, or execution flow.** Graph first; text search only for empty/\`UNKNOWN\`/literals.${hasSpringActuator
++- After relationship-affecting edits, check the relevant diff with \`detect_changes\`; use \`scope: "staged"\` for an authorized commit or \`scope: "compare"\` with the requested base for a comparison. Reuse results for unchanged inputs; do not inspect unrelated user edits merely to satisfy a checklist. This instruction does not authorize a commit.
++- \`partial\`, \`truncated\`, empty results, and \`risk: UNKNOWN\` are not proof of safety. Narrow, split, or paginate an incomplete query instead of repeating it unchanged. If the same limitation persists, verify affected callers and contracts in current source, run necessary focused checks, and report the graph limitation. An unresolved concrete business or safety risk still blocks the affected change.
++- Explain HIGH/CRITICAL \`risk\` before the affected edit; do not waive it using \`riskSharedAxes\`. Ask only when the finding introduces an unapproved scope, sensitive operation, or unresolved decision; reuse an existing decision for the same risk and scope.
++- Use \`query\` / \`context\` for cross-symbol or cross-repository relationships. Known paths, literal values, imports, and local implementations can be read directly. Repository-specific contract tracing requirements still apply.${hasSpringActuator
+         ? '\n- Spring Actuator runtime evidence is enabled. A Route is authoritative only when `runtimeConfirmed === true`; `runtimeSource` is provenance and may also describe conflicts. Snapshot values are never persisted.'
+         : ''}
+-- For security review, \`explain({target: "fileOrSymbol"})\` lists taint findings (source→sink flows; needs \`analyze --pdg\`).${hasPdg
+-        ? `\n- For control/data dependence, \`pdg_query({mode: "controls", target: "fileOrSymbol"})\` answers "under what condition does X run?" (CDG, incl. guard clauses) and \`pdg_query({mode: "flows", target, variable})\` traces "where does variable Y flow?" (REACHING_DEF). \`--pdg\` layer.`
++- For security questions, \`explain({target: "fileOrSymbol"})\` lists modeled taint paths; an empty result is not a security clearance.${hasPdg
++        ? '\n- For control/data questions, use `pdg_query({mode: "controls", target})` or `pdg_query({mode: "flows", target, variable})` and verify the relevant source.'
+         : ''}
+-
+-## Never Do
+-
+-- NEVER edit a function, class, or method before MCP/CLI impact analysis.
+-- NEVER ignore HIGH or CRITICAL risk warnings from impact analysis, and never read \`UNKNOWN\` as an all-clear — it means the walk could not answer, which is the one verdict that requires confirming by other means.
+-- NEVER rename symbols with find-and-replace — use \`rename\` which understands the call graph.
+-- NEVER commit before MCP/CLI graph change analysis.
++- For renames, use symbol-aware tooling where supported and inspect the resulting callers and diff; do not rely on an unchecked textual replacement.
++- Combine related edits before refreshing the index. Refresh earlier only when the next conclusion depends on graph relationships changed since the last check. Read only the processes and skills relevant to the current task.
+ 
+ ## Resources
+ 
+@@ -172,7 +145,7 @@
+ ${groupNames && groupNames.length > 0
+         ? `## Cross-Repo Groups
+ 
+-This repository is listed under GitNexus **group(s): ${groupNames.join(', ')}** (see \`~/.gitnexus/groups/\`). For cross-repo analysis, use MCP tools \`impact\`, \`query\`, and \`context\` with \`repo\` set to \`@<groupName>\` or \`@<groupName>/<memberPath>\` (paths match keys in that group’s \`group.yaml\`). Use \`group_list\` / \`group_sync\` for membership and sync. From the project root: \`${runner} group list\`, \`${runner} group sync <name>\`, \`${runner} group impact <name> --target <symbol> --repo <group-path>\` (the \`${runnerPath}\` path is repo-root-relative).
++This repository is listed under GitNexus **group(s): ${groupNames.join(', ')}** (see \`~/.gitnexus/groups/\`). For cross-repo analysis, use MCP tools \`impact\`, \`query\`, and \`context\` with \`repo\` set to \`@<groupName>\` or \`@<groupName>/<memberPath>\` (paths match keys in that group’s \`group.yaml\`). Use \`group_list\` / \`group_sync\` for membership and sync. From the project root: \`${runner} group list\`, \`${runner} group sync <name>\`, \`${runner} group impact <name> --target <symbol> --repo <group-path>\`. Follow the repository's sync scope and index-maintenance rules.
+ 
+ `
+         : ''}${skillsTable
+diff --git a/dist/core/group/config-parser.js b/dist/core/group/config-parser.js
+--- a/dist/core/group/config-parser.js
++++ b/dist/core/group/config-parser.js
+@@ -25,9 +25,11 @@
+     graphql: false,
+     grpc: true,
+     thrift: true,
++    dubbo: false,
+     topics: true,
+     includes: false,
+     workspace_deps: false,
++    datax: false,
+ };
+ const DEFAULT_MATCHING = {
+     exclude_links_paths: [],
+diff --git a/dist/core/group/extractors/datax-extractor.d.ts b/dist/core/group/extractors/datax-extractor.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/datax-extractor.d.ts
+@@ -0,0 +1,13 @@
++import type { ContractExtractor, CypherExecutor } from '../contract-extractor.js';
++import type { ExtractedContract, RepoHandle } from '../types.js';
++
++export declare class DataXExtractor implements ContractExtractor {
++    type: 'custom';
++    canExtract(repo: RepoHandle): Promise<boolean>;
++    extract(
++        dbExecutor: CypherExecutor | null,
++        repoPath: string,
++        repo: RepoHandle
++    ): Promise<ExtractedContract[]>;
++    private loadServiceDatasources;
++}
+diff --git a/dist/core/group/extractors/datax-extractor.js b/dist/core/group/extractors/datax-extractor.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/datax-extractor.js
+@@ -0,0 +1,780 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import { createRequire } from 'node:module';
++import { glob } from 'glob';
++import { createIgnoreFilter } from '../../../config/ignore-service.js';
++import { normalizeHttpPath } from './http-route-extractor.js';
++
++const require = createRequire(import.meta.url);
++const yaml = require('js-yaml');
++
++const MODES = ['initdata', 'realtime'];
++const REPO_GLOB = '**/*Repo.yml';
++const SCHEMA_GLOB = '**/*Schema*.yml';
++const PRODUCTION_DATASOURCE = 'DataSource-public-product.yml';
++
++function normalizePath(value) {
++    return String(value || '').replace(/\\/g, '/');
++}
++
++function normalizeTableName(value) {
++    return String(value || '')
++        .trim()
++        .replace(/^[`"\[]+|[`"\]]+$/g, '')
++        .replace(/\s+/g, '')
++        .toLowerCase();
++}
++
++function normalizeTopic(value) {
++    return String(value || '').trim();
++}
++
++function readReference(value, prefix) {
++    const raw = String(value || '').trim();
++    return raw.startsWith(prefix) ? raw.slice(prefix.length).trim() : '';
++}
++
++function stripSqlNoise(sql) {
++    const input = String(sql || '');
++    let output = '';
++    let state = 'normal';
++    for (let i = 0; i < input.length; i += 1) {
++        const ch = input[i];
++        const next = input[i + 1];
++        if (state === 'line-comment') {
++            if (ch === '\n') {
++                state = 'normal';
++                output += '\n';
++            }
++            else {
++                output += ' ';
++            }
++            continue;
++        }
++        if (state === 'block-comment') {
++            if (ch === '*' && next === '/') {
++                output += '  ';
++                i += 1;
++                state = 'normal';
++            }
++            else {
++                output += ch === '\n' ? '\n' : ' ';
++            }
++            continue;
++        }
++        if (state === 'single-quote') {
++            if (ch === "'" && next === "'") {
++                output += '  ';
++                i += 1;
++            }
++            else if (ch === "'") {
++                output += ' ';
++                state = 'normal';
++            }
++            else {
++                output += ch === '\n' ? '\n' : ' ';
++            }
++            continue;
++        }
++        if (ch === '-' && next === '-') {
++            output += '  ';
++            i += 1;
++            state = 'line-comment';
++            continue;
++        }
++        if (ch === '/' && next === '*') {
++            output += '  ';
++            i += 1;
++            state = 'block-comment';
++            continue;
++        }
++        if (ch === "'") {
++            output += ' ';
++            state = 'single-quote';
++            continue;
++        }
++        output += ch;
++    }
++    return output;
++}
++
++function extractSqlTables(sql) {
++    const clean = stripSqlNoise(sql);
++    const readTables = new Set();
++    const writeTables = new Map();
++    const tableToken = '([`"\\[]?[A-Za-z_][\\w$#]*(?:\\s*\\.\\s*[`"\\[]?[A-Za-z_][\\w$#]*[`"\\]]?)*[`"\\]]?)';
++    const readPattern = new RegExp(`\\b(?:from|join)\\s+${tableToken}`, 'gi');
++    const writePattern = new RegExp(`\\b(insert\\s+into|replace\\s+into|merge\\s+into|update|delete\\s+from)\\s+${tableToken}`, 'gi');
++    let match;
++    while ((match = readPattern.exec(clean)) !== null) {
++        const table = normalizeTableName(match[1]);
++        if (table && !table.startsWith('#{'))
++            readTables.add(table);
++    }
++    while ((match = writePattern.exec(clean)) !== null) {
++        const operation = String(match[1] || '').toLowerCase().replace(/\s+/g, ' ');
++        const table = normalizeTableName(match[2]);
++        if (table && !table.startsWith('#{'))
++            writeTables.set(table, operation === 'delete from' ? 'delete' : 'normal');
++    }
++    return {
++        readTables: [...readTables],
++        writeTables: [...writeTables].map(([tableName, event]) => ({ tableName, event })),
++    };
++}
++
++function tabNormalize(content) {
++    return content.replace(/^(\t+)/gm, (tabs) => '  '.repeat(tabs.length));
++}
++
++async function parseYamlFile(filePath) {
++    const content = await fs.readFile(filePath, 'utf8');
++    try {
++        return {
++            value: yaml.load(content, { schema: yaml.JSON_SCHEMA }) || {},
++            parseMode: 'strict',
++        };
++    }
++    catch (strictError) {
++        if (!/tab characters must not be used in indentation/i.test(String(strictError?.message || ''))) {
++            throw strictError;
++        }
++        const normalized = tabNormalize(content);
++        return {
++            value: yaml.load(normalized, { schema: yaml.JSON_SCHEMA }) || {},
++            parseMode: 'tab_normalized',
++        };
++    }
++}
++
++function httpPathFromUrl(value) {
++    const raw = String(value || '').trim();
++    if (!raw)
++        return '';
++    let path = '';
++    try {
++        path = normalizeHttpPath(new URL(raw).pathname || '/');
++    }
++    catch {
++        const withoutHost = raw.replace(/^https?:\/\/[^/]+/i, '');
++        path = withoutHost.startsWith('/') ? normalizeHttpPath(withoutHost) : '';
++    }
++    const gatewayMatch = path.match(/^\/[^/]+\/api\/(.+)$/);
++    return gatewayMatch ? normalizeHttpPath(`/${gatewayMatch[1]}`) : path;
++}
++
++function makeUid(repoPath, filePath, name, stage, ordinal) {
++    return `datax::${repoPath}::${normalizePath(filePath)}::${name}::${stage}::${ordinal}`;
++}
++
++function makeContract({
++    contractId,
++    type,
++    role,
++    repoPath,
++    filePath,
++    symbolName,
++    stage,
++    ordinal,
++    confidence = 0.95,
++    meta = {},
++}) {
++    return {
++        contractId,
++        type,
++        role,
++        symbolUid: makeUid(repoPath, filePath, symbolName, stage, ordinal),
++        symbolRef: { filePath: normalizePath(filePath), name: symbolName },
++        symbolName,
++        confidence,
++        meta: {
++            extractionStrategy: 'datax_yaml',
++            ...meta,
++        },
++    };
++}
++
++function repoContractId(repoPath, mode, sqlId) {
++    return `custom::datax::repo::${repoPath}::${mode}::${sqlId}`;
++}
++
++function tableContractId(tableName) {
++    return `custom::datax::table::${normalizeTableName(tableName)}`;
++}
++
++function unresolvedServiceContractId(repoPath, mode, datasourceName) {
++    return `custom::datax::service::${repoPath}::${mode}::${datasourceName}`;
++}
++
++function repoRefContract({
++    contracts,
++    repoPath,
++    mode,
++    filePath,
++    schemaName,
++    stage,
++    ordinal,
++    repoValue,
++    datasource,
++    parseMode,
++    event = 'normal',
++    sourceTable,
++}) {
++    const sqlId = readReference(repoValue, 'sql@');
++    if (!sqlId)
++        return;
++    contracts.push(makeContract({
++        contractId: repoContractId(repoPath, mode, sqlId),
++        type: 'custom',
++        role: 'consumer',
++        repoPath,
++        filePath,
++        symbolName: schemaName,
++        stage,
++        ordinal,
++        meta: {
++            dataxKind: 'repo-reference',
++            allowSameRepoMatch: true,
++            syncMode: mode,
++            schemaName,
++            stage,
++            sqlId,
++            datasource: String(datasource || ''),
++            event,
++            sourceTable: sourceTable ? normalizeTableName(sourceTable) : undefined,
++            parseMode,
++        },
++    }));
++}
++
++function tableConsumerContract({
++    contracts,
++    repoPath,
++    mode,
++    filePath,
++    schemaName,
++    stage,
++    ordinal,
++    table,
++    parseMode,
++    event = 'normal',
++}) {
++    const normalized = normalizeTableName(table);
++    if (!normalized)
++        return;
++    contracts.push(makeContract({
++        contractId: tableContractId(normalized),
++        type: 'custom',
++        role: 'consumer',
++        repoPath,
++        filePath,
++        symbolName: schemaName,
++        stage,
++        ordinal,
++        meta: {
++            dataxKind: 'table-reference',
++            allowSameRepoMatch: true,
++            syncMode: mode,
++            schemaName,
++            stage,
++            tableName: normalized,
++            event,
++            parseMode,
++        },
++    }));
++}
++
++function extractServiceContract({
++    contracts,
++    repoPath,
++    mode,
++    filePath,
++    schemaName,
++    stage,
++    ordinal,
++    datasourceValue,
++    serviceDatasources,
++    parseMode,
++    event = 'normal',
++    sourceTable,
++}) {
++    const datasourceName = readReference(datasourceValue, 'service@');
++    if (!datasourceName)
++        return;
++    const config = serviceDatasources.get(datasourceName);
++    const endpointPath = httpPathFromUrl(config?.url);
++    if (endpointPath) {
++        contracts.push(makeContract({
++            contractId: `http::*::${endpointPath}`,
++            type: 'http',
++            role: 'consumer',
++            repoPath,
++            filePath,
++            symbolName: schemaName,
++            stage,
++            ordinal,
++            meta: {
++                dataxKind: 'service-load',
++                syncMode: mode,
++                schemaName,
++                stage,
++                datasourceName,
++                url: String(config?.url || ''),
++                readTimeout: config?.read_timeout ?? config?.['read-timeout'],
++                connectTimeout: config?.connect_timeout ?? config?.['connect-timeout'],
++                charset: config?.charset,
++                event,
++                sourceTable: sourceTable ? normalizeTableName(sourceTable) : undefined,
++                parseMode,
++            },
++        }));
++        return;
++    }
++    contracts.push(makeContract({
++        contractId: unresolvedServiceContractId(repoPath, mode, datasourceName),
++        type: 'custom',
++        role: 'consumer',
++        repoPath,
++        filePath,
++        symbolName: schemaName,
++        stage,
++        ordinal,
++        confidence: 0.5,
++        meta: {
++            dataxKind: 'unresolved-service-load',
++            allowSameRepoMatch: false,
++            syncMode: mode,
++            schemaName,
++            stage,
++            datasourceName,
++            event,
++            sourceTable: sourceTable ? normalizeTableName(sourceTable) : undefined,
++            parseMode,
++        },
++    }));
++}
++
++function extractTopicContract({
++    contracts,
++    repoPath,
++    mode,
++    filePath,
++    schemaName,
++    stage,
++    ordinal,
++    topic,
++    broker,
++    parseMode,
++    event = 'normal',
++    meta = {},
++}) {
++    const normalized = normalizeTopic(topic);
++    if (!normalized)
++        return;
++    contracts.push(makeContract({
++        contractId: `topic::${normalized}`,
++        type: 'topic',
++        role: 'provider',
++        repoPath,
++        filePath,
++        symbolName: schemaName,
++        stage,
++        ordinal,
++        meta: {
++            dataxKind: 'mq-load',
++            syncMode: mode,
++            schemaName,
++            stage,
++            broker,
++            topicName: normalized,
++            event,
++            parseMode,
++            ...meta,
++        },
++    }));
++}
++
++function asObject(value) {
++    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
++}
++
++function asArray(value) {
++    return Array.isArray(value) ? value : [];
++}
++
++export class DataXExtractor {
++    type = 'custom';
++
++    async canExtract(repo) {
++        const base = path.join(repo.repoPath, 'product', 'jzzc-prod-ali');
++        try {
++            const stat = await fs.stat(base);
++            return stat.isDirectory();
++        }
++        catch {
++            return false;
++        }
++    }
++
++    async extract(_dbExecutor, repoPath, repo) {
++        const contracts = [];
++        const ignoreFilter = await createIgnoreFilter(repoPath);
++        let ordinal = 0;
++        for (const mode of MODES) {
++            const modeRoot = path.join(repoPath, 'product', 'jzzc-prod-ali', mode);
++            try {
++                const stat = await fs.stat(modeRoot);
++                if (!stat.isDirectory())
++                    continue;
++            }
++            catch {
++                continue;
++            }
++            const serviceDatasources = await this.loadServiceDatasources(modeRoot);
++            const repoFiles = await glob(REPO_GLOB, {
++                cwd: modeRoot,
++                nodir: true,
++                ignore: ignoreFilter,
++            });
++            for (const relativeToMode of repoFiles.sort()) {
++                const fullPath = path.join(modeRoot, relativeToMode);
++                const relativePath = normalizePath(path.relative(repoPath, fullPath));
++                let parsed;
++                try {
++                    parsed = await parseYamlFile(fullPath);
++                }
++                catch (error) {
++                    if (process.env.GITNEXUS_VERBOSE === '1') {
++                        console.warn(`[datax] skipped invalid YAML ${relativePath}: ${String(error?.message || error).split('\n')[0]}`);
++                    }
++                    continue;
++                }
++                const sqlMap = asObject(asObject(parsed.value.repo).sql);
++                for (const [sqlId, definitionValue] of Object.entries(sqlMap)) {
++                    const definition = asObject(definitionValue);
++                    const baseMeta = {
++                        dataxKind: 'repo-definition',
++                        allowSameRepoMatch: true,
++                        syncMode: mode,
++                        sqlId,
++                        sqlType: String(definition.type || ''),
++                        sqlDialect: String(definition.driect || definition.direct || ''),
++                        parseMode: parsed.parseMode,
++                    };
++                    contracts.push(makeContract({
++                        contractId: repoContractId(repo.path, mode, sqlId),
++                        type: 'custom',
++                        role: 'provider',
++                        repoPath: repo.path,
++                        filePath: relativePath,
++                        symbolName: sqlId,
++                        stage: 'repo-definition',
++                        ordinal: ordinal++,
++                        meta: baseMeta,
++                    }));
++                    const tables = extractSqlTables(definition.sql);
++                    for (const tableName of tables.readTables) {
++                        contracts.push(makeContract({
++                            contractId: tableContractId(tableName),
++                            type: 'custom',
++                            role: 'consumer',
++                            repoPath: repo.path,
++                            filePath: relativePath,
++                            symbolName: sqlId,
++                            stage: 'sql-read',
++                            ordinal: ordinal++,
++                            meta: {
++                                dataxKind: 'sql-table-read',
++                                allowSameRepoMatch: true,
++                                syncMode: mode,
++                                sqlId,
++                                tableName,
++                                event: 'normal',
++                                parseMode: parsed.parseMode,
++                            },
++                        }));
++                    }
++                    for (const { tableName, event } of tables.writeTables) {
++                        contracts.push(makeContract({
++                            contractId: tableContractId(tableName),
++                            type: 'custom',
++                            role: 'provider',
++                            repoPath: repo.path,
++                            filePath: relativePath,
++                            symbolName: sqlId,
++                            stage: 'sql-write',
++                            ordinal: ordinal++,
++                            meta: {
++                                dataxKind: 'sql-table-write',
++                                allowSameRepoMatch: true,
++                                syncMode: mode,
++                                sqlId,
++                                tableName,
++                                event,
++                                parseMode: parsed.parseMode,
++                            },
++                        }));
++                    }
++                }
++            }
++
++            const schemaFiles = await glob(SCHEMA_GLOB, {
++                cwd: modeRoot,
++                nodir: true,
++                ignore: ignoreFilter,
++            });
++            for (const relativeToMode of schemaFiles.sort()) {
++                const fullPath = path.join(modeRoot, relativeToMode);
++                const relativePath = normalizePath(path.relative(repoPath, fullPath));
++                let parsed;
++                try {
++                    parsed = await parseYamlFile(fullPath);
++                }
++                catch (error) {
++                    if (process.env.GITNEXUS_VERBOSE === '1') {
++                        console.warn(`[datax] skipped invalid YAML ${relativePath}: ${String(error?.message || error).split('\n')[0]}`);
++                    }
++                    continue;
++                }
++                const schemas = asObject(parsed.value.schema);
++                for (const [schemaName, taskValue] of Object.entries(schemas)) {
++                    const task = asObject(taskValue);
++                    for (const extractValue of asArray(task.extract)) {
++                        const extract = asObject(extractValue);
++                        repoRefContract({
++                            contracts,
++                            repoPath: repo.path,
++                            mode,
++                            filePath: relativePath,
++                            schemaName,
++                            stage: 'extract',
++                            ordinal: ordinal++,
++                            repoValue: extract.repo,
++                            datasource: extract.datasource,
++                            parseMode: parsed.parseMode,
++                        });
++                        if (extract.table) {
++                            tableConsumerContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'hermes',
++                                ordinal: ordinal++,
++                                table: extract.table,
++                                parseMode: parsed.parseMode,
++                            });
++                        }
++                        const transform = asObject(extract.transform);
++                        repoRefContract({
++                            contracts,
++                            repoPath: repo.path,
++                            mode,
++                            filePath: relativePath,
++                            schemaName,
++                            stage: 'transform',
++                            ordinal: ordinal++,
++                            repoValue: transform.repo,
++                            datasource: transform.datasource,
++                            parseMode: parsed.parseMode,
++                            sourceTable: extract.table,
++                        });
++                        const deleteTransform = asObject(extract.delete_transform);
++                        repoRefContract({
++                            contracts,
++                            repoPath: repo.path,
++                            mode,
++                            filePath: relativePath,
++                            schemaName,
++                            stage: 'delete-transform',
++                            ordinal: ordinal++,
++                            repoValue: deleteTransform.repo,
++                            datasource: deleteTransform.datasource,
++                            parseMode: parsed.parseMode,
++                            event: 'delete',
++                            sourceTable: extract.table,
++                        });
++                    }
++
++                    for (const loadValue of asArray(task.load)) {
++                        const load = asObject(loadValue);
++                        const loadType = String(load.type || '').toLowerCase();
++                        repoRefContract({
++                            contracts,
++                            repoPath: repo.path,
++                            mode,
++                            filePath: relativePath,
++                            schemaName,
++                            stage: 'load',
++                            ordinal: ordinal++,
++                            repoValue: load.repo,
++                            datasource: load.datasource,
++                            parseMode: parsed.parseMode,
++                        });
++                        if (loadType === 'service') {
++                            extractServiceContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'service-load',
++                                ordinal: ordinal++,
++                                datasourceValue: load.datasource,
++                                serviceDatasources,
++                                parseMode: parsed.parseMode,
++                            });
++                        }
++                        else if (loadType === 'kafka') {
++                            extractTopicContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'kafka-load',
++                                ordinal: ordinal++,
++                                topic: load.topic,
++                                broker: 'kafka',
++                                parseMode: parsed.parseMode,
++                            });
++                        }
++                        else if (loadType === 'rabbitmq') {
++                            const queueName = load.queue_name ?? load['queue-name'];
++                            if (queueName) {
++                                extractTopicContract({
++                                    contracts,
++                                    repoPath: repo.path,
++                                    mode,
++                                    filePath: relativePath,
++                                    schemaName,
++                                    stage: 'rabbitmq-load',
++                                    ordinal: ordinal++,
++                                    topic: queueName,
++                                    broker: 'rabbitmq',
++                                    parseMode: parsed.parseMode,
++                                    meta: {
++                                        exchange: load.exchange,
++                                        routeKey: load.route_key ?? load['route-key'],
++                                    },
++                                });
++                            }
++                            else if (load.exchange && (load.route_key ?? load['route-key'])) {
++                                extractTopicContract({
++                                    contracts,
++                                    repoPath: repo.path,
++                                    mode,
++                                    filePath: relativePath,
++                                    schemaName,
++                                    stage: 'rabbitmq-route-load',
++                                    ordinal: ordinal++,
++                                    topic: `rabbitmq::${load.exchange}::${load.route_key ?? load['route-key']}`,
++                                    broker: 'rabbitmq',
++                                    parseMode: parsed.parseMode,
++                                });
++                            }
++                            const deleteQueue = load.delete_queue_name ?? load['delete-queue-name'];
++                            if (deleteQueue) {
++                                extractTopicContract({
++                                    contracts,
++                                    repoPath: repo.path,
++                                    mode,
++                                    filePath: relativePath,
++                                    schemaName,
++                                    stage: 'rabbitmq-delete-load',
++                                    ordinal: ordinal++,
++                                    topic: deleteQueue,
++                                    broker: 'rabbitmq',
++                                    parseMode: parsed.parseMode,
++                                    event: 'delete',
++                                    meta: {
++                                        exchange: load.exchange,
++                                        routeKey: load.delete_route_key ?? load['delete-route-key'],
++                                    },
++                                });
++                            }
++                        }
++
++                        const deleteActions = asObject(load.delete_ext_action ?? load['delete-ext-action']);
++                        for (const [sourceTable, actionValue] of Object.entries(deleteActions)) {
++                            const action = asObject(actionValue);
++                            repoRefContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'delete-ext-action',
++                                ordinal: ordinal++,
++                                repoValue: action.repo,
++                                datasource: action.datasource,
++                                parseMode: parsed.parseMode,
++                                event: 'delete',
++                                sourceTable,
++                            });
++                            extractServiceContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'delete-ext-action-service',
++                                ordinal: ordinal++,
++                                datasourceValue: action.datasource,
++                                serviceDatasources,
++                                parseMode: parsed.parseMode,
++                                event: 'delete',
++                                sourceTable,
++                            });
++                        }
++
++                        const esDeleteDatasource = load.es_delete_datasource ?? load['es-delete-datasource'];
++                        if (esDeleteDatasource) {
++                            extractServiceContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'es-delete-service',
++                                ordinal: ordinal++,
++                                datasourceValue: esDeleteDatasource,
++                                serviceDatasources,
++                                parseMode: parsed.parseMode,
++                                event: 'delete',
++                            });
++                        }
++                        const esDeleteIds = asObject(load.es_delete_id ?? load['es-delete-id']);
++                        for (const sourceTable of Object.keys(esDeleteIds)) {
++                            tableConsumerContract({
++                                contracts,
++                                repoPath: repo.path,
++                                mode,
++                                filePath: relativePath,
++                                schemaName,
++                                stage: 'es-delete-id',
++                                ordinal: ordinal++,
++                                table: sourceTable,
++                                parseMode: parsed.parseMode,
++                                event: 'delete',
++                            });
++                        }
++                    }
++                }
++            }
++        }
++        return contracts;
++    }
++
++    async loadServiceDatasources(modeRoot) {
++        const datasourcePath = path.join(modeRoot, PRODUCTION_DATASOURCE);
++        try {
++            const parsed = await parseYamlFile(datasourcePath);
++            return new Map(Object.entries(asObject(asObject(parsed.value.datasource).service)));
++        }
++        catch {
++            return new Map();
++        }
++    }
++}
+diff --git a/dist/core/group/extractors/dubbo-extractor.d.ts b/dist/core/group/extractors/dubbo-extractor.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/dubbo-extractor.d.ts
+@@ -0,0 +1,8 @@
++import type { ContractExtractor, CypherExecutor } from '../contract-extractor.js';
++import type { ExtractedContract, RepoHandle } from '../types.js';
++export declare class DubboExtractor implements ContractExtractor {
++    type: "custom";
++    canExtract(_repo: RepoHandle): Promise<boolean>;
++    extract(_dbExecutor: CypherExecutor | null, repoPath: string, _repo: RepoHandle): Promise<ExtractedContract[]>;
++    private dedupe;
++}
+diff --git a/dist/core/group/extractors/dubbo-extractor.js b/dist/core/group/extractors/dubbo-extractor.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/dubbo-extractor.js
+@@ -0,0 +1,207 @@
++import { glob } from 'glob';
++import { createIgnoreFilter } from '../../../config/ignore-service.js';
++import { readSafe } from './fs-utils.js';
++
++const JAVA_SCAN_GLOB = '**/*.java';
++
++function contractIdFor(interfaceName) {
++    return `custom::dubbo::${interfaceName}`;
++}
++
++function parsePackage(content) {
++    const m = content.match(/^\s*package\s+([A-Za-z_][\w.]*)\s*;/m);
++    return m ? m[1] : '';
++}
++
++function parseImports(content) {
++    const imports = new Map();
++    const wildcardPackages = [];
++    const re = /^\s*import\s+(?!static\s+)([A-Za-z_][\w.]*(?:\.\*)?)\s*;/gm;
++    let m;
++    while ((m = re.exec(content)) !== null) {
++        const imported = m[1];
++        if (imported.endsWith('.*')) {
++            wildcardPackages.push(imported.slice(0, -2));
++            continue;
++        }
++        const simpleName = imported.slice(imported.lastIndexOf('.') + 1);
++        imports.set(simpleName, imported);
++    }
++    return { imports, wildcardPackages };
++}
++function indexJavaInterfaces(files) {
++    const interfaceNames = new Set();
++    for (const file of files) {
++        if (!file.content || !file.packageName)
++            continue;
++        const re = /\b(?:public\s+)?interface\s+([A-Za-z_]\w*)\b/g;
++        let m;
++        while ((m = re.exec(file.content)) !== null) {
++            interfaceNames.add(`${file.packageName}.${m[1]}`);
++        }
++    }
++    return interfaceNames;
++}
++
++function cleanTypeName(raw) {
++    return String(raw || '')
++        .replace(/<[\s\S]*>/g, '')
++        .replace(/\[\]/g, '')
++        .trim();
++}
++
++function resolveType(raw, packageName, parsedImports, interfaceNames) {
++    const type = cleanTypeName(raw);
++    if (!type)
++        return null;
++    if (type.includes('.'))
++        return type;
++    const imported = parsedImports.imports.get(type);
++    if (imported)
++        return imported;
++    const samePackage = packageName ? `${packageName}.${type}` : '';
++    if (samePackage && interfaceNames.has(samePackage))
++        return samePackage;
++    const wildcardMatches = parsedImports.wildcardPackages
++        .map((wildcardPackage) => `${wildcardPackage}.${type}`)
++        .filter((candidate) => interfaceNames.has(candidate));
++    return wildcardMatches.length === 1 ? wildcardMatches[0] : null;
++}
++
++function classAnnotations(content) {
++    const out = [];
++    const re = /((?:\s*@[\w.]+(?:\s*\([^)]*\))?\s*)+)\s*(?:public\s+)?class\s+([A-Za-z_]\w*)([^{]*)\{/g;
++    let m;
++    while ((m = re.exec(content)) !== null) {
++        out.push({
++            annotations: m[1],
++            className: m[2],
++            header: m[3] || '',
++        });
++    }
++    return out;
++}
++
++function extractDubboServiceInterfaces(annotations, header) {
++    const interfaces = [];
++    const serviceMatch = annotations.match(/@(?:[\w.]+\.)?DubboService\s*(?:\(([^)]*)\))?/);
++    if (!serviceMatch)
++        return interfaces;
++    const args = serviceMatch[1] || '';
++    const explicit = args.match(/\binterfaceClass\s*=\s*([A-Za-z_][\w.]*)\.class\b/);
++    if (explicit) {
++        interfaces.push(explicit[1]);
++        return interfaces;
++    }
++    const impl = header.match(/\bimplements\s+([^{]+)/);
++    if (!impl)
++        return interfaces;
++    for (const part of impl[1].split(',')) {
++        const type = cleanTypeName(part);
++        if (type)
++            interfaces.push(type);
++    }
++    return interfaces;
++}
++
++function extractDubboConsumerFields(content) {
++    const out = [];
++    const re = /@(?:[\w.]+\.)?DubboConsumer(?:\s*\([^)]*\))?\s*(?:\r?\n\s*@[\w.]+(?:\s*\([^)]*\))?\s*)*\s*(?:private|protected|public)?\s+([A-Za-z_][\w.<>?,\s]*)\s+([A-Za-z_]\w*)\s*(?:=[^;]*)?;/g;
++    let m;
++    while ((m = re.exec(content)) !== null) {
++        out.push({ typeName: cleanTypeName(m[1]), fieldName: m[2] });
++    }
++    return out;
++}
++
++function providerContract(interfaceName, filePath, className) {
++    return {
++        contractId: contractIdFor(interfaceName),
++        type: 'custom',
++        role: 'provider',
++        symbolUid: '',
++        symbolRef: { filePath: filePath.replace(/\\/g, '/'), name: className },
++        symbolName: className,
++        confidence: 0.9,
++        meta: {
++            framework: 'dubbo',
++            annotation: 'DubboService',
++            interfaceName,
++            extractionStrategy: 'source_scan',
++        },
++    };
++}
++
++function consumerContract(interfaceName, filePath, fieldName) {
++    return {
++        contractId: contractIdFor(interfaceName),
++        type: 'custom',
++        role: 'consumer',
++        symbolUid: '',
++        symbolRef: { filePath: filePath.replace(/\\/g, '/'), name: fieldName },
++        symbolName: fieldName,
++        confidence: 0.9,
++        meta: {
++            framework: 'dubbo',
++            annotation: 'DubboConsumer',
++            interfaceName,
++            extractionStrategy: 'source_scan',
++        },
++    };
++}
++
++export class DubboExtractor {
++    type = 'custom';
++    async canExtract(_repo) {
++        return true;
++    }
++    async extract(_dbExecutor, repoPath, _repo) {
++        const ignoreFilter = await createIgnoreFilter(repoPath);
++        const files = await glob(JAVA_SCAN_GLOB, {
++            cwd: repoPath,
++            ignore: ignoreFilter,
++            nodir: true,
++        });
++        const javaFiles = files.map((rel) => {
++            const content = readSafe(repoPath, rel);
++            return {
++                rel,
++                content,
++                packageName: content ? parsePackage(content) : '',
++            };
++        });
++        const interfaceNames = indexJavaInterfaces(javaFiles);
++        const out = [];
++        for (const file of javaFiles) {
++            const { rel, content, packageName } = file;
++            if (!content)
++                continue;
++            const imports = parseImports(content);
++            for (const cls of classAnnotations(content)) {
++                for (const iface of extractDubboServiceInterfaces(cls.annotations, cls.header)) {
++                    const resolved = resolveType(iface, packageName, imports, interfaceNames);
++                    if (resolved)
++                        out.push(providerContract(resolved, rel, cls.className));
++                }
++            }
++            for (const field of extractDubboConsumerFields(content)) {
++                const resolved = resolveType(field.typeName, packageName, imports, interfaceNames);
++                if (resolved)
++                    out.push(consumerContract(resolved, rel, field.fieldName));
++            }
++        }
++        return this.dedupe(out);
++    }
++    dedupe(items) {
++        const seen = new Set();
++        const out = [];
++        for (const c of items) {
++            const k = `${c.contractId}|${c.role}|${c.symbolRef.filePath}|${c.symbolRef.name}`;
++            if (seen.has(k))
++                continue;
++            seen.add(k);
++            out.push(c);
++        }
++        return out;
++    }
++}
+diff --git a/dist/core/group/extractors/http-patterns/types.d.ts b/dist/core/group/extractors/http-patterns/types.d.ts
+--- a/dist/core/group/extractors/http-patterns/types.d.ts
++++ b/dist/core/group/extractors/http-patterns/types.d.ts
+@@ -20,6 +20,7 @@
+  * runs the appropriate normalizer for provider vs. consumer paths.
+  */
+ export interface HttpDetection {
++    requestEvidence?: import('../../../ingestion/route-extractors/frontend-http.js').FrontendHttpRequestEvidence;
+     role: HttpRole;
+     /** Short framework label, e.g. `'spring'`, `'nest'`, `'express'`. */
+     framework: string;
+diff --git a/dist/core/group/extractors/http-route-extractor.js b/dist/core/group/extractors/http-route-extractor.js
+--- a/dist/core/group/extractors/http-route-extractor.js
++++ b/dist/core/group/extractors/http-route-extractor.js
+@@ -1,6 +1,7 @@
+ import * as path from 'node:path';
+ import { glob } from 'glob';
+ import Parser from 'tree-sitter';
++import { scanFrontendHttp } from '../../ingestion/route-extractors/frontend-http.js';
+ import { createIgnoreFilter } from '../../../config/ignore-service.js';
+ import { readSafe } from './fs-utils.js';
+ import { parseSourceSafe } from '../../tree-sitter/safe-parse.js';
+@@ -361,7 +362,13 @@
+         const parser = new Parser();
+         const cachedDetections = new Map();
+         const cachedInputs = new Map();
++        const frontend = await scanFrontendHttp(repoPath);
+         const projectDetections = new Map();
++        for (const request of frontend.requests) {
++            const bucket = projectDetections.get(request.filePath) ?? [];
++            bucket.push(request);
++            projectDetections.set(request.filePath, bucket);
++        }
+         let projectScanComplete = false;
+         // Per-plugin cross-file context (e.g. Python's FastAPI router →
+         // include_router(prefix=...) map). Built lazily on first
+@@ -426,7 +433,8 @@
+             const ownDetections = scanInput
+                 ? scanInput.plugin.scan(scanInput.input.tree, scanInput.repoContext, rel)
+                 : [];
+-            const detections = [...ownDetections, ...(projectDetections.get(rel) ?? [])];
++            const extras = projectDetections.get(rel) ?? [];
++            const detections = [...ownDetections.filter((d) => !extras.some((e) => e.framework === 'frontend-http' && d.role === 'consumer' && d.line === e.line)), ...extras];
+             cachedDetections.set(rel, detections);
+             return detections;
+         };
+@@ -461,7 +469,7 @@
+             }
+             cachedDetections.clear();
+         };
+-        const files = await getScannedFiles();
++        const files = [...new Set([...await getScannedFiles(), ...frontend.requests.map((r) => r.filePath)])];
+         // Resolve an HTTP detection to the symbol it lives in — the containing
+         // function for a consumer / inline-arrow provider, or a named handler for
+         // a provider — addressed by repo-relative file path so the source-scan
+@@ -773,6 +781,7 @@
+                 meta: {
+                     method,
+                     path: pathNorm,
++                    rawPath: routePath,
+                     pathSegments: pathNorm.split('/').filter(Boolean),
+                     extractionStrategy: 'graph_assisted',
+                     routeSource,
+@@ -847,6 +856,7 @@
+                 meta: {
+                     method: d.method,
+                     path: pathNorm,
++                    rawPath: d.path,
+                     pathSegments: pathNorm.split('/').filter(Boolean),
+                     extractionStrategy: resolved ? 'source_scan_resolved' : 'source_scan',
+                     framework: d.framework,
+@@ -867,6 +877,9 @@
+             return [];
+         }
+         for (const row of rows) {
++            if (String(row.fetchReason ?? '').startsWith('frontend-http|')) {
++                continue; // Shared source evidence binds each call to its real containing symbol.
++            }
+             const filePath = String(row.filePath ?? '');
+             const routePath = String(row.routePath ?? '');
+             const pathNorm = normalizeHttpPath(routePath);
+@@ -954,6 +967,7 @@
+                         path: pathNorm,
+                         extractionStrategy: resolved ? 'source_scan_resolved' : 'source_scan',
+                         framework: d.framework,
++                        ...(d.requestEvidence ? { requestEvidence: d.requestEvidence, requestLine: d.line } : {}),
+                     },
+                 });
+             }
+@@ -976,7 +990,7 @@
+         const seenContractIds = new Set(graphContracts.map((c) => c.contractId));
+         const out = [...graphContracts];
+         for (const contract of sourceContracts) {
+-            if (seenContractIds.has(contract.contractId))
++            if (!contract.meta.requestEvidence?.frontend && seenContractIds.has(contract.contractId))
+                 continue;
+             seenContractIds.add(contract.contractId);
+             out.push(contract);
+diff --git a/dist/core/group/extractors/mybatis-extractor.d.ts b/dist/core/group/extractors/mybatis-extractor.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/mybatis-extractor.d.ts
+@@ -0,0 +1,8 @@
++import type { ContractExtractor, CypherExecutor } from '../contract-extractor.js';
++import type { ExtractedContract, RepoHandle } from '../types.js';
++export declare class MyBatisExtractor implements ContractExtractor {
++    type: "custom";
++    canExtract(_repo: RepoHandle): Promise<boolean>;
++    extract(_dbExecutor: CypherExecutor | null, repoPath: string, _repo: RepoHandle): Promise<ExtractedContract[]>;
++    private dedupe;
++}
+diff --git a/dist/core/group/extractors/mybatis-extractor.js b/dist/core/group/extractors/mybatis-extractor.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/mybatis-extractor.js
+@@ -0,0 +1,232 @@
++import path from 'node:path';
++import { glob } from 'glob';
++import { createIgnoreFilter } from '../../../config/ignore-service.js';
++import { readSafe } from './fs-utils.js';
++
++const XML_SCAN_GLOB = '**/*Mapper.xml';
++const JAVA_SCAN_GLOB = '**/*.java';
++
++function normalizePath(value) {
++    return String(value || '').replace(/\\/g, '/');
++}
++
++function normalizeTableName(value) {
++    const raw = String(value || '')
++        .trim()
++        .replace(/^[`"\[]+|[`"\]]+$/g, '')
++        .replace(/\s+/g, '')
++        .toLowerCase();
++    if (raw.includes('.')) {
++        const parts = raw.split('.');
++        return parts[parts.length - 1];
++    }
++    return raw;
++}
++
++function stripSqlNoise(sql) {
++    let clean = String(sql || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
++    clean = clean.replace(/<!--[\s\S]*?-->/g, '');
++    clean = clean.replace(/<\/?[A-Za-z_][\w:-]*(?:\s+[^>]*)?>/g, ' ');
++    clean = clean.replace(/#\{[^}]*\}/g, ' ? ').replace(/\$\{[^}]*\}/g, ' ? ');
++
++    let output = '';
++    let state = 'normal';
++    for (let i = 0; i < clean.length; i += 1) {
++        const ch = clean[i];
++        const next = clean[i + 1];
++        if (state === 'line-comment') {
++            if (ch === '\n') {
++                state = 'normal';
++                output += '\n';
++            } else {
++                output += ' ';
++            }
++            continue;
++        }
++        if (state === 'block-comment') {
++            if (ch === '*' && next === '/') {
++                output += '  ';
++                i += 1;
++                state = 'normal';
++            } else {
++                output += ch === '\n' ? '\n' : ' ';
++            }
++            continue;
++        }
++        if (state === 'single-quote') {
++            if (ch === "'" && next === "'") {
++                output += '  ';
++                i += 1;
++            } else if (ch === "'") {
++                output += ' ';
++                state = 'normal';
++            } else {
++                output += ch === '\n' ? '\n' : ' ';
++            }
++            continue;
++        }
++        if (ch === '-' && next === '-') {
++            output += '  ';
++            i += 1;
++            state = 'line-comment';
++            continue;
++        }
++        if (ch === '/' && next === '*') {
++            output += '  ';
++            i += 1;
++            state = 'block-comment';
++            continue;
++        }
++        if (ch === "'") {
++            output += ' ';
++            state = 'single-quote';
++            continue;
++        }
++        output += ch;
++    }
++    return output;
++}
++
++function extractSqlTables(sql) {
++    const clean = stripSqlNoise(sql);
++    const readTables = new Set();
++    const writeTables = new Set();
++    const tableToken = '([`"\\[]?[A-Za-z_][\\w$#]*(?:\\s*\\.\\s*[`"\\[]?[A-Za-z_][\\w$#]*[`"\\]]?)*[`"\\]]?)';
++    const readPattern = new RegExp(`\\b(?:from|join)\\s+${tableToken}`, 'gi');
++    const writePattern = new RegExp(`\\b(?:insert\\s+into|replace\\s+into|merge\\s+into|update|delete\\s+from)\\s+${tableToken}`, 'gi');
++
++    let match;
++    while ((match = readPattern.exec(clean)) !== null) {
++        const table = normalizeTableName(match[1]);
++        if (table && !table.startsWith('#{') && !table.startsWith('?'))
++            readTables.add(table);
++    }
++    while ((match = writePattern.exec(clean)) !== null) {
++        const table = normalizeTableName(match[1]);
++        if (table && !table.startsWith('#{') && !table.startsWith('?'))
++            writeTables.add(table);
++    }
++    return {
++        readTables: [...readTables],
++        writeTables: [...writeTables],
++    };
++}
++
++export class MyBatisExtractor {
++    type = 'custom';
++    async canExtract(_repo) {
++        return true;
++    }
++    async extract(_dbExecutor, repoPath, _repo) {
++        const ignoreFilter = await createIgnoreFilter(repoPath);
++        const xmlFiles = await glob(XML_SCAN_GLOB, {
++            cwd: repoPath,
++            ignore: ignoreFilter,
++            nodir: true,
++        });
++
++        if (!xmlFiles.length) {
++            return [];
++        }
++
++        const javaFiles = await glob(JAVA_SCAN_GLOB, {
++            cwd: repoPath,
++            ignore: ignoreFilter,
++            nodir: true,
++        });
++        const javaMap = new Map();
++        for (const jf of javaFiles) {
++            const base = path.basename(jf, '.java');
++            javaMap.set(base, jf);
++        }
++
++        const out = [];
++        let ordinal = 0;
++
++        for (const xmlRel of xmlFiles) {
++            const content = readSafe(repoPath, xmlRel);
++            if (!content || !content.includes('<mapper'))
++                continue;
++
++            const nsMatch = content.match(/<mapper\s+[^>]*\bnamespace=["']([^"']+)["']/i);
++            if (!nsMatch)
++                continue;
++            const namespace = nsMatch[1].trim();
++            const simpleName = namespace.split('.').pop();
++            const javaFilePath = javaMap.get(simpleName) || xmlRel;
++
++            const tagRe = /<(select|insert|update|delete)\s+[^>]*\bid=["']([A-Za-z_]\w*)["'][^>]*>([\s\S]*?)<\/\1>/gi;
++            let m;
++            while ((m = tagRe.exec(content)) !== null) {
++                const tagType = m[1].toLowerCase();
++                const sqlId = m[2];
++                const sqlBody = m[3];
++                const tables = extractSqlTables(sqlBody);
++
++                for (const table of tables.readTables) {
++                    out.push({
++                        contractId: `custom::datax::table::${table}`,
++                        type: 'custom',
++                        role: 'consumer',
++                        symbolUid: '',
++                        symbolRef: { filePath: normalizePath(javaFilePath), name: sqlId },
++                        symbolName: sqlId,
++                        stage: 'mybatis-read',
++                        ordinal: ordinal++,
++                        confidence: 0.9,
++                        meta: {
++                            framework: 'mybatis',
++                            namespace,
++                            sqlId,
++                            tableName: table,
++                            allowSameRepoMatch: true,
++                        },
++                    });
++                }
++
++                const effectiveWriteTables = new Set(tables.writeTables);
++                if (['insert', 'update', 'delete'].includes(tagType)) {
++                    for (const t of tables.readTables) {
++                        effectiveWriteTables.add(t);
++                    }
++                }
++
++                for (const table of effectiveWriteTables) {
++                    out.push({
++                        contractId: `custom::datax::table::${table}`,
++                        type: 'custom',
++                        role: 'provider',
++                        symbolUid: '',
++                        symbolRef: { filePath: normalizePath(javaFilePath), name: sqlId },
++                        symbolName: sqlId,
++                        stage: 'mybatis-write',
++                        ordinal: ordinal++,
++                        confidence: 0.9,
++                        meta: {
++                            framework: 'mybatis',
++                            namespace,
++                            sqlId,
++                            tableName: table,
++                            allowSameRepoMatch: true,
++                        },
++                    });
++                }
++            }
++        }
++
++        return this.dedupe(out);
++    }
++
++    dedupe(items) {
++        const seen = new Set();
++        const out = [];
++        for (const c of items) {
++            const k = `${c.contractId}|${c.role}|${c.symbolRef.filePath}|${c.symbolRef.name}`;
++            if (seen.has(k))
++                continue;
++            seen.add(k);
++            out.push(c);
++        }
++        return out;
++    }
++}
+diff --git a/dist/core/group/extractors/topic-extractor.js b/dist/core/group/extractors/topic-extractor.js
+--- a/dist/core/group/extractors/topic-extractor.js
++++ b/dist/core/group/extractors/topic-extractor.js
+@@ -35,6 +35,320 @@
+         },
+     };
+ }
++function parseJavaPackage(content) {
++    const m = content.match(/^\s*package\s+([A-Za-z_][\w.]*)\s*;/m);
++    return m ? m[1] : '';
++}
++function parseJavaClassName(content) {
++    const m = content.match(/\b(?:class|interface|enum)\s+([A-Za-z_]\w*)\b/);
++    return m ? m[1] : '';
++}
++function parseJavaImports(content) {
++    const imports = new Map();
++    const staticImports = new Map();
++    const re = /^\s*import\s+(static\s+)?([A-Za-z_][\w.]*\.([A-Za-z_]\w*))\s*;/gm;
++    let m;
++    while ((m = re.exec(content)) !== null) {
++        if (m[1]) {
++            staticImports.set(m[3], m[2]);
++        }
++        else {
++            imports.set(m[3], m[2]);
++        }
++    }
++    return { imports, staticImports };
++}
++function splitJavaConcat(expr) {
++    const parts = [];
++    let current = '';
++    let quote = null;
++    let escaped = false;
++    for (const ch of String(expr || '')) {
++        if (quote) {
++            current += ch;
++            if (escaped) {
++                escaped = false;
++            }
++            else if (ch === '\\') {
++                escaped = true;
++            }
++            else if (ch === quote) {
++                quote = null;
++            }
++            continue;
++        }
++        if (ch === '"' || ch === "'") {
++            quote = ch;
++            current += ch;
++            continue;
++        }
++        if (ch === '+') {
++            parts.push(current.trim());
++            current = '';
++            continue;
++        }
++        current += ch;
++    }
++    if (current.trim())
++        parts.push(current.trim());
++    return parts;
++}
++function stripJavaParens(expr) {
++    let out = String(expr || '').trim();
++    while (out.startsWith('(') && out.endsWith(')')) {
++        out = out.slice(1, -1).trim();
++    }
++    return out;
++}
++function resolveJavaStringExpression(expr, className, classKey, constants) {
++    const parts = splitJavaConcat(expr);
++    if (!parts.length)
++        return null;
++    let out = '';
++    for (const rawPart of parts) {
++        const part = stripJavaParens(rawPart);
++        if (!part)
++            return null;
++        if (isStringLiteral(part)) {
++            const literal = unquoteLiteral(part);
++            if (literal === null)
++                return null;
++            out += literal;
++            continue;
++        }
++        if (/^[A-Za-z_]\w*$/.test(part)) {
++            const value = constants.get(`${className}.${part}`) ?? constants.get(`${classKey}.${part}`);
++            if (value === undefined)
++                return null;
++            out += value;
++            continue;
++        }
++        if (/^[A-Za-z_][\w.]*\.[A-Za-z_]\w*$/.test(part)) {
++            const value = constants.get(part);
++            if (value === undefined)
++                return null;
++            out += value;
++            continue;
++        }
++        return null;
++    }
++    return out;
++}
++function collectJavaStringConstants(repoPath, files) {
++    const constants = new Map();
++    const declarations = [];
++    for (const rel of files) {
++        if (!rel.endsWith('.java'))
++            continue;
++        const content = readSafe(repoPath, rel);
++        if (!content)
++            continue;
++        const packageName = parseJavaPackage(content);
++        const className = parseJavaClassName(content);
++        if (!className)
++            continue;
++        const classKey = packageName ? `${packageName}.${className}` : className;
++        const re = /\b(?:(?:public|protected|private)\s+)?(?:(?:static\s+final|final\s+static)\s+)String\s+([A-Za-z_]\w*)\s*=\s*([^;]+);/g;
++        let m;
++        while ((m = re.exec(content)) !== null) {
++            declarations.push({
++                className,
++                classKey,
++                constName: m[1],
++                expr: m[2],
++            });
++        }
++    }
++    const remaining = [...declarations];
++    for (let pass = 0; pass < 12 && remaining.length; pass += 1) {
++        for (let i = remaining.length - 1; i >= 0; i -= 1) {
++            const decl = remaining[i];
++            const value = resolveJavaStringExpression(decl.expr, decl.className, decl.classKey, constants);
++            if (value === null)
++                continue;
++            constants.set(`${decl.className}.${decl.constName}`, value);
++            constants.set(`${decl.classKey}.${decl.constName}`, value);
++            remaining.splice(i, 1);
++        }
++    }
++    const bySimpleName = new Map();
++    for (const decl of declarations) {
++        const value = constants.get(`${decl.classKey}.${decl.constName}`);
++        if (value === undefined)
++            continue;
++        const existing = bySimpleName.get(decl.constName);
++        if (existing === undefined) {
++            bySimpleName.set(decl.constName, value);
++        }
++        else if (existing !== value) {
++            bySimpleName.set(decl.constName, null);
++        }
++    }
++    return { constants, bySimpleName };
++}
++function isStringLiteral(expr) {
++    const first = expr[0];
++    return (first === '"' || first === "'" || first === '`') && expr[expr.length - 1] === first;
++}
++function resolveConstantTopic(raw, imports, staticImports, constantIndex) {
++    const expr = String(raw || '').trim().replace(/^\{|\}$/g, '').trim();
++    if (!expr)
++        return null;
++    if (isStringLiteral(expr)) {
++        const literal = unquoteLiteral(expr);
++        if (literal)
++            return literal;
++    }
++    const staticImported = staticImports.get(expr);
++    if (staticImported) {
++        const value = constantIndex.constants.get(staticImported);
++        if (value)
++            return value;
++    }
++    const direct = constantIndex.constants.get(expr);
++    if (direct)
++        return direct;
++    const parts = expr.split('.');
++    if (parts.length >= 2) {
++        const constName = parts.pop();
++        const className = parts.join('.');
++        const imported = imports.get(className);
++        if (imported) {
++            const value = constantIndex.constants.get(`${imported}.${constName}`);
++            if (value)
++                return value;
++        }
++    }
++    if (!expr.includes('.')) {
++        const simple = constantIndex.bySimpleName.get(expr);
++        if (simple)
++            return simple;
++    }
++    return null;
++}
++function extractJavaKafkaConstantContracts(content, rel, constantIndex) {
++    const out = [];
++    const { imports, staticImports } = parseJavaImports(content);
++    const sendRe = /\bkafkaTemplate\s*\.\s*send\s*\(\s*([A-Za-z_][\w.]*)\s*(?:,|\))/g;
++    let m;
++    while ((m = sendRe.exec(content)) !== null) {
++        const topic = resolveConstantTopic(m[1], imports, staticImports, constantIndex);
++        if (!topic)
++            continue;
++        out.push(makeContract(topic, {
++            role: 'provider',
++            broker: 'kafka',
++            confidence: 0.75,
++            symbolName: `kafkaTemplate.send:${topic}`,
++        }, rel));
++    }
++    const listenerRe = /@KafkaListener\s*\([\s\S]{0,1200}?\btopics\s*=\s*(?:\{([^}]*)\}|([A-Za-z_][\w.]*|"[^"]+"|'[^']+'))/g;
++    while ((m = listenerRe.exec(content)) !== null) {
++        const candidates = m[1] ? m[1].split(',') : [m[2]];
++        for (const candidate of candidates) {
++            const topic = resolveConstantTopic(candidate, imports, staticImports, constantIndex);
++            if (!topic)
++                continue;
++            out.push(makeContract(topic, {
++                role: 'consumer',
++                broker: 'kafka',
++                confidence: 0.75,
++                symbolName: `kafkaListener:${topic}`,
++            }, rel));
++        }
++    }
++    return out;
++}
++function extractJavaRocketMqContracts(content, rel, constantIndex) {
++    const out = [];
++    const { imports, staticImports } = parseJavaImports(content);
++    const listenerRe = /@RocketMQMessageListener\s*\([\s\S]{0,1600}?\btopic\s*=\s*([A-Za-z_][\w.]*|"[^"]+"|'[^']+')/g;
++    let m;
++    while ((m = listenerRe.exec(content)) !== null) {
++        const topic = resolveConstantTopic(m[1], imports, staticImports, constantIndex);
++        if (!topic)
++            continue;
++        out.push(makeContract(topic, {
++            role: 'consumer',
++            broker: 'rocketmq',
++            confidence: 0.8,
++            symbolName: `rocketMQListener:${topic}`,
++        }, rel));
++    }
++    const templateRe = /\b(?:rocketMQTemplate|coreBizRocketMQTemplate)\s*\.\s*(syncSend|syncSendOrderly|sendOneWay|asyncSend|convertAndSend|syncSendDelayTimeSeconds)\s*\(\s*([A-Za-z_][\w.]*|"[^"]+"|'[^']+')/g;
++    while ((m = templateRe.exec(content)) !== null) {
++        const method = m[1];
++        const topic = resolveConstantTopic(m[2], imports, staticImports, constantIndex);
++        if (!topic)
++            continue;
++        out.push(makeContract(topic, {
++            role: 'provider',
++            broker: 'rocketmq',
++            confidence: 0.78,
++            symbolName: `rocketMQTemplate.${method}:${topic}`,
++        }, rel));
++    }
++    const utilRe = /\bmqSendMsgUtil\s*\.\s*(syncSend|syncOrderlySend|oneWaySend|syncSendWithGzip)\s*\(\s*([A-Za-z_][\w.]*|"[^"]+"|'[^']+')/g;
++    while ((m = utilRe.exec(content)) !== null) {
++        const method = m[1];
++        const topic = resolveConstantTopic(m[2], imports, staticImports, constantIndex);
++        if (!topic)
++            continue;
++        out.push(makeContract(topic, {
++            role: 'provider',
++            broker: 'rocketmq',
++            confidence: 0.78,
++            symbolName: `mqSendMsgUtil.${method}:${topic}`,
++        }, rel));
++    }
++    return out;
++}
++function extractJavaRabbitMqContracts(content, rel, constantIndex) {
++    const out = [];
++    const { imports, staticImports } = parseJavaImports(content);
++    const queuesRe = /@RabbitListener\s*\([\s\S]{0,1600}?\bqueues\s*=\s*(?:\{([^}]*)\}|([A-Za-z_][\w.]*|"[^"]+"|'[^']+'))/g;
++    let m;
++    while ((m = queuesRe.exec(content)) !== null) {
++        const candidates = m[1] ? m[1].split(',') : [m[2]];
++        for (const candidate of candidates) {
++            const queue = resolveConstantTopic(candidate, imports, staticImports, constantIndex);
++            if (!queue)
++                continue;
++            out.push(makeContract(queue, {
++                role: 'consumer',
++                broker: 'rabbitmq',
++                confidence: 0.8,
++                symbolName: `rabbitListener:${queue}`,
++            }, rel));
++        }
++    }
++    const bindingRe = /@RabbitListener\s*\([\s\S]{0,2400}?\bexchange\s*=\s*@Exchange\s*\([\s\S]{0,400}?\b(?:value|name)\s*=\s*([A-Za-z_][\w.]*|"[^"]+"|'[^']+')[^)]*\)/g;
++    while ((m = bindingRe.exec(content)) !== null) {
++        const exchange = resolveConstantTopic(m[1], imports, staticImports, constantIndex);
++        if (!exchange)
++            continue;
++        out.push(makeContract(exchange, {
++            role: 'consumer',
++            broker: 'rabbitmq',
++            confidence: 0.82,
++            symbolName: `rabbitListener:${exchange}`,
++        }, rel));
++    }
++    const sendRe = /\b(?:rabbitTemplate|amqpTemplate)\s*\.\s*(convertAndSend|send)\s*\(\s*([A-Za-z_][\w.]*|"[^"]+"|'[^']+')[^,)]*(?:,|\))/g;
++    while ((m = sendRe.exec(content)) !== null) {
++        const method = m[1];
++        const target = resolveConstantTopic(m[2], imports, staticImports, constantIndex);
++        if (!target)
++            continue;
++        out.push(makeContract(target, {
++            role: 'provider',
++            broker: 'rabbitmq',
++            confidence: 0.78,
++            symbolName: `rabbitTemplate.${method}:${target}`,
++        }, rel));
++    }
++    return out;
++}
+ export class TopicExtractor {
+     type = 'topic';
+     async canExtract(_repo) {
+@@ -58,6 +372,7 @@
+             ignore: ignoreFilter,
+             nodir: true,
+         });
++        const javaConstants = collectJavaStringConstants(repoPath, files);
+         // One parser reused across files; the scanner calls `setLanguage` per
+         // file based on which plugin the registry returns.
+         const parser = new Parser();
+@@ -69,6 +384,11 @@
+             const content = readSafe(repoPath, rel);
+             if (!content)
+                 continue;
++            if (rel.endsWith('.java')) {
++                out.push(...extractJavaKafkaConstantContracts(content, rel, javaConstants));
++                out.push(...extractJavaRocketMqContracts(content, rel, javaConstants));
++                out.push(...extractJavaRabbitMqContracts(content, rel, javaConstants));
++            }
+             const matches = scanFile(parser, provider, content);
+             for (const match of matches) {
+                 const valueNode = match.captures.value;
+diff --git a/dist/core/group/extractors/xxljob-extractor.d.ts b/dist/core/group/extractors/xxljob-extractor.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/xxljob-extractor.d.ts
+@@ -0,0 +1,8 @@
++import type { ContractExtractor, CypherExecutor } from '../contract-extractor.js';
++import type { ExtractedContract, RepoHandle } from '../types.js';
++export declare class XxlJobExtractor implements ContractExtractor {
++    type: "custom";
++    canExtract(_repo: RepoHandle): Promise<boolean>;
++    extract(_dbExecutor: CypherExecutor | null, repoPath: string, _repo: RepoHandle): Promise<ExtractedContract[]>;
++    private dedupe;
++}
+diff --git a/dist/core/group/extractors/xxljob-extractor.js b/dist/core/group/extractors/xxljob-extractor.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/xxljob-extractor.js
+@@ -0,0 +1,74 @@
++import { glob } from 'glob';
++import { createIgnoreFilter } from '../../../config/ignore-service.js';
++import { readSafe } from './fs-utils.js';
++
++const JAVA_SCAN_GLOB = '**/*.java';
++
++function contractIdFor(handlerName) {
++    return `custom::xxljob::${handlerName}`;
++}
++
++function providerContract(handlerName, filePath, methodName) {
++    return {
++        contractId: contractIdFor(handlerName),
++        type: 'custom',
++        role: 'provider',
++        symbolUid: '',
++        symbolRef: { filePath: filePath.replace(/\\/g, '/'), name: methodName },
++        symbolName: methodName,
++        confidence: 0.95,
++        meta: {
++            framework: 'xxl-job',
++            handlerName,
++            methodName,
++            extractionStrategy: 'source_scan',
++        },
++    };
++}
++
++export class XxlJobExtractor {
++    type = 'custom';
++    async canExtract(_repo) {
++        return true;
++    }
++    async extract(_dbExecutor, repoPath, _repo) {
++        const ignoreFilter = await createIgnoreFilter(repoPath);
++        const files = await glob(JAVA_SCAN_GLOB, {
++            cwd: repoPath,
++            ignore: ignoreFilter,
++            nodir: true,
++        });
++
++        const out = [];
++        const xxlJobRe = /@XxlJob\s*\(\s*(?:value\s*=\s*)?(?:"([^"]+)"|'([^']+)')[\s\S]*?\)\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:public|protected|private)?\s*(?:static\s+)?[\w<>,.?\[\]\s]+\s+([A-Za-z_]\w*)\s*\(/g;
++
++        for (const rel of files) {
++            const content = readSafe(repoPath, rel);
++            if (!content || !content.includes('@XxlJob'))
++                continue;
++
++            xxlJobRe.lastIndex = 0;
++            let m;
++            while ((m = xxlJobRe.exec(content)) !== null) {
++                const handlerName = m[1] || m[2];
++                const methodName = m[3];
++                if (handlerName && methodName) {
++                    out.push(providerContract(handlerName, rel, methodName));
++                }
++            }
++        }
++        return this.dedupe(out);
++    }
++    dedupe(items) {
++        const seen = new Set();
++        const out = [];
++        for (const c of items) {
++            const k = `${c.contractId}|${c.role}|${c.symbolRef.filePath}|${c.symbolRef.name}`;
++            if (seen.has(k))
++                continue;
++            seen.add(k);
++            out.push(c);
++        }
++        return out;
++    }
++}
+diff --git a/dist/core/group/frontend-http-candidates.d.ts b/dist/core/group/frontend-http-candidates.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/frontend-http-candidates.d.ts
+@@ -0,0 +1,13 @@
++import type { StoredContract } from './types.js';
++export interface FrontendHttpCandidate {
++    consumer: { repo: string; symbolUid: string; symbolRef: { filePath: string; name: string } };
++    contractId: string;
++    method: string;
++    requestPath: string;
++    candidatePath: string;
++    status: 'gateway-unverified' | 'ambiguous-provider' | 'static-contract-match' | 'unmatched';
++    hypothesis: string | null;
++    requestEvidence: Record<string, unknown>;
++    providers: { repo: string; service?: string; symbolUid: string; symbolRef: { filePath: string; name: string }; contractId: string; rawPath: string | null }[];
++}
++export declare function buildFrontendHttpCandidates(contracts: StoredContract[]): FrontendHttpCandidate[];
+diff --git a/dist/core/group/frontend-http-candidates.js b/dist/core/group/frontend-http-candidates.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/frontend-http-candidates.js
+@@ -0,0 +1,37 @@
++import { normalizeHttpPath } from './extractors/http-route-extractor.js';
++
++/** Candidates never enter bridge cross-links or impact traversal. */
++export function buildFrontendHttpCandidates(contracts) {
++    const providers = new Map();
++    for (const contract of contracts) {
++        if (contract.type !== 'http' || contract.role !== 'provider') {
++            continue;
++        }
++        const key = normalizeHttpPath(contract.meta.path ?? contract.contractId.split('::').at(-1));
++        const bucket = providers.get(key) ?? [];
++        bucket.push(contract);
++        providers.set(key, bucket);
++    }
++    return contracts.filter((c) => c.role === 'consumer' && c.meta.requestEvidence?.frontend).map((consumer) => {
++        const requestPath = consumer.meta.requestEvidence.fullPath;
++        const needsGateway = requestPath.startsWith('/item/api/');
++        const candidatePath = needsGateway ? requestPath.slice('/item/api'.length) : requestPath;
++        const matches = (providers.get(normalizeHttpPath(candidatePath)) ?? []).filter((p) => p.repo !== consumer.repo &&
++            (!p.meta.rawPath || p.meta.rawPath === candidatePath) &&
++            (p.meta.method === consumer.meta.method || p.meta.method === '*'));
++        const status = needsGateway ? 'gateway-unverified' : matches.length > 1 ? 'ambiguous-provider'
++            : matches.length === 1 && consumer.symbolUid && matches[0].symbolUid && matches[0].meta.rawPath === requestPath ? 'static-contract-match' : 'unmatched';
++        return {
++            consumer: { repo: consumer.repo, symbolUid: consumer.symbolUid, symbolRef: consumer.symbolRef },
++            contractId: consumer.contractId,
++            method: consumer.meta.method,
++            requestPath: consumer.meta.requestEvidence.fullPath,
++            candidatePath,
++            status,
++            hypothesis: needsGateway ? 'Remove /item/api for candidate search only; gateway rewrite is unverified.'
++                : matches.some((p) => !p.meta.rawPath) ? 'Provider raw path is unavailable; normalized path equality does not prove an exact route.' : null,
++            requestEvidence: consumer.meta.requestEvidence,
++            providers: matches.map((p) => ({ repo: p.repo, service: p.service, symbolUid: p.symbolUid, symbolRef: p.symbolRef, contractId: p.contractId, rawPath: p.meta.rawPath ?? null })),
++        };
++    });
++}
+diff --git a/dist/core/group/matching.js b/dist/core/group/matching.js
+--- a/dist/core/group/matching.js
++++ b/dist/core/group/matching.js
+@@ -1,5 +1,13 @@
+ function isServiceWildcard(cid) {
+     return (cid.startsWith('grpc::') || cid.startsWith('thrift::')) && cid.endsWith('/*');
++}
++function allowDataxSameRepoMatch(consumer, provider) {
++    return consumer.type === 'custom' &&
++        provider.type === 'custom' &&
++        consumer.contractId.startsWith('custom::datax::') &&
++        provider.contractId.startsWith('custom::datax::') &&
++        consumer.meta?.allowSameRepoMatch === true &&
++        provider.meta?.allowSameRepoMatch === true;
+ }
+ /**
+  * Detect HTTP contracts that are too generic or infrastructure-level to
+@@ -191,9 +199,18 @@
+         if (matchingKeys.length === 0)
+             continue;
+         const allMatchingProviders = matchingKeys.flatMap((k) => index.get(k) || []);
+-        for (const provider of allMatchingProviders) {
++        const frontendProviders = consumer.meta.requestEvidence?.frontend
++            ? allMatchingProviders.filter((p) => p.repo !== consumer.repo) : [];
++        if (consumer.meta.requestEvidence?.frontend &&
++            (consumer.meta.path.startsWith('/item/api/') || frontendProviders.length !== 1 ||
++                !consumer.symbolUid || !frontendProviders[0]?.symbolUid ||
++                frontendProviders[0].meta.rawPath !== consumer.meta.requestEvidence.fullPath)) {
++            continue; // Unverified gateway rewrites and ambiguous providers remain candidates.
++        }
++        for (const provider of consumer.meta.requestEvidence?.frontend ? frontendProviders : allMatchingProviders) {
+             if (provider.repo === consumer.repo) {
+-                if (!provider.service || !consumer.service || provider.service === consumer.service) {
++                if (!allowDataxSameRepoMatch(consumer, provider) &&
++                    (!provider.service || !consumer.service || provider.service === consumer.service)) {
+                     continue;
+                 }
+             }
+diff --git a/dist/core/group/sync.js b/dist/core/group/sync.js
+--- a/dist/core/group/sync.js
++++ b/dist/core/group/sync.js
+@@ -12,9 +12,14 @@
+ import { ThriftExtractor } from './extractors/thrift-extractor.js';
+ import { TopicExtractor } from './extractors/topic-extractor.js';
+ import { IncludeExtractor } from './extractors/include-extractor.js';
++import { DubboExtractor } from './extractors/dubbo-extractor.js';
++import { DataXExtractor } from './extractors/datax-extractor.js';
++import { XxlJobExtractor } from './extractors/xxljob-extractor.js';
++import { MyBatisExtractor } from './extractors/mybatis-extractor.js';
+ import { ManifestExtractor } from './extractors/manifest-extractor.js';
+ import { discoverWorkspaceLinks } from './extractors/workspace-extractor.js';
+ import { buildProviderIndex, runExactMatch, runWildcardMatch } from './matching.js';
++import { buildFrontendHttpCandidates } from './frontend-http-candidates.js';
+ import { detectServiceBoundaries, assignService } from './service-boundary-detector.js';
+ import { applyDegradedFlag } from './normalization.js';
+ import { getContractRegistryPath, readContractRegistry, writeContractRegistry } from './storage.js';
+@@ -180,6 +185,10 @@
+             const thriftEx = new ThriftExtractor();
+             const topicEx = new TopicExtractor();
+             const includeEx = new IncludeExtractor();
++            const dubboEx = new DubboExtractor();
++            const dataxEx = new DataXExtractor();
++            const xxljobEx = new XxlJobExtractor();
++            const mybatisEx = new MyBatisExtractor();
+             for (const [groupPath, regName] of Object.entries(config.repos)) {
+                 let lbugPath = '';
+                 // Staged per repo, not appended straight to `autoContracts`. Extractors
+@@ -257,8 +266,48 @@
+                             });
+                         }
+                     }
++                    if (config.detect.dubbo) {
++                        const extracted = await dubboEx.extract(executor, handle.repoPath, handle);
++                        for (const c of extracted) {
++                            repoContracts.push({
++                                ...c,
++                                repo: groupPath,
++                                service: assignService(c.symbolRef.filePath, boundaries),
++                            });
++                        }
++                    }
+                     if (config.detect.topics) {
+                         const extracted = await topicEx.extract(executor, handle.repoPath, handle);
++                        for (const c of extracted) {
++                            repoContracts.push({
++                                ...c,
++                                repo: groupPath,
++                                service: assignService(c.symbolRef.filePath, boundaries),
++                            });
++                        }
++                    }
++                    if (config.detect.datax && await dataxEx.canExtract(handle)) {
++                        const extracted = await dataxEx.extract(executor, handle.repoPath, handle);
++                        for (const c of extracted) {
++                            repoContracts.push({
++                                ...c,
++                                repo: groupPath,
++                                service: assignService(c.symbolRef.filePath, boundaries),
++                            });
++                        }
++                    }
++                    if (config.detect.xxljob !== false && await xxljobEx.canExtract(handle)) {
++                        const extracted = await xxljobEx.extract(executor, handle.repoPath, handle);
++                        for (const c of extracted) {
++                            repoContracts.push({
++                                ...c,
++                                repo: groupPath,
++                                service: assignService(c.symbolRef.filePath, boundaries),
++                            });
++                        }
++                    }
++                    if (config.detect.mybatis !== false && await mybatisEx.canExtract(handle)) {
++                        const extracted = await mybatisEx.extract(executor, handle.repoPath, handle);
+                         for (const c of extracted) {
+                             repoContracts.push({
+                                 ...c,
+@@ -500,6 +549,7 @@
+         suppressedMatchStages,
+         contracts: allContracts,
+         crossLinks,
++        frontendHttpCandidates: buildFrontendHttpCandidates(allContracts),
+     };
+     // Every repo we tried to read failed. There is no basis on which to replace
+     // the existing registry — the extraction produced nothing because nothing
+diff --git a/dist/core/group/types.d.ts b/dist/core/group/types.d.ts
+--- a/dist/core/group/types.d.ts
++++ b/dist/core/group/types.d.ts
+@@ -25,9 +25,11 @@
+     graphql?: boolean;
+     grpc: boolean;
+     thrift: boolean;
++    dubbo: boolean;
+     topics: boolean;
+     includes: boolean;
+     workspace_deps: boolean;
++    datax: boolean;
+ }
+ export interface MatchingConfig {
+     /**
+@@ -132,6 +134,8 @@
+     suppressedMatchStages?: MatchType[];
+     contracts: StoredContract[];
+     crossLinks: CrossLink[];
++    /** Static frontend candidates; excluded from bridge links and impact. */
++    frontendHttpCandidates?: import('./frontend-http-candidates.js').FrontendHttpCandidate[];
+ }
+ export interface StoredContract extends ExtractedContract {
+     repo: string;
+diff --git a/dist/core/ingestion/languages/javascript/merge-bindings.js b/dist/core/ingestion/languages/javascript/merge-bindings.js
+--- a/dist/core/ingestion/languages/javascript/merge-bindings.js
++++ b/dist/core/ingestion/languages/javascript/merge-bindings.js
+@@ -14,5 +14,5 @@
+  */
+ import { typescriptMergeBindings } from '../typescript/merge-bindings.js';
+ export function jsMergeBindings(bindings) {
+-    return typescriptMergeBindings(bindings);
++    return typescriptMergeBindings(bindings, { preserveImportsShadowedByOwnedMembers: true });
+ }
+diff --git a/dist/core/ingestion/languages/javascript/scope-resolver.js b/dist/core/ingestion/languages/javascript/scope-resolver.js
+--- a/dist/core/ingestion/languages/javascript/scope-resolver.js
++++ b/dist/core/ingestion/languages/javascript/scope-resolver.js
+@@ -81,6 +81,8 @@
+     // explicit imports at the call site. Workspace-wide unique-name fallback
+     // recovers these edges.
+     allowGlobalFreeCallFallback: true,
++    // ECMAScript has no implicit `this`: a bare call must stay lexical.
++    freeCallsRequireExplicitReceiverForInstanceMethods: true,
+     // Same ECMAScript `export *` exclusivity as TypeScript: a name declared by
+     // two wildcard sources is refused, not guessed.
+     exclusiveWildcardReexports: true,
+diff --git a/dist/core/ingestion/languages/typescript/merge-bindings.d.ts b/dist/core/ingestion/languages/typescript/merge-bindings.d.ts
+--- a/dist/core/ingestion/languages/typescript/merge-bindings.d.ts
++++ b/dist/core/ingestion/languages/typescript/merge-bindings.d.ts
+@@ -59,4 +59,6 @@
+  *     (which also doesn't track type-only separately) is preserved.
+  */
+ import type { BindingRef } from '../../../../_shared/index.js';
+-export declare function typescriptMergeBindings(bindings: readonly BindingRef[]): readonly BindingRef[];
++export declare function typescriptMergeBindings(bindings: readonly BindingRef[], options?: {
++    readonly preserveImportsShadowedByOwnedMembers?: boolean;
++}): readonly BindingRef[];
+diff --git a/dist/core/ingestion/languages/typescript/merge-bindings.js b/dist/core/ingestion/languages/typescript/merge-bindings.js
+--- a/dist/core/ingestion/languages/typescript/merge-bindings.js
++++ b/dist/core/ingestion/languages/typescript/merge-bindings.js
+@@ -121,7 +121,7 @@
+             return ['value'];
+     }
+ }
+-export function typescriptMergeBindings(bindings) {
++export function typescriptMergeBindings(bindings, options) {
+     if (bindings.length === 0)
+         return bindings;
+     // Partition bindings by space. A single binding occupying two spaces
+@@ -144,9 +144,27 @@
+         let bestTier = Number.POSITIVE_INFINITY;
+         for (const b of list)
+             bestTier = Math.min(bestTier, tierOf(b));
++        const bestTierBindings = list.filter((b) => tierOf(b) === bestTier);
+         for (const b of list) {
+             if (tierOf(b) === bestTier)
+                 survivorsSet.add(b);
++        }
++        // Finalization materializes every file-local declaration at module scope
++        // so imports can find export targets. Owned members are not ECMAScript
++        // lexical module bindings, so they cannot shadow an imported bare call.
++        if (options?.preserveImportsShadowedByOwnedMembers === true &&
++            bestTierBindings.length > 0 &&
++            bestTierBindings.every((binding) => binding.origin === 'local' &&
++                (binding.def.type === 'Method' || binding.def.ownerId !== undefined))) {
++            const nonLocal = list.filter((binding) => binding.origin !== 'local');
++            let bestNonLocalTier = Number.POSITIVE_INFINITY;
++            for (const binding of nonLocal) {
++                bestNonLocalTier = Math.min(bestNonLocalTier, tierOf(binding));
++            }
++            for (const binding of nonLocal) {
++                if (tierOf(binding) === bestNonLocalTier)
++                    survivorsSet.add(binding);
++            }
+         }
+     }
+     // Dedupe by def.nodeId. If the same binding survived in multiple
+diff --git a/dist/core/ingestion/languages/typescript/scope-resolver.js b/dist/core/ingestion/languages/typescript/scope-resolver.js
+--- a/dist/core/ingestion/languages/typescript/scope-resolver.js
++++ b/dist/core/ingestion/languages/typescript/scope-resolver.js
+@@ -77,7 +77,11 @@
+     // separated by declaration space (value / type / namespace). The
+     // per-scope id is unused (shadowing is computed from origin + def.type),
+     // so we don't need to synthesize a Scope here.
+-    mergeBindings: (existing, incoming) => [...typescriptMergeBindings([...existing, ...incoming])],
++    mergeBindings: (existing, incoming) => [
++        ...typescriptMergeBindings([...existing, ...incoming], {
++            preserveImportsShadowedByOwnedMembers: true,
++        }),
++    ],
+     // Adapter: typescriptArityCompatibility uses (def, callsite); the
+     // ScopeResolver contract is (callsite, def).
+     arityCompatibility: (callsite, def) => typescriptArityCompatibility(def, callsite),
+@@ -96,6 +100,9 @@
+     // boundaries and resolve chained member calls).
+     fieldFallbackOnMethodLookup: false,
+     propagatesReturnTypesAcrossImports: true,
++    // ECMAScript has no implicit `this`: `run()` is lexical, while an instance
++    // method call must be written as `this.run()` / `obj.run()`.
++    freeCallsRequireExplicitReceiverForInstanceMethods: true,
+     // ECMAScript: `export * from './a'; export * from './b'` with a name declared
+     // in both exports NEITHER — the finalize pass refuses the binding instead of
+     // taking the first-listed source (see `exclusiveWildcardReexports`).
+diff --git a/dist/core/ingestion/languages/vue/scope-resolver.js b/dist/core/ingestion/languages/vue/scope-resolver.js
+--- a/dist/core/ingestion/languages/vue/scope-resolver.js
++++ b/dist/core/ingestion/languages/vue/scope-resolver.js
+@@ -84,7 +84,11 @@
+         nodeWorkspacePackages: await loadNodeWorkspacePackages(repoPath),
+     }),
+     // TypeScript LEGB semantics apply inside `<script>` / `<script setup>`.
+-    mergeBindings: (existing, incoming) => [...typescriptMergeBindings([...existing, ...incoming])],
++    mergeBindings: (existing, incoming) => [
++        ...typescriptMergeBindings([...existing, ...incoming], {
++            preserveImportsShadowedByOwnedMembers: true,
++        }),
++    ],
+     // Adapter: typescriptArityCompatibility uses (def, callsite); contract is (callsite, def).
+     arityCompatibility: (callsite, def) => typescriptArityCompatibility(def, callsite),
+     buildMro: (graph, parsedFiles, nodeLookup) => buildMro(graph, parsedFiles, nodeLookup, defaultLinearize),
+@@ -100,6 +104,9 @@
+     // Vue uses explicit imports for all external symbols; no global free-
+     // call fallback needed (would produce spurious edges for built-ins).
+     allowGlobalFreeCallFallback: false,
++    // Vue script blocks follow ECMAScript call semantics. Options API methods
++    // require `this.X()`; a bare `X()` resolves through lexical bindings.
++    freeCallsRequireExplicitReceiverForInstanceMethods: true,
+     // Vue SFC scripts are TypeScript/JavaScript: a named import binds a module-level
+     // declaration, never a class member (see the TS resolver).
+     namedImportsBindTopLevelOnly: true,
+diff --git a/dist/core/ingestion/pipeline-phases/routes.js b/dist/core/ingestion/pipeline-phases/routes.js
+--- a/dist/core/ingestion/pipeline-phases/routes.js
++++ b/dist/core/ingestion/pipeline-phases/routes.js
+@@ -11,6 +11,7 @@
+  * @output  routeRegistry, handlerContents
+  */
+ import { getPhaseOutput } from './types.js';
++import { scanFrontendHttp, addFrontendHttpGraph } from '../route-extractors/frontend-http.js';
+ import { isBladeTemplateFilename } from '../../../_shared/index.js';
+ import { nextjsFileToRouteURL, normalizeFetchURL } from '../route-extractors/nextjs.js';
+ import { expoFileToRouteURL } from '../route-extractors/expo.js';
+@@ -499,6 +500,8 @@
+                 logger.info(`🔗 Processed ${allFetchCalls.length} fetch() calls against ${routeRegistry.size} routes`);
+             }
+         }
++        const frontend = await scanFrontendHttp(ctx.repoPath, allPaths);
++        addFrontendHttpGraph(ctx.graph, frontend.requests);
+         return { routeRegistry };
+     },
+ };
+diff --git a/dist/core/ingestion/route-extractors/frontend-http.d.ts b/dist/core/ingestion/route-extractors/frontend-http.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/ingestion/route-extractors/frontend-http.d.ts
+@@ -0,0 +1,32 @@
++import type { KnowledgeGraph } from '../../graph/types.js';
++export interface FrontendHttpRequestEvidence {
++    version: 1;
++    expression: string;
++    urlExpression: string;
++    requestPath: string;
++    baseURL: string | null;
++    fullPath: string;
++    clientSource: string;
++    clientProof: string;
++    configSources: string[];
++    limitations: string[];
++    frontend: true;
++}
++export interface FrontendHttpRequest {
++    role: 'consumer';
++    framework: 'frontend-http';
++    method: string;
++    path: string;
++    line: number;
++    name: null;
++    confidence: number;
++    filePath: string;
++    requestEvidence: FrontendHttpRequestEvidence;
++}
++export interface FrontendHttpScan {
++    requests: FrontendHttpRequest[];
++    unresolved: { filePath: string; line?: number; expression?: string; reason: string }[];
++    files: string[];
++}
++export declare function scanFrontendHttp(repoPath: string, suppliedFiles?: string[]): Promise<FrontendHttpScan>;
++export declare function addFrontendHttpGraph(graph: KnowledgeGraph, requests: FrontendHttpRequest[]): void;
+diff --git a/dist/core/ingestion/route-extractors/frontend-http.js b/dist/core/ingestion/route-extractors/frontend-http.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/ingestion/route-extractors/frontend-http.js
+@@ -0,0 +1,576 @@
++// Shared static HTTP evidence for Vue/Nuxt consumers. Never executes project code.
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import Parser from 'tree-sitter';
++import JavaScript from 'tree-sitter-javascript';
++import TypeScript from 'tree-sitter-typescript';
++import { extractVueScript } from '../vue-sfc-extractor.js';
++import { parseSourceSafe } from '../../tree-sitter/safe-parse.js';
++import { generateId } from '../../../lib/utils.js';
++
++const MAX_DEPTH = 12;
++const MAX_BYTES = 5 * 1024 * 1024;
++const VERBS = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options']);
++const FUNCTIONS = new Set(['function_declaration', 'function_expression', 'arrow_function', 'method_definition', 'generator_function_declaration']);
++const field = (n, key) => n?.childForFieldName(key);
++const children = (n) => n?.namedChildren ?? [];
++const literal = (n) => n && ['string', 'template_string'].includes(n.type) && !n.text.includes('${')
++    ? n.text.slice(1, -1).replace(/\\(['"`\\])/g, '$1') : null;
++const keyName = (n) => literal(n) ?? n?.text;
++const unwrap = (n) => ['parenthesized_expression', 'as_expression', 'satisfies_expression', 'non_null_expression'].includes(n?.type)
++    ? unwrap(children(n)[0]) : n;
++function visit(n, fn) {
++    fn(n);
++    for (const child of children(n)) {
++        visit(child, fn);
++    }
++}
++function member(n) {
++    n = unwrap(n);
++    if (n && ['identifier', 'shorthand_property_identifier'].includes(n.type)) {
++        return n.text;
++    }
++    if (n?.type === 'member_expression') {
++        const owner = member(field(n, 'object'));
++        const name = keyName(field(n, 'property'));
++        return owner && name ? `${owner}.${name}` : null;
++    }
++    return null;
++}
++function properties(n) {
++    const out = new Map();
++    if (unwrap(n)?.type !== 'object') {
++        return out;
++    }
++    for (const child of children(unwrap(n))) {
++        if (child.type === 'spread_element') {
++            // A spread may overwrite any earlier value. Later explicit keys remain usable.
++            out.clear();
++            out.set('*', child);
++        } else if (child.type === 'pair') {
++            out.set(keyName(field(child, 'key')), field(child, 'value'));
++        } else if (child.type === 'method_definition') {
++            out.set(keyName(field(child, 'name')), child);
++        } else if (child.type === 'shorthand_property_identifier') {
++            out.set(child.text, child);
++        }
++    }
++    return out;
++}
++function moduleFacts(file, tree, offset) {
++    const facts = { file, tree, offset, declarations: new Map(), imports: new Map(), exports: new Map(), stars: [], writes: new Set() };
++    visit(tree.rootNode, (node) => {
++        if (node.type === 'assignment_expression') {
++            const target = member(field(node, 'left'));
++            if (target) {
++                facts.writes.add(target);
++            }
++        }
++    });
++    for (const statement of children(tree.rootNode)) {
++        if (statement.type === 'import_statement') {
++            const source = literal(field(statement, 'source'));
++            const clause = children(statement).find((n) => n.type === 'import_clause');
++            for (const item of children(clause)) {
++                if (item.type === 'identifier') {
++                    facts.imports.set(item.text, { source, name: 'default' });
++                } else if (item.type === 'namespace_import') {
++                    facts.imports.set(children(item).at(-1)?.text, { source, name: '*' });
++                } else if (item.type === 'named_imports') {
++                    for (const spec of children(item)) {
++                        const name = field(spec, 'name')?.text;
++                        facts.imports.set(field(spec, 'alias')?.text ?? name, { source, name });
++                    }
++                }
++            }
++            continue;
++        }
++        const exported = statement.type === 'export_statement';
++        const declaration = exported ? field(statement, 'declaration') : statement;
++        if (declaration && ['lexical_declaration', 'variable_declaration'].includes(declaration.type)) {
++            for (const item of children(declaration)) {
++                if (item.type === 'variable_declarator' && field(item, 'name')?.type === 'identifier') {
++                    const name = field(item, 'name').text;
++                    facts.declarations.set(name, field(item, 'value'));
++                    if (exported) {
++                        facts.exports.set(name, name);
++                    }
++                }
++            }
++        } else if (declaration && FUNCTIONS.has(declaration.type) && field(declaration, 'name')) {
++            const name = field(declaration, 'name').text;
++            facts.declarations.set(name, declaration);
++            if (exported) {
++                facts.exports.set(name, name);
++            }
++        }
++        if (exported) {
++            const value = field(statement, 'value');
++            if (/^export\s+default\b/.test(statement.text)) {
++                facts.exports.set('default', value ?? declaration);
++            }
++            const source = literal(field(statement, 'source'));
++            const clause = children(statement).find((n) => n.type === 'export_clause');
++            for (const spec of children(clause)) {
++                const name = field(spec, 'name')?.text;
++                const alias = field(spec, 'alias')?.text ?? name;
++                facts.exports.set(alias, source ? { source, name } : name);
++            }
++            if (source && !clause) {
++                facts.stars.push(source);
++            }
++        }
++    }
++    return facts;
++}
++async function sourceFiles(root) {
++    const out = [];
++    const skip = new Set(['.git', '.gitnexus', 'node_modules', 'dist', 'build', '.nuxt', 'coverage']);
++    const pending = [''];
++    for (let i = 0; i < pending.length; i++) {
++        const dir = pending[i];
++        for (const entry of await fs.readdir(path.join(root, dir), { withFileTypes: true })) {
++            const rel = path.posix.join(dir, entry.name);
++            if (entry.isDirectory() && !skip.has(entry.name)) {
++                pending.push(rel);
++            } else if (entry.isFile() && /\.(vue|[cm]?[jt]sx?)$/.test(entry.name)) {
++                out.push(rel);
++            }
++        }
++    }
++    return out.sort();
++}
++async function readText(root, file) {
++    try {
++        const target = path.resolve(root, file);
++        const real = await fs.realpath(target);
++        if (!real.startsWith(`${await fs.realpath(root)}${path.sep}`)) {
++            return null;
++        }
++        if ((await fs.stat(real)).size > MAX_BYTES) {
++            return null;
++        }
++        return await fs.readFile(real, 'utf8');
++    } catch {
++        return null;
++    }
++}
++async function staticConfig(root, files) {
++    const aliases = new Map();
++    const vue = await readText(root, 'vue.config.js') ?? '';
++    const nuxt = await readText(root, 'nuxt.config.js') ?? '';
++    const configParser = new Parser();
++    configParser.setLanguage(JavaScript);
++    let srcDir = '.';
++    for (const [file, content] of [['vue.config.js', vue], ['nuxt.config.js', nuxt]]) {
++        const tree = parseSourceSafe(configParser, content);
++        visit(tree.rootNode, (node) => {
++            if (node.type !== 'pair') {
++                return;
++            }
++            const key = keyName(field(node, 'key'));
++            const value = field(node, 'value');
++            if (file === 'nuxt.config.js' && key === 'srcDir' && literal(value) !== null) {
++                srcDir = literal(value);
++            }
++            if (file === 'vue.config.js' && key?.startsWith('@') && value?.type === 'call_expression' &&
++                field(value, 'function')?.text === 'resolve' && literal(children(field(value, 'arguments'))[0]) !== null) {
++                aliases.set(key, literal(children(field(value, 'arguments'))[0]));
++            }
++        });
++        tree.delete?.();
++    }
++    configParser.delete?.();
++    if (nuxt) {
++        aliases.set('~', srcDir);
++        aliases.set('@', srcDir);
++    }
++    const env = new Map();
++    const envFiles = (await fs.readdir(root)).filter((f) => /^\.env(?:\.|$)/.test(f) && !f.endsWith('.local'));
++    for (const file of envFiles.sort()) {
++        const text = await readText(root, file) ?? '';
++        for (const m of text.matchAll(/^\s*(?:export\s+)?([A-Z][A-Z0-9_]*)\s*=\s*([^\r\n]*)/gm)) {
++            const value = m[2].trim().replace(/^(['"])(.*)\1$/, '$2');
++            const previous = env.get(m[1]);
++            env.set(m[1], previous && previous.value !== value ? { value: null, files: [...previous.files, file] }
++                : { value: previous?.value === null ? null : value, files: [...(previous?.files ?? []), file] });
++        }
++    }
++    const keys = new Set(files);
++    const resolveImport = (file, spec) => {
++        if (!spec) {
++            return null;
++        }
++        let target;
++        if (spec.startsWith('.')) {
++            target = path.posix.normalize(path.posix.join(path.posix.dirname(file), spec));
++        } else {
++            const alias = [...aliases.keys()].sort((a, b) => b.length - a.length)
++                .find((a) => spec === a || spec.startsWith(`${a}/`));
++            if (!alias) {
++                return null;
++            }
++            target = path.posix.normalize(path.posix.join(aliases.get(alias), spec.slice(alias.length)));
++        }
++        const candidates = [target, ...['.js', '.ts', '.jsx', '.tsx', '.mjs', '.cjs'].flatMap((ext) => [target + ext, `${target}/index${ext}`])];
++        return candidates.find((p) => keys.has(p)) ?? null;
++    };
++    return { aliases, env, resolveImport };
++}
++function shadowed(call, name) {
++    for (let parent = call.parent; parent && parent.type !== 'program'; parent = parent.parent) {
++        if (!FUNCTIONS.has(parent.type) && parent.type !== 'statement_block') {
++            continue;
++        }
++        if (FUNCTIONS.has(parent.type)) {
++            const params = field(parent, 'parameters') ?? field(parent, 'parameter');
++            if (params && new RegExp(`\\b${name.replace(/[$]/g, '\\$&')}\\b`).test(params.text)) {
++                return true;
++            }
++        }
++        for (const statement of children(parent)) {
++            if (['lexical_declaration', 'variable_declaration'].includes(statement.type) && children(statement)
++                .some((item) => new RegExp(`\\b${name.replace(/[$]/g, '\\$&')}\\b`).test(field(item, 'name')?.text ?? ''))) {
++                return true;
++            }
++            if (FUNCTIONS.has(statement.type) && field(statement, 'name')?.text === name) {
++                return true;
++            }
++        }
++    }
++    for (let parent = call.parent; parent && parent.type !== 'program'; parent = parent.parent) {
++        if (['catch_clause', 'for_in_statement', 'for_statement'].includes(parent.type)) {
++            const binding = field(parent, 'parameter') ?? field(parent, 'left') ?? field(parent, 'initializer');
++            if (binding && new RegExp(`\\b${name.replace(/[$]/g, '\\$&')}\\b`).test(binding.text)) {
++                return true;
++            }
++        }
++    }
++    return false;
++}
++function makeResolver(modules, config, nuxt) {
++    let nuxtBase;
++    let resolvingNuxtBase = false;
++    function resolveNuxtBase() {
++        if (nuxtBase !== undefined || resolvingNuxtBase) {
++            return nuxtBase ?? null;
++        }
++        resolvingNuxtBase = true;
++        const bases = [];
++        for (const mod of modules.values()) {
++            visit(mod.tree.rootNode, (node) => {
++                if (node.type === 'assignment_expression' && /^\$axios\.defaults\.baseURL$|^\$nuxt\.\$axios\.defaults\.baseURL$/.test(member(field(node, 'left')) ?? '')) {
++                    bases.push(reference(mod, field(node, 'right')));
++                }
++            });
++        }
++        nuxtBase = bases.length && bases.every((base) => base && base.text === bases[0]?.text) ? bases[0] : null;
++        resolvingNuxtBase = false;
++        return nuxtBase;
++    }
++    function exported(mod, name, tail, depth) {
++        if (!mod || depth > MAX_DEPTH) {
++            return null;
++        }
++        const value = mod.exports.get(name);
++        if (value?.source) {
++            return exported(modules.get(config.resolveImport(mod.file, value.source)), value.name, tail, depth + 1);
++        }
++        if (value !== undefined) {
++            return reference(mod, value, tail, depth + 1);
++        }
++        const found = mod.stars.map((source) => exported(modules.get(config.resolveImport(mod.file, source)), name, tail, depth + 1)).filter(Boolean);
++        return found.length === 1 ? found[0] : null;
++    }
++    function reference(mod, value, tail = [], depth = 0) {
++        if (!mod || !value || depth > MAX_DEPTH) {
++            return null;
++        }
++        let node = typeof value === 'string' ? null : unwrap(value);
++        const ref = typeof value === 'string' ? value : member(node);
++        if (ref) {
++            const [first, ...rest] = ref.split('.');
++            if (first === 'process' && ref.startsWith('process.env.') && !tail.length) {
++                const entry = config.env.get(ref.slice(12));
++                return entry?.value !== null && entry?.value !== undefined ? { text: entry.value, evidence: entry.files } : null;
++            }
++            const targetRef = [...ref.split('.'), ...tail].join('.');
++            if ([...mod.writes].some((written) => targetRef === written || targetRef.startsWith(`${written}.`) || written === `${targetRef}.defaults.baseURL`)) {
++                return null;
++            }
++            const imported = mod.imports.get(first);
++            if (imported) {
++                if (imported.source === 'axios') {
++                    const defaultImport = imported.name === 'default' && rest.length === 0 && tail.length === 0;
++                    const namespaceDefault = imported.name === '*' && [...rest, ...tail].join('.') === 'default';
++                    return defaultImport || namespaceDefault ? { axios: true, file: mod.file } : null;
++                }
++                const target = modules.get(config.resolveImport(mod.file, imported.source));
++                return imported.name === '*' ? exported(target, rest[0], [...rest.slice(1), ...tail], depth + 1)
++                    : exported(target, imported.name, [...rest, ...tail], depth + 1);
++            }
++            node = mod.declarations.get(first);
++            if (!node) {
++                return null;
++            }
++            return reference(mod, node, [...rest, ...tail], depth + 1);
++        }
++        if (tail.length) {
++            const property = properties(node).get(tail[0]);
++            return reference(mod, property, tail.slice(1), depth + 1);
++        }
++        const text = literal(node);
++        if (text !== null) {
++            return { text, evidence: [mod.file] };
++        }
++        if (node?.type === 'binary_expression' && field(node, 'operator')?.text === '+') {
++            const left = reference(mod, field(node, 'left'), [], depth + 1);
++            const right = reference(mod, field(node, 'right'), [], depth + 1);
++            return left?.text !== undefined && right?.text !== undefined ? { text: left.text + right.text,
++                originUnknown: left.originUnknown || right.originUnknown, evidence: [...left.evidence, ...right.evidence] } : null;
++        }
++        if (node?.type === 'template_string') {
++            let text = '';
++            for (const child of children(node)) {
++                if (child.type === 'string_fragment') {
++                    text += child.text;
++                } else if (child.type === 'template_substitution') {
++                    const value = reference(mod, children(child)[0], [], depth + 1);
++                    if (!value || value.text === undefined) {
++                        return null;
++                    }
++                    text += value.text;
++                }
++            }
++            return { text, evidence: [mod.file] };
++        }
++        if (node?.type === 'call_expression') {
++            const fn = field(node, 'function');
++            const args = children(field(node, 'arguments'));
++            if (fn?.type === 'member_expression' && keyName(field(fn, 'property')) === 'create') {
++                const owner = reference(mod, field(fn, 'object'), [], depth + 1);
++                if (owner?.axios) {
++                    const options = properties(args[0]);
++                    if ((args[0] && unwrap(args[0]).type !== 'object') || options.has('*') || options.has('allowAbsoluteUrls')) {
++                        return { client: true, base: null, unknownConfig: true, file: mod.file, proof: 'axios.create' };
++                    }
++                    const base = options.has('baseURL') ? reference(mod, options.get('baseURL'), [], depth + 1) : { text: '', evidence: [mod.file] };
++                    return { client: true, base, file: mod.file, proof: 'axios.create' };
++                }
++            }
++            const fnRef = member(fn);
++            const definition = fnRef && mod.declarations.get(fnRef);
++            if (definition && FUNCTIONS.has(definition.type)) {
++                const body = field(definition, 'body');
++                const urls = [];
++                const returns = [];
++                visit(body, (n) => {
++                    if (n.type === 'return_statement') {
++                        returns.push(children(n)[0]);
++                    }
++                });
++                const returnName = returns[0]?.type === 'identifier' && returns.every((n) => n?.text === returns[0].text) ? returns[0].text : null;
++                let dynamicAssignment = !returnName;
++                visit(body, (n) => {
++                    const assigned = n.type === 'assignment_expression' && field(n, 'left')?.text === returnName ? field(n, 'right')
++                        : n.type === 'variable_declarator' && field(n, 'name')?.text === returnName ? field(n, 'value') : null;
++                    if (assigned) {
++                        const value = literal(assigned);
++                        if (value && /^https?:\/\//.test(value)) {
++                            urls.push(value);
++                        } else if (value !== '') {
++                            dynamicAssignment = true;
++                        }
++                    }
++                });
++                // Host selection remains unknown; only retain a path shared by every literal host.
++                if (urls.length && !dynamicAssignment) {
++                    const paths = new Set(urls.map((url) => new URL(url).pathname.replace(/\/$/, '')));
++                    if (paths.size === 1) {
++                        return { text: [...paths][0], originUnknown: true, evidence: [mod.file] };
++                    }
++                }
++            }
++        }
++        if (nuxt && node?.type === 'method_definition') {
++            const urlParam = children(field(node, 'parameters'))[0]?.text;
++            const forwards = [];
++            visit(field(node, 'body'), (child) => {
++                if (child.type !== 'return_statement') {
++                    return;
++                }
++                const call = children(child)[0];
++                const fn = field(call, 'function');
++                const method = keyName(field(fn, 'property'))?.replace(/^\$/, '');
++                const receiver = field(fn, 'object')?.text;
++                if (call?.type === 'call_expression' && VERBS.has(method) && children(field(call, 'arguments'))[0]?.text === urlParam &&
++                    receiver && new RegExp(`(?:const|let)\\s+${receiver.replace(/[$]/g, '\\$&')}\\s*=[^;]*\\$nuxt\\.\\$axios\\s*;`).test(node.text)) {
++                    forwards.push(method.toUpperCase());
++                }
++            });
++            if (new Set(forwards).size === 1) {
++                return { wrapper: true, method: forwards[0], base: resolveNuxtBase(), file: mod.file, proof: 'nuxt-axios-forward' };
++            }
++        }
++        return node?.type === 'object' ? { object: node, mod } : null;
++    }
++    return { reference };
++}
++export async function scanFrontendHttp(repoPath, suppliedFiles) {
++    const pkg = JSON.parse(await readText(repoPath, 'package.json') ?? '{}');
++    const deps = { ...pkg.dependencies, ...pkg.devDependencies };
++    if (!deps.vue && !deps.nuxt) {
++        return { requests: [], unresolved: [], files: [] };
++    }
++    const files = (suppliedFiles ?? await sourceFiles(repoPath)).filter((file) => /\.(vue|[cm]?[jt]sx?)$/.test(file));
++    const config = await staticConfig(repoPath, files);
++    const parser = new Parser();
++    const modules = new Map();
++    const unresolved = [];
++    const requests = [];
++    try {
++        for (const file of files) {
++            const raw = await readText(repoPath, file);
++            if (raw === null) {
++                unresolved.push({ filePath: file, reason: 'unreadable-or-over-size-limit' });
++                continue;
++            }
++            let content = raw;
++            let offset = 0;
++            if (file.endsWith('.vue')) {
++                // The shared extractor merges blocks; multiple blocks lose their original offsets.
++                // Disclose and skip those rather than attach requests to the wrong function.
++                if ((raw.match(/<script(?:\s|>)/gi) ?? []).length > 1) {
++                    unresolved.push({ filePath: file, reason: 'multiple-vue-script-blocks' });
++                    continue;
++                }
++                const script = extractVueScript(raw);
++                if (!script) {
++                    continue;
++                }
++                content = script.scriptContent;
++                offset = script.lineOffset - 1;
++            }
++            parser.setLanguage(/\.tsx$/.test(file) ? TypeScript.tsx : /\.(?:ts|vue)$/.test(file) ? TypeScript.typescript : JavaScript);
++            try {
++                const tree = parseSourceSafe(parser, content);
++                modules.set(file, moduleFacts(file, tree, offset));
++            } catch {
++                unresolved.push({ filePath: file, reason: 'parse-failed' });
++            }
++        }
++        const resolver = makeResolver(modules, config, Boolean(deps.nuxt));
++        for (const mod of modules.values()) {
++            visit(mod.tree.rootNode, (call) => {
++                if (call.type !== 'call_expression') {
++                    return;
++                }
++                const fn = field(call, 'function');
++                const ref = member(fn);
++                if (!ref || shadowed(call, ref.split('.')[0])) {
++                    return;
++                }
++                const args = children(field(call, 'arguments'));
++                let descriptor = resolver.reference(mod, fn);
++                let method;
++                let url;
++                let options = new Map();
++                if (descriptor?.wrapper) {
++                    method = descriptor.method;
++                    url = args[0];
++                    options = properties(args[4]);
++                    if (args[4] && unwrap(args[4]).type !== 'object') {
++                        unresolved.push({ filePath: mod.file, line: call.startPosition.row + mod.offset + 1, expression: call.text, reason: 'runtime-request-config' });
++                        return;
++                    }
++                    if (args[3] && args[3].text !== 'undefined' && args[3].text !== 'null') {
++                        unresolved.push({ filePath: mod.file, line: call.startPosition.row + mod.offset + 1, expression: call.text, reason: 'runtime-client-override' });
++                        return;
++                    }
++                } else if (descriptor?.client || descriptor?.axios) {
++                    options = properties(args[0]);
++                    url = options.get('url');
++                    method = options.has('method') ? literal(options.get('method'))?.toUpperCase() : options.has('*') ? null : 'GET';
++                    descriptor = descriptor.client ? descriptor : { client: true, base: { text: '', evidence: [mod.file] }, file: mod.file, proof: 'axios-import' };
++                } else if (fn?.type === 'member_expression' && VERBS.has(keyName(field(fn, 'property')))) {
++                    descriptor = resolver.reference(mod, field(fn, 'object'));
++                    if (!descriptor?.client && !descriptor?.axios) {
++                        return;
++                    }
++                    method = keyName(field(fn, 'property')).toUpperCase();
++                    url = args[0];
++                    const configNode = args[method === 'GET' || method === 'DELETE' || method === 'HEAD' || method === 'OPTIONS' ? 1 : 2];
++                    if (configNode && unwrap(configNode).type !== 'object' && !['undefined', 'null'].includes(configNode.text)) {
++                        unresolved.push({ filePath: mod.file, line: call.startPosition.row + mod.offset + 1, expression: call.text, reason: 'runtime-request-config' });
++                        return;
++                    }
++                    options = properties(configNode);
++                    descriptor = descriptor.client ? descriptor : { client: true, base: { text: '', evidence: [mod.file] }, file: mod.file, proof: 'axios-import' };
++                } else {
++                    return;
++                }
++                const line = call.startPosition.row + mod.offset + 1;
++                const request = resolver.reference(mod, url);
++                const base = options.has('baseURL') ? resolver.reference(mod, options.get('baseURL')) : descriptor.base;
++                if (!method || !VERBS.has(method.toLowerCase()) || !request || request.text === undefined || descriptor.unknownConfig || options.has('*') || options.has('allowAbsoluteUrls') ||
++                    (!/^(?:https?:)?\/\//.test(request.text) && (!base || /[?#]/.test(base.text)))) {
++                    unresolved.push({ filePath: mod.file, line, expression: call.text, reason: 'unresolved-method-url-or-baseURL' });
++                    return;
++                }
++                let fullPath;
++                try {
++                    if (/^https?:\/\//.test(request.text)) {
++                        fullPath = new URL(request.text).pathname;
++                    } else if (request.text.startsWith('//')) {
++                        fullPath = new URL(`https:${request.text}`).pathname;
++                    } else {
++                        const basePath = /^(?:https?:)?\/\//.test(base.text) ? new URL(base.text.startsWith('//') ? `https:${base.text}` : base.text).pathname : base.text;
++                        fullPath = basePath ? `${basePath.replace(/\/+$/, '')}/${request.text.replace(/^\/+/, '')}` : request.text;
++                    }
++                } catch {
++                    unresolved.push({ filePath: mod.file, line, expression: call.text, reason: 'invalid-static-url' });
++                    return;
++                }
++                if (!fullPath.startsWith('/') || fullPath.length > 4096 || fullPath.includes('${')) {
++                    unresolved.push({ filePath: mod.file, line, expression: call.text, reason: 'unresolved-relative-path' });
++                    return;
++                }
++                fullPath = fullPath.split(/[?#]/)[0];
++                requests.push({ role: 'consumer', framework: 'frontend-http', method, path: fullPath, line, name: null, confidence: 0.9, filePath: mod.file,
++                    requestEvidence: { version: 1, expression: call.text, urlExpression: url.text, requestPath: request.text,
++                        baseURL: base?.text ?? null, fullPath, clientSource: descriptor.file, clientProof: descriptor.proof,
++                        configSources: [...new Set([...(request.evidence ?? []), ...(base?.evidence ?? [])])],
++                        limitations: base?.originUnknown ? ['gateway-origin-selected-at-runtime'] : [], frontend: true } });
++            });
++        }
++        return { requests, unresolved, files };
++    } finally {
++        for (const mod of modules.values()) {
++            mod.tree.delete?.();
++        }
++        parser.delete?.();
++    }
++}
++export function addFrontendHttpGraph(graph, requests) {
++    const symbols = new Map();
++    for (const node of graph.nodes) {
++        if (['Function', 'Method', 'CodeElement'].includes(node.label)) {
++            const items = symbols.get(node.properties.filePath) ?? [];
++            items.push(node);
++            symbols.set(node.properties.filePath, items);
++        }
++    }
++    for (const request of requests) {
++        const routeId = generateId('Route', `frontend-http::${request.method}::${request.path}`);
++        if (!graph.getNode(routeId)) {
++            graph.addNode({ id: routeId, label: 'Route', properties: { name: request.path, method: request.method, filePath: request.filePath } });
++        }
++        const enclosing = (symbols.get(request.filePath) ?? []).filter((node) => node.properties.startLine <= request.line - 1 && node.properties.endLine >= request.line - 1)
++            .sort((a, b) => (a.properties.endLine - a.properties.startLine) - (b.properties.endLine - b.properties.startLine));
++        const sourceIds = [generateId('File', request.filePath), ...(enclosing[0] ? [enclosing[0].id] : [])];
++        for (const sourceId of sourceIds) {
++            graph.addRelationship({ id: generateId('FETCHES', `${sourceId}->${routeId}`), sourceId, targetId: routeId,
++                type: 'FETCHES', confidence: 0.9, reason: `frontend-http|${request.method}|line:${request.line}` });
++        }
++    }
++}
+diff --git a/dist/core/ingestion/scope-resolution/contract/scope-resolver.d.ts b/dist/core/ingestion/scope-resolution/contract/scope-resolver.d.ts
+--- a/dist/core/ingestion/scope-resolution/contract/scope-resolver.d.ts
++++ b/dist/core/ingestion/scope-resolution/contract/scope-resolver.d.ts
+@@ -861,6 +861,17 @@
+      */
+     readonly freeCallsRequireInstanceOwnership?: boolean;
+     /**
++     * In this language an instance method is callable only through an explicit
++     * receiver (`this.run()`, `obj.run()`). A FREE call (`run()`) must continue
++     * through lexical bindings instead of falling back to a same-file instance
++     * `Method`, even when the call appears inside that method's owner.
++     *
++     * Static-member imports remain eligible because they are explicit lexical
++     * bindings. JavaScript, TypeScript, and Vue opt in; languages with legal
++     * implicit-receiver calls use `freeCallsRequireInstanceOwnership` instead.
++     */
++    readonly freeCallsRequireExplicitReceiverForInstanceMethods?: boolean;
++    /**
+      * When true, a constructor-form call `Type(...)` links to the Class def
+      * itself rather than its explicit Constructor def. Default
+      * (undefined/false) targets the explicit Constructor when one exists,
+diff --git a/dist/core/ingestion/scope-resolution/passes/free-call-fallback.d.ts b/dist/core/ingestion/scope-resolution/passes/free-call-fallback.d.ts
+--- a/dist/core/ingestion/scope-resolution/passes/free-call-fallback.d.ts
++++ b/dist/core/ingestion/scope-resolution/passes/free-call-fallback.d.ts
+@@ -81,6 +81,9 @@
+      *  contains the method's owner. See
+      *  `ScopeResolver.freeCallsRequireInstanceOwnership`. */
+     readonly freeCallsRequireInstanceOwnership?: boolean;
++    /** A FREE call cannot target a same-file instance `Method`; see the
++     *  corresponding `ScopeResolver` hook. */
++    readonly freeCallsRequireExplicitReceiverForInstanceMethods?: boolean;
+     readonly recordResolutionOutcome?: ResolutionOutcomeRecorder;
+     /** Call sites owned by a later precise pass (for example callable-value-flow). */
+     readonly skipSites?: ReadonlySet<string>;
+diff --git a/dist/core/ingestion/scope-resolution/passes/free-call-fallback.js b/dist/core/ingestion/scope-resolution/passes/free-call-fallback.js
+--- a/dist/core/ingestion/scope-resolution/passes/free-call-fallback.js
++++ b/dist/core/ingestion/scope-resolution/passes/free-call-fallback.js
+@@ -89,7 +89,8 @@
+     };
+     for (const parsed of parsedFiles) {
+         const pending = new Map();
+-        const bindingCandidatesByScope = options.freeCallsRequireInstanceOwnership === true
++        const bindingCandidatesByScope = options.freeCallsRequireInstanceOwnership === true ||
++            options.freeCallsRequireExplicitReceiverForInstanceMethods === true
+             ? new Map()
+             : undefined;
+         for (const site of parsed.referenceSites) {
+@@ -166,7 +167,8 @@
+             // the same name in a single class, choose the best match by
+             // arity + argument types.
+             let fnDefFromImplicitThis = false;
+-            if (fnDef === undefined) {
++            if (fnDef === undefined &&
++                options.freeCallsRequireExplicitReceiverForInstanceMethods !== true) {
+                 fnDef = pickImplicitThisOverload(site, scopes, workspaceIndex, model, {
+                     conversionRankFn: options.conversionRankFn,
+                     conversionOnlyArgTypePrefixes: options.conversionOnlyArgTypePrefixes,
+@@ -187,6 +189,22 @@
+                     // available AND the binding scope contains multiple overloads,
+                     // refine with narrowOverloadCandidates (#1578).
+                     let bindingCandidates;
++                    const rejectedBindingCandidates = [];
++                    const isEligibleBindingCandidate = (candidate) => {
++                        const def = candidate.def;
++                        if (def.type !== 'Method' || def.filePath !== parsed.filePath) {
++                            return true;
++                        }
++                        const staticallyImported = candidate.bindings.some((binding) => binding.visibility === 'static-member-import');
++                        const eligible = options.freeCallsRequireExplicitReceiverForInstanceMethods === true
++                            ? staticallyImported
++                            : def.ownerId === undefined ||
++                                isReachableInstanceOwner(site.inScope, def.ownerId) ||
++                                staticallyImported;
++                        if (!eligible)
++                            rejectedBindingCandidates.push(candidate);
++                        return eligible;
++                    };
+                     if (bindingCandidatesByScope !== undefined) {
+                         let byName = bindingCandidatesByScope.get(site.inScope);
+                         if (byName === undefined) {
+@@ -195,7 +213,10 @@
+                         }
+                         bindingCandidates = byName.get(site.name);
+                         if (bindingCandidates === undefined) {
+-                            bindingCandidates = findAllCallableBindingCandidatesInScope(site.inScope, site.name, scopes);
++                            bindingCandidates = findAllCallableBindingCandidatesInScope(site.inScope, site.name, scopes, {
++                                isEligible: isEligibleBindingCandidate,
++                                stopAtNonCallableLexicalBinding: options.freeCallsRequireExplicitReceiverForInstanceMethods === true,
++                            });
+                             byName.set(site.name, bindingCandidates);
+                         }
+                     }
+@@ -204,26 +225,18 @@
+                         fnDef = findCallableBindingInScope(site.inScope, site.name, scopes);
+                     }
+                     else {
+-                        eligibleBindingCandidates = bindingCandidates.filter((candidate) => {
+-                            const def = candidate.def;
+-                            if (def.type !== 'Method' ||
+-                                def.ownerId === undefined ||
+-                                def.filePath !== parsed.filePath) {
+-                                return true;
+-                            }
+-                            const ownerReachable = isReachableInstanceOwner(site.inScope, def.ownerId);
+-                            const staticallyImported = candidate.bindings.some((binding) => binding.visibility === 'static-member-import');
+-                            return ownerReachable || staticallyImported;
+-                        });
++                        eligibleBindingCandidates = bindingCandidates.filter(isEligibleBindingCandidate);
+                         fnDef = eligibleBindingCandidates[0]?.def;
+-                        if (fnDef === undefined && bindingCandidates.length > 0) {
++                        if (fnDef === undefined && rejectedBindingCandidates.length > 0) {
+                             recordSuppressedOutcome(options.recordResolutionOutcome, {
+                                 phase: 'free-call-fallback',
+                                 filePath: parsed.filePath,
+                                 name: site.name,
+                                 range: site.atRange,
+-                                reason: 'free-call-instance-ownership',
+-                                candidates: bindingCandidates.map((candidate) => candidate.def),
++                                reason: options.freeCallsRequireExplicitReceiverForInstanceMethods === true
++                                    ? 'free-call-instance-explicit-receiver'
++                                    : 'free-call-instance-ownership',
++                                candidates: rejectedBindingCandidates.map((candidate) => candidate.def),
+                             });
+                         }
+                     }
+diff --git a/dist/core/ingestion/scope-resolution/pipeline/run.js b/dist/core/ingestion/scope-resolution/pipeline/run.js
+--- a/dist/core/ingestion/scope-resolution/pipeline/run.js
++++ b/dist/core/ingestion/scope-resolution/pipeline/run.js
+@@ -703,6 +703,7 @@
+             isFileLocalDef: provider.isFileLocalDef,
+             isBuiltInName: provider.languageProvider.isBuiltInName,
+             freeCallsRequireInstanceOwnership: provider.freeCallsRequireInstanceOwnership === true,
++            freeCallsRequireExplicitReceiverForInstanceMethods: provider.freeCallsRequireExplicitReceiverForInstanceMethods === true,
+             isCallableVisibleFromCaller: provider.isCallableVisibleFromCaller,
+             resolveAdlCandidates: provider.resolveAdlCandidates,
+             resolveQualifiedFreeCall: provider.resolveQualifiedFreeCall,
+diff --git a/dist/core/ingestion/scope-resolution/resolution-outcome.d.ts b/dist/core/ingestion/scope-resolution/resolution-outcome.d.ts
+--- a/dist/core/ingestion/scope-resolution/resolution-outcome.d.ts
++++ b/dist/core/ingestion/scope-resolution/resolution-outcome.d.ts
+@@ -1,6 +1,6 @@
+ import type { Range, ReferenceKind } from '../../../_shared/index.js';
+ import type { DecodedReceiverChain } from '../utils/receiver-chain-codec.js';
+-export type ResolutionSuppressionReason = 'adl-ordinary-lookup-blocked' | 'conversion-rank-tied' | 'inline-ns-ambiguous' | 'member-lookup-ambiguous' | 'selected-callable-deleted' | 'overload-ambiguous' | 'overload-ambiguous-normalization' | 'free-call-instance-ownership'
++export type ResolutionSuppressionReason = 'adl-ordinary-lookup-blocked' | 'conversion-rank-tied' | 'inline-ns-ambiguous' | 'member-lookup-ambiguous' | 'selected-callable-deleted' | 'overload-ambiguous' | 'overload-ambiguous-normalization' | 'free-call-instance-ownership' | 'free-call-instance-explicit-receiver'
+ /** #2701 — the receiver is rebound by its own scope and has no type
+  *  there (a JS/TS ordinary `function`'s `this`), so no enclosing type
+  *  can be its type. See `isReceiverOwnedButUnbound`. */
+diff --git a/dist/core/ingestion/scope-resolution/scope/walkers.d.ts b/dist/core/ingestion/scope-resolution/scope/walkers.d.ts
+--- a/dist/core/ingestion/scope-resolution/scope/walkers.d.ts
++++ b/dist/core/ingestion/scope-resolution/scope/walkers.d.ts
+@@ -469,7 +469,10 @@
+  * so a weaker augmentation can contribute provenance even when a finalized
+  * binding remains the candidate's canonical definition.
+  */
+-export declare function findAllCallableBindingCandidatesInScope(startScope: ScopeId, callableName: string, scopes: ScopeResolutionIndexes): readonly CallableBindingCandidate[];
++export declare function findAllCallableBindingCandidatesInScope(startScope: ScopeId, callableName: string, scopes: ScopeResolutionIndexes, options?: {
++    readonly isEligible?: (candidate: CallableBindingCandidate) => boolean;
++    readonly stopAtNonCallableLexicalBinding?: boolean;
++}): readonly CallableBindingCandidate[];
+ export declare function findAllCallableBindingsInScope(startScope: ScopeId, callableName: string, scopes: ScopeResolutionIndexes): readonly SymbolDefinition[];
+ /**
+  * ISO C++ `[basic.lookup.unqual]` §7: ADL is suppressed when ordinary
+diff --git a/dist/core/ingestion/scope-resolution/scope/walkers.js b/dist/core/ingestion/scope-resolution/scope/walkers.js
+--- a/dist/core/ingestion/scope-resolution/scope/walkers.js
++++ b/dist/core/ingestion/scope-resolution/scope/walkers.js
+@@ -1570,7 +1570,7 @@
+  * so a weaker augmentation can contribute provenance even when a finalized
+  * binding remains the candidate's canonical definition.
+  */
+-export function findAllCallableBindingCandidatesInScope(startScope, callableName, scopes) {
++export function findAllCallableBindingCandidatesInScope(startScope, callableName, scopes, options) {
+     let currentId = startScope;
+     const visited = new Set();
+     while (currentId !== null) {
+@@ -1581,15 +1581,22 @@
+         if (scope === undefined)
+             return [];
+         if (scope.kind !== 'Object') {
+-            const lexical = collectCallableBindingCandidates([scope.bindings.get(callableName)]);
++            const rawLexical = scope.bindings.get(callableName);
++            const lexical = collectCallableBindingCandidates([rawLexical]).filter((candidate) => options?.isEligible?.(candidate) !== false);
+             if (lexical.length > 0)
+                 return lexical;
++            if (options?.stopAtNonCallableLexicalBinding === true &&
++                rawLexical?.some((binding) => binding.def.type !== 'Function' &&
++                    binding.def.type !== 'Method' &&
++                    binding.def.type !== 'Constructor') === true) {
++                return [];
++            }
+             const candidates = collectCallableBindingCandidates([
+                 scopes.bindings.get(currentId)?.get(callableName),
+                 scopes.bindingAugmentations.get(currentId)?.get(callableName),
+                 collectNamespaceFqnBindings(currentId, callableName, scopes),
+                 scopes.workspaceFqnBindings?.get(callableName),
+-            ]);
++            ]).filter((candidate) => options?.isEligible?.(candidate) !== false);
+             if (candidates.length > 0)
+                 return candidates;
+         }
