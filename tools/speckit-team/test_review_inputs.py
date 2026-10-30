@@ -172,7 +172,7 @@ class ProjectGovernanceTests(StrictFixture):
         self.rejected("review", "backend", agent=self.review_agent("backend", extra_write=alter_input))
         self.assertFalse(self.review_paths("backend")["receipt"].exists())
 
-    def test_plan_can_create_governance_registration(self):
+    def test_plan_restoring_same_governance_preserves_valid_task_association(self):
         (self.feature / "backend/governance.json").unlink()
 
         def planned(command, **kwargs):
@@ -184,7 +184,7 @@ class ProjectGovernanceTests(StrictFixture):
         self.assertEqual(result, 0, output)
         self.assertEqual(dispatch.call_count, 1)
         baseline = runner.read_json(self.feature / f"backend/{runner.BASELINE}")
-        self.assertNotIn("tasks_plan", baseline)
+        self.assertEqual(baseline["tasks_plan"], baseline["plan"])
 
     def test_plan_can_coordinate_existing_governance_registration(self):
         self.write_root("fictional-backend/module/AGENTS.md", "# Module rules\n" + SIMULATION)
@@ -329,17 +329,17 @@ class RequirementsQualityTests(StrictFixture):
         for role, receipt in unaffected.items():
             self.assertEqual(receipt, runner.current_review(self.feature, role))
 
-    def test_team_review_fingerprint_covers_shared_and_all_required_role_checklists(self):
+    def test_team_review_fingerprint_covers_shared_and_development_role_checklists(self):
         self.create_checklists()
         self.write("frontend/checklists/ui.md", "- [ ] CHK004 UI design review.\n" + SIMULATION)
         self.write("qa/checklists/test.md", "- [ ] CHK005 Test quality review.\n" + SIMULATION)
         self.approve()
         fingerprint = runner.current_review(self.feature, "team")["fingerprint"]
         expected = ["backend/checklists/design.md", "checklists/requirements.md",
-                    "frontend/checklists/ui.md", "qa/checklists/test.md"]
+                    "frontend/checklists/ui.md"]
         self.assertEqual(fingerprint["checklists"], expected)
         for relative in expected:
-            self.assertEqual(fingerprint["inputs"][relative], runner.digest(self.feature / relative))
+            self.assertEqual(fingerprint["inputs"][relative], runner.gates.input_digest(self.feature / relative))
         role_fingerprint = runner.current_review(self.feature, "backend")["fingerprint"]
         self.assertEqual(role_fingerprint["checklists"], expected[:2])
 
@@ -364,12 +364,12 @@ class RequirementsQualityTests(StrictFixture):
 
     def test_team_quality_check_cannot_omit_another_required_role_checklist(self):
         self.create_checklists()
-        self.write("qa/checklists/test.md", "- [ ] CHK005 QA exit conditions.\n" + SIMULATION)
+        self.write("frontend/checklists/ui.md", "- [ ] CHK005 UI exit conditions.\n" + SIMULATION)
         for role in ("frontend", "backend", "qa"):
             self.review(role)
 
         def incomplete(record):
-            record["checks"]["requirements_quality"]["evidence"].remove("qa/checklists/test.md")
+            record["checks"]["requirements_quality"]["evidence"].remove("frontend/checklists/ui.md")
 
         self.rejected("review", "team", agent=self.review_agent("team", incomplete))
         self.assertFalse(self.review_paths("team")["receipt"].exists())

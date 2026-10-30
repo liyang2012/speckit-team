@@ -171,7 +171,7 @@ def complete(root, args, *, check_execution, finish_stage, validate_scope, templ
                     "role": args.role, "tasks": args.tasks, "status": "pending"}
         if any(record.get(key) != value for key, value in expected.items()):
             raise ValueError("Qoder 项目、需求、阶段、角色或任务范围与准备记录不匹配")
-        if args.reviewer or args.qa or args.reason or args.alternative or args.contracts or args.contracts_reason or args.contracts_alternative:
+        if args.reviewer or args.qa or args.reason or args.alternative or args.contracts or args.contracts_reason or args.contracts_alternative or args.dev_roles is not None:
             raise ValueError("Qoder 完成操作不能修改确认人或门禁配置")
         result = 1
         try:

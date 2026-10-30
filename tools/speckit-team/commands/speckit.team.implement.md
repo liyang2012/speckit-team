@@ -7,7 +7,7 @@ scripts:
 
 # Implement selected role tasks
 
-参数：FEATURE --role frontend|backend|qa --tasks T001 [T002 ...]。只执行用户授权且指定的角色任务，保留严格评审、全部可达依赖、目标项目治理和实际自测要求。不把阶段执行授权扩为真实环境、数据操作、部署或 Git 写授权。
+参数：FEATURE --role frontend|backend|qa --tasks T001 [T002 ...]。只执行当前配置适用且用户授权指定的角色任务。研发按 development_roles 放行：单端只要求当前研发角色评审通过，双端要求全部研发角色及团队当前评审通过，可在 QA plan/tasks/review 尚未准备时编码；显式 QA 前置依赖必须存在且完成。QA implement 仍须其当前 plan/tasks、QA 评审及上述适用研发评审有效。保留全部可达依赖、目标项目治理和实际自测要求。不把阶段执行授权扩为真实环境、数据操作、部署或 Git 写授权。
 
 ## 项目与输入
 

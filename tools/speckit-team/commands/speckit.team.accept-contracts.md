@@ -7,7 +7,7 @@ scripts:
 
 # Record actual contract confirmation
 
-参数：FEATURE --reviewer 'frontend=实际姓名' --reviewer 'backend=实际姓名'。仅在用户已明确确认当前接口并提供实际人员时登记；复用本轮已有确认授权，不重复索要。缺少事实或姓名时停止登记，不编造，不把 AI 评审当人工签认。
+参数：FEATURE --reviewer 'frontend=实际姓名' --reviewer 'backend=实际姓名'；只要求当前 development_roles 中适用研发角色的实际确认人，仅后端需求可只提供 backend。其他实际参与人的确认可保留。角色裁剪不免除适用协议的实际确认。仅在用户已明确确认当前接口并提供实际人员时登记；复用本轮已有确认授权，不重复索要。缺少事实或姓名时停止登记，不编造，不把 AI 评审当人工签认。
 
 ## 项目与输入
 

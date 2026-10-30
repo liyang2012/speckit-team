@@ -260,7 +260,7 @@ class NativeCliTests(StrictFixture):
         self.configure_stub(writes={"specs/001-strict/backend/plan.md": content})
         self.entry("plan")
         baseline = runner.read_json(self.feature / "backend" / runner.BASELINE)
-        self.assertEqual(baseline["plan"], runner.digest(self.feature / "backend/plan.md"))
+        self.assertEqual(baseline["plan"], runner.gates.input_digest(self.feature / "backend/plan.md"))
         self.assertNotIn("tasks_plan", baseline)
         self.assertEqual(self.pointer.read_bytes(), self.pointer_before)
         self.assertEqual(len(self.calls()), 1)

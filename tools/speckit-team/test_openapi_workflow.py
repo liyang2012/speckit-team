@@ -54,7 +54,7 @@ class OpenAPIWorkflowTests(StrictFixture):
         self.assertEqual(result, 0)
         dispatch.assert_not_called()
         receipt = runner.read_json(self.feature / runner.RECEIPT)
-        self.assertEqual(receipt["files"]["contracts/openapi.yaml"], runner.digest(self.feature / "contracts/openapi.yaml"))
+        self.assertEqual(receipt["files"]["contracts/openapi.yaml"], runner.gates.input_digest(self.feature / "contracts/openapi.yaml"))
         self.assertEqual(receipt["reviewers"]["frontend"], "Fixture frontend")
 
     def test_missing_strict_yaml_cannot_confirm_or_plan(self):
@@ -78,7 +78,7 @@ class OpenAPIWorkflowTests(StrictFixture):
             self.assertIn("openapi: 3.1.0", inputs["template_content"])
             self.assertIn("contracts/openapi.yaml", inputs["template_content"])
             identity = json.loads(inputs["template_identity"])
-            self.assertEqual(identity["version"], "0.4.2")
+            self.assertEqual(identity["version"], "0.4.4")
             self.assertIn("templates/common/openapi.yaml", identity["sources"])
             return subprocess.CompletedProcess(command, 0)
 
@@ -244,7 +244,7 @@ class OpenAPIWorkflowTests(StrictFixture):
                 self.assertEqual(code, 0, output)
                 dispatch.assert_not_called()
                 current = runner.accepted_fingerprint(self.feature)
-                self.assertEqual(current["contracts/components.yaml"], runner.digest(self.feature / "contracts/components.yaml"))
+                self.assertEqual(current["contracts/components.yaml"], runner.gates.input_digest(self.feature / "contracts/components.yaml"))
                 self.write_json("contracts/components.yaml", {
                     "Header": {"description": SIMULATION, "schema": {"type": "integer"}},
                     "Schema": {"type": "object", "properties": {"id": {"type": "integer"}}},

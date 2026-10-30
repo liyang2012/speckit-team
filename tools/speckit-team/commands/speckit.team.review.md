@@ -7,7 +7,7 @@ scripts:
 
 # Review a role or the team
 
-参数：FEATURE --role frontend|backend|qa，或 FEATURE（团队评审）。严格模式须先完成必需角色评审再评审团队。仅写入口指定的评审产物；不改来源文件、基线或入口回执。
+参数：FEATURE --role frontend|backend|qa，或 FEATURE（团队评审）。严格模式按显式 development_roles 判断：单端完成当前研发角色评审即可编码，双端先完成全部适用研发角色评审，再评审研发团队。单端角色评审完整覆盖共享需求、契约、治理、清单、任务依赖、交付责任及提测映射；QA plan/tasks/review 可以后补，缺少未被显式依赖的 QA 材料不阻塞研发评审或编码。QA 开始 implement/report 前仍须自己的当前评审和适用研发评审通过（单端角色，双端角色及团队）。显式 QA 任务依赖继续校验。保留手动 team review；其新增未通过或中断尝试须由后续当前角色评审核对既有问题后放行，不要求单端重做 team review，也不伪造团队通过回执。仅写入口指定的评审产物；不改来源文件、基线或入口回执。
 
 ## 项目与输入
 

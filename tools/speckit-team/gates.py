@@ -6,6 +6,7 @@ It validates records and associations; it does not prove review semantics.
 
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -22,6 +23,9 @@ TASK_PHASES = ("pre_handoff", "handoff", "qa", "report", "release", "future")
 TASK_LINE = re.compile(r"^(\s*- \[)([ xX])(\]\s+)(T\d{3,})\b([^\n]*)$", re.MULTILINE)
 DEPENDENCY_TOKEN = re.compile(r"(?<![\w/\\.\-])([A-Za-z][A-Za-z0-9_-]*):(T\d+)\b(?![\w/.\\-])")
 BASE_DIR = Path(__file__).resolve().parent
+CONTRACTS_SPEC = importlib.util.spec_from_file_location("team_input_contracts", BASE_DIR / "contracts.py")
+input_contracts = importlib.util.module_from_spec(CONTRACTS_SPEC)
+CONTRACTS_SPEC.loader.exec_module(input_contracts)
 
 
 def safe_path(root, path):
@@ -91,9 +95,13 @@ def _texts(value, name, nonempty=False):
 
 
 def _validate_config(config):
-    _keys(config, ("schema_version", "mode", "qa"), ("contracts",))
+    _keys(config, ("schema_version", "mode", "qa"), ("contracts", "development_roles"))
     if config["schema_version"] != SCHEMA_VERSION or config["mode"] != "strict":
         raise ValueError("显式门禁配置只支持 schema_version=1.0、mode=strict")
+    if "development_roles" in config:
+        roles = _texts(config["development_roles"], "development_roles", True)
+        if any(role not in ("frontend", "backend") for role in roles):
+            raise ValueError("研发角色只支持 frontend/backend，至少选择一个")
     qa = config["qa"]
     _keys(qa, ("status",), ("reason", "alternative"))
     if qa["status"] not in ("required", "not_applicable"):
@@ -144,11 +152,18 @@ def gate_config(root, feature):
 
 
 def configure_gates(root, feature, qa=None, reason="", alternative="", *, contracts=None,
-                    contracts_reason="", contracts_alternative=""):
+                    contracts_reason="", contracts_alternative="", dev_roles=None):
     feature = Path(feature)
     safe_path(root, feature)
     previous = gate_config(root, feature)
     config = {"schema_version": SCHEMA_VERSION, "mode": "strict", "qa": dict(previous["qa"])}
+    if "development_roles" in previous:
+        config["development_roles"] = list(previous["development_roles"])
+    if dev_roles is not None:
+        _texts(dev_roles, "development_roles", True)
+        if any(role not in ("frontend", "backend") for role in dev_roles):
+            raise ValueError("研发角色只支持 frontend/backend，至少选择一个")
+        config["development_roles"] = [role for role in ("frontend", "backend") if role in dev_roles]
     if qa is not None:
         config["qa"] = {"status": qa}
     if "contracts" in previous:
@@ -175,7 +190,7 @@ def configure_gates(root, feature, qa=None, reason="", alternative="", *, contra
 
 
 def required_roles(config):
-    return ["frontend", "backend"] + (["qa"] if config["qa"]["status"] == "required" else [])
+    return development_roles(config) + (["qa"] if config["qa"]["status"] == "required" else [])
 
 
 def task_definitions(feature, role):
@@ -248,7 +263,7 @@ def project_governance(root, feature, role):
             path = safe_path(root, ancestor / "AGENTS.md")
             if path.exists():
                 name = path.relative_to(root).as_posix()
-                sources[name] = digest(require_file(root, name))
+                sources[name] = input_digest(require_file(root, name))
             if ancestor == root:
                 break
     return metadata, sources
@@ -266,20 +281,20 @@ def checklist_inputs(feature, roles):
                 safe_path(feature, path)
                 if path.is_file():
                     name = path.relative_to(feature).as_posix()
-                    inputs[name] = digest(require_file(feature, name))
+                    inputs[name] = input_digest(require_file(feature, name))
     return inputs
 
 
 def review_fingerprint(root, feature, role, shared, template, role_receipts=None, team_dir=None):
     root, feature = Path(root).resolve(), Path(feature)
     config = gate_config(root, feature)
-    roles = required_roles(config) if role == "team" else [role]
+    roles = review_roles(config, role)
     if role not in (*ROLES, "team"):
         raise ValueError("未知评审角色")
     inputs = {}
     for relative, expected in shared.items():
         path = require_file(feature, relative)
-        if digest(path) != expected:
+        if not input_matches(path, expected):
             raise ValueError("共享输入变化，不能生成评审指纹")
         inputs[relative] = expected
     checklists = checklist_inputs(feature, roles)
@@ -287,21 +302,25 @@ def review_fingerprint(root, feature, role, shared, template, role_receipts=None
     project_sources = {}
     for current_role in roles:
         metadata, sources = project_governance(root, feature, current_role)
-        inputs[metadata.relative_to(feature).as_posix()] = digest(metadata)
+        inputs[metadata.relative_to(feature).as_posix()] = input_digest(metadata)
         project_sources.update(sources)
         parse_tasks(feature, current_role)
-        inputs[f"{current_role}/tasks.md"] = hashlib.sha256(task_definitions(feature, current_role).encode()).hexdigest()
-        inputs[f"{current_role}/plan.md"] = digest(require_file(feature, f"{current_role}/plan.md"))
+        inputs[f"{current_role}/tasks.md"] = input_text_digest(task_definitions(feature, current_role))
+        inputs[f"{current_role}/plan.md"] = input_digest(require_file(feature, f"{current_role}/plan.md"))
         for name in ("research.md", "data-model.md", "quickstart.md"):
             path = safe_path(feature, feature / current_role / name)
             if path.exists():
-                inputs[f"{current_role}/{name}"] = digest(require_file(feature, f"{current_role}/{name}"))
+                inputs[f"{current_role}/{name}"] = input_digest(require_file(feature, f"{current_role}/{name}"))
         contracts = safe_path(feature, feature / current_role / "contracts")
         if contracts.exists():
             for path in sorted(contracts.rglob("*")):
                 safe_path(feature, path)
                 if path.is_file():
-                    inputs[path.relative_to(feature).as_posix()] = digest(require_file(feature, path.relative_to(feature)))
+                    inputs[path.relative_to(feature).as_posix()] = input_digest(require_file(feature, path.relative_to(feature)))
+    task_sets = _validate_task_graph(feature, roles, required_roles(config))
+    for dependency_role in task_sets:
+        if dependency_role not in roles:
+            inputs[f"{dependency_role}/tasks.md"] = input_text_digest(task_definitions(feature, dependency_role))
     workspace_inputs = dict(project_sources)
     governance_sources = [".specify/memory/constitution.md", "AGENTS.md"]
     if "backend" in roles:
@@ -309,7 +328,7 @@ def review_fingerprint(root, feature, role, shared, template, role_receipts=None
     for relative in governance_sources:
         path = safe_path(root, root / relative)
         if path.exists():
-            workspace_inputs[relative] = digest(require_file(root, relative))
+            workspace_inputs[relative] = input_digest(require_file(root, relative))
     team_dir = Path(team_dir or BASE_DIR)
     identities = {}
     for name in ("common", "product", *roles):
@@ -328,6 +347,7 @@ def review_fingerprint(root, feature, role, shared, template, role_receipts=None
     elif role_receipts:
         raise ValueError("角色评审不接受团队回执输入")
     return {"schema_version": SCHEMA_VERSION, "role": role, "required_roles": required_roles(config),
+            "review_roles": roles,
             "gates": config, "shared": shared, "inputs": inputs, "workspace_inputs": workspace_inputs,
             "checklists": sorted(checklists),
             "role_identity": identities, "template": template,
@@ -338,7 +358,7 @@ def new_review_context(fingerprint, role):
     if fingerprint.get("role") != role:
         raise ValueError("评审上下文角色不一致")
     return {"schema_version": SCHEMA_VERSION, "run_id": uuid.uuid4().hex, "role": role,
-            "review_scope": fingerprint["required_roles"] if role == "team" else [role],
+            "review_scope": fingerprint.get("review_roles", fingerprint["required_roles"]) if role == "team" else [role],
             "input_fingerprint": fingerprint,
             "required_checks": list(CHECKS) + (["handoff_mapping"] if role in ("frontend", "backend") else []),
             "mandatory_checks": list(CHECKS) + (["handoff_mapping"] if role in ("frontend", "backend") else [])}
@@ -353,15 +373,19 @@ def _input_evidence(feature, references, fingerprint):
             if filename not in fingerprint["workspace_inputs"]:
                 raise ValueError(f"评审证据不属于本轮输入：{relative}")
             path = require_file(Path(feature).parent.parent, filename)
-            actual = digest(path)
             expected = fingerprint["workspace_inputs"][filename]
+            actual = input_digest(path) if str(expected).startswith("content-v1:") else digest(path)
         else:
             if Path(relative).is_absolute() or ".." in Path(relative).parts or relative not in fingerprint["inputs"]:
                 raise ValueError(f"评审证据须引用本轮真实输入：{relative}")
             path = require_file(feature, relative)
-            actual = (hashlib.sha256(task_definitions(feature, Path(relative).parts[0]).encode()).hexdigest()
-                      if relative in (f"{name}/tasks.md" for name in ROLES) else digest(path))
             expected = fingerprint["inputs"][relative]
+            if relative in (f"{name}/tasks.md" for name in ROLES):
+                text = task_definitions(feature, Path(relative).parts[0])
+                actual = (input_text_digest(text) if str(expected).startswith("content-v1:")
+                          else hashlib.sha256(text.encode()).hexdigest())
+            else:
+                actual = input_digest(path) if str(expected).startswith("content-v1:") else digest(path)
         if actual != expected:
             raise ValueError(f"评审证据已变化：{relative}")
         verified[relative] = actual
@@ -526,7 +550,7 @@ def validate_review(feature, role, record, fingerprint, context):
         raise ValueError("评审 schema_version/role 不匹配")
     if record["run_id"] != context.get("run_id") or not re.fullmatch(r"[a-f0-9]{32}", str(record["run_id"])):
         raise ValueError("评审不是本轮运行的结果")
-    scope = fingerprint["required_roles"] if role == "team" else [role]
+    scope = fingerprint.get("review_roles", fingerprint["required_roles"]) if role == "team" else [role]
     if record["review_scope"] != scope or context.get("review_scope") != scope:
         raise ValueError("评审范围不匹配")
     if record["input_fingerprint"] != fingerprint or context.get("input_fingerprint") != fingerprint:
@@ -570,7 +594,7 @@ def validate_review(feature, role, record, fingerprint, context):
     if role in ("frontend", "backend"):
         _delivery_mapping(feature, role, record)
     phase_records = _team_phase_records(feature, fingerprint) if role == "team" else ({role: record} if role in ("frontend", "backend") else {})
-    initial_roles = fingerprint["required_roles"] if role == "team" else [role]
+    initial_roles = scope
     _validate_task_graph(feature, initial_roles, fingerprint["required_roles"], phase_records)
     expected = "blocked" if blocked else "passed"
     if record["conclusion"] != expected:
@@ -739,5 +763,47 @@ def handoff_scope(feature, role, record, review_receipt):
         applicable_roles, include_roots=True)
     return {"task_ids": sorted(identifiers), "completion": {identifier: tasks[identifier]["completed"] for identifier in sorted(identifiers)},
             "closure_completion": closure_completion,
-            "task_definition": hashlib.sha256(task_definitions(feature, role).encode()).hexdigest(),
+            "task_definition": input_text_digest(task_definitions(feature, role)),
             "review": object_hash(review_receipt)}
+
+
+def development_roles(config):
+    """Keep existing configurations on both development roles until explicitly scoped."""
+    selected = config.get("development_roles", ["frontend", "backend"])
+    return [role for role in ("frontend", "backend") if role in selected]
+
+
+def review_roles(config, role):
+    """Development can start after its own review while QA planning follows later."""
+    return development_roles(config) if role == "team" else [role]
+
+
+def input_text_digest(text):
+    """Normalize explicit Markdown formatting only, never natural-language meaning."""
+    text = text.replace("\r\n", "\n")
+    # Literal constructs can give trailing newlines meaning. Keep them intact;
+    # indentation, hard breaks, paragraph breaks and all text always remain.
+    if not re.search(r"[`<]|~~~|^(?: {4}|\t)|\\\n?$", text, re.MULTILINE):
+        text = text.rstrip("\n")
+    return "content-v1:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def input_digest(path):
+    """Content identity for planning inputs; evidence and audit use digest()."""
+    path = Path(path)
+    if path.suffix.lower() == ".md":
+        return input_text_digest(path.read_bytes().decode("utf-8"))
+    if path.suffix.lower() in (".json", ".yaml", ".yml"):
+        try:
+            content = input_contracts.canonical_input(path)
+        except (ValueError, UnicodeError, RecursionError):
+            # Do not infer equivalence for ambiguous or unsupported documents.
+            # Applicable schema validation still rejects invalid contracts.
+            return digest(path)
+        return "content-v1:" + hashlib.sha256(content).hexdigest()
+    return digest(path)
+
+
+def input_matches(path, expected):
+    """Old byte-only records may be reused only while the bytes still match."""
+    return expected == (input_digest(path) if str(expected).startswith("content-v1:") else digest(path))

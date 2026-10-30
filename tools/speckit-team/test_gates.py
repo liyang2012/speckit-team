@@ -551,14 +551,15 @@ class StrictReviewTests(StrictFixture):
 
 
 class ApplicabilityCompatibilityTests(StrictFixture):
-    def test_qa_required_missing_plan_or_tasks_blocks_team_review(self):
+    def test_qa_required_missing_plan_or_tasks_does_not_block_development_review(self):
         for role in ("frontend", "backend"):
             self.review(role)
         for relative in ("qa/plan.md", "qa/tasks.md"):
             path = self.feature / relative
             original = path.read_bytes()
             path.unlink()
-            self.rejected("review", "team", agent=self.review_agent("team"))
+            self.review("team")
+            self.rejected("implement", "qa", extra=("--tasks", "T001"))
             path.write_bytes(original)
 
     def test_na_requires_reason_and_alternative_before_any_write(self):
