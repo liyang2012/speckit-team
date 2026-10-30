@@ -5,7 +5,7 @@ description: 综合已确认spec、契约、知识库/源码调查及已有前�
 
 # qa-plan：测试计划、调查沉淀、数据模型与测试任务
 
-有相关仓库、数据库和知识库（WeKnora）只读能力时，按 [只读调查承接](../qa-spec-review/references/readonly-discovery.md) 将代码入口、表字段归属与知识库字典规则固化到 `qa/research.md`（`R-xx`），并在 `qa/data-model.md`（`S-xx`）中形成存量筛选 SQL 模板、业务造数步骤、跨服务《上游数据准备请求单》或合成数据配方。只把当前必要调查和准备拆成具体工作，不因能读更多材料就扩展验收范围。
+需要调查业务规则、数据来源或执行入口时，按 [只读调查承接](../qa-spec-review/references/readonly-discovery.md) 将代码入口、表字段归属与知识库字典规则固化到 `qa/research.md`（`R-xx`），并在 `qa/data-model.md`（`S-xx`）中形成存量筛选 SQL 模板、业务造数步骤、跨服务《上游数据准备请求单》或合成数据配方。只把当前必要调查和准备拆成具体工作，不因能读更多材料就扩展验收范围。
 
 两种模式：
 - **plan**：维护三件套——`qa/plan.md`（范围、风险、批次 `Bn`、门禁前置 `D-xx`、准入退出）、`qa/research.md`（代码/知识库/表字段调查事实 `R-xx`）、`qa/data-model.md`（测试数据定义与筛数/造数配方 `S-xx`）；严格模式同步维护 `qa/governance.json`。
@@ -17,9 +17,13 @@ description: 综合已确认spec、契约、知识库/源码调查及已有前�
 
 正式产出或试点量化按 [Codex 调用与执行证据](../qa-spec-review/references/run-evidence.md) 记录输入、技能版本及产物。
 
+## Plan / Task / Case 的评审重点
+
+按 [产物内容收敛](references/output-review.md) 检查范围、可操作性和完成条件；按 [研发证据复用](references/cross-role-planning.md#研发自测证据如何复用) 决定 QA 补验范围。仅修正本轮获准修改的产物；只读 review 记录问题和返回阶段。
+
 ## 前置顺序与增量规则
 
-首次需求先由 `qa-spec-review` / `speckit-clarify` 澄清并取得实际业务确认，再生成正式 `plan / research / data-model`，随后拆 `tasks`。研发 `plan/tasks` 和测试用例仅在已存在时读取，缺少这些文件不构成循环等待。
+首次需求由 `qa-spec-review` / `speckit-clarify` 按影响范围澄清。已确认场景可继续规划草案和独立准备，未决场景保留待确认；正式 `plan / research / data-model` 与 `tasks` 仍按现有团队入口的确认及阶段条件生成，不据局部确认绕过整体验证要求。研发 `plan/tasks` 和测试用例仅在已存在时读取，缺少这些文件不构成循环等待。
 
 继续已有需求先按 [当前准备更新](references/evidence-and-invalidation.md#继续已有需求时先更新当前准备) 对齐现有用例、`qa/verification/preparation.md`、相关运行及用户决定。动态样本绑定和就绪状态更新写 `qa/verification/preparation.md`，不因填运行日志而改动已评审的 `plan / research / data-model` 基线；实际改变范围、批次、数据模型或工作时才回到 `plan / tasks` 并重新 `review`。
 
@@ -46,7 +50,7 @@ description: 综合已确认spec、契约、知识库/源码调查及已有前�
    - 预留可回写知识库的表字段映射与常用筛数 SQL 沉淀区。
 2. **`qa/data-model.md`（测试数据定义 `S-xx`）**：
    - 将测试数据从 `plan.md` 剥离，集中定义每项 `S-xx` 的业务场景、获取方式（**存量筛选 / 业务造数 / 上游申请 / 合成Mock**）、关联的 `R-xx` 与具体筛选 SQL 模板或业务造数步骤、独立预期来源（严禁从被测返回反推）、所属批次及隔离恢复方式；
-   - 对跨服务或需他方准备的数据，生成精确到字段名、目标枚举值、关联键和生效信号的《上游数据准备请求单》。
+   - 仅在需要他方协作时，在本文件说明目标业务状态、已知关联标识、目标环境和生效信号，不另建请求单文件。物理字段/枚举码仅在接口调用或查库确需且已核实时补充；未知部分交提供方补足，不为填写字段追查全部仓库。
 3. **`qa/plan.md`（范围、批次 `Bn` 与门禁前置 `D-xx`）**：
    - **范围与风险**：测什么、不测什么、主验证层、研发自测复用与 QA 补验理由；
    - **交付批次（`B1, B2…`）**：按可独立开测和反馈的业务结果合批，不按每个故事或风险维度拆批；

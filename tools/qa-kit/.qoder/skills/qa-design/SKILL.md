@@ -1,6 +1,6 @@
 ---
 name: qa-design
-description: 依据已确认的 spec、接口契约、qa/plan.md、qa/research.md 和 qa/data-model.md，增量设计测试用例 qa/test-cases.md：正文保持纯业务“前置条件—步骤—预期（必查断言）”，文末关联索引表统一映射需求/验收、批次/任务 Txxx、依赖 D-xx / 数据 S-xx 与执行/复核方式，并生成覆盖报告 qa/coverage.md。用于“测试设计”“生成用例”“测试点”“审查测试覆盖”；需求未确认时只出草案，人员 C1 不由 AI 代签。
+description: 依据已确认的 spec、接口契约、qa/plan.md、qa/research.md 和 qa/data-model.md，增量设计测试用例 qa/test-cases.md：正文保持纯业务“前置条件—步骤—预期（必查断言）”，文末关联索引表统一映射需求/验收、批次/任务 Txxx、依赖 D-xx / 数据 S-xx 与执行/复核方式，并生成覆盖报告 qa/coverage.md。用于“测试设计”“生成用例”“测试点”“审查测试覆盖”；未确认场景保持草案，正式产物遵循现有阶段要求；人员 C1 不由 AI 代签。
 ---
 
 # qa-design：测试用例设计
@@ -11,9 +11,13 @@ description: 依据已确认的 spec、接口契约、qa/plan.md、qa/research.m
 
 正式产出或试点量化按 [Codex 调用与执行证据](../qa-spec-review/references/run-evidence.md) 记录输入、技能版本及真实产物。
 
+## 本次需求的业务验收范围
+
+按 [产物内容收敛](../qa-plan/references/output-review.md) 选择有依据的场景，正文写清业务前置、操作和可观察预期；真实接口也可作为业务验证手段。研发内部自测的复用与缺口处理见 [研发证据复用](../qa-plan/references/cross-role-planning.md#研发自测证据如何复用)，不以缺少自测报告为由复制整套用例。
+
 ## speckit-team 接入
 
-先读 [团队模式适配](../qa-plan/references/speckit-team.md)。统一输出至 `qa/test-cases.md` 与 `qa/coverage.md`（对已有 `qa/cases.md` 的历史需求保持只读兼容）。正式用例在需求确认并完成 `qa/plan.md`、`qa/data-model.md`、`qa/tasks.md` 后按设计任务生成；变更后只重审受影响用例的预期和 C1，历史运行保留原基线。
+先读 [团队模式适配](../qa-plan/references/speckit-team.md)。统一输出至 `qa/test-cases.md` 与 `qa/coverage.md`（对已有 `qa/cases.md` 的历史需求保持只读兼容）。正式用例仍在现有入口所需确认及 `qa/plan.md`、`qa/data-model.md`、`qa/tasks.md` 到位后按设计任务生成；局部预期明确允许先整理草案，不表示团队阶段或 C1 已通过；变更后只重审受影响用例的预期和 C1，历史运行保留原基线。
 
 ## 读取
 
