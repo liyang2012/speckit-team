@@ -25,11 +25,12 @@ except ImportError:
 
 sys.dont_write_bytecode = True
 TEAM_DIR = Path(__file__).resolve().parent
-STRICT_TEMPLATE_VERSION = "0.4.0"
+STRICT_TEMPLATE_VERSION = "0.5.1"
 VERSION = STRICT_TEMPLATE_VERSION  # Legacy API: strict template version, not extension version.
 PROJECT_ADAPTER_VERSION = "1.3.0"
 TEMPLATE_VERSION = "0.3.0"
 COORDINATION_TEMPLATE_VERSION = "0.4.2"
+CONTRACT_TEMPLATE_VERSION = "0.4.4"
 STAGES = ("configure-gates", "contracts", "accept-contracts", "plan", "tasks", "implement", "review", "converge", "handoff", "report")
 ROLES = ("team", "frontend", "backend", "qa")
 RECEIPT = "contracts/approval.json"
@@ -203,7 +204,8 @@ def template_identity(stage, role, mode="legacy", feature=None):
             return str(path.relative_to(TEAM_DIR))
         return "project:" + path.relative_to(feature.parent.parent).as_posix()
     record = {
-        "version": COORDINATION_TEMPLATE_VERSION if stage in ("contracts", "plan") else (VERSION if mode == "strict" else TEMPLATE_VERSION),
+        "version": (CONTRACT_TEMPLATE_VERSION if stage == "contracts" else COORDINATION_TEMPLATE_VERSION
+                    if stage == "plan" else VERSION if mode == "strict" else TEMPLATE_VERSION),
         "sources": {source_name(path): digest(path) for path in template_sources(stage, role, mode, feature)},
         "sha256": hashlib.sha256(compose_template(stage, role, mode, feature).encode()).hexdigest(),
     }
@@ -250,7 +252,7 @@ def feature_template_identity(feature, stage, role):
 
 
 def task_definition_digest(feature, role):
-    return hashlib.sha256(gates.task_definitions(feature, role).encode("utf-8")).hexdigest()
+    return gates.input_text_digest(gates.task_definitions(feature, role))
 
 
 def review_fingerprint(feature, role):
@@ -259,7 +261,7 @@ def review_fingerprint(feature, role):
     role_receipts = None
     if role == "team":
         role_receipts = {}
-        for member in gates.required_roles(config):
+        for member in gates.review_roles(config, role):
             role_receipts[member] = current_review(feature, member)
     else:
         check_role(feature, role, "review", current)
@@ -278,15 +280,19 @@ def review_context(feature, role):
     context = gates.new_review_context(review_fingerprint(feature, role), role)
     context["output_paths"] = {name: str(path) for name, path in gates.review_paths(feature, role).items()
                                if name in ("markdown", "result")}
+    if gates.development_roles(gate_config(feature)) == [role]:
+        context["prior_team_review"] = prior_team_review(feature)
     return context
 
 
 def record_review_result(feature, role, context):
+    if "prior_team_review" in context and context["prior_team_review"] != prior_team_review(feature):
+        raise ValueError("角色评审期间既有团队评审材料变化，未登记通过")
     return gates.record_review(feature, role, context, review_fingerprint(feature, role),
                                feature_template_identity(feature, "review", role))
 
 
-def shared_fingerprint(feature):
+def shared_fingerprint(feature, *, normalized=True):
     files = [require_file(feature, "spec.md")]
     skip = gate_config(feature).get("contracts", {}).get("status") == "not_applicable"
     coordination = coordination_path(feature, required=not skip)
@@ -300,7 +306,8 @@ def shared_fingerprint(feature):
         safe_path(feature, path)
         if path.is_file() and path != feature / RECEIPT:
             files.append(path)
-    return {str(path.relative_to(feature)): digest(path) for path in files}
+    fingerprint = gates.input_digest if normalized else digest
+    return {str(path.relative_to(feature)): fingerprint(path) for path in files}
 
 
 def read_json(path):
@@ -390,7 +397,7 @@ def validate_handoff(feature, role):
     evidence_fingerprint(feature, record.get("deployment_evidence"))
     if strict_gates(feature):
         role_review = current_review(feature, role)
-        current_review(feature, "team")
+        current_development_review(feature)
         gates.handoff_scope(feature, role, record, role_review)
     return record
 
@@ -400,7 +407,7 @@ def handoff_fingerprint(feature, role):
     fingerprint = {
         "shared": accepted_fingerprint(feature),
         "record": digest(require_file(feature, f"{role}/verification/handoff.json")),
-        "plan": digest(require_file(feature, f"{role}/plan.md")),
+        "plan": gates.input_digest(require_file(feature, f"{role}/plan.md")),
         "tasks": digest(require_file(feature, f"{role}/tasks.md")),
         "evidence": evidence_fingerprint(feature, record["self_test"]["evidence"] + record["code_review"]["evidence"] + record["deployment_evidence"]),
         "version": record["version"],
@@ -409,7 +416,12 @@ def handoff_fingerprint(feature, role):
     if strict_gates(feature):
         fingerprint["tasks"] = task_definition_digest(feature, role)
         fingerprint["release"] = gates.handoff_scope(feature, role, record, current_review(feature, role))
-        fingerprint["team_review"] = current_review(feature, "team")["fingerprint"]
+        review = current_development_review(feature)
+        if review["role"] == "team":
+            fingerprint["team_review"] = review["fingerprint"]
+        else:
+            fingerprint["development_review"] = {"role": review["role"], "fingerprint": review["fingerprint"],
+                                                  "receipt": gates.object_hash(review)}
     return fingerprint
 
 
@@ -431,7 +443,7 @@ def validate_report(feature):
         if gate_config(feature)["qa"]["status"] != "required":
             raise ValueError("QA 已登记不适用，不能生成新的 QA 报告；请先 configure-gates")
         current_review(feature, "qa")
-        current_review(feature, "team")
+        current_development_review(feature)
     record = read_json(require_file(feature, "qa/verification/test-results.json"))
     if record.get("schema_version") != "1.0":
         raise ValueError("测试结果 schema_version 必须为 1.0")
@@ -441,8 +453,9 @@ def validate_report(feature):
     if record.get("validation_layer") not in ("mock", "environment"):
         raise ValueError("validation_layer 必须为 mock/environment")
     versions = object_field(record, "versions")
-    if not versions or any(role not in ("frontend", "backend") or not isinstance(version, str) or not version.strip() for role, version in versions.items()):
-        raise ValueError("必须给出本轮测试的 frontend/backend 版本")
+    applicable = gates.development_roles(gate_config(feature)) if strict_gates(feature) else ("frontend", "backend")
+    if not versions or any(role not in applicable or not isinstance(version, str) or not version.strip() for role, version in versions.items()):
+        raise ValueError("必须给出本轮测试的适用 frontend/backend 版本")
     if record["validation_layer"] == "environment":
         for role, version in versions.items():
             handoff = current_handoff(feature, role)
@@ -530,7 +543,7 @@ def report_fingerprint(feature):
     fingerprint = {
         "shared": accepted_fingerprint(feature),
         "record": digest(require_file(feature, "qa/verification/test-results.json")),
-        "plan": digest(require_file(feature, "qa/plan.md")),
+        "plan": gates.input_digest(require_file(feature, "qa/plan.md")),
         "tasks": digest(require_file(feature, "qa/tasks.md")),
         "evidence": evidence_fingerprint(feature, references) if references else {},
         "handoffs": {role: current_handoff(feature, role) for role in record["versions"]} if record["validation_layer"] == "environment" else {},
@@ -541,7 +554,12 @@ def report_fingerprint(feature):
     if strict_gates(feature):
         fingerprint["tasks"] = task_definition_digest(feature, "qa")
         fingerprint["role_review"] = current_review(feature, "qa")["fingerprint"]
-        fingerprint["team_review"] = current_review(feature, "team")["fingerprint"]
+        review = current_development_review(feature)
+        if review["role"] == "team":
+            fingerprint["team_review"] = review["fingerprint"]
+        else:
+            fingerprint["development_review"] = {"role": review["role"], "fingerprint": review["fingerprint"],
+                                                  "receipt": gates.object_hash(review)}
     return fingerprint
 
 
@@ -801,7 +819,7 @@ def implementation_tasks(feature, role):
 
 def check_implementation_tasks(feature, role, selected, before):
     after = implementation_tasks(feature, role)
-    if after["definitions"] != before["definitions"]:
+    if gates.input_text_digest(after["definitions"]) != gates.input_text_digest(before["definitions"]):
         raise ValueError("实施阶段改写了任务定义；未登记成功，请协调任务并重新评审")
     if len(after["states"]) != len(before["states"]):
         raise ValueError("实施阶段改变了任务集合；未登记成功")
@@ -824,10 +842,16 @@ def accepted_fingerprint(feature):
     if (
         receipt.get("status") != "accepted"
         or not isinstance(reviewers, dict)
-        or not all(isinstance(reviewers.get(r), str) and reviewers[r].strip() for r in ("frontend", "backend"))
+        or not all(isinstance(reviewers.get(r), str) and reviewers[r].strip()
+                   for r in gates.development_roles(gate_config(feature)))
     ):
-        raise ValueError("接口尚未由前后端共同确认，请使用 accept-contracts 记录实际评审")
+        raise ValueError("接口尚未由适用研发角色确认，请使用 accept-contracts 记录实际评审")
     if receipt.get("files") != current:
+        # Historical receipts have only byte hashes, not their old source text.
+        # Preserve that identity while the original bytes still match; never
+        # infer equivalence or rewrite a user's old confirmation after a change.
+        if receipt.get("files") == shared_fingerprint(feature, normalized=False):
+            return receipt["files"]
         raise ValueError("共享需求、协作说明或接口已变化，请重新评审并确认接口")
     return current
 
@@ -846,9 +870,9 @@ def check_role(feature, role, stage, current):
         gates.project_governance(feature.parent.parent, feature, role)
     plan = require_file(feature, f"{role}/plan.md")
     baseline = read_json(require_file(feature, f"{role}/{BASELINE}"))
-    if baseline.get("shared") != current or baseline.get("plan") != digest(plan):
+    if baseline.get("shared") != current or not gates.input_matches(plan, baseline.get("plan")):
         raise ValueError(f"{role} 方案基线已变化，请重新运行该角色 plan 并审阅")
-    if strict_gates(feature) and baseline.get("governance") != digest(require_file(feature, f"{role}/governance.json")):
+    if strict_gates(feature) and not gates.input_matches(require_file(feature, f"{role}/governance.json"), baseline.get("governance")):
         raise ValueError(f"{role} 治理登记尚未基于当前 plan 记录，请重新运行该角色 plan")
     if "plan_template" in baseline and baseline["plan_template"] != feature_template_identity(feature, "plan", role):
         compatible = (project_assets.load(feature) is None and coordination_path(feature).name == "plan.md"
@@ -857,7 +881,7 @@ def check_role(feature, role, stage, current):
             raise ValueError(f"{role} 方案模板已变化，请先审阅并重新 plan")
     if stage != "tasks":
         tasks = require_file(feature, f"{role}/tasks.md")
-        if baseline.get("tasks_plan") != digest(plan):
+        if not gates.input_matches(plan, baseline.get("tasks_plan")):
             raise ValueError(f"{role} 任务尚未基于当前方案生成，请重新运行 tasks")
         if "tasks_template" in baseline and baseline["tasks_template"] != feature_template_identity(feature, "tasks", role):
             raise ValueError(f"{role} 任务模板已变化，请先审阅并重新 tasks")
@@ -896,6 +920,8 @@ def validate_scope(root, feature_arg, stage, role, task_ids):
         raise ValueError("本需求已显式登记契约不适用，可直接角色 plan；涉及协议变化时先 configure-gates --contracts required")
     if strict and role == "qa" and config["qa"]["status"] != "required":
         raise ValueError("QA 已登记不适用，请先 configure-gates --qa required 再运行 QA 阶段")
+    if strict and role in ("frontend", "backend") and role not in gates.development_roles(config):
+        raise ValueError(f"{role} 未参与本需求，请先 configure-gates --dev-roles 登记实际研发角色")
     if stage == "contracts":
         coordination_path(feature, required=False)
         contracts = safe_path(feature, feature / "contracts")
@@ -910,7 +936,7 @@ def validate_scope(root, feature_arg, stage, role, task_ids):
     current = accepted_fingerprint(feature)
     if role == "team":
         for member in ("frontend", "backend", "qa"):
-            if (strict and member in gates.required_roles(config)) or (
+            if (strict and member in gates.review_roles(config, role)) or (
                     not strict and (member != "qa" or (feature / member).exists())):
                 check_role(feature, member, "review", current)
                 if strict:
@@ -924,7 +950,7 @@ def validate_scope(root, feature_arg, stage, role, task_ids):
     if stage == "implement":
         if strict:
             current_review(feature, role)
-            current_review(feature, "team")
+            current_development_review(feature)
         if not task_ids or len(set(task_ids)) != len(task_ids):
             raise ValueError("实施必须指定不重复的任务编号")
         if strict:
@@ -1008,14 +1034,25 @@ def record_baseline(feature, role, stage):
     if strict_gates(feature):
         gates.project_governance(feature.parent.parent, feature, role)
     path = safe_path(feature, feature / role / BASELINE)
-    plan_hash = digest(require_file(feature, f"{role}/plan.md"))
+    plan = require_file(feature, f"{role}/plan.md")
+    plan_hash = gates.input_digest(plan)
     record = read_json(path) if path.exists() else {}
     if stage == "plan":
-        # A new plan run always requires explicit task reconciliation afterwards.
+        previous = record
         record = {"shared": accepted_fingerprint(feature), "plan": plan_hash,
                   "plan_template": feature_template_identity(feature, "plan", role)}
         if strict_gates(feature):
-            record["governance"] = digest(require_file(feature, f"{role}/governance.json"))
+            record["governance"] = gates.input_digest(require_file(feature, f"{role}/governance.json"))
+        unchanged = (previous.get("shared") == record["shared"]
+                     and gates.input_matches(plan, previous.get("plan"))
+                     and previous.get("plan_template") == record["plan_template"]
+                     and (not strict_gates(feature) or gates.input_matches(
+                         require_file(feature, f"{role}/governance.json"), previous.get("governance"))))
+        if (unchanged and (feature / role / "tasks.md").is_file()
+                and gates.input_matches(plan, previous.get("tasks_plan"))
+                and previous.get("tasks_template") == feature_template_identity(feature, "tasks", role)):
+            record["tasks_plan"] = plan_hash
+            record["tasks_template"] = previous["tasks_template"]
     else:
         require_file(feature, f"{role}/tasks.md")
         record["tasks_plan"] = plan_hash
@@ -1023,15 +1060,15 @@ def record_baseline(feature, role, stage):
     write_json(path, record)
 
 
-def parse_reviewers(values):
+def parse_reviewers(values, required_roles=("frontend", "backend")):
     reviewers = {}
     for value in values:
         role, separator, name = value.partition("=")
         if not separator or role not in ("frontend", "backend", "qa", "product") or not name.strip() or role in reviewers:
             raise ValueError("评审人格式为 frontend=姓名、backend=姓名；每角色一项")
         reviewers[role] = name.strip()
-    if not all(reviewers.get(role) for role in ("frontend", "backend")):
-        raise ValueError("接口确认必须提供实际前端与后端评审人")
+    if not all(reviewers.get(role) for role in required_roles):
+        raise ValueError("接口确认必须提供实际适用研发角色的评审人：" + ", ".join(required_roles))
     return reviewers
 
 
@@ -1148,6 +1185,8 @@ def main():
     parser.add_argument("--tasks", nargs="+", default=[])
     parser.add_argument("--reviewer", action="append", default=[])
     parser.add_argument("--qa", choices=("required", "not_applicable"))
+    parser.add_argument("--dev-roles", nargs="+", choices=("frontend", "backend"),
+                        help="仅 configure-gates：选择本需求参与的研发角色，未指定时保留原配置")
     parser.add_argument("--reason", default="")
     parser.add_argument("--alternative", default="")
     parser.add_argument("--contracts", choices=("required", "not_applicable"),
@@ -1173,8 +1212,10 @@ def main():
         if args.reviewer and args.stage != "accept-contracts":
             raise ValueError("只有 accept-contracts 接受评审人参数")
         if args.stage == "configure-gates":
-            if not args.qa and not args.contracts:
-                raise ValueError("configure-gates 必须显式指定 --qa 或 --contracts")
+            if not args.qa and not args.contracts and args.dev_roles is None:
+                raise ValueError("configure-gates 必须显式指定 --qa、--contracts 或 --dev-roles")
+            if args.dev_roles is not None and len(set(args.dev_roles)) != len(args.dev_roles):
+                raise ValueError("--dev-roles 不接受重复研发角色")
             if args.contracts == "not_applicable" and (not args.contracts_reason.strip() or not args.contracts_alternative.strip()):
                 raise ValueError("契约不适用必须提供 --contracts-reason 和 --contracts-alternative")
             if args.contracts != "not_applicable" and (args.contracts_reason or args.contracts_alternative):
@@ -1183,9 +1224,9 @@ def main():
                 raise ValueError("QA 不适用必须提供 --reason 和 --alternative")
             if args.qa == "required" and (args.reason or args.alternative):
                 raise ValueError("QA required 不接受不适用理由或替代检查")
-        elif args.qa or args.reason or args.alternative or args.contracts or args.contracts_reason or args.contracts_alternative:
-            raise ValueError("只有 configure-gates 接受 QA/契约适用性参数")
-        reviewers = parse_reviewers(args.reviewer) if args.stage == "accept-contracts" else {}
+        elif args.qa or args.reason or args.alternative or args.contracts or args.contracts_reason or args.contracts_alternative or args.dev_roles is not None:
+            raise ValueError("只有 configure-gates 接受 QA/契约适用性及研发角色参数")
+        reviewers = parse_reviewers(args.reviewer, gates.development_roles(gate_config(feature))) if args.stage == "accept-contracts" else {}
         mode = gate_config(feature)["mode"] if args.stage != "configure-gates" else "strict"
         context = review_context(feature, args.role) if args.stage == "review" and mode == "strict" else None
         coordination = coordination_path(feature, required=False)
@@ -1203,6 +1244,15 @@ def main():
                               "不存在的共享协作说明/契约/确认无需读取；完整共享 spec、实际适用角色、治理、"
                               "任务依赖、评审、自测及结果校验继续执行。角色方案说明本角色边界和协作责任。"
                               "发现实际接口或跨边界协议变化时，先反馈并恢复契约 required，再继续依赖工作。")
+        if mode == "strict":
+            asset_context += ("\n本需求适用研发角色：" + ", ".join(gates.development_roles(gate_config(feature)))
+                              + "。仅这些角色参与研发评审和契约实际确认；未参与角色的既有资料保留。"
+                              "只有一个研发角色时，该角色完整评审通过即可编码，不要求额外 team review；"
+                              "双研发角色仍须各角色及 team review 通过。既有团队发现的问题须由当前角色复核处理。"
+                              "QA 适用性保持独立，QA plan/tasks/角色评审可以在研发开始编码后补齐，"
+                              "研发团队评审不等待 QA 材料。显式任务依赖仍须存在且实施前已完成。"
+                              "QA 开始实施及报告前须完成自己的方案、任务和评审，并核对上述当前有效研发评审；"
+                              "真实环境测试报告继续绑定实际提测版本和证据。")
         # Keep baseline identity stable while recording the exact selected payload.
         dispatch_identity = dict(identity)
         if asset_context:
@@ -1235,7 +1285,7 @@ def main():
         if args.stage == "accept-contracts":
             print(f"将记录接口确认：{reviewers}")
         elif args.stage == "configure-gates":
-            print(f"将启用严格门禁，QA={args.qa or '保留当前配置'}，契约={args.contracts or '保留当前配置'}；未修改旧产物。")
+            print(f"将启用严格门禁，QA={args.qa or '保留当前配置'}，契约={args.contracts or '保留当前配置'}，研发角色={args.dev_roles or '保留当前配置'}；未修改旧产物。")
         elif args.executor == "qoder":
             print("实际执行时由入口生成完整阶段指令，当前 Qoder 会话执行后通过 --finish 校验；不启动 Codex 或 specify workflow。")
         else:
@@ -1260,7 +1310,7 @@ def main():
             if args.stage == "configure-gates":
                 gates.configure_gates(root, feature, args.qa, args.reason, args.alternative,
                                       contracts=args.contracts, contracts_reason=args.contracts_reason,
-                                      contracts_alternative=args.contracts_alternative)
+                                      contracts_alternative=args.contracts_alternative, dev_roles=args.dev_roles)
                 print("已登记严格门禁与适用性；契约 required 时须实际确认，后续角色方案及评审绑定当前配置。")
                 return 0
             if gate_config(feature)["mode"] != mode or feature_template_identity(feature, args.stage, args.role) != identity:
@@ -1285,6 +1335,34 @@ def main():
             return finish_stage(root, feature, args, state, result.returncode)
         except (ValueError, OSError) as error:
             parser.error(str(error))
+
+
+def prior_team_review(feature):
+    """Snapshot existing team findings without a circular role/team fingerprint."""
+    snapshots = {}
+    for path in gates.review_paths(feature, "team").values():
+        if path.exists():
+            if not path.is_file():
+                raise ValueError(f"既有团队评审材料不是文件：{path}")
+            snapshots[path.relative_to(feature).as_posix()] = digest(path)
+    return snapshots
+
+
+def current_development_review(feature):
+    """Use the sole role's real review, retaining all current-result checks."""
+    roles = gates.development_roles(gate_config(feature))
+    if len(roles) != 1:
+        return current_review(feature, "team")
+    receipt = current_review(feature, roles[0])
+    previous = prior_team_review(feature)
+    if receipt["context"].get("prior_team_review", {}) != previous:
+        try:
+            # An explicitly requested team review remains usable if it passed.
+            # New failed/interrupted findings cannot reuse an older role pass.
+            current_review(feature, "team")
+        except (ValueError, OSError) as error:
+            raise ValueError(f"既有团队评审尚未有效通过或出现新材料，请重新 {roles[0]} review 核对已有问题；无需重跑 team review") from error
+    return receipt
 
 
 if __name__ == "__main__":

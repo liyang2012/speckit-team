@@ -74,7 +74,7 @@ class DirectTests(QoderFixture):
         code, output = self.finish(record)
         self.assertEqual(code, 0, output)
         baseline = runner.read_json(self.feature / "backend/.team-baseline.json")
-        self.assertEqual(baseline["plan"], runner.digest(self.feature / "backend/plan.md"))
+        self.assertEqual(baseline["plan"], runner.gates.input_digest(self.feature / "backend/plan.md"))
         self.assertNotIn("tasks_plan", baseline)
         code, _ = self.finish(record)
         self.assertNotEqual(code, 0)  # completion is single-use
@@ -269,6 +269,10 @@ class ContractApplicabilityTests(QoderFixture):
             context = record["state"]["context"]
             result = self.review_result(context, role if role != "team" else "qa")
             result["role"] = role
+            if role == "team":
+                for check in result["checks"].values():
+                    check["evidence"] = list(dict.fromkeys(
+                        "spec.md" if value == "qa/plan.md" else value for value in check["evidence"]))
             paths = self.review_paths(role)
             paths["markdown"].write_text("# SIMULATION ONLY no-contract review")
             paths["result"].write_text(json.dumps(result))

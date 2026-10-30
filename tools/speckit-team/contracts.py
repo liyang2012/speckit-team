@@ -613,3 +613,24 @@ def validate_contracts(feature, required=False):
     except Exception as error:
         raise ValueError(f"OpenAPI 规范校验未通过：{error}") from error
     return dict(sorted(documents.inputs.items()))
+
+
+def canonical_input(path):
+    """Reuse strict document parsing for format-equivalent planning inputs.
+
+    Comment-bearing YAML remains byte-bound so moving a comment to a different
+    field cannot reuse a prior review. This never replaces contract validation.
+    """
+    import yaml
+
+    path = Path(path)
+    value = _Documents(path.parent, yaml).load(path)
+    if path.suffix.lower() != ".json":
+        source = path.read_text(encoding="utf-8-sig")
+        scalar_ranges = [(token.start_mark.index, token.end_mark.index)
+                         for token in yaml.scan(source) if isinstance(token, yaml.ScalarToken)]
+        for match in re.finditer("#", source):
+            if not any(start <= match.start() < end for start, end in scalar_ranges):
+                raise ValueError("含注释的 YAML 输入保持原始字节绑定")
+    return json.dumps(value, ensure_ascii=False,
+                      sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")

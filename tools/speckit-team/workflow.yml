@@ -3,7 +3,7 @@ workflow:
   id: team-stage
   name: 产研测角色模板与交付协作
   version: 0.1.0
-  description: 按角色生成方案任务，严格模式以当前角色和团队评审放行实施，分开记录提测与质量结论
+  description: 按角色生成方案任务，严格模式单端以当前研发角色评审放行，双端另须团队评审，分开记录提测与质量结论
   integration: codex
 requires:
   speckit_version: '>=1.2.2'
@@ -100,7 +100,7 @@ steps:
 
         入口在本阶段成功后及人工确认前离线校验格式和引用。程序格式校验不代替语义评审，影响双方实施的未决问题先处理再实际确认。
 
-        不得改 spec.md、角色详细方案、代码、contracts/gates.json 或 contracts/approval.json；接口交给前后端实际审阅，由用户记录 accept-contracts，AI不代签。
+        不得改 spec.md、角色详细方案、代码、contracts/gates.json 或 contracts/approval.json；接口交给适用研发角色实际审阅，由用户记录 accept-contracts，AI不代签。
 
         以下是入口已实际组合的本阶段模板，身份为 {{ inputs.template_identity }}：
 
@@ -273,9 +273,11 @@ steps:
 
             CRITICAL/HIGH 问题及其他明确标为 blocking 的风险必须报告阻塞。AI 自报结论或正常退出不能替代入口计算。
 
-            研发角色的评审必须提供 scope 到提测前置任务的映射及共用前置任务，核对任务唯一性、负责人、实际依赖、验证和完成条件。
+            研发角色的评审必须提供 scope 到提测前置任务的映射及共用前置任务，核对任务唯一性、负责人、实际依赖、验证和完成条件。按显式 development_roles，单端当前角色评审通过即可编码，必须完整核对共享需求、契约、治理、清单、任务依赖、交付责任和提测映射；双端还须全部研发角色评审及 team review。
 
-            提测汇总、QA、报告和发布阶段任务不纳入研发提测前置集合；团队评审核对所有必需角色映射及跨角色覆盖，不能通过删角色材料绕过 QA。
+            如果上下文含 prior_team_review，实际读取其中列出的既有 team attempt/result/Markdown/receipt 材料，按当前 checks/findings 核对未解决问题，不能用旧通过或中断记录代替当前确认，也不能忽略 HIGH 或明确 blocking 的问题。不增加结果字段或必查项，不生成或伪造团队通过回执。
+
+            提测汇总、QA、报告和发布阶段任务不纳入研发提测前置集合；研发团队评审核对适用研发角色映射及跨角色覆盖。QA plan/tasks/review 可后补，未被依赖的 QA 材料缺失不阻塞研发评审；显式 QA 任务依赖必须校验，不通过删材料绕过依赖或 QA 自身门禁。
 
             下列是入口实际组合的严格评审模板，身份为 {{ inputs.template_identity }}：
 
@@ -304,8 +306,8 @@ steps:
               先读取 {{ context.workflow_dir }}/roles/common.md 和四份角色说明。共享需求目录为 {{ inputs.feature_dir }}，本轮执行目录为 {{ inputs.execution_dir
               }}，角色为 {{ inputs.role }}。确认进程 SPECIFY_FEATURE_DIRECTORY 等于执行目录，SPECIFY_INIT_DIR 为工作区，SPECIFY_FEATURE_NO_PERSIST=1，否则停止。必须直接读取共享
               spec.md、入口指定的协作说明 {{ inputs.coordination_file }} 和共享 contracts/，不得只读角色目录的需求引用入口。只运行本阶段，不派生子代理、不发布、不扩大真实系统访问授权。
-              只读做跨角色一致性评审，不能调用只支持单个根 tasks.md 的检查来冒充完整检查。读取共享 spec.md、入口指定的协作说明 {{ inputs.coordination_file }}、contracts/、前后端各自
-              plan.md/tasks.md，qa 目录存在时也加载。检查需求覆盖、接口参数和交互一致性、方案与任务引用、带角色前缀的依赖存在性及循环、文件写入冲突、测试/联调和交付责任缺口；输出带路径与证据的问题清单。不改文件，不把根
+              只读做跨角色一致性评审，不能调用只支持单个根 tasks.md 的检查来冒充完整检查。读取共享 spec.md、入口指定的协作说明 {{ inputs.coordination_file }}、contracts/、适用研发角色各自
+              plan.md/tasks.md，qa 目录存在时可作独立参考，不把 QA 材料缺失当作研发编码的统一前置。检查需求覆盖、接口参数和交互一致性、方案与任务引用、带角色前缀的依赖存在性及循环、文件写入冲突、测试/联调和交付责任缺口；输出带路径与证据的问题清单。不改文件，不把根
               tasks.md 当汇总事实，不代替真实测试或真人验收。
 
               检查角色模板适用性、代码审查与自测安排、提测/测试准入退出条件、缺陷复测回归责任及报告/业务接受边界。正式需求推荐QA规划；旧短流程允许有依据地不建立QA，不据目录缺失推断已测试。
@@ -347,7 +349,7 @@ steps:
           converge 前置条件与只追加任务的边界。本角色 plan.md 声明的职责、共享需求对应 FR/AC 和接口共同作为意图依据，仅核验本角色实现范围。只允许在本角色 tasks.md 追加缺口任务，保持负责人={{ inputs.role
           }} 及跨角色依赖前缀，不能改共享或另一角色文件。不把其他角色职责当成本角色任务；跨角色缺口单独报告，由相应负责人处理。角色收敛不等于全需求验收。
 
-          自测、提测、报告交付、测试通过和业务接受分开判定，不自动增加真实环境完成门禁。strict 模式只归一化任务勾选状态；converge 追加任务后必须重新进行角色及团队评审，才可实施。
+          自测、提测、报告交付、测试通过和业务接受分开判定，不自动增加真实环境完成门禁。strict 模式输入采用入口明确支持的格式归一化，并保留任务勾选归一化；converge 追加研发任务后必须重新进行受影响研发角色评审，双端还须团队评审。QA 任务变化需要自己的评审；未被研发显式依赖的 QA 材料不使适用研发评审失效。
 
           '
     handoff:

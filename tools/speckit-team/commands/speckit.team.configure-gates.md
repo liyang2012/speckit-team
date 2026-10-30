@@ -7,7 +7,7 @@ scripts:
 
 # Configure team gates
 
-参数：FEATURE --qa required，或 FEATURE --qa not_applicable --reason 理由 --alternative 替代检查。QA 不适用必须由用户明确选择；不得根据目录缺失自动裁剪。该阶段不调用 AI，只有 --execute 才保存配置。
+参数：FEATURE --dev-roles frontend backend（双端）、--dev-roles frontend（仅前端）或 --dev-roles backend（仅后端）；可与 --qa required 或 --qa not_applicable --reason 理由 --alternative 替代检查组合。研发角色按已明确的需求范围选择，未指定时保留原配置，旧配置默认双端；不得根据目录缺失裁剪角色，不删除已有人工资料。QA 不适用须用户明确选择；QA 仍 required 时允许 plan/tasks/review 后补。该阶段不调用 AI，只有 --execute 才保存配置。
 
 ## 项目与输入
 
@@ -48,4 +48,4 @@ $ARGUMENTS
 
 当前需求如已显式登记 `contracts.status=not_applicable`，跳过共同契约设计及接口确认，可直接角色 plan。不存在的共享协作说明或契约不要求补空文件；完整需求、角色边界、治理、评审与适用验证仍执行。实际出现接口或跨边界协议变化时，先恢复契约适用性。
 
-无接口或跨边界协议变化时，使用 `configure-gates FEATURE --contracts not_applicable --contracts-reason "实际理由" --contracts-alternative "实际替代检查"`；用户须明确选择，不能根据目录缺失推断。仅改契约配置时保留当前 QA 配置，反之亦然。恢复时使用 `--contracts required`，随后实际 contracts/accept-contracts；不得编造确认人。
+无接口或跨边界协议变化时，使用 `configure-gates FEATURE --contracts not_applicable --contracts-reason "实际理由" --contracts-alternative "实际替代检查"`；用户须明确选择，不能根据目录缺失推断。仅修改研发角色、契约或 QA 其中一项时，保留其他配置。恢复时使用 `--contracts required`，随后实际 contracts/accept-contracts；不得编造确认人。

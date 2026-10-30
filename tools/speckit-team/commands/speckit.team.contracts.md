@@ -7,7 +7,7 @@ scripts:
 
 # Prepare shared contracts
 
-参数：FEATURE（默认 team）。仅维护共享协调说明与 contracts 草案；使用真实需求和当前项目证据。有效格式不代替实际前后端确认，不填写 approval.json。
+参数：FEATURE（默认 team）。仅维护共享协调说明与 contracts 草案；使用真实需求和当前项目证据。有效格式不代替适用研发角色的实际确认，不填写 approval.json。
 
 ## 项目与输入
 

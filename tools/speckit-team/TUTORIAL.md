@@ -1,24 +1,27 @@
 # speckit-team 使用教程：从共享需求到测试交付
 
-适用于扩展 `team 0.2.2`，要求 Spec Kit `>=1.2.2`、Codex、POSIX 和 Python `>=3.10`。当前验证目标为本机 Spec Kit 1.2.3 / Codex；其他集成与平台未验证。
+适用于扩展 `team 0.4.1`，要求 POSIX、Python `>=3.10` 及已安装依赖；安装需要 Spec Kit `>=1.2.2`。默认 Codex 执行器需要 Codex 和 Spec Kit CLI，Qoder 当前会话执行不需要这两个命令参与运行。实际验证范围以 verification 记录为准。
 
 本教程用虚构的“筛选结果导出”需求说明操作。它不代表任何现有需求、业务规则、接口能力或已执行结果。需求目录、任务编号、版本、环境、人员和证据路径均应替换为实际值；JSON 示例只展示协议，不能原样提交为完成证据。
 
 ## 1. 先理解分工与工作流
 
-**共享需求 → 共同设计 OpenAPI / 非 HTTP 契约 → 格式与引用校验 → 实际确认接口 → 各角色计划与任务 → 评审 → 研发实施、自测、审查 / QA 准备 → 部署并提测 → QA 执行、复测、回归 → 测试报告 → 产品验收与发布决策。**
+**共享需求 → 适用研发角色设计并确认契约 → 研发计划、任务与角色评审 → 双端时再做研发团队评审 → 研发编码、自测、审查 → 部署并提测 → QA 执行、复测、回归 → 测试报告 → 产品验收与发布决策。QA 的计划、任务和评审可在研发编码后补齐。**
 
 ```mermaid
 flowchart TD
     A[产品需求 产研测共同澄清] --> B[共享 spec]
     B --> C[共同设计 OpenAPI 或非 HTTP 契约]
     C --> V[格式及本地引用校验]
-    V --> P[前后端实际确认]
-    P --> D[前端 后端 QA 各自 plan 和 tasks]
-    D --> E[各必需角色评审通过]
-    E --> R[团队评审通过]
-    R --> F[研发实现 审查 mock 自测]
-    R --> Q[QA 用例 脚本及数据准备]
+    V --> P[适用研发角色实际确认]
+    P --> D[适用研发角色 plan 和 tasks]
+    D --> E[适用研发角色评审通过]
+    E --> S{配置的研发角色数量}
+    S -->|单端| F[研发实现 审查 mock 自测]
+    S -->|双端| R[研发团队评审通过]
+    R --> F
+    B --> Q[QA plan/tasks/review 可后补]
+    E --> Q
     F --> G[部署测试环境并 handoff]
     G --> H[QA 核对版本及测试准入]
     H --> I[QA 执行 复测 回归]
@@ -50,7 +53,7 @@ Qoder 接入、当前会话执行和契约不适用配置见 [README 对应用�
 
 ## 2. 首次准备
 
-在已初始化 Codex 集成的目标项目根运行，先核实当前目录含 `.specify/`。安装方式和 ZIP / SHA256 分发见 [README](README.md)。本地源码安装及显式依赖安装：
+在已初始化 Codex 或 Qoder 集成的目标项目根运行，先核实当前目录含 `.specify/`。安装方式和 ZIP / SHA256 分发见 [README](README.md)。本地源码安装及显式依赖安装：
 
 ```bash
 specify extension add /实际源码目录/tools/speckit-team --dev
@@ -119,11 +122,21 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" configure-gates "$T
 
 `configure-gates` 不调用 AI，预览不写文件。旧需求配置后不能继续走旧模式；不会批量改旧产物或清空历史结果。QA 不适用需要调用者的明确决定，不由 AI 或目录检测代选，也不删除已有 QA 内容。
 
-配置变化后先核对共享契约；缺少 OpenAPI / 明确无 HTTP 声明时回到下一节共同 contracts，再实际执行 `accept-contracts`。按变化协调所需角色 plan/tasks，完成各必需角色 review → team review，才可 implement/handoff/report；保留有效旧方案及完成事实，缺失或失效的基线按入口提示处理。QA 必需意味着有规划与评审，不自动授权真实环境测试。兼容清单缺失时默认严格，不重新扫描并放宽新需求。
+配置变化后先核对共享契约；缺少 OpenAPI / 明确无 HTTP 声明时回到下一节共同 contracts，再实际执行 `accept-contracts`。按变化协调所需角色 plan/tasks，单端完成当前研发角色 review 后即可研发 implement/handoff，双端另须 team review；QA 在自己的 implement/report 前补齐 plan/tasks/review；保留有效旧方案及完成事实，缺失或失效的基线按入口提示处理。QA 必需意味着自身实施/报告前有规划与评审，不意味着必须早于研发编码，也不自动授权真实环境测试。兼容清单缺失时默认严格，不重新扫描并放宽新需求。
+
+## 按需求配置研发角色
+
+旧配置默认双端。只有后端工作的需求，在实际契约确认前按已明确范围执行：
+
+```bash
+python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" configure-gates "$TEAM_FEATURE_DIR" --dev-roles backend --execute
+```
+
+仅前端使用 `--dev-roles frontend`；双端使用 `--dev-roles frontend backend`。未指定时保留原角色配置，且不改变 QA/契约适用性。裁剪后的角色不要求 plan/tasks/review，也不要求该角色的接口确认人；已有文件与历史保留。配置变化后按当前输入确认和评审，不通过删除目录推断裁剪。QA 默认 required，但可在研发开始编码后准备自己的 plan/tasks/review；其自身实施和报告门禁保留。
 
 ## 4. 共同设计并实际确认接口
 
-前后端共同设计，产品确认业务含义，QA 检查可验证性：
+适用研发角色共同设计，产品确认业务含义，QA 可提前参与可验证性检查：
 
 ```bash
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" contracts "$TEAM_FEATURE_DIR"
@@ -142,7 +155,7 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" contracts "$TEAM_FE
 
 `coordination.md` 使用共享协作模板，保留在需求根目录；各角色详细方案仍使用各自的 `plan.md`。只有根 `plan.md` 的已有需求继续读取并原位维护旧协作说明，不自动迁移。若根 `coordination.md` 与根 `plan.md` 同时存在，预览和执行都会拒绝，先核对人工内容并保留唯一共享来源，AI 不擅自删除或覆盖。Workflow 的 `coordination_file` 由入口绑定实际路径，各阶段按该路径读取和维护。
 
-已有旧根 `plan.md` 且角色基线仍登记旧公共方案模板时，入口以保存的 0.3.0 公共模板及当前其他模板重算旧组合，完全匹配才接受；本次改名不要求重做这些角色 plan/tasks，其他变化仍按原门禁处理。后续生成统一使用新模板。角色说明变化会使原严格评审失效，因此须重新完成必需角色 review 和 team review，不能直接沿用旧通过回执；旧报告、自测及交付事实保留。
+已有旧根 `plan.md` 且角色基线仍登记旧公共方案模板时，入口以保存的 0.3.0 公共模板及当前其他模板重算旧组合，完全匹配才接受；本次改名不要求重做这些角色 plan/tasks，其他变化仍按原门禁处理。后续生成统一使用新模板。角色说明变化会使原严格评审失效，因此须重新完成必需角色 review，双端还须 team review，不能直接沿用旧通过回执；旧报告、自测及交付事实保留。
 
 HTTP 默认采用 [OpenAPI 3.1.0](https://spec.openapis.org/oas/v3.1.0.html)，也支持已有 3.0/3.1 契约。[OpenAPI 模板](templates/common/openapi.yaml) 是有效格式示例，里面的路径、鉴权及字段都是虚构的，不能复制作为当前接口。按本轮需求和当前证据生成真实定义，复杂业务规则继续在 spec 中维护，并在接口描述与 README 索引中引用对应 FR/AC。详细角色设计留到后续计划阶段。
 
@@ -177,9 +190,9 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" accept-contracts "$
   --reviewer 'qa=实际测试评审人' --execute
 ```
 
-前端和后端必填；QA 和 `product=实际产品评审人` 可选。该命令不调用 AI，保存操作者声明和文件指纹，不验证身份或自动证明语义正确。AI 不自行代签。
+当前 development_roles 中适用的研发角色必填；仅后端需求只需 backend，双端需求仍需两端。QA 和 `product=实际产品评审人` 可选。该命令不调用 AI，保存操作者声明和文件指纹，不验证身份或自动证明语义正确。AI 不自行代签。
 
-共享 spec、入口选定的协作说明（新根 `coordination.md` 或兼容旧根 `plan.md`）、contracts（包含 OpenAPI、本地引用文件或不适用声明）或严格 QA 适用性配置变化使旧确认失效，需实际重新评审确认。共享文件的路径与内容都参与指纹，手工改名后需重新确认和协调后续基线。影响两端实现的未决事项应在确认前处理，不能在个人方案里私自增加接口事实。OpenAPI 合法只说明结构和引用符合检查，不证明业务正确，不替代前后端实际确认。
+共享 spec、入口选定的协作说明（新根 `coordination.md` 或兼容旧根 `plan.md`）、contracts（包含 OpenAPI、本地引用文件或不适用声明）或严格角色/QA/契约适用性配置发生实质变化使旧确认失效，需实际重新评审确认。共享文件的路径与内容都参与指纹，手工改名后需重新确认和协调后续基线。影响两端实现的未决事项应在确认前处理，不能在个人方案里私自增加接口事实。OpenAPI 合法只说明结构和引用符合检查，不证明业务正确，不替代适用研发角色实际确认。
 
 ## 5. 使用角色模板分别生成计划
 
@@ -189,7 +202,7 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" plan "$TEAM_FEATURE
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" plan "$TEAM_FEATURE_DIR" --role qa --execute
 ```
 
-各命令独立执行、审阅，前后端无先后要求。入口使用团队专用 prompt 实际读取公共计划结构和选中角色内容，预览展示模板身份，基线保存版本及指纹；不会调用工作区公共开发模板生成 QA 计划。
+按 development_roles 只运行适用研发角色；各命令独立执行、审阅，双端无先后要求。上面的 QA plan 可后补，不是研发评审和编码的前置；QA tasks/review 同理。入口使用团队专用 prompt 实际读取公共计划结构和选中角色内容，预览展示模板身份，基线保存版本及指纹；不会调用工作区公共开发模板生成 QA 计划。
 
 这里的公共计划结构是 `templates/common/plan.md`，它与 `templates/frontend/plan.md`、`templates/backend/plan.md` 或 `templates/qa/plan.md` 组合，生成角色目录的详细方案。它与生成根 `coordination.md` 的 `templates/common/coordination-plan.md` 职责不同，不改角色方案的文件名。
 
@@ -215,7 +228,7 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" plan "$TEAM_FEATURE
 
 研发计划必须安排审查的时点、范围、执行者、适用检查项及 `verification/code-review.md`；采用目标项目 AGENTS / Constitution 指定的审查标准，Java 等项目专项要求继续生效。需求正文仍唯一保存在根 `spec.md`，接口唯一保存在共享 `contracts/`。
 
-## 6. 拆任务并进行角色和团队评审
+## 6. 拆任务并进行角色评审及适用的团队评审
 
 ```bash
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" tasks "$TEAM_FEATURE_DIR" --role frontend --execute
@@ -243,28 +256,29 @@ qa/tasks.md:
 
 实施选择和完成历史采用同一任务语法，编号前的合法多空格或 Tab 不会造成漏识别。重新生成任务时，已完成任务被重置、删除或改写会返回失败并保留旧基线；初次生成与未完成任务协调仍可执行。失败后审阅实际文件差异，入口不自动回滚。对应历史修复证据保留在完整源码检出的 `verification/task-contract-repair-results.md`，不随运行包分发。
 
-入口检查引用存在、唯一负责人及依赖图无环，即使全部任务已勾选也拒绝循环。研发前置任务不得依赖研发角色的提测汇总、QA、报告、发布或 future 阶段。QA 不适用时不得引用 QA 任务；QA 必需时可依赖提前准备任务，评审须确认其不要求先完成提测后的执行。
+入口检查引用存在、唯一负责人及依赖图无环，即使全部任务已勾选也拒绝循环。研发前置任务不得依赖研发角色的提测汇总、QA、报告、发布或 future 阶段。研发角色被裁剪或 QA 不适用时不得引用该角色任务；QA 必需时可依赖提前准备任务，评审须确认其不要求先完成提测后的执行。
 
 任务不等于用例。任务跟踪工作，用例描述前置数据、步骤和预期，报告记录执行结果；已有用例/缺陷平台可引用链接，不重复维护。
 
-实施前先评审所有必需角色，再评审团队：
+研发实施前按显式 `development_roles` 判断：仅前端或仅后端时，本角色 plan/tasks 和当前 role review 通过即可编码，不再要求 team review；双端须各自角色评审后再评审团队。以下为双端命令，单端只执行配置中的那一条角色 review；QA review 移到自己的实施/报告之前：
 
 ```bash
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" review "$TEAM_FEATURE_DIR" --role frontend --execute
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" review "$TEAM_FEATURE_DIR" --role backend --execute
-python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" review "$TEAM_FEATURE_DIR" --role qa --execute
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" review "$TEAM_FEATURE_DIR" --execute
 ```
 
-严格 review 使用本地专用提示，逐项检查需求覆盖、契约一致性、适用治理、任务依赖和交付责任；研发增加提测映射，团队核对各必需角色当前报告与映射。它只写本轮评审 Markdown/JSON，入口生成回执；不改来源或自动修复问题。CRITICAL/HIGH、明确 blocking 风险及失败检查均阻塞并返回非零；无阻塞时自动放行，不增加人工审批。最近一次评审失败或中断不能复用旧通过，修复后重新 review。旧模式角色 review 仍为原生 analyze、团队 review 仍只读。评审不能代替真人接受和真实测试。
+严格 review 使用本地专用提示，逐项检查需求覆盖、契约一致性、适用治理、任务依赖和交付责任；研发增加提测映射，单端角色评审完整覆盖这些共享责任及清单检查，不留给额外 team review。双端研发团队再核对适用研发角色当前报告、映射和跨端覆盖。它只写本轮评审 Markdown/JSON，入口生成回执；不改来源或自动修复问题。CRITICAL/HIGH、明确 blocking 风险及失败检查均阻塞并返回非零；无阻塞时自动放行，不增加人工审批。最近一次评审失败或中断不能复用旧通过，修复后重新 review。旧模式角色 review 仍为原生 analyze、团队 review 仍只读。评审不能代替真人接受和真实测试。
 
-严格评审还包含 `requirements_quality`，实际读取并绑定根 `checklists/` 与本角色清单；团队读取全部必需角色清单。清单未勾选不自动阻塞，只有相关明确阻塞且没有有效人工例外的事项阻塞依赖工作。新增、删除、正文或勾选变化使相应角色及团队评审失效；共享清单变化影响所有必需角色。实施也显式读取共享清单，不能因执行目录改为角色目录而漏读，不替评审人勾选。
+手动 team review 入口仍可使用，但不为单端自动生成或伪造团队通过回执。若角色评审后新增未通过或中断的 team review，须重新当前角色 review，按其上下文提供的既有团队材料核对未解决问题；本轮角色通过后即可继续，不要求再跑 team review。
 
-每个研发评审 JSON 记录 `task_phases`（全部当前任务）、`delivery_scope`（FR/AC 对应任务）及 `common_task_ids`（共用前置任务），仅 pre_handoff 可进入提测集合。完整协议由严格评审模板提供，无需手写回执。QA 必需时缺 plan/tasks 或回执，team review 会拒绝；QA 目录缺失不代表不适用。
+严格评审还包含 `requirements_quality`，实际读取并绑定根 `checklists/` 与本角色清单；研发团队读取适用研发角色清单。清单未勾选不自动阻塞，只有相关明确阻塞且没有有效人工例外的事项阻塞依赖工作。新增、删除、正文实质变化或勾选变化使受影响评审失效；共享清单变化影响所有必需角色。实施也显式读取共享清单，不能因执行目录改为角色目录而漏读，不替评审人勾选。
+
+每个研发评审 JSON 记录 `task_phases`（全部当前任务）、`delivery_scope`（FR/AC 对应任务）及 `common_task_ids`（共用前置任务），仅 pre_handoff 可进入提测集合。完整协议由严格评审模板提供，无需手写回执。QA required 时缺 plan/tasks 或 QA 回执，不阻塞无显式 QA 依赖的适用研发评审；QA 开始 implement/report 前须补齐。QA 目录缺失仍不代表不适用；显式 QA 依赖缺失或未完成时继续阻塞依赖它的工作。
 
 首次评审输出路径若已存在人工报告而无有效入口归属记录，入口拒绝派发和覆盖。先保留原文，由操作者整理冲突，再重试；不要让 AI 删除或改名。入口管理的失败尝试可重跑。各阶段检查生成文件与目录，不接受符号链接，发现越界内容时不登记成功，也不自动删除实际变更。
 
-## 7. 研发实施，QA 提前准备
+## 7. 研发实施，QA 按实际时点补齐准备
 
 选择实际任务清单中依赖已满足的编号：
 
@@ -274,7 +288,10 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" review "$TEAM_FEATU
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" implement "$TEAM_FEATURE_DIR" --role frontend --tasks T001
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" implement "$TEAM_FEATURE_DIR" --role frontend --tasks T001 --execute
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" implement "$TEAM_FEATURE_DIR" --role backend --tasks T001 --execute
-python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" implement "$TEAM_FEATURE_DIR" --role qa --tasks T001 T002 --execute
+# QA 可在研发编码后补齐自己的 plan/tasks/review；以下先完成 QA 评审，再实施实际任务。
+python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" review "$TEAM_FEATURE_DIR" --role qa --execute
+python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" implement "$TEAM_FEATURE_DIR" --role qa --tasks T001 --execute
+python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" implement "$TEAM_FEATURE_DIR" --role qa --tasks T002 --execute
 ```
 
 编号、负责人、基线及明确跨角色依赖由入口检查；严格模式还检查当前角色与团队通过回执。只角色通过或使用旧回执不能实施。实际业务前置条件由实施 Skill 读取任务与证据核对。命令不自动接管其他角色，也不启动子代理。研发完成适用自测和代码审查；QA 可提前生成用例、准备脚本与专用数据方案，并完成明确范围的隔离验证。
@@ -287,7 +304,7 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" converge "$TEAM_FEA
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" converge "$TEAM_FEATURE_DIR" --role qa --execute
 ```
 
-converge 只按角色职责追加缺口任务，不实施新任务、不替代 QA 报告或全局验收。严格模式新增任务后重新进行角色及团队 review，再用实际编号 implement。只勾选任务不使评审失效，任务定义、方案或依赖变化会使回执失效；执行证据放 verification，不往任务正文追加执行日志。
+converge 只按角色职责追加缺口任务，不实施新任务、不替代 QA 报告或全局验收。严格模式新增研发任务后重新进行受影响研发角色 review，双端还须 team review；QA 任务变化需要自己的评审，未被研发显式依赖的 QA 材料不使适用研发评审失效。随后用实际编号 implement。只勾选任务不使评审失效，任务定义、方案或依赖变化会使回执失效；执行证据放 verification，不往任务正文追加执行日志。
 
 Mock 通过只支持对应验证层。后端适用的单元和接口 mock 实际通过、不适用层有依据与替代检查后可标记自测完成；未部署时不能标记提测完成。真实访问按项目环境和数据授权执行，`--execute` 不是部署、数据写入或真实测试授权。
 
@@ -410,22 +427,22 @@ handoff 和 report 两阶段在实际派发前保存已有汇总正文及回执�
 
 | 情况 | 处理方式 |
 | --- | --- |
-| 共享需求/协作计划/接口变化 | 产品明确变更 → 共同调整接口 → 实际重新确认 → 协调受影响角色 plan/tasks/用例 → 评审后继续 |
-| 已有严格需求缺少 OpenAPI / 明确无 HTTP 声明 | 共同 contracts 补真实契约 → 格式校验 → 实际 accept-contracts → 协调角色 plan/tasks → 角色及团队 review；历史完成事实保留 |
-| 单个角色计划变化 | 通过该角色 plan 对齐，随后重新 tasks；严格模式重新角色及团队 review，其他角色不受影响时无需重做方案 |
-| 仓库/模块治理登记变化 | 通过本角色 plan 协调 governance.json，再 tasks 和角色/团队 review；不能手改登记后跳过 plan |
-| 已登记项目治理规则新增、删除或修改 | 核对影响，必要时协调 plan/tasks，再重做受影响角色及团队 review |
-| 共享或角色质量清单变化（含勾选） | 检查相关明确阻塞项及有效例外，再重做受影响角色和团队 review；共享清单影响全部必需角色 |
+| 共享需求/协作计划/接口实质变化 | 产品明确变更 → 共同调整接口 → 实际重新确认 → 协调受影响角色 plan/tasks/用例 → 评审后继续 |
+| 已有严格需求缺少 OpenAPI / 明确无 HTTP 声明 | 共同 contracts 补真实契约 → 格式校验 → 实际 accept-contracts → 协调角色 plan/tasks → 角色 review，双端还须 team review；历史完成事实保留 |
+| 单个角色计划实质变化 | 通过该角色 plan 对齐，随后重新 tasks；严格模式重新角色 review，双端还须 team review，其他角色不受影响时无需重做方案 |
+| 仓库/模块治理登记实质变化 | 通过本角色 plan 协调 governance.json，再 tasks 和角色 review，双端还须 team review；不能手改登记后跳过 plan |
+| 已登记项目治理规则新增、删除或实质修改 | 核对影响，必要时协调 plan/tasks，再重做受影响角色 review，双端还须 team review |
+| 共享或角色质量清单实质变化（含勾选） | 检查相关明确阻塞项及有效例外，再重做受影响角色 review，双端还须 team review；共享清单影响全部必需角色 |
 | 模板版本/内容变化 | 审阅升级差异，通过本角色 plan/tasks 协调，保留人工内容和历史证据；不批量覆盖旧 feature |
 | 只勾选任务完成 | 严格评审仍有效；提测前置任务重新打开会使提测失效，提测/报告自身勾选不使记录失效 |
-| 任务定义、依赖或新增任务 | 严格模式重新角色及团队 review；不改编号或重置已完成事实 |
-| QA 适用性变化 | 调用者 configure-gates 明确登记 → 实际重新确认接口 → 协调所需 plan/tasks → 角色及团队 review |
+| 任务定义、依赖或新增任务 | 严格模式重新受影响角色 review；双端研发输入或显式依赖变化时另须研发 team review，独立 QA 材料变化不影响有效研发评审；不改编号或重置已完成事实 |
+| 研发角色或 QA/契约适用性变化 | 调用者 configure-gates 明确登记 → 契约 required 时实际重新确认接口 → 协调所需 plan/tasks → 适用角色 review，双端还须研发 team review |
 | 执行证据补充 | 记录 verification，按最终输入及版本重新核对提测/报告 |
 | 修复版本、提测输入/证据变化 | 旧提测记录/报告失效；修复部署后重新 handoff，新批次 results 再 report |
 | 阶段失败/中断 | 核对已写文件和原生运行状态，修复具体问题，再由同一入口重跑阶段 |
 | 汇总人工内容、坏旧回执或快照冲突 | 查看 summary-attempts 原文备份及当前文件；备份不授予通过，冲突或残缺先核对，不手改有效回执绕过校验 |
 
-每次重新 plan 后都要重新 tasks，即使计划文本相同。保留任务编号、人工内容、勾选、来源和证据，不手改基线或提测完成记录规避检查。仅排版变化也可能触发指纹失效。
+方案内容及相关基线不变时，重跑 plan 保留有效 tasks 关联；实质变化后再协调 tasks。输入只按 README 0.4.0 说明归一化明确格式差异，不对文字改写、代码块、缩进或清单状态作同义推断。旧原字节摘要不能追认已发生的格式变更；回执和实际证据仍逐字节核验。保留任务编号、人工内容、勾选、来源和证据，不手改基线或提测完成记录规避检查。
 
 原生运行记录位于 `.specify/workflows/runs/`，可用 `specify workflow status` 查看。当前入口未封装安全恢复上下文，不脱离入口直接使用原生 resume。
 
@@ -442,8 +459,8 @@ handoff 和 report 两阶段在实际派发前保存已有汇总正文及回执�
 | 治理登记缺失、非法或基线变化 | 严格角色 plan 补实际目标目录或无仓库理由，再协调 tasks；不手改基线 |
 | 治理或需求质量 evidence 不完整 | 实际读取并引用本轮所有治理输入或清单；不以共享 spec 一项替代 |
 | 任务负责人、编号或依赖不匹配 | 检查唯一编号、唯一负责人、角色前缀及实际依赖证据 |
-| QA 默认必需但缺产物/回执 | 补齐 QA plan/tasks 并评审；确实不适用由调用者配置理由/替代检查并重新确认，不删人工内容 |
-| 当前角色/团队评审缺失或失效 | 完成所需角色 review，再 team review；修复阻塞或当前输入变化后重评 |
+| QA 默认必需但缺产物/回执 | 研发没有显式 QA 前置依赖时可先编码；QA implement/report 前补齐自己的 plan/tasks/review。确实不适用由调用者配置理由/替代检查；不删人工内容 |
+| 当前角色/团队评审缺失或失效 | 单端完成当前研发角色 review；双端完成各自角色 review 及 team review。QA 实施/报告另补自己的 review。修复阻塞或输入实质变化后重评 |
 | 提测 task_ids 不一致或前置任务未完成 | 按已通过映射计算本轮 scope 并集与 common_task_ids，完成实际任务，不手写回执绕过 |
 | 提测就绪条件不满足 | 检查实际部署、自测、审查和非空证据，不把自测通过直接当成提测完成 |
 | 旧版本报告或提测记录失效 | 核对当前版本/输入/证据，研发重新提测，QA 新批次复测回归后再报告 |
@@ -475,12 +492,12 @@ handoff 和 report 两阶段在实际派发前保存已有汇总正文及回执�
 | 严格角色 `governance.json` | plan 登记实际仓库/模块或无仓库理由，评审绑定其适用治理规则 |
 | `contracts/gates.json` / `.specify/team-gates/legacy-features.json` | 明确 QA 适用性 / 升级时的旧需求名单，不运行时扫描免除 |
 | 角色 `verification/review.md/json` 和 `review-receipt.json` | 当前角色严格评审输入、检查、发现与入口结论 |
-| 根 `verification/team-review.md/json` 和 `team-review-receipt.json` | 必需角色及团队严格评审当前基线 |
+| 根 `verification/team-review.md/json` 和 `team-review-receipt.json` | 必需角色及双端团队严格评审当前基线 |
 | 各角色 `.team-baseline.json` | 共享输入、方案与任务对应关系、模板版本及来源指纹 |
 | 研发 `verification/handoff-receipt.json` | 当前提测版本、输入和证据指纹 |
 | QA `verification/test-report.json` | 当前测试输入、版本、层次、结论和证据记录 |
 
-工具明确设置工作区和角色执行目录，并用 `SPECIFY_FEATURE_NO_PERSIST=1` 保护活动 feature 指针。没有修改普通业务 feature 的公共模板或原生 Skill；implement/converge 保持原生协议，plan/tasks 和严格 review 在团队局部生成。当前 `common/plan.md` 和 `common/coordination-plan.md` 为 0.4.2，`common/contracts.md`、`common/openapi.yaml` 保持 0.4.1，其余未变原模板保持 0.3.0，严格补充保留各自身份；扩展版本以 extension.yml 为唯一来源；首版通用化改变的角色说明/后端模板按内容指纹重新协调，未变模板不会随包升级自动失效。已有严格需求下次需补新契约并重新实际确认，旧模式纯 Markdown 继续兼容；不批量迁移，不撤销已记录自测和交付事实。
+工具明确设置工作区和角色执行目录，并用 `SPECIFY_FEATURE_NO_PERSIST=1` 保护活动 feature 指针。没有修改普通业务 feature 的公共模板或原生 Skill；implement/converge 保持原生协议，plan/tasks 和严格 review 在团队局部生成。当前 `common/plan.md` 为 0.4.2、`common/coordination-plan.md` 为 0.4.4，`common/contracts.md`、`common/openapi.yaml` 保持 0.4.1，其余未变原模板保持 0.3.0，严格补充及评审模板为 0.5.1；扩展版本以 extension.yml 为唯一来源；首版通用化改变的角色说明/后端模板按内容指纹重新协调，未变模板不会随包升级自动失效。已有严格需求下次需补新契约并重新实际确认，旧模式纯 Markdown 继续兼容；不批量迁移，不撤销已记录自测和交付事实。
 
 角色说明限制本轮职责但不构成文件权限沙箱，本机锁不代表跨机器锁。预览无写入，实际执行后仍需审阅产物和证据。入口回归与虚构需求演练在完整源码检出的 `test_*.py`、`rehearse.py` 和 `verification/` 维护，不进入运行包；真实 AI 内容质量、部署、外部链路和业务验收未被这些隔离检查证明。
 

@@ -3,7 +3,7 @@ schema_version: "1.0"
 extension:
   id: team
   name: "Spec Kit Team"
-  version: "0.3.0"
+  version: "0.4.1"
   description: "Role-specific planning, version-bound reviews and evidence handoffs for a shared Spec Kit feature."
   effect: read-write
 
@@ -21,13 +21,13 @@ provides:
   commands:
     - name: speckit.team.configure-gates
       file: commands/speckit.team.configure-gates.md
-      description: "Configure strict team gates and explicit QA applicability for an identified shared feature."
+      description: "Configure development roles and explicit QA/contract applicability for an identified shared feature."
     - name: speckit.team.contracts
       file: commands/speckit.team.contracts.md
       description: "Prepare shared team coordination and HTTP or non-HTTP contracts for an identified feature."
     - name: speckit.team.accept-contracts
       file: commands/speckit.team.accept-contracts.md
-      description: "Record a user's actual frontend and backend contract confirmation for an identified team feature."
+      description: "Record actual contract confirmation by the applicable development roles for an identified team feature."
     - name: speckit.team.plan
       file: commands/speckit.team.plan.md
       description: "Prepare the selected frontend, backend or QA plan with team templates and project governance."

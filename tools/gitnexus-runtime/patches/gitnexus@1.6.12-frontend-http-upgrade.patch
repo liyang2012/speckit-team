@@ -845,3 +845,469 @@ new file mode 100644
 +        }
 +    }
 +}
+diff --git a/dist/core/group/extractors/mybatis-extractor.js b/dist/core/group/extractors/mybatis-extractor.js
+--- a/dist/core/group/extractors/mybatis-extractor.js
++++ b/dist/core/group/extractors/mybatis-extractor.js
+@@ -2,6 +2,7 @@
+ import { glob } from 'glob';
+ import { createIgnoreFilter } from '../../../config/ignore-service.js';
+ import { readSafe } from './fs-utils.js';
++import { extractMyBatisPlus } from './mybatis-plus.js';
+
+ const XML_SCAN_GLOB = '**/*Mapper.xml';
+ const JAVA_SCAN_GLOB = '**/*.java';
+@@ -125,10 +126,6 @@
+             nodir: true,
+         });
+
+-        if (!xmlFiles.length) {
+-            return [];
+-        }
+-
+         const javaFiles = await glob(JAVA_SCAN_GLOB, {
+             cwd: repoPath,
+             ignore: ignoreFilter,
+@@ -141,6 +138,7 @@
+         }
+
+         const out = [];
++        const xmlOverrides = new Map();
+         let ordinal = 0;
+
+         for (const xmlRel of xmlFiles) {
+@@ -160,6 +158,9 @@
+             while ((m = tagRe.exec(content)) !== null) {
+                 const tagType = m[1].toLowerCase();
+                 const sqlId = m[2];
++                const methods = xmlOverrides.get(namespace) || new Set();
++                methods.add(sqlId);
++                xmlOverrides.set(namespace, methods);
+                 const sqlBody = m[3];
+                 const tables = extractSqlTables(sqlBody);
+
+@@ -214,6 +215,7 @@
+             }
+         }
+
++        out.push(...await extractMyBatisPlus(repoPath, javaFiles, _dbExecutor, xmlOverrides));
+         return this.dedupe(out);
+     }
+
+@@ -221,7 +223,8 @@
+         const seen = new Set();
+         const out = [];
+         for (const c of items) {
+-            const k = `${c.contractId}|${c.role}|${c.symbolRef.filePath}|${c.symbolRef.name}`;
++            const k = `${c.contractId}|${c.role}|${c.symbolRef.filePath}|${c.symbolRef.name}`
++                + (c.meta.framework === 'mybatis-plus' ? `|${c.meta.callerStartLine}|${c.meta.operation}` : '');
+             if (seen.has(k))
+                 continue;
+             seen.add(k);
+diff --git a/dist/core/group/extractors/mybatis-plus.js b/dist/core/group/extractors/mybatis-plus.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/mybatis-plus.js
+@@ -0,0 +1,379 @@
++import { createParserForLanguage } from '../../tree-sitter/parser-loader.js';
++import { parseSourceSafe, ParseTimeoutError } from '../../tree-sitter/safe-parse.js';
++import { getMaxFileSizeBytes } from '../../ingestion/utils/max-file-size.js';
++import { logger } from '../../logger.js';
++import { readSafeBounded } from './fs-utils.js';
++
++const BASE_MAPPER = 'com.baomidou.mybatisplus.core.mapper.BaseMapper';
++const I_SERVICE = 'com.baomidou.mybatisplus.extension.service.IService';
++const SERVICE_IMPL = 'com.baomidou.mybatisplus.extension.service.impl.ServiceImpl';
++const TABLE_NAME = 'com.baomidou.mybatisplus.annotation.TableName';
++const FRAMEWORK_TYPES = new Set([BASE_MAPPER, I_SERVICE, SERVICE_IMPL, TABLE_NAME]);
++const MAPPER_READS = new Set(['selectById', 'selectBatchIds', 'selectByMap', 'selectOne',
++    'selectCount', 'selectList', 'selectPage', 'selectMaps', 'selectMapsPage', 'selectObjs']);
++const MAPPER_WRITES = new Set(['insert', 'update', 'updateById', 'delete', 'deleteById',
++    'deleteBatchIds', 'deleteByMap']);
++const SERVICE_READS = new Set(['getById', 'listByIds', 'listByMap', 'getOne', 'getMap',
++    'getObj', 'count', 'list', 'page', 'listMaps', 'listObjs', 'pageMaps']);
++const SERVICE_WRITES = new Set(['save', 'saveBatch', 'saveOrUpdate', 'saveOrUpdateBatch',
++    'update', 'updateById', 'updateBatchById', 'remove', 'removeById', 'removeByIds',
++    'removeByMap']);
++const SERVICE_READ_WRITES = new Set(['saveOrUpdate', 'saveOrUpdateBatch']);
++const TYPE_NODES = new Set(['class_declaration', 'interface_declaration', 'record_declaration', 'enum_declaration']);
++
++// Resolve the real caller instead of manufacturing inherited BaseMapper method nodes.
++export const RESOLVE_MYBATIS_PLUS_CALLER = `
++MATCH (n)
++WHERE labels(n) IN ['Method', 'Function'] AND n.filePath = $filePath
++  AND n.name = $name AND n.startLine = $startLine AND n.id <> ''
++RETURN n.id AS uid
++ORDER BY n.id ASC LIMIT 2`;
++
++function typeRef(node) {
++    if (!node) {
++        return null;
++    }
++    if (node.type === 'generic_type') {
++        const args = node.namedChildren.find((c) => c.type === 'type_arguments');
++        return { name: node.namedChildren[0].text, args: (args?.namedChildren || []).map(typeRef) };
++    }
++    return { name: node.text, args: [] };
++}
++
++function qualify(name, unit, declarations) {
++    if (name.includes('.')) {
++        return name;
++    }
++    if (unit.imports.has(name)) {
++        return unit.imports.get(name);
++    }
++    const local = unit.pkg ? `${unit.pkg}.${name}` : name;
++    if (declarations.has(local)) {
++        return local;
++    }
++    const candidates = unit.wildcards.map((p) => `${p}.${name}`)
++        .filter((fqn) => declarations.has(fqn) || FRAMEWORK_TYPES.has(fqn));
++    return candidates.length === 1 ? candidates[0] : local;
++}
++
++function bindType(ref, unit, bindings, declarations) {
++    if (!ref) {
++        return null;
++    }
++    return bindings.get(ref.name) || {
++        name: qualify(ref.name, unit, declarations),
++        args: ref.args.map((arg) => bindType(arg, unit, bindings, declarations)),
++    };
++}
++
++function parseUnit(root, filePath) {
++    const pkgNode = root.namedChildren.find((n) => n.type === 'package_declaration');
++    const unit = { filePath, pkg: pkgNode?.namedChildren.at(-1)?.text || '', imports: new Map(), wildcards: [] };
++    for (const node of root.namedChildren.filter((n) => n.type === 'import_declaration')) {
++        if (/^import\s+static\b/.test(node.text)) {
++            continue;
++        }
++        const name = node.text.replace(/^import\s+|\s*;$/g, '');
++        if (name.endsWith('.*')) {
++            unit.wildcards.push(name.slice(0, -2));
++        } else {
++            unit.imports.set(name.split('.').pop(), name);
++        }
++    }
++    return unit;
++}
++
++function collectCalls(method) {
++    const calls = [];
++    const params = new Map();
++    const parameters = method.childForFieldName('parameters');
++    for (const param of parameters?.namedChildren || []) {
++        const name = param.childForFieldName('name');
++        if (name) {
++            params.set(name.text, typeRef(param.childForFieldName('type')));
++        }
++    }
++    const body = method.childForFieldName('body');
++    if (!body) {
++        return calls;
++    }
++    // Each work item owns its lexical bindings; declarations mutate only that scope.
++    const pending = [{ node: body, scope: params }];
++    for (let entry = pending.pop(); entry; entry = pending.pop()) {
++        const { node, scope } = entry;
++        if (TYPE_NODES.has(node.type) || node.type === 'class_body' || node.type === 'method_declaration') {
++            continue;
++        }
++        const scoped = ['block', 'for_statement', 'enhanced_for_statement', 'catch_clause',
++            'lambda_expression', 'switch_block', 'try_with_resources_statement'].includes(node.type);
++        const next = scoped ? new Map(scope) : scope;
++        if (node.type === 'local_variable_declaration') {
++            for (const decl of node.namedChildren.filter((n) => n.type === 'variable_declarator')) {
++                next.set(decl.childForFieldName('name').text, typeRef(node.childForFieldName('type')));
++            }
++        }
++        if (node.type === 'enhanced_for_statement') {
++            next.set(node.childForFieldName('name').text, typeRef(node.childForFieldName('type')));
++        }
++        if (node.type === 'resource') {
++            const name = node.childForFieldName('name');
++            if (name) {
++                next.set(name.text, typeRef(node.childForFieldName('type')));
++            }
++        }
++        if (node.type === 'catch_clause') {
++            for (const param of node.namedChildren.filter((n) => n.type === 'catch_formal_parameter')) {
++                next.set(param.childForFieldName('name').text, null);
++            }
++        }
++        if (node.type === 'lambda_expression') {
++            const lambdaParams = node.childForFieldName('parameters');
++            if (lambdaParams?.type === 'identifier') {
++                next.set(lambdaParams.text, null);
++            } else {
++                for (const param of lambdaParams?.namedChildren || []) {
++                    const name = param.childForFieldName('name')?.text || param.text;
++                    next.set(name, typeRef(param.childForFieldName('type')));
++                }
++            }
++        }
++        if (node.type === 'method_invocation') {
++            const receiver = node.childForFieldName('object');
++            const operation = node.childForFieldName('name').text;
++            let target = null;
++            if (!receiver || receiver.text === 'this') {
++                target = { self: true };
++            } else if (receiver.type === 'identifier') {
++                target = next.has(receiver.text)
++                    ? { ref: next.get(receiver.text) }
++                    : { field: receiver.text };
++            } else if (receiver.type === 'field_access' && receiver.childForFieldName('object')?.text === 'this') {
++                target = { field: receiver.childForFieldName('field').text };
++            } else if (receiver.type === 'method_invocation' && receiver.childForFieldName('name')?.text === 'getBaseMapper'
++                && (!receiver.childForFieldName('object') || receiver.childForFieldName('object').text === 'this')) {
++                target = { baseMapper: true };
++            }
++            if (target) {
++                calls.push({ operation, target, argumentCount: node.childForFieldName('arguments').namedChildCount,
++                    line: node.startPosition.row + 1,
++                    caller: method.childForFieldName('name').text, startLine: method.startPosition.row });
++            }
++        }
++        // Depth-first source order preserves declarations and prevents inner bindings leaking.
++        for (const child of [...node.namedChildren].reverse()) {
++            pending.push({ node: child, scope: next });
++        }
++    }
++    return calls;
++}
++
++function collectDeclarations(root, unit) {
++    const result = [];
++    // Nested/anonymous types require separate Java symbol-owner modelling; do not guess their owners.
++    for (const node of root.namedChildren.filter((n) => TYPE_NODES.has(n.type))) {
++        const name = node.childForFieldName('name').text;
++        const body = node.childForFieldName('body');
++        const owner = {
++            name: unit.pkg ? `${unit.pkg}.${name}` : name, unit,
++            params: [], parents: [], fields: new Map(), methods: new Set(), calls: [], annotation: null,
++        };
++        const params = node.childForFieldName('type_parameters');
++        owner.params = (params?.namedChildren || []).map((p) => p.namedChildren[0]?.text);
++        for (const child of node.namedChildren.filter((n) => ['superclass', 'super_interfaces', 'extends_interfaces'].includes(n.type))) {
++            const list = child.namedChildren.find((n) => n.type === 'type_list');
++            owner.parents.push(...(list ? list.namedChildren : child.namedChildren).map(typeRef));
++        }
++        const modifiers = node.namedChildren.find((n) => n.type === 'modifiers');
++        owner.annotation = (modifiers?.namedChildren || []).find((n) =>
++            ['annotation', 'marker_annotation'].includes(n.type) && n.childForFieldName('name')?.text.split('.').pop() === 'TableName');
++        if (owner.annotation) {
++            const annotation = owner.annotation;
++            const args = annotation.childForFieldName('arguments');
++            const values = args?.namedChildren || [];
++            const pair = values.find((v) => v.type === 'element_value_pair' && v.childForFieldName('key')?.text === 'value');
++            const literal = pair?.childForFieldName('value') || values.find((v) => v.type === 'string_literal');
++            const prefix = values.find((v) => v.type === 'element_value_pair'
++                && v.childForFieldName('key')?.text === 'keepGlobalPrefix');
++            owner.annotation = { name: annotation.childForFieldName('name').text,
++                table: literal?.type === 'string_literal' && (!prefix || prefix.childForFieldName('value')?.text === 'false')
++                    ? literal.text.slice(1, -1) : null };
++        }
++        for (const member of body?.namedChildren || []) {
++            if (member.type === 'field_declaration') {
++                for (const field of member.namedChildren.filter((n) => n.type === 'variable_declarator')) {
++                    owner.fields.set(field.childForFieldName('name').text, typeRef(member.childForFieldName('type')));
++                }
++            }
++            if (member.type === 'method_declaration') {
++                owner.methods.add(member.childForFieldName('name').text);
++                owner.calls.push(...collectCalls(member));
++            }
++        }
++        result.push(owner);
++    }
++    return result;
++}
++
++// Finite inheritance traversal also supports local generic Mapper/Service base types.
++function resolveModel(type, declarations, seen = new Set()) {
++    if (!type || seen.has(type.name)) {
++        return null;
++    }
++    if (type.name === BASE_MAPPER || type.name === I_SERVICE || type.name === SERVICE_IMPL) {
++        const entity = type.args[type.name === SERVICE_IMPL ? 1 : 0];
++        return entity ? { kind: type.name === BASE_MAPPER ? 'mapper' : 'service', entity,
++            mapper: type.name === SERVICE_IMPL ? type.args[0] : null, overrides: new Set() } : null;
++    }
++    const owners = declarations.get(type.name);
++    if (owners?.length !== 1) {
++        return null;
++    }
++    const owner = owners[0];
++    const bindings = new Map(owner.params.map((name, i) => [name, type.args[i]]).filter(([, value]) => value));
++    const nextSeen = new Set([...seen, type.name]);
++    const models = owner.parents.map((p) => resolveModel(bindType(p, owner.unit, bindings, declarations), declarations, nextSeen)).filter(Boolean);
++    if (!models.length || models.some((m) => m.entity.name !== models[0].entity.name || m.kind !== models[0].kind)) {
++        return null;
++    }
++    return { ...models[0], overrides: new Set([...models.flatMap((m) => [...m.overrides]), ...owner.methods]) };
++}
++
++function fieldType(type, name, declarations, seen = new Set()) {
++    if (!type || seen.has(type.name)) {
++        return null;
++    }
++    const owners = declarations.get(type.name);
++    if (owners?.length !== 1) {
++        return null;
++    }
++    const owner = owners[0];
++    const bindings = new Map(owner.params.map((key, i) => [key, type.args[i]]).filter(([, value]) => value));
++    if (owner.fields.has(name)) {
++        return { ref: bindType(owner.fields.get(name), owner.unit, bindings, declarations) };
++    }
++    const model = resolveModel(type, declarations);
++    if (name === 'baseMapper' && model?.mapper) {
++        return { ref: model.mapper };
++    }
++    const nextSeen = new Set([...seen, type.name]);
++    for (const parent of owner.parents) {
++        const result = fieldType(bindType(parent, owner.unit, bindings, declarations), name, declarations, nextSeen);
++        if (result) {
++            return result;
++        }
++    }
++    return null;
++}
++
++export async function extractMyBatisPlus(repoPath, javaFiles, dbExecutor, xmlOverrides = new Map()) {
++    const parser = await createParserForLanguage('java');
++    const declarations = new Map();
++    for (const filePath of [...javaFiles].sort()) {
++        const source = await readSafeBounded(repoPath, filePath, getMaxFileSizeBytes());
++        if (source === null) {
++            logger.warn(`[mybatis-plus] skipped unreadable/oversized Java file: ${filePath}`);
++            continue;
++        }
++        let tree;
++        try {
++            tree = parseSourceSafe(parser, source, undefined, undefined, filePath);
++        } catch (error) {
++            if (!(error instanceof ParseTimeoutError)) {
++                throw error;
++            }
++            logger.warn(`[mybatis-plus] skipped timed-out Java file: ${filePath}`);
++            continue;
++        }
++        if (tree.rootNode.hasError) {
++            logger.warn(`[mybatis-plus] skipped malformed Java file: ${filePath}`);
++            continue;
++        }
++        const unit = parseUnit(tree.rootNode, filePath);
++        for (const owner of collectDeclarations(tree.rootNode, unit)) {
++            for (const method of xmlOverrides.get(owner.name) || []) {
++                owner.methods.add(method);
++            }
++            const entries = declarations.get(owner.name) || [];
++            entries.push(owner);
++            declarations.set(owner.name, entries);
++        }
++    }
++    const out = [];
++    const callerUids = new Map();
++    for (const owners of declarations.values()) {
++        if (owners.length !== 1) {
++            continue;
++        }
++        const owner = owners[0];
++        const ownType = { name: owner.name, args: [] };
++        for (const call of owner.calls) {
++            const { target, operation } = call;
++            const selfModel = resolveModel(ownType, declarations);
++            let receiverType;
++            if (target.self) {
++                receiverType = ownType;
++            } else if (target.baseMapper) {
++                receiverType = selfModel?.overrides.has('getBaseMapper') ? null : selfModel?.mapper;
++            } else if (target.field) {
++                receiverType = fieldType(ownType, target.field, declarations)?.ref;
++            } else {
++                receiverType = bindType(target.ref, owner.unit, new Map(), declarations);
++            }
++            const model = resolveModel(receiverType, declarations);
++            if (!model || model.overrides.has(operation)) {
++                continue;
++            }
++            // IService.update() creates a chain wrapper; it does not execute an UPDATE.
++            if (model.kind === 'service' && operation === 'update' && call.argumentCount === 0) {
++                continue;
++            }
++            const reads = model.kind === 'mapper' ? MAPPER_READS : SERVICE_READS;
++            const writes = model.kind === 'mapper' ? MAPPER_WRITES : SERVICE_WRITES;
++            const roles = [];
++            if (reads.has(operation) || (model.kind === 'service' && SERVICE_READ_WRITES.has(operation))) {
++                roles.push('consumer');
++            }
++            if (writes.has(operation)) {
++                roles.push('provider');
++            }
++            if (!roles.length) {
++                continue;
++            }
++            const entities = declarations.get(model.entity.name);
++            const entity = entities?.length === 1 ? entities[0] : null;
++            // No class-name-to-table guessing: naming strategies/global prefixes may change it.
++            const annotation = entity?.annotation;
++            if (!annotation || qualify(annotation.name, entity.unit, declarations) !== TABLE_NAME
++                || !/^[A-Za-z_][\w$]*(?:\.[A-Za-z_][\w$]*)?$/.test(annotation.table || '')) {
++                continue;
++            }
++            const tableName = annotation.table.split('.').pop().toLowerCase();
++            const callerKey = `${owner.unit.filePath}:${call.caller}:${call.startLine}`;
++            if (!callerUids.has(callerKey)) {
++                let uid = '';
++                if (dbExecutor) {
++                    const rows = await dbExecutor(RESOLVE_MYBATIS_PLUS_CALLER, {
++                        filePath: owner.unit.filePath, name: call.caller, startLine: call.startLine,
++                    });
++                    if (rows.length === 1) {
++                        uid = String(rows[0].uid ?? rows[0][0] ?? '');
++                    }
++                }
++                callerUids.set(callerKey, uid);
++            }
++            for (const role of roles) {
++                out.push({
++                    contractId: `custom::datax::table::${tableName}`, type: 'custom', role,
++                    symbolUid: callerUids.get(callerKey),
++                    symbolRef: { filePath: owner.unit.filePath, name: call.caller }, symbolName: call.caller,
++                    stage: `mybatis-plus-${role === 'consumer' ? 'read' : 'write'}`,
++                    ordinal: out.length, confidence: 0.9,
++                    meta: { framework: 'mybatis-plus', tableName, entity: entity.name,
++                        receiverType: receiverType.name, operation, callerStartLine: call.startLine,
++                        callLine: call.line, allowSameRepoMatch: true },
++                });
++            }
++        }
++    }
++    return out;
++}
+diff --git a/dist/core/group/extractors/mybatis-plus.d.ts b/dist/core/group/extractors/mybatis-plus.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/core/group/extractors/mybatis-plus.d.ts
+@@ -0,0 +1,4 @@
++import type { CypherExecutor } from '../contract-extractor.js';
++import type { ExtractedContract } from '../types.js';
++export declare const RESOLVE_MYBATIS_PLUS_CALLER: string;
++export declare function extractMyBatisPlus(repoPath: string, javaFiles: string[], dbExecutor: CypherExecutor | null, xmlOverrides?: Map<string, Set<string>>): Promise<ExtractedContract[]>;
+diff --git a/dist/core/group/normalization.js b/dist/core/group/normalization.js
+--- a/dist/core/group/normalization.js
++++ b/dist/core/group/normalization.js
+@@ -1,5 +1,10 @@
+ function contractKey(contract) {
+-    return [contract.repo, contract.contractId, contract.role, contract.symbolRef.filePath].join('\0');
++    const parts = [contract.repo, contract.contractId, contract.role, contract.symbolRef.filePath];
++    if (contract.meta?.framework === 'mybatis-plus') {
++        parts.push('mybatis-plus', contract.symbolUid || contract.symbolRef.name,
++            contract.meta.callerStartLine, contract.meta.operation);
++    }
++    return parts.join('\0');
+ }
+ function endpointKey(endpoint) {
+     return [

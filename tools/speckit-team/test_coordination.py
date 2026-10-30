@@ -101,8 +101,15 @@ class CoordinationTests(StrictFixture):
         self.choose("plan.md", "legacy")
         expected = {name: runner.digest(self.feature / name)
                     for name in ("spec.md", "plan.md", "contracts/README.md", "contracts/openapi.yaml")}
+        receipt = runner.read_json(self.feature / runner.RECEIPT)
+        receipt["files"] = expected
+        self.write_json(runner.RECEIPT, receipt)
+        for role in ("frontend", "backend", "qa"):
+            baseline = runner.read_json(self.feature / role / runner.BASELINE)
+            baseline["shared"] = expected
+            self.write_json(f"{role}/{runner.BASELINE}", baseline)
         original = (self.feature / runner.RECEIPT).read_bytes()
-        self.assertEqual(runner.shared_fingerprint(self.feature), expected)
+        self.assertEqual(runner.shared_fingerprint(self.feature, normalized=False), expected)
         self.assertEqual(runner.accepted_fingerprint(self.feature), expected)
         result, dispatch, output = self.invoke("implement", "backend", ("--tasks", "T001"), execute=False)
         self.assertEqual(result, 0, output)
@@ -148,7 +155,7 @@ class CoordinationTests(StrictFixture):
         content = (self.feature / "coordination.md").read_bytes()
         (self.feature / "coordination.md").rename(self.feature / "plan.md")
         renamed = runner.shared_fingerprint(self.feature)
-        self.assertEqual(renamed["plan.md"], hashlib.sha256(content).hexdigest())
+        self.assertEqual(renamed["plan.md"], runner.gates.input_digest(self.feature / "plan.md"))
         self.assertNotEqual(original, renamed)
         self.write("plan.md", content.decode("utf-8") + "\nChanged responsibility\n")
         self.assertNotEqual(runner.shared_fingerprint(self.feature), renamed)
@@ -298,10 +305,10 @@ class CoordinationTests(StrictFixture):
         for mode in ("strict", "legacy"):
             for role in ("frontend", "backend", "qa"):
                 self.assertEqual(runner.template_identity("plan", role, mode)["version"], "0.4.2")
-                task_version = "0.4.0" if mode == "strict" else "0.3.0"
+                task_version = "0.5.1" if mode == "strict" else "0.3.0"
                 self.assertEqual(runner.template_identity("tasks", role, mode)["version"], task_version)
-            self.assertEqual(runner.template_identity("contracts", "team", mode)["version"], "0.4.2")
-        self.assertEqual(runner.STRICT_TEMPLATE_VERSION, "0.4.0")
+            self.assertEqual(runner.template_identity("contracts", "team", mode)["version"], "0.4.4")
+        self.assertEqual(runner.STRICT_TEMPLATE_VERSION, "0.5.1")
 
     def legacy_plan_baseline(self, role="backend", mode="legacy"):
         self.choose("plan.md", mode)
