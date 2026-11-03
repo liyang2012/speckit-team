@@ -13,7 +13,7 @@
 
 ## 结果
 
-遵守 `tools/speckit-team/qa-results-protocol.md`：执行前从已确认的 `qa/test-cases.md` 生成独立批次清单 `manifest.json`，`run.json.baseline` 引用相同内容哈希，`target` 携带实际 `versions`、`environment`、`validation_layer`。汇总任务将结果投影为 `qa/verification/test-results.json`（含 `execution.run/manifest/batches`），由 `report` 阶段强制调用 `summarize_results.py run.json --manifest manifest.json` 重新核算，不能手改状态或缩减清单。
+遵守 `<team-runtime>/qa-results-protocol.md`（优先 `.specify/extensions/team/qa-results-protocol.md`）：执行前从已确认的 `qa/test-cases.md` 生成独立批次清单 `manifest.json`，`run.json.baseline` 引用相同内容哈希，`target` 携带实际 `versions`、`environment`、`validation_layer`。汇总任务将结果投影为 `qa/verification/test-results.json`（含 `execution.run/manifest/batches`），由 `report` 阶段强制调用 `summarize_results.py run.json --manifest manifest.json` 重新核算，不能手改状态或缩减清单。
 
 | TC | 结果 | 失败或未完成的断言 | 证据 |
 |---|---|---|---|

@@ -64,6 +64,22 @@ class FormatTests(unittest.TestCase):
         case = fmt.read_cases('- C1：待确认\n\n' + BODY + '\n' + team_index)[0]
         self.assertEqual(case['fields']['测试任务'], 'T002, qa:T003')
 
+    def test_compact_index_allows_only_data_or_only_special_dependency(self):
+        for cell, dependency, sample in [('S-01', '无', 'S-01'),
+                                          ('D-01', 'D-01', '无'),
+                                          ('无', '无', '无')]:
+            with self.subTest(cell=cell):
+                case = fmt.read_cases(BODY + INDEX.replace('D-01；S-01', cell))[0]
+                self.assertEqual(case['fields']['依赖'], dependency)
+                self.assertEqual(case['fields']['数据'], sample)
+
+    def test_empty_or_malformed_compact_references_are_not_implicit_none(self):
+        for cell in ('', 'S_01', 'D_01'):
+            with self.subTest(cell=cell):
+                case = fmt.read_cases(BODY + INDEX.replace('D-01；S-01', cell))[0]
+                self.assertEqual(case['fields']['依赖'], '')
+                self.assertEqual(case['fields']['数据'], '')
+
 
 
 if __name__ == '__main__':

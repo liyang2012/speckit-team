@@ -146,6 +146,28 @@ class CoverageTests(unittest.TestCase):
         self.assertFalse(has_gap, report)
         self.assertIn("| S-02 | TC-002 | 是 |", report)
 
+    def test_compact_data_only_index_avoids_duplicate_global_dependency(self):
+        body = '''# Cases
+## TC-001 one business flow
+- 前置条件：已知样本。
+- 步骤：
+  1. 查询。
+- 预期（必查断言）：
+  - A1（步骤1）：结果正确。
+## 关联索引
+| 用例 | 需求/验收 | 批次/任务 | 依赖/数据 | 执行/复核 |
+|---|---|---|---|---|
+| TC-001 | FR-001；FR-002；SC-001 | B1 / T001 | S-01 | 页面；人机 |
+'''
+        (self.feature / 'qa/cases.md').write_text(body)
+        report, gap = coverage.build_report(self.feature)
+        self.assertFalse(gap, report)
+        # Still fail a real undefined-data reference and malformed reference.
+        (self.feature / 'qa/cases.md').write_text(body.replace('| S-01 |', '| S-99 |'))
+        self.assertIn('plan 中未定义的依赖/数据：S-99', coverage.build_report(self.feature)[0])
+        (self.feature / 'qa/cases.md').write_text(body.replace('| S-01 |', '| S_01 |'))
+        self.assertIn('TC-001:依赖', coverage.build_report(self.feature)[0])
+
 
 
 if __name__ == "__main__":

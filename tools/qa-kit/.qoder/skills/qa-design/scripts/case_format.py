@@ -28,6 +28,11 @@ def without_fences(text):
 
 def indexed_fields(cells, c1):
     cid, req, work, data, execution = cells
+    dependencies = re.findall(r'\bD-\d+\b', data)
+    samples = re.findall(r'\bS-\d+\b', data)
+    # The compact column combines two optional kinds. S-only does not require
+    # inventing a D reference (or repeating every global gate), and vice versa.
+    has_references = bool(dependencies or samples) or data == '无'
     layers = [x for x in ('接口', '页面', '文件', '人工') if x in execution.split('；')[0]]
     if not layers:
         raise ValueError('用例缺少执行承接字段：' + cid + '/验证层级')
@@ -42,8 +47,8 @@ def indexed_fields(cells, c1):
         '验收': ', '.join(re.findall(r'\bAC-\d+\b', req)),
         '批次': ', '.join(re.findall(r'\bB\d+\b', work)),
         '测试任务': ', '.join(re.findall(r'\b(?:qa:)?(?:QAT|T)\d+\b', work)),
-        '依赖': ', '.join(re.findall(r'\bD-\d+\b', data)) or ('无' if data == '无' else ''),
-        '数据': ', '.join(re.findall(r'\bS-\d+\b', data)) or ('无' if data == '无' else ''),
+        '依赖': ', '.join(dependencies) or ('无' if has_references else ''),
+        '数据': ', '.join(samples) or ('无' if has_references else ''),
         '执行方式': mode, '验证层级': '/'.join(layers),
         '验证主责': '实际人员参与，QA记录' if mode == '人工' else 'QA',
         '人工复核': '需要：' + review[0] if review else '不需要',

@@ -1,6 +1,6 @@
 # QA 报告：[需求名称 / 批次]
 
-[列实际 `execution.run`、`execution.manifest`、`batches` 及原始汇总结果；遵守 `tools/speckit-team/qa-results-protocol.md`。报告入口强制核对独立清单，文档格式可替换，JSON 交换字段不能省略。报告写完删除本说明。]
+[列实际 `execution.run`、`execution.manifest`、`batches` 及原始汇总结果；遵守 `<team-runtime>/qa-results-protocol.md`（优先 `.specify/extensions/team/qa-results-protocol.md`）。报告入口强制核对独立清单，文档格式可替换，JSON 交换字段不能省略。报告写完删除本说明。]
 
 输出路径：`qa/verification/test-report.md`。报告只汇总引用 `qa/verification/test-results.json` 及 `qa/verification/runs/<run-id>/` 原始结果，禁止通过手改统计或删除失败改变结论。
 
