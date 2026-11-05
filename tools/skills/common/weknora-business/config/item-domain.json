@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "base_url": "http://10.6.12.18",
+  "kb_id": "34d7daea-164d-4c39-9230-dc7c7601b520",
+  "reader": {
+    "file": "~/.config/weknora-business/item-domain-reader.key"
+  },
+  "writer": {
+    "file": "~/.config/weknora-business/item-domain-writer.key"
+  },
+  "mcp": {
+    "url": "http://10.6.12.18/mcp/16329554-003d-4a5a-80d3-5990ff39b33e",
+    "token_file": "~/.config/weknora-business/item-domain-mcp.key"
+  },
+  "review_days": 90,
+  "shared_repositories": [
+    "jzt-item-consumer",
+    "jzt-item-web",
+    "jzt-item-cc",
+    "item-front-server",
+    "item-front-web",
+    "datax-item-erp",
+    "datax-item-yjj",
+    "micro-item-ui",
+    "jzt-yyjzt-website"
+  ],
+  "verification": {
+    "kb_id": "3b94435a-13ec-4978-969d-94ec645cb65f",
+    "reader": {
+      "file": "~/.config/weknora-business/item-domain-audit-reader.key"
+    },
+    "writer": {
+      "file": "~/.config/weknora-business/item-domain-audit-writer.key"
+    }
+  },
+  "format_policy": "external_only"
+}
