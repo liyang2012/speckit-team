@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 CONFIG = ".specify/team-assets.json"
-STAGES = {"contracts", "plan", "tasks", "implement", "review", "converge", "handoff", "report"}
+STAGES = {"contracts", "plan", "tasks", "analyze", "implement", "review", "converge", "handoff", "report"}
 ROLES = {"team", "frontend", "backend", "qa"}
 SLOTS = {f"{role}.{stage}" for role in ROLES for stage in STAGES} | {"qa.cases", "qa.run"}
 

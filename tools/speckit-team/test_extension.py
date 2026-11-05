@@ -24,7 +24,7 @@ import yaml
 SOURCE = Path(__file__).resolve().parent
 SPECIFY = shutil.which("specify")
 STAGES = ("configure-gates", "contracts", "accept-contracts", "plan", "tasks",
-          "review", "implement", "converge", "handoff", "report")
+          "review", "analyze", "implement", "converge", "handoff", "report")
 
 
 def load_module(path, name):
@@ -52,7 +52,7 @@ class PackageTests(unittest.TestCase):
                 names = set(bundle.namelist())
                 self.assertIn("extension.yml", names)
                 self.assertIn("audit.py", names)
-                self.assertEqual(len([name for name in names if name.startswith("commands/")]), 10)
+                self.assertEqual(len([name for name in names if name.startswith("commands/")]), 11)
                 self.assertNotIn("package.py", names)
                 self.assertNotIn("rehearse.py", names)
                 self.assertFalse(any(name.startswith(("test_", "test_fixtures/", "verification/")) for name in names))
@@ -73,10 +73,10 @@ class PackageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "audit.py"):
                 packager.build(Path(temporary) / "output", fixture)
 
-    def test_manifest_exposes_ten_namespaced_stages_without_global_overrides(self):
+    def test_manifest_exposes_eleven_namespaced_stages_without_global_overrides(self):
         manifest = yaml.safe_load((SOURCE / "extension.yml").read_text())
         self.assertEqual(manifest["extension"]["id"], "team")
-        self.assertEqual(manifest["extension"]["version"], "0.4.1")
+        self.assertEqual(manifest["extension"]["version"], "0.5.0")
         self.assertEqual(manifest["requires"]["speckit_version"], ">=1.2.2")
         self.assertEqual({item["name"] for item in manifest["provides"]["commands"]},
                          {"speckit.team." + stage for stage in STAGES})
@@ -170,9 +170,9 @@ class NativeExtensionTests(unittest.TestCase):
         self.entry("accept-contracts", "--reviewer", "frontend=SIMULATION Frontend",
                    "--reviewer", "backend=SIMULATION Backend", "--execute")
 
-    def test_native_install_renders_all_ten_skills_and_preserves_core_state(self):
+    def test_native_install_renders_all_eleven_skills_and_preserves_core_state(self):
         registry = json.loads((self.root / ".specify/extensions/.registry").read_text())
-        self.assertEqual(registry["extensions"]["team"]["version"], "0.4.1")
+        self.assertEqual(registry["extensions"]["team"]["version"], "0.5.0")
         self.assertEqual(set(registry["extensions"]["team"]["registered_commands"]["codex"]),
                          {"speckit.team." + stage for stage in STAGES})
         for stage in STAGES:
@@ -313,16 +313,13 @@ class NativeExtensionTests(unittest.TestCase):
         self.assert_protected()
 
 
-    def test_qoder_install_and_direct_plan_without_codex_or_specify_on_path(self):
-        self.process([SPECIFY, "integration", "install", "qodercli"])
-        self.process([SPECIFY, "extension", "add", str(SOURCE), "--dev", "--force"])
-        self.process([SPECIFY, "integration", "use", "qodercli"])
-        self.process([SPECIFY, "integration", "use", "codex"])
-        skill = self.root / ".qoder/skills/speckit-team-plan/SKILL.md"
+    def test_qoder_uses_shared_skills_without_codex_or_specify_on_path(self):
+        skill = self.root / ".agents/skills/speckit-team-plan/SKILL.md"
         self.assertTrue(skill.is_file())
         self.assertIn("--executor qoder", skill.read_text())
         for stage in STAGES:
-            self.assertTrue((self.root / f".qoder/skills/speckit-team-{stage}/SKILL.md").is_file())
+            self.assertTrue((self.root / f".agents/skills/speckit-team-{stage}/SKILL.md").is_file())
+        self.assertFalse((self.root / ".qoder").exists())
         env = dict(self.env, PATH="")
         command = [sys.executable, "-B", str(self.installed / "run.py")]
         self.process([*command, "configure-gates", "specs/001-simulation", "--project-root", str(self.root),

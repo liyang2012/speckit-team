@@ -131,20 +131,29 @@ class DirectTests(QoderFixture):
         path.write_bytes(original)
         self.assertEqual(self.invoke_direct(extra=("--cancel", record["run_id"]))[0], 0)
 
-    def test_missing_native_qoder_skill_does_not_fall_back_to_codex(self):
+    def test_missing_shared_file_uses_current_qoder_directory(self):
+        self.install_native("implement")
+        self.write_root(".specify/init-options.json", '{"ai":"codex"}')
+        self.write_root(".qoder/skills/speckit-converge/SKILL.md", "# SIMULATION ONLY Qoder fallback")
         code, output = self.invoke_direct("converge")
-        self.assertNotEqual(code, 0)
-        self.assertIn("Qoder 原生阶段 Skill 缺失", output)
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        directory, key = runner.direct_tools.storage(self.feature)
+        request = (directory / f"{key}-{record['run_id']}.md").read_text()
+        self.assertIn(str(self.root / ".qoder/skills/speckit-converge/SKILL.md"), request)
+        self.assertNotIn(str(self.root / ".agents/skills/speckit-converge/SKILL.md"), request)
 
-    def test_nested_workflow_rendering_selects_native_qoder_skill(self):
-        native = self.root / ".qoder/skills/speckit-converge/SKILL.md"
+    def test_nested_workflow_rendering_uses_shared_skill_without_qoder_directory(self):
+        native = self.root / ".agents/skills/speckit-converge/SKILL.md"
         native.parent.mkdir(parents=True)
         native.write_text("# SIMULATION ONLY native skill")
+        self.assertFalse((self.root / ".qoder").exists())
         self.assertEqual(self.invoke_direct("converge")[0], 0)
         record = self.pending()
         text = (Path(self.sessions.name) / next(
             p.name for p in Path(self.sessions.name).glob("*.md"))).read_text()
         self.assertIn(str(native), text)
+        self.assertNotIn(".qoder/skills", text)
         self.write("backend/tasks.md", (self.feature / "backend/tasks.md").read_text() +
                    "\n- [ ] T007 负责人=backend；SIMULATION ONLY appended gap\n")
         code, output = self.finish(record)
@@ -152,9 +161,9 @@ class DirectTests(QoderFixture):
 
 
     def install_native(self, name):
-        path = self.root / f".qoder/skills/speckit-{name}/SKILL.md"
+        path = self.root / f".agents/skills/speckit-{name}/SKILL.md"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("# SIMULATION ONLY native Qoder skill")
+        path.write_text("# SIMULATION ONLY shared Spec Kit skill")
 
     def test_tasks_cannot_erase_existing_completed_history(self):
         self.mark("backend", "T001")
@@ -224,6 +233,78 @@ class DirectTests(QoderFixture):
         self.assertIn("literal {{ inputs.feature_dir }}", request)
 
 
+    def test_symlinked_shared_skill_is_rejected(self):
+        self.write_root("native.md", "# SIMULATION ONLY symlink target")
+        self.write_root(".qoder/skills/speckit-converge/SKILL.md", "# SIMULATION ONLY valid fallback")
+        native = self.root / ".agents/skills/speckit-converge/SKILL.md"
+        native.parent.mkdir(parents=True)
+        native.symlink_to(self.root / "native.md")
+        code, output = self.invoke_direct("converge")
+        self.assertNotEqual(code, 0)
+        self.assertIn("Spec Kit Skill 路径不安全", output)
+
+    def test_legacy_review_resolves_shared_analyze_skill(self):
+        self.install_native("analyze")
+        values = {
+            "stage": "review", "gate_mode": "legacy", "role": "backend",
+            "project_context": "SIMULATION ONLY governance",
+            "feature_dir": str(self.feature), "execution_dir": str(self.feature / "backend"),
+            "coordination_file": "coordination.md",
+        }
+        command = [argument for key, value in values.items() for argument in ("-i", f"{key}={value}")]
+        request = runner.direct_tools.render_request(command, self.root)
+        self.assertIn(str(self.root / ".agents/skills/speckit-analyze/SKILL.md"), request)
+        self.assertNotIn(".qoder/skills", request)
+
+    def test_shared_skill_wins_when_current_agent_also_has_a_copy(self):
+        self.install_native("implement")
+        self.write_root(".qoder/skills/speckit-implement/SKILL.md", "# SIMULATION ONLY agent copy")
+        selected = runner.direct_tools.resolve_native_skill(self.root, "speckit.implement", "qoder")
+        self.assertEqual(selected, self.root / ".agents/skills/speckit-implement/SKILL.md")
+
+    def test_missing_skill_reports_both_current_agent_candidates(self):
+        with self.assertRaises(ValueError) as error:
+            runner.direct_tools.resolve_native_skill(self.root, "speckit.converge", "qoder")
+        message = str(error.exception)
+        self.assertIn("Spec Kit Skill 缺失", message)
+        self.assertIn(".agents/skills/speckit-converge/SKILL.md", message)
+        self.assertIn(".qoder/skills/speckit-converge/SKILL.md", message)
+
+    def test_codex_does_not_fall_back_to_qoder_directory(self):
+        self.write_root(".qoder/skills/speckit-converge/SKILL.md", "# SIMULATION ONLY other agent")
+        with self.assertRaises(ValueError) as error:
+            runner.direct_tools.resolve_native_skill(self.root, "speckit.converge", "codex")
+        self.assertNotIn(".qoder/skills", str(error.exception))
+
+    def test_symlinked_agent_fallback_is_rejected(self):
+        self.write_root("native.md", "# SIMULATION ONLY symlink target")
+        fallback = self.root / ".qoder/skills/speckit-converge/SKILL.md"
+        fallback.parent.mkdir(parents=True)
+        fallback.symlink_to(self.root / "native.md")
+        with self.assertRaisesRegex(ValueError, "路径不安全"):
+            runner.direct_tools.resolve_native_skill(self.root, "speckit.converge", "qoder")
+
+    def test_shared_directory_is_an_error_instead_of_a_missing_file(self):
+        (self.root / ".agents/skills/speckit-converge/SKILL.md").mkdir(parents=True)
+        self.write_root(".qoder/skills/speckit-converge/SKILL.md", "# SIMULATION ONLY valid fallback")
+        with self.assertRaisesRegex(ValueError, "不是普通文件"):
+            runner.direct_tools.resolve_native_skill(self.root, "speckit.converge", "qoder")
+
+    def test_shared_stat_error_does_not_fall_back(self):
+        self.install_native("converge")
+        self.write_root(".qoder/skills/speckit-converge/SKILL.md", "# SIMULATION ONLY valid fallback")
+        shared = self.root / ".agents/skills/speckit-converge/SKILL.md"
+        original_stat = Path.stat
+
+        def denied_stat(path, *args, **kwargs):
+            if path == shared and kwargs.get("follow_symlinks", True):
+                raise PermissionError("SIMULATION ONLY denied")
+            return original_stat(path, *args, **kwargs)
+
+        with patch.object(Path, "stat", denied_stat), self.assertRaises(PermissionError):
+            runner.direct_tools.resolve_native_skill(self.root, "speckit.converge", "qoder")
+
+
 class ContractApplicabilityTests(QoderFixture):
     def configure(self, *extra):
         return self.invoke_direct("configure-gates", "team", extra=extra)
@@ -249,35 +330,28 @@ class ContractApplicabilityTests(QoderFixture):
         with self.assertRaises(ValueError):
             runner.validate_scope(self.root, str(self.feature), "implement", "backend", ["T001"])
 
-    def test_no_contract_feature_keeps_role_and_team_reviews_before_implementation(self):
+    def test_no_contract_feature_uses_role_review_without_team_review_before_implementation(self):
         self.not_applicable()
         for path in (self.feature / "contracts").iterdir():
             if path.name != "gates.json":
                 path.unlink()
         (self.feature / "coordination.md").unlink()
-        native = self.root / ".qoder/skills/speckit-implement/SKILL.md"
+        native = self.root / ".agents/skills/speckit-implement/SKILL.md"
         native.parent.mkdir(parents=True)
         native.write_text("# SIMULATION ONLY native Qoder skill")
         for role in ("frontend", "backend", "qa"):
             self.prepare(role)
         code, _ = self.invoke_direct("implement", extra=("--tasks", "T001"))
         self.assertNotEqual(code, 0)
-        for role in ("frontend", "backend", "qa", "team"):
-            code, output = self.invoke_direct("review", role)
-            self.assertEqual(code, 0, output)
-            record = self.pending()
-            context = record["state"]["context"]
-            result = self.review_result(context, role if role != "team" else "qa")
-            result["role"] = role
-            if role == "team":
-                for check in result["checks"].values():
-                    check["evidence"] = list(dict.fromkeys(
-                        "spec.md" if value == "qa/plan.md" else value for value in check["evidence"]))
-            paths = self.review_paths(role)
-            paths["markdown"].write_text("# SIMULATION ONLY no-contract review")
-            paths["result"].write_text(json.dumps(result))
-            code, output = self.finish(record)
-            self.assertEqual(code, 0, output)
+        code, output = self.invoke_direct("review", "backend")
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        context = record["state"]["context"]
+        paths = self.review_paths("backend")
+        paths["markdown"].write_text("# SIMULATION ONLY no-contract review")
+        paths["result"].write_text(json.dumps(self.review_result(context, "backend")))
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
         code, output = self.invoke_direct("implement", extra=("--tasks", "T001"))
         self.assertEqual(code, 0, output)
         record = self.pending()

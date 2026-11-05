@@ -305,10 +305,10 @@ class CoordinationTests(StrictFixture):
         for mode in ("strict", "legacy"):
             for role in ("frontend", "backend", "qa"):
                 self.assertEqual(runner.template_identity("plan", role, mode)["version"], "0.4.2")
-                task_version = "0.5.1" if mode == "strict" else "0.3.0"
+                task_version = "0.5.2" if mode == "strict" else "0.3.0"
                 self.assertEqual(runner.template_identity("tasks", role, mode)["version"], task_version)
             self.assertEqual(runner.template_identity("contracts", "team", mode)["version"], "0.4.4")
-        self.assertEqual(runner.STRICT_TEMPLATE_VERSION, "0.5.1")
+        self.assertEqual(runner.STRICT_TEMPLATE_VERSION, "0.5.2")
 
     def legacy_plan_baseline(self, role="backend", mode="legacy"):
         self.choose("plan.md", mode)

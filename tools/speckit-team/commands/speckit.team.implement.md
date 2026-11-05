@@ -7,7 +7,7 @@ scripts:
 
 # Implement selected role tasks
 
-参数：FEATURE --role frontend|backend|qa --tasks T001 [T002 ...]。只执行当前配置适用且用户授权指定的角色任务。研发按 development_roles 放行：单端只要求当前研发角色评审通过，双端要求全部研发角色及团队当前评审通过，可在 QA plan/tasks/review 尚未准备时编码；显式 QA 前置依赖必须存在且完成。QA implement 仍须其当前 plan/tasks、QA 评审及上述适用研发评审有效。保留全部可达依赖、目标项目治理和实际自测要求。不把阶段执行授权扩为真实环境、数据操作、部署或 Git 写授权。
+参数：FEATURE --role frontend|backend|qa --tasks T001 [T002 ...]。只执行当前配置适用且用户授权指定的角色任务。研发按 development_roles 放行：单端、双端均只要求当前研发角色评审通过，可在 QA plan/tasks/review 尚未准备时编码；显式 QA 前置依赖必须存在且完成。QA implement 仍须其当前 plan/tasks、QA 评审及上述适用研发评审有效。保留全部可达依赖、目标项目治理和实际自测要求。不把阶段执行授权扩为真实环境、数据操作、部署或 Git 写授权。
 
 ## 项目与输入
 
@@ -42,7 +42,7 @@ $ARGUMENTS
 
 - `configure-gates`、`accept-contracts` 为本地操作，入口直接校验并记录，仍须真实适用性决定及实际确认人。
 - 其他阶段加 `--execute` 后，入口返回本轮执行编号和完整指令文件；这只表示准备就绪。完整读取该文件，在当前 Qoder 会话按其中的模板、环境上下文、角色和任务范围完成阶段；不启动 Codex，也不调用 `specify workflow run`。
-- 涉及原生 implement/converge/analyze 时，读取指令指定的本项目 Qoder 原生 Skill；缺失时报告安装缺口，不改用 Codex。
+- 涉及原生 implement/converge/analyze 时，读取指令指定的 Skill：逐文件优先查项目 `.agents/skills/speckit-*/SKILL.md`，不存在时才查当前代理的默认技能目录；Qoder／qoder-cn 使用 `--executor qoder`，备用目录为 `.qoder/skills`。路径不安全或检查报错时直接停止，不转查其他代理目录，也不改用 Codex 执行器。
 - 阶段工作结束后，原样运行指令中的 `--finish <执行编号>` 命令，让入口核对本轮输入、保护范围、任务历史和结果并生成基线/回执。校验失败不能报告完成，不能手写这些记录。无法完成时使用本轮 `--cancel`，保留现场，不自动进入下一阶段。
 - 待完成执行期间，同一需求不能另开 Team 阶段；编号不可用于另一需求、角色或任务集合。只读评审仍只允许写本轮指定的评审正文和结果。
 

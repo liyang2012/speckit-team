@@ -200,7 +200,7 @@ class RoleDirectTests(QoderFixture):
             runner.write_json(paths["result"], self.review_result(pending["state"]["context"], role))
             code, output = self.finish(pending)
             self.assertEqual(code, 0, output)
-        self.write_root(".qoder/skills/speckit-implement/SKILL.md", "# SIMULATION ONLY implement")
+        self.write_root(".agents/skills/speckit-implement/SKILL.md", "# SIMULATION ONLY implement")
         code, output = self.invoke_direct("implement", "backend", extra=("--tasks", "T001"))
         self.assertEqual(code, 0, output)
         pending = self.pending()
@@ -213,7 +213,7 @@ class RoleDirectTests(QoderFixture):
         for role in ("frontend", "backend", "team"):
             self.review(role)
         receipt = runner.current_review(self.feature, "team")
-        self.write_root(".qoder/skills/speckit-implement/SKILL.md", "# SIMULATION ONLY implement")
+        self.write_root(".agents/skills/speckit-implement/SKILL.md", "# SIMULATION ONLY implement")
         path = self.feature / "backend/tasks.md"
         path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
         self.assertIn(b"\r\n", path.read_bytes())

@@ -181,7 +181,10 @@ class NativeCliTests(StrictFixture):
             ("contracts", "team", "shared-contracts"), ("plan", "frontend", "role-plan"),
             ("plan", "backend", "role-plan"), ("plan", "qa", "role-plan"),
             ("tasks", "backend", "role-tasks"), ("implement", "backend", "role-implementation"),
+            ("implement", "frontend", "role-implementation"),
             ("review", "backend", None), ("review", "team", None),
+            ("analyze", "team", "team-consistency-analysis"),
+            ("analyze", "backend", "team-consistency-analysis"),
             ("converge", "backend", "role-convergence"), ("handoff", "backend", "development-handoff"),
             ("report", "qa", "qa-report"),
         ]
@@ -205,6 +208,10 @@ class NativeCliTests(StrictFixture):
                     self.assertIn(inputs["execution_dir"], prompt)
                     if inputs["template_content"]:
                         self.assertIn(inputs["template_content"], prompt)
+                    if stage == "implement" and role in ("frontend", "backend"):
+                        self.assertIn("## 研发交付与影响范围", inputs["template_content"])
+                        self.assertIn(str(self.team / "templates/common/delivery.md"), prompt)
+                        self.assertIn(str(self.feature / role / "delivery.md"), prompt)
                     self.assertNotIn("{{", prompt)
                     for name in ("implement", "converge"):
                         if stage == name:

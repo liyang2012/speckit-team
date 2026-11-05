@@ -25,13 +25,13 @@ except ImportError:
 
 sys.dont_write_bytecode = True
 TEAM_DIR = Path(__file__).resolve().parent
-STRICT_TEMPLATE_VERSION = "0.5.1"
+STRICT_TEMPLATE_VERSION = "0.5.2"
 VERSION = STRICT_TEMPLATE_VERSION  # Legacy API: strict template version, not extension version.
 PROJECT_ADAPTER_VERSION = "1.3.0"
 TEMPLATE_VERSION = "0.3.0"
 COORDINATION_TEMPLATE_VERSION = "0.4.2"
 CONTRACT_TEMPLATE_VERSION = "0.4.4"
-STAGES = ("configure-gates", "contracts", "accept-contracts", "plan", "tasks", "implement", "review", "converge", "handoff", "report")
+STAGES = ("configure-gates", "contracts", "accept-contracts", "plan", "tasks", "analyze", "implement", "review", "converge", "handoff", "report")
 ROLES = ("team", "frontend", "backend", "qa")
 RECEIPT = "contracts/approval.json"
 BASELINE = ".team-baseline.json"
@@ -82,44 +82,12 @@ def resolve_project_root(explicit=None):
     raise ValueError("无法定位项目根；请指定 --project-root，或从已初始化项目内运行")
 
 
-def check_runtime(project_root=None):
+def check_runtime():
     if sys.version_info < (3, 10):
         raise ValueError("speckit-team 扩展需要 Python >=3.10；请使用已安装依赖的解释器")
     if os.name != "posix" or fcntl is None:
         raise ValueError("speckit-team 首版仅支持 macOS/Linux（需要 POSIX 文件锁）")
-    try:
-        contract_tools._dependencies()
-    except ValueError:
-        # Only missing imports permit fallback; other validation errors remain errors.
-        error = sys.exc_info()[1]
-        if (not isinstance(error.__cause__, ImportError) or project_root is None
-                or sys.flags.no_site or os.environ.get("SPECKIT_TEAM_REEXEC") == "1"):
-            raise
-        root = Path(project_root)
-        configured = os.environ.get("SPECKIT_TEAM_PYTHON", "").strip()
-        candidates = ([Path(configured).expanduser()] if configured else
-                      [root / ".venv-team/bin/python", root / ".venv/bin/python"])
-        probe = ("import importlib.util; "
-                 "s=importlib.util.spec_from_file_location('runtime_contracts', "
-                 + repr(str(TEAM_DIR / "contracts.py")) + "); "
-                 "m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m._dependencies()")
-        for candidate in candidates:
-            candidate = candidate.absolute()
-            # Do not resolve symlinks: venv and system Python can share one binary.
-            if str(candidate) == os.path.abspath(sys.executable) or not candidate.is_file():
-                continue
-            try:
-                checked = subprocess.run([str(candidate), "-B", "-c", probe],
-                                         capture_output=True, timeout=15)
-            except (OSError, subprocess.TimeoutExpired):
-                continue
-            if checked.returncode != 0:
-                continue
-            os.environ["SPECKIT_TEAM_REEXEC"] = "1"
-            print(f"speckit-team 使用项目 Python：{candidate}", file=sys.stderr)
-            os.execv(str(candidate), [str(candidate), "-B", str(Path(__file__).absolute()), *sys.argv[1:]])
-            return
-        raise
+    contract_tools._dependencies()
 
 
 def safe_path(root, path):
@@ -174,11 +142,19 @@ def template_sources(stage, role, mode="legacy", feature=None):
         names = ["common/handoff.md"]
     elif stage == "report" and role == "qa":
         names = ["qa/report.md"]
+    elif stage == "implement" and role in ("frontend", "backend"):
+        names = ["common/delivery.md"]
+    elif stage == "analyze":
+        names = ["common/analyze.md"]
     else:
         names = []
     # A project override replaces the document layout; host protocols remain.
     override = project_assets.templates(feature, f"{role}.{stage}")
     paths = override if override is not None else [TEAM_DIR / "templates" / name for name in names]
+    if stage == "analyze" and override is not None:
+        paths = paths + [TEAM_DIR / "templates/common/analyze.md"]
+    if stage == "implement" and role in ("frontend", "backend") and override is not None:
+        paths = paths + [TEAM_DIR / "templates/common/delivery.md"]
     if mode == "strict":
         if stage == "review":
             protocol = TEAM_DIR / "templates/common/review.md"
@@ -280,7 +256,7 @@ def review_context(feature, role):
     context = gates.new_review_context(review_fingerprint(feature, role), role)
     context["output_paths"] = {name: str(path) for name, path in gates.review_paths(feature, role).items()
                                if name in ("markdown", "result")}
-    if gates.development_roles(gate_config(feature)) == [role]:
+    if role in gates.development_roles(gate_config(feature)):
         context["prior_team_review"] = prior_team_review(feature)
     return context
 
@@ -397,8 +373,10 @@ def validate_handoff(feature, role):
     evidence_fingerprint(feature, record.get("deployment_evidence"))
     if strict_gates(feature):
         role_review = current_review(feature, role)
-        current_development_review(feature)
-        gates.handoff_scope(feature, role, record, role_review)
+        current_development_review(feature, role)
+        release = gates.handoff_scope(feature, role, record, role_review)
+        validate_dependency_phases(feature, [(role, identifier) for identifier in release["task_ids"]],
+                                   release["closure_completion"])
     return record
 
 
@@ -416,12 +394,9 @@ def handoff_fingerprint(feature, role):
     if strict_gates(feature):
         fingerprint["tasks"] = task_definition_digest(feature, role)
         fingerprint["release"] = gates.handoff_scope(feature, role, record, current_review(feature, role))
-        review = current_development_review(feature)
-        if review["role"] == "team":
-            fingerprint["team_review"] = review["fingerprint"]
-        else:
-            fingerprint["development_review"] = {"role": review["role"], "fingerprint": review["fingerprint"],
-                                                  "receipt": gates.object_hash(review)}
+        review = current_development_review(feature, role)
+        fingerprint["development_review"] = {"role": review["role"], "fingerprint": review["fingerprint"],
+                                              "receipt": gates.object_hash(review)}
     return fingerprint
 
 
@@ -555,11 +530,8 @@ def report_fingerprint(feature):
         fingerprint["tasks"] = task_definition_digest(feature, "qa")
         fingerprint["role_review"] = current_review(feature, "qa")["fingerprint"]
         review = current_development_review(feature)
-        if review["role"] == "team":
-            fingerprint["team_review"] = review["fingerprint"]
-        else:
-            fingerprint["development_review"] = {"role": review["role"], "fingerprint": review["fingerprint"],
-                                                  "receipt": gates.object_hash(review)}
+        fingerprint["development_review"] = {"role": review["role"], "fingerprint": review["fingerprint"],
+                                              "receipt": gates.object_hash(review)}
     return fingerprint
 
 
@@ -709,6 +681,9 @@ def protected_fingerprint(root, feature, role, stage):
     assets = project_assets.identity(feature)
     if assets is not None:
         paths.extend(root / relative for relative in assets)
+    if stage == "analyze":
+        paths.extend(path for path in feature.rglob("*") if path.is_file())
+        return {str(path): digest(safe_path(root, path)) if path.exists() else None for path in paths}
     coordination = coordination_path(feature, required=False)
     paths.extend(feature / name for name in ("coordination.md", "plan.md")
                  if stage != "contracts" or feature / name != coordination)
@@ -776,6 +751,8 @@ def validate_task_dependencies(feature, row):
         current = accepted_fingerprint(feature)
         for member in sorted({identifier.split(":", 1)[0] for identifier in completion}):
             check_role(feature, member, "review", current)
+        if owners[0] in ("frontend", "backend"):
+            validate_dependency_phases(feature, [(owners[0], task[4])], completion)
         return
     for role, identifier in re.findall(r"\b(frontend|backend|qa):(T\d{3,})\b", row):
         check_role(feature, role, "review", accepted_fingerprint(feature))
@@ -783,6 +760,16 @@ def validate_task_dependencies(feature, row):
         matches = [match for match in gates.TASK_LINE.finditer(content) if match[4] == identifier]
         if len(matches) != 1 or matches[0][2].lower() != "x" or re.findall(r"负责人=([A-Za-z0-9_-]+)", matches[0][5]) != [role]:
             raise ValueError(f"跨角色依赖 {role}:{identifier} 不存在、负责人错误或尚未完成")
+
+
+def validate_dependency_phases(feature, roots, completion):
+    """Use current stage mappings only for development roles on actual dependencies."""
+    members = {role for role, _ in roots}
+    members.update(identifier.split(":", 1)[0] for identifier in completion)
+    config = gate_config(feature)
+    receipts = {role: current_development_review(feature, role)
+                for role in gates.development_roles(config) if role in members}
+    gates.validate_development_dependencies(feature, receipts, gates.required_roles(config), roots=roots)
 
 
 def task_history(feature, role):
@@ -922,6 +909,13 @@ def validate_scope(root, feature_arg, stage, role, task_ids):
         raise ValueError("QA 已登记不适用，请先 configure-gates --qa required 再运行 QA 阶段")
     if strict and role in ("frontend", "backend") and role not in gates.development_roles(config):
         raise ValueError(f"{role} 未参与本需求，请先 configure-gates --dev-roles 登记实际研发角色")
+    if stage == "analyze":
+        for member in analysis_roles(feature, role):
+            for name in ("plan.md", "tasks.md"):
+                path = require_file(feature, f"{member}/{name}")
+                if not path.read_text(encoding="utf-8").strip():
+                    raise ValueError(f"分析产物为空：{path}")
+        return feature
     if stage == "contracts":
         coordination_path(feature, required=False)
         contracts = safe_path(feature, feature / "contracts")
@@ -950,7 +944,7 @@ def validate_scope(root, feature_arg, stage, role, task_ids):
     if stage == "implement":
         if strict:
             current_review(feature, role)
-            current_development_review(feature)
+            current_development_review(feature, role)
         if not task_ids or len(set(task_ids)) != len(task_ids):
             raise ValueError("实施必须指定不重复的任务编号")
         if strict:
@@ -1073,13 +1067,13 @@ def parse_reviewers(values, required_roles=("frontend", "backend")):
 
 
 def begin_stage(root, feature, args, mode, context, command, coordination, *, direct=False):
-    if args.role != "team":
+    if args.role != "team" and args.stage != "analyze":
         prepare_role(feature, args.role)
     if context is not None:
         context = review_context(feature, args.role)
         command[-1] = f"review_context={json.dumps(context, ensure_ascii=False)}"
         gates.start_review(feature, args.role, context)
-    shared_before = accepted_fingerprint(feature) if args.role != "team" else None
+    shared_before = accepted_fingerprint(feature) if args.role != "team" and args.stage != "analyze" else None
     evidence_before = None
     summary_before = None
     tasks_before = task_history(feature, args.role) if args.stage in ("tasks", "converge") else None
@@ -1098,14 +1092,14 @@ def begin_stage(root, feature, args, mode, context, command, coordination, *, di
     review_before = None
     review_outputs = ()
     native_run_id = None
-    if args.stage == "review":
+    if args.stage in ("review", "analyze"):
         native_run_id = None if direct else uuid4().hex
         if native_run_id is not None:
             run_path = safe_path(root, root / ".specify/workflows/runs" / native_run_id)
             if run_path.exists() or run_path.is_symlink():
                 raise ValueError("本轮原生运行目录已存在，拒绝覆盖历史")
             env["SPECKIT_WORKFLOW_RUN_ID"] = native_run_id
-        if mode == "strict":
+        if args.stage == "review" and mode == "strict":
             paths = gates.review_paths(feature, args.role)
             review_outputs = (paths["markdown"], paths["result"])
         review_before = audit.workspace_manifest(root)
@@ -1132,7 +1126,8 @@ def check_execution(root, feature, args, state):
                                 allowed_paths=[Path(path) for path in state["review_outputs"]], native_run_id=state["native_run_id"])
         if changes:
             details = "; ".join(f"{item['path']} ({item['kind']})" for item in changes)
-            raise ValueError(f"评审执行期间检测到范围外变化：{details}；未登记成功，请审阅现场")
+            label = "分析" if args.stage == "analyze" else "评审"
+            raise ValueError(f"{label}执行期间检测到范围外变化：{details}；未登记成功，请审阅现场")
     validate_feature_paths(feature)
     if coordination_path(feature, required=False) != Path(state["coordination"]):
         raise ValueError("执行期间共享协作说明路径被切换；未记录成功，请审阅实际变更")
@@ -1143,6 +1138,10 @@ def check_execution(root, feature, args, state):
 
 
 def finish_stage(root, feature, args, state, returncode):
+    if args.stage == "analyze":
+        if returncode == 0:
+            print("一致性分析已完成；结论见本轮输出，未生成评审回执或修改产物，不自动进入下一阶段。")
+        return returncode
     if returncode == 0 and args.stage == "contracts":
         contract_tools.validate_contracts(feature, required=True)
         shared_fingerprint(feature)
@@ -1200,8 +1199,8 @@ def main():
     parser.add_argument("--execute", action="store_true", help="实际执行；默认只预览")
     args = parser.parse_args()
     try:
+        check_runtime()
         root = resolve_project_root(args.project_root)
-        check_runtime(root)
         if args.finish or args.cancel:
             if args.executor != "qoder" or not args.execute or (args.finish and args.cancel):
                 raise ValueError("--finish/--cancel 须配合 --executor qoder --execute，且二选一")
@@ -1236,6 +1235,12 @@ def main():
         if args.stage == "implement":
             selected_rows = [m[0] for m in gates.TASK_LINE.finditer(require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8")) if m[4] in args.tasks]
         asset_context = project_assets.context(feature, args.stage, args.role, TEAM_DIR, task_rows=selected_rows)
+        if args.stage == "analyze":
+            config = gate_config(feature)
+            members = analysis_roles(feature, args.role)
+            asset_context += "\n本轮实际分析角色：" + ", ".join(members) + "。严格只读，按需执行，不登记评审通过，不是编码前置门禁。"
+            if args.role == "team" and config["qa"]["status"] == "required" and "qa" not in members:
+                asset_context += "\nQA plan/tasks 尚未齐备，本轮不判断 QA 完整覆盖；不得据此阻塞研发分析或虚构 QA 已覆盖。"
         contract_config = gate_config(feature).get("contracts", {})
         if contract_config.get("status") == "not_applicable":
             asset_context += ("\n本需求契约适用性已由用户显式登记为 not_applicable："
@@ -1247,10 +1252,10 @@ def main():
         if mode == "strict":
             asset_context += ("\n本需求适用研发角色：" + ", ".join(gates.development_roles(gate_config(feature)))
                               + "。仅这些角色参与研发评审和契约实际确认；未参与角色的既有资料保留。"
-                              "只有一个研发角色时，该角色完整评审通过即可编码，不要求额外 team review；"
-                              "双研发角色仍须各角色及 team review 通过。既有团队发现的问题须由当前角色复核处理。"
+                              "研发角色各自完整评审通过即可推进本角色，不要求额外 team review；"
+                              "实际跨角色任务依赖继续校验。既有团队发现的问题须由当前角色复核处理。"
                               "QA 适用性保持独立，QA plan/tasks/角色评审可以在研发开始编码后补齐，"
-                              "研发团队评审不等待 QA 材料。显式任务依赖仍须存在且实施前已完成。"
+                              "研发角色评审不等待 QA 材料。显式任务依赖仍须存在且实施前已完成。"
                               "QA 开始实施及报告前须完成自己的方案、任务和评审，并核对上述当前有效研发评审；"
                               "真实环境测试报告继续绑定实际提测版本和证据。")
         # Keep baseline identity stable while recording the exact selected payload.
@@ -1348,21 +1353,44 @@ def prior_team_review(feature):
     return snapshots
 
 
-def current_development_review(feature):
-    """Use the sole role's real review, retaining all current-result checks."""
+def current_development_review(feature, role=None):
+    """Reuse current role reviews without requiring another team review."""
     roles = gates.development_roles(gate_config(feature))
-    if len(roles) != 1:
-        return current_review(feature, "team")
-    receipt = current_review(feature, roles[0])
+    if role in ("frontend", "backend"):
+        if role not in roles:
+            raise ValueError(f"{role} 未参与本需求")
+        roles = [role]
+    receipts = {}
     previous = prior_team_review(feature)
-    if receipt["context"].get("prior_team_review", {}) != previous:
-        try:
-            # An explicitly requested team review remains usable if it passed.
-            # New failed/interrupted findings cannot reuse an older role pass.
-            current_review(feature, "team")
-        except (ValueError, OSError) as error:
-            raise ValueError(f"既有团队评审尚未有效通过或出现新材料，请重新 {roles[0]} review 核对已有问题；无需重跑 team review") from error
-    return receipt
+    for current_role in roles:
+        receipt = current_review(feature, current_role)
+        if receipt["context"].get("prior_team_review", {}) != previous:
+            try:
+                # Optional team findings remain binding until a current role
+                # review addresses them, or the optional team review passes.
+                current_review(feature, "team")
+            except (ValueError, OSError) as error:
+                raise ValueError(f"既有团队评审尚未有效通过或出现新材料，请重新 {current_role} review 核对已有问题；无需重跑 team review") from error
+        receipts[current_role] = receipt
+    if len(receipts) == 1:
+        return receipts[roles[0]]
+    gates.validate_development_dependencies(feature, receipts, gates.required_roles(gate_config(feature)))
+    return {"role": "development", "fingerprint": {name: receipt["fingerprint"] for name, receipt in receipts.items()},
+            "receipts": {name: gates.object_hash(receipt) for name, receipt in receipts.items()}}
+
+
+def analysis_roles(feature, role):
+    """Select real role artifacts without requiring approval or review receipts."""
+    if role != "team":
+        return [role]
+    config = gate_config(feature)
+    members = list(gates.development_roles(config))
+    if config["qa"]["status"] == "required" and all(
+        (feature / "qa" / name).is_file() and (feature / "qa" / name).read_text(encoding="utf-8").strip()
+        for name in ("plan.md", "tasks.md")
+    ):
+        members.append("qa")
+    return members
 
 
 if __name__ == "__main__":

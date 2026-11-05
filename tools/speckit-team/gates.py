@@ -778,6 +778,32 @@ def review_roles(config, role):
     return development_roles(config) if role == "team" else [role]
 
 
+def validate_development_dependencies(feature, receipts, applicable_roles, roots=None):
+    """Check reviewed phases for all development tasks or only actual dependencies."""
+    records = {role: receipt["result"] for role, receipt in receipts.items()}
+    if roots is None:
+        _validate_task_graph(feature, list(receipts), applicable_roles, records)
+        return
+    task_sets = _validate_task_graph(feature, list(dict.fromkeys(role for role, _ in roots)), applicable_roles)
+    queue = list(dict.fromkeys(roots))
+    seen = set(queue)
+    task_count = sum(len(tasks) for tasks in task_sets.values())
+    for index in range(task_count):
+        if index >= len(queue):
+            break
+        role, identifier = queue[index]
+        for target_role, target_id in task_sets[role][identifier]["dependencies"]:
+            if role in records and target_role in records:
+                source_phase = records[role]["task_phases"][identifier]
+                target_phase = records[target_role]["task_phases"][target_id]
+                if source_phase == "pre_handoff" and target_phase != "pre_handoff":
+                    raise ValueError(f"提测前置任务不能依赖研发非前置阶段：{role}:{identifier} -> {target_role}:{target_id}")
+            target = (target_role, target_id)
+            if target not in seen:
+                seen.add(target)
+                queue.append(target)
+
+
 def input_text_digest(text):
     """Normalize explicit Markdown formatting only, never natural-language meaning."""
     text = text.replace("\r\n", "\n")

@@ -238,9 +238,15 @@ class StrictReviewTests(StrictFixture):
             self.rejected("implement", "backend", ("--tasks", "T001"))
         dispatch.assert_not_called()
 
-    def test_role_passed_without_team_receipt_still_blocks_implementation(self):
+    def test_role_review_allows_implementation_without_team_receipt(self):
         self.review("backend")
-        self.rejected("implement", "backend", ("--tasks", "T001"))
+        def simulated(command, **kwargs):
+            self.mark("backend", "T001")
+            return subprocess.CompletedProcess(command, 0)
+        result, dispatch, output = self.invoke("implement", "backend", ("--tasks", "T001"), simulated)
+        self.assertEqual(result, 0, output)
+        self.assertEqual(dispatch.call_count, 1)
+        self.assertFalse(self.review_paths("team")["receipt"].exists())
 
     def test_complete_role_and_team_review_allows_main_implementation(self):
         self.approve()

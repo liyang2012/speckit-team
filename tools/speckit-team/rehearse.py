@@ -224,7 +224,7 @@ def run_legacy_rehearsal():
         for role in ("frontend", "backend", "qa"):
             invoke("plan", role)
             invoke("tasks", role)
-        invoke("review")
+            invoke("review", role)
         for role in ("frontend", "backend", "qa"):
             invoke("implement", role, ("--tasks", "T001"))
         for role in ("frontend", "backend"):
@@ -407,7 +407,12 @@ def run_strict_rehearsal():
         invoke("review", "backend", rejection="all_checked_circular_dependencies_rejected")
         backend_tasks.write_text(original_tasks, encoding="utf-8")
         invoke("review", "backend")
-        invoke("implement", "backend", ("--tasks", "T001"), rejection="role_passed_team_missing_rejected")
+        invoke("implement", "backend", ("--tasks", "T001"))
+        if any(strict_runner.gates.review_paths(fixture.feature, "team")[name].exists()
+               for name in ("attempt", "result", "markdown", "receipt")):
+            raise AssertionError("Independent backend implementation manufactured a team review")
+        if strict_runner.gates.review_paths(fixture.feature, "frontend")["receipt"].exists():
+            raise AssertionError("Independent backend implementation waited for frontend review")
 
         def spoof(record):
             record["findings"] = [{"id": "F001", "severity": "CRITICAL", "blocking": False,
@@ -416,7 +421,6 @@ def run_strict_rehearsal():
         invoke("review", "backend")
         for role in ("frontend", "qa"):
             invoke("review", role)
-        invoke("review", "team")
         project_rules = fixture.root / "fictional-backend/AGENTS.md"
         original_rules = project_rules.read_bytes()
         project_rules.write_text("# Changed fictional project rule\n" + SIMULATION, encoding="utf-8")
@@ -433,11 +437,10 @@ def run_strict_rehearsal():
                agent=fixture.review_agent("backend", quality_blocked))
         (fixture.feature / "checklists/requirements.md").unlink()
         invoke("review", "backend")
-        invoke("review", "team")
         fixture.write("qa/checklists/advisory.md", f"# Fictional advisory checklist\n{SIMULATION}\n- [ ] CHK002 Optional observation, no blocking condition.\n")
         invoke("implement", "qa", ("--tasks", "T001"), rejection="changed_role_checklist_requires_current_review")
+        invoke("implement", "backend", ("--tasks", "T002"))
         invoke("review", "qa")
-        invoke("review", "team")
         for role in ("frontend", "backend"):
             invoke("implement", role, ("--tasks", "T001", "T002", "T003"))
         invoke("implement", "qa", ("--tasks", "T001"))
@@ -514,7 +517,7 @@ def run_strict_rehearsal():
             path.write_text(path.read_text(encoding="utf-8").replace(
                 "实施 FR-001", f"实施 FR-001；依赖={dependency}"
             ), encoding="utf-8")
-        for role in ("frontend", "backend", "qa", "team"):
+        for role in ("frontend", "backend", "qa"):
             invoke("review", role)
         invoke("handoff", "backend")
         invoke("report", "qa")
@@ -532,6 +535,12 @@ def run_strict_rehearsal():
                 raise AssertionError(f"An indirect dependency did not invalidate delivery: {label}")
         invoke("report", "qa", rejection="reopened_indirect_qa_task_blocks_environment_report")
         mark_rehearsal_tasks(fixture.feature, "qa", "T001")
+        strict_runner.current_handoff(fixture.feature, "backend")
+        strict_runner.current_report(fixture.feature)
+        if any(path.exists() for path in strict_runner.gates.review_paths(fixture.feature, "team").values()):
+            raise AssertionError("The standard role review and delivery path required or generated a team review")
+        invoke("review", "team")
+        steps[-1]["purpose"] = "optional_team_review_compatibility"
         strict_runner.current_handoff(fixture.feature, "backend")
         strict_runner.current_report(fixture.feature)
         if (fixture.root / ".specify/feature.json").read_bytes() != pointer_before:

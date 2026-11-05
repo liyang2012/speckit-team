@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import stat
 import sys
 import tempfile
 from uuid import uuid4
@@ -22,6 +23,7 @@ except ImportError:
 
 TEAM_DIR = Path(__file__).resolve().parent
 TOKEN = re.compile(r"{{\s*(inputs\.[a-z_]+|context\.workflow_dir)\s*}}")
+EXECUTOR_SKILL_DIRS = {"codex": ".agents/skills", "qoder": ".qoder/skills"}
 
 
 def storage(feature):
@@ -66,7 +68,7 @@ def runtime_identity():
             if not path.name.startswith("test_") and path.name not in ("package.py", "rehearse.py")}
 
 
-def render_request(command, root):
+def render_request(command, root, *, executor="qoder"):
     import yaml  # Runtime dependencies are checked by run.py before dispatch.
 
     inputs = {}
@@ -97,10 +99,8 @@ def render_request(command, root):
     name = step.get("command")
     if name not in ("speckit.implement", "speckit.converge", "speckit.analyze"):
         raise ValueError("Qoder 阶段缺少受支持的提示或原生命令")
-    skill = root / ".qoder/skills" / name.replace(".", "-") / "SKILL.md"
-    if any(path.is_symlink() for path in (skill, *skill.parents)) or not skill.is_file():
-        raise ValueError(f"Qoder 原生阶段 Skill 缺失或路径不安全：{skill}；请先安装项目 Qoder 集成")
-    return (f"先读取并执行原生 Skill：{skill}。下列团队范围优先约束其角色、目录和任务；"
+    skill = resolve_native_skill(root, name, executor)
+    return (f"先读取并执行 Spec Kit Skill：{skill}。下列团队范围优先约束其角色、目录和任务；"
             "直接在当前 Qoder 会话执行，不启动 Codex 或 specify workflow。\n\n"
             + render(step["input"]["args"]))
 
@@ -114,7 +114,7 @@ def invocation(root, feature, args, run_id, action):
 
 
 def prepare(root, feature, args, state, command, env, identity):
-    prompt = render_request(command, root)
+    prompt = render_request(command, root, executor=args.executor)
     directory, key = storage(feature)
     run_id = uuid4().hex
     state_path = directory / f"{key}-{run_id}.json"
@@ -203,3 +203,24 @@ def complete(root, args, *, check_execution, finish_stage, validate_scope, templ
             create_record(directory / f"{key}-{run_id}.result.json", {
                 "run_id": run_id, "status": record["status"], "returncode": result})
             pending_path.unlink()
+
+
+def resolve_native_skill(root, name, executor):
+    if executor not in EXECUTOR_SKILL_DIRS:
+        raise ValueError(f"不支持的当前执行器，无法确定 Skill 备用目录：{executor}")
+    relative = Path(name.replace(".", "-")) / "SKILL.md"
+    candidates = dict.fromkeys((
+        root / ".agents/skills" / relative,
+        root / EXECUTOR_SKILL_DIRS[executor] / relative,
+    ))
+    for skill in candidates:
+        if any(path.is_symlink() for path in (skill, *skill.parents)):
+            raise ValueError(f"Spec Kit Skill 路径不安全：{skill}")
+        try:
+            mode = skill.stat().st_mode
+        except FileNotFoundError:
+            continue
+        if not stat.S_ISREG(mode):
+            raise ValueError(f"Spec Kit Skill 不是普通文件：{skill}")
+        return skill
+    raise ValueError("Spec Kit Skill 缺失；已检查：" + "、".join(str(path) for path in candidates))

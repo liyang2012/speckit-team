@@ -8,16 +8,16 @@
 - 产品主责共享 spec.md；适用研发角色共同设计共享 contracts/，HTTP 定义唯一维护在 openapi.yaml，默认 OpenAPI 3.1.0。README 只记录索引、需求关联、调用顺序和未决事项，不重复字段定义；复杂业务规则仍在共享 spec。产品确认业务含义，测试评审异常场景与可验证性。
 - 共享 coordination.md 只承载总体边界、角色职责、接口索引和跨端依赖。仅有根 plan.md 的已有需求继续将它作为旧版协作说明读取和原位维护，不自动迁移；根 coordination.md 与根 plan.md 同时存在时停止，先核对人工内容并明确唯一来源，不擅自删除或覆盖。Workflow 的 coordination_file 由入口指定实际共享文件，各阶段使用该路径。frontend/plan.md、backend/plan.md 为独立详细方案；各自 tasks.md 为唯一角色任务源。新需求默认严格门禁；development_roles 默认 frontend/backend，可按需求通过 configure-gates --dev-roles 显式选择单端。被裁剪角色不要求方案、任务或评审，不删除既有人工资料，不允许任务依赖被裁剪角色。QA 默认参与，qa/plan.md、qa/tasks.md 和 QA 评审可后补；纯文档、无适用测试职责等情况由调用者显式 configure-gates 登记 QA 不适用、理由和替代检查，协作说明引用决定。目录缺失不能自动免除 QA。
 - 每个角色目录的 spec.md 只是指向 ../spec.md 的工具适配入口，不复制业务事实。必须实际读取共享原文。角色本地 contracts/ 如存在，只作共享契约导航，不能另立接口版本。
-- 团队 plan/tasks 从 templates/common/ 与 templates/<role>/ 组合实际生成，不调用原生 setup-plan/setup-tasks。严格 review 使用本地专用评审提示；旧模式角色 review 保持原生只读 analyze。implement/converge 保持原生所需的产物协议及角色目录上下文；进程 SPECIFY_FEATURE_DIRECTORY、SPECIFY_INIT_DIR、SPECIFY_FEATURE_NO_PERSIST=1，不更新当前活动指针，不替换普通业务 feature 的公共模板。
+- 团队 plan/tasks 从 templates/common/ 与 templates/<role>/ 组合实际生成，不调用原生 setup-plan/setup-tasks。独立 analyze 按需只读检查共享需求、契约及所选角色方案/任务，不生成回执、不修改来源，也不作为编码前置。严格 review 使用本地专用评审提示；旧模式角色 review 保持原生只读 analyze。implement/converge 保持原生所需的产物协议及角色目录上下文；进程 SPECIFY_FEATURE_DIRECTORY、SPECIFY_INIT_DIR、SPECIFY_FEATURE_NO_PERSIST=1，不更新当前活动指针，不替换普通业务 feature 的公共模板。
 
 ## 顺序与接口确认
 
 1. 产品准备 PRD，产研测共同确定共享 spec.md。
 2. 契约 required 时，contracts 阶段只准备入口指定的共享协作说明（新需求根 coordination.md；旧需求兼容根 plan.md）与共享 contracts/ 草案，必须有 README 入口；HTTP 适用时生成 openapi.yaml，按实际需求与源码证据设计，不原样复制模板的虚构接口。无 HTTP 时明确维护 http-not-applicable.json（schema_version=1.0、真实 reason、非空 alternative_contracts），引用 contracts 内真实非空的协议/协作约定文档，不能引用 README、approval、gates 或声明自身充当。两种文件二选一；混合协议保留 OpenAPI 并另建非 HTTP 文档。HTTP 不适用与 QA 不适用分别判断。
 3. 契约 required 时，适用研发角色实际审阅后，通过 accept-contracts 记录对应实际评审人及当前输入指纹。AI 不代替人员作出接口确认；仅在已有实际确认及有效登记授权内通过入口记录，不编造评审人或手写 contracts/approval.json。
-4. 按显式 development_roles，单端完成本角色 plan → tasks → review 即可进入编码、代码审查及适用 mock 自测；双端须各自角色评审后再做 team review 检查一致性和跨角色依赖。单端角色评审完整核对共享需求、契约、治理、清单、任务依赖、交付责任及提测映射，不缩减必查项。QA 的 plan/tasks/review 可并行准备或后补，不成为研发编码的统一前置；单独新增或更新未被依赖的 QA 材料不使适用研发评审失效。显式 QA 前置依赖仍必须存在、经过依赖检查并在实施前完成。AI 评审无阻塞时由入口放行，接口确认及风险接受仍由实际人员记录。
+4. 按显式 development_roles，单端、双端均由各研发角色完成本角色 plan → tasks → review 后，进入本角色编码、代码审查及适用 mock 自测；不额外强制 team review。各角色评审完整核对共享需求、契约、治理、清单、任务依赖、交付责任及提测映射，不缩减必查项。QA 的 plan/tasks/review 可并行准备或后补，不成为研发编码的统一前置；单独新增或更新未被依赖的 QA 材料不使适用研发评审失效。显式 QA 前置依赖仍必须存在、经过依赖检查并在实施前完成。AI 评审无阻塞时由入口放行，接口确认及风险接受仍由实际人员记录。
 5. 研发通过 handoff 准备或核对提测记录。只有实际版本已部署、配置与入口可用且证据完整时，才能记录提测完成；handoff 不自动部署。
-6. QA 在开始 qa implement 或 report 前完成自己的 plan/tasks/review，并具有有效的研发评审（单端角色评审，双端角色及团队评审）；实际环境测试另核对版本、提测和授权准入条件。随后执行已分配且已授权的测试任务；记录缺陷、复测和必要回归，用 report 汇总质量结论。
+6. QA 在开始 qa implement 或 report 前完成自己的 plan/tasks/review，并具有有效的研发评审（适用研发角色各自的当前评审）；实际环境测试另核对版本、提测和授权准入条件。随后执行已分配且已授权的测试任务；记录缺陷、复测和必要回归，用 report 汇总质量结论。
 7. 产品及相关负责人基于报告和研发证据决定业务接受与发布。角色 converge、自测完成、提测完成、报告交付、测试结束、测试通过、业务接受和发布分别判断。
 
 入口支持 OpenAPI 3.0/3.1，在 contracts 执行成功后、确认前和后续读取当前确认时检查结构与本地引用。`$ref` 仅引用 contracts 内 YAML/JSON 文件及 JSON Pointer，不使用远程 URI、目录外文件或符号链接；`$id`、`$anchor`、`$dynamicRef`、`$dynamicAnchor` 暂不支持，改用普通本地 `$ref`。校验依赖缺失时按本机执行入口的 Python 环境显式安装，不自动安装或联网获取契约。格式通过不代表业务语义正确，不替代实际人员确认。旧模式纯 Markdown 契约继续兼容，但选择 YAML / 无 HTTP 声明后也必须校验；新 contracts 生成统一采用该产物约定。
@@ -32,19 +32,20 @@
 - 模板身份与版本是生成依据，不是自动迁移授权。模板升级时列出当前文档的适配差异，按本轮范围补充；不得重编号、重置勾选、删除历史结果或用模板整体覆盖人工内容。
 - 角色 plan/tasks/review/converge 只写本角色允许的产物；implement 可写其已分配代码、测试和项目规则要求的必要文档，不改共享需求/契约或其他角色任务。
 - 同一需求通过本机入口仍串行加锁，防止共享代码或产物碰撞；独立文件结构不代表已实现跨机器或并发调度。工作分工可以并行，自动执行并发暂未启用。
-- 严格 review 只允许写本轮指定的评审 Markdown/JSON，不修改来源，不写入口回执；CRITICAL/HIGH 或明确 blocking 的问题阻塞实施，失败检查和未完成检查不能放行。角色评审必须读取完整共享需求并核对本轮责任与覆盖，不能只分析角色引用入口。单端不要求额外 team review，不生成或伪造团队通过回执；手动 team review 新增未通过或中断尝试后，须由当前角色重新评审核对既有问题，通过后即可继续。
+- 严格 review 只允许写本轮指定的评审 Markdown/JSON，不修改来源，不写入口回执；CRITICAL/HIGH 或明确 blocking 的问题阻塞实施，失败检查和未完成检查不能放行。角色评审必须读取完整共享需求并核对本轮责任与覆盖，不能只分析角色引用入口。单端、双端均不要求额外 team review，不生成或伪造团队通过回执；手动 team review 新增未通过或中断尝试后，须由当前角色重新评审核对既有问题，通过后即可继续。
 - 严格评审绑定共享输入、适用性、方案及配套设计、任务定义；输入可归一化明确的格式等价变化，任务勾选状态沿原规则归一化，评审输出和实际证据仍逐字节校验。执行证据写 verification；改变任务正文、编号、负责人、依赖、顺序或追加任务后重新评审。plan/tasks/review/converge 可修复问题，不要求已有通过回执。
 - 严格角色 plan 同时维护 governance.json，登记实际仓库/目标模块的规范工作区相对目录；无目标仓库时明确理由。入口绑定登记、目标目录各级 AGENTS 和适用根治理，治理证据覆盖全部绑定来源。规则新增、删除或实质修改须重评，登记实质变更须先 plan 再 tasks；不能在实施或交付阶段改登记。
-- 严格 requirements_quality 绑定共享及本角色 checklists，研发团队绑定适用研发角色清单；完整正文和勾选均参与指纹。实际判断相关明确阻塞与有效人工例外，普通未勾选不是通用阻塞。实施补读共享清单，不替评审人改标记、不编造例外；清单变化后重新受影响角色评审，双端还须团队评审。
+- 严格 requirements_quality 绑定共享及本角色 checklists，研发团队绑定适用研发角色清单；完整正文和勾选均参与指纹。实际判断相关明确阻塞与有效人工例外，普通未勾选不是通用阻塞。实施补读共享清单，不替评审人改标记、不编造例外；清单变化后重新受影响角色评审。
 - 严格任务的明确依赖统一使用 `角色:T001`，同角色也带前缀；入口检查存在、唯一负责人及无环。研发前置任务不能依赖研发非前置阶段；角色被裁剪或 QA 不适用时不能引用该角色任务。可提前完成的 QA 准备依赖由评审核对，不能让提测依赖提测后的测试执行。
 - 首次严格评审遇到独立人工输出且没有有效入口归属记录时拒绝覆盖；由操作者保留并整理原文后重试。所有阶段检查生成的文件和目录路径，不接受符号链接。
-- 研发 review 记录 delivery_scope、common_task_ids 和所有任务的 task_phases，并核对映射语义与共享需求覆盖；双端团队再核对跨角色映射。handoff 复用上述有效研发评审，不为单端另要求 team review。严格 handoff 用协议 1.1，按本轮 scope 计算前置集合并检查 task_ids、全部完成及依赖；提测自身、QA、报告、发布和范围外 future 不纳入前置集合，避免循环。
+- 研发 review 记录 delivery_scope、common_task_ids 和所有任务的 task_phases，并核对映射语义与共享需求覆盖，涉及跨角色依赖时核对实际依赖材料与共享覆盖。handoff 复用上述有效研发评审，不另要求 team review。严格 handoff 用协议 1.1，按本轮 scope 计算前置集合并检查 task_ids、全部完成及依赖；提测自身、QA、报告、发布和范围外 future 不纳入前置集合，避免循环。
 - 旧需求仅在升级一次性兼容清单中保留旧流程；显式 configure-gates 后启用严格模式。AI 不自行选择 QA 不适用、不自动迁移旧产物；缺失兼容清单不允许绕过新门禁。原生 analyze 及旧模式 review 继续只读。
 
 ## 证据和边界
 
 每轮报告修改、输入版本、实际验证、阻塞及交接对象。Workflow 正常退出只说明进程完成；角色任务完成、角色收敛、真实验收和最终交付分别判断。
 
+- 研发交付说明：实施阶段读取 templates/common/delivery.md，在本角色 delivery.md 记录当前状态、版本及影响范围。按实际列出项目、模块、页面/接口、表/字段、配置及适用 MQ、定时任务、ES、缓存、DataX 对象，说明关联业务影响、回归范围和证据；不适用项给出依据，未核验项如实保留。根 delivery.md 汇总技术证据及实际业务接受/发布决定。
 - 研发自测：被测类、方法、组件或接口入口真实执行，仅 mock 协作依赖。后端按仓库要求完成单元测试 mock 与接口 mock；前端采用适用组件、交互与模拟接口验证。缺少适用层时记录依据和替代检查。脚本生成、骨架存在或预置成功响应不能算执行通过。
 - 提测：记录实际部署版本、环境、配置、入口、自测/审查证据及待验证链路。自测通过但尚未部署时，保留自测结论，提测仍为待部署。
 - QA：预期来自已确认需求与规则，结果绑定实际版本、环境、批次、输入及证据。报告已交付可以同时是不通过；测试结束要求约定执行、缺陷处理及回归有完整处理记录；测试通过另需退出条件满足且没有未解决阻塞缺陷。
