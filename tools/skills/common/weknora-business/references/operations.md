@@ -2,19 +2,19 @@
 
 ## 当前部署
 
-采用**官方原生 WeKnora＋薄 CLI**，服务端及页面均不加载业务治理补丁。2026-10-15 已迁至内网服务器，网页入口 [http://10.6.12.18](http://10.6.12.18)，WeKnora app/UI/docreader 为 **0.8.3**。部署、停写基线、验收与回退见[本次迁移记录（归档成员：server-migration-2026-10-15/README.md）](../../../../archives/weknora/README.md)。正式库 ID、直连地址和个人凭据引用在 `.agents/skills/weknora-business/config/item-domain.json`；共享文件不存凭据或个人绝对路径。
+采用**官方原生 WeKnora＋薄 CLI**，服务端及页面均不加载业务治理补丁。2026-10-15 已迁至内网服务器，网页入口 [http://10.6.12.18](http://10.6.12.18)；2026-11-05 将 app/UI/docreader 从0.8.3升级至 **0.9.0**。本轮停写基线、验收及恢复定位见[升级记录](../../../../outputs/weknora/upgrade-v090-20261105/README.md)。迁机历史见[迁移记录（归档成员：server-migration-2026-10-15/README.md）](../../../../archives/weknora/README.md)。正式库 ID、直连地址和个人凭据引用在 `.agents/skills/weknora-business/config/item-domain.json`；共享文件不存凭据或个人绝对路径。
 
 服务器使用固定的 AMD64 镜像，官方镜像来源摘要为：
 
-- app：`wechatopenai/weknora-app@sha256:28739bcf58a8f8e0fd3f5c120329d2ec538128ce52295ffb46ca47e0deee62c1`
-- UI：`wechatopenai/weknora-ui@sha256:7005422d0ca699ed2939f4d22ea8c5f21ecf75d223b6f001c9ea5845fa2674cb`
-- docreader：`wechatopenai/weknora-docreader@sha256:ee308c6d69f278619794bd5f42af1d78624efefb57dce345e5d00d12798b19fa`
+- app：`wechatopenai/weknora-app@sha256:0497efa4dbe365e0f99d25fa386c9034346f095a95facddf2fade02edc16bccd`
+- UI：`wechatopenai/weknora-ui@sha256:93deb6a1b281381afafdd4231d98b4cab644e0f513e63531ddb9d1a65934522a`
+- docreader：`wechatopenai/weknora-docreader@sha256:16f688d246af299d9d46f30695526596e59a4ccbc33e7deb430a020a2fb68eab`
 - PostgreSQL：`paradedb/paradedb@sha256:07356fcbfdf68c446a964dd378b6d89af901b7737de6f514da5c2b81a0c23118`
-- 对应源码基线：`3e22822c1d2397be730c458c7539d0eb8c113a24`，数据库迁移版本 118。镜像离线导入后使用任务专用标签；不运行未知版本的自动升级。
+- 对应源码基线：`f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7`，数据库迁移版本134、dirty=false。镜像离线导入并核对配置与层摘要后，Compose固定服务器装载后的实际镜像ID，并禁止自动拉取；来源、离线包和装载ID对应关系见升级记录。PostgreSQL、Redis、Neo4j和Ollama镜像沿用升级前版本。
 
-私有部署配置在服务器 `/opt/weknora/compose.json`，数据在 `/data/weknora`；业务数据库为 `weknora_v083`。固定 `JWT_SECRET`，关闭自动迁移和 dirty 自动恢复，网页登录需重新登录。个人专用凭据仍在私有目录、权限0600；业务读取、维护及独立核验库权限继续分开。MCP 只开放列表、目录、搜索和阅读四工具。2026-11-04 起网页、CLI和MCP统一通过 `http://10.6.12.18` 直连内网服务器；其他成员使用个人网页登录账号及所需API/MCP凭据接入，具体步骤见[连接说明](connection.md)。SSH隧道接入已废弃，归档迁移记录中的隧道步骤仅供历史追溯。
+私有部署配置在服务器 `/opt/weknora/compose.json`，数据在 `/data/weknora`；业务数据库为 `weknora_v090`，原 `weknora_v083` 库保留。备份目标须读取应用的 `DB_NAME`；PostgreSQL容器的初始化变量 `POSTGRES_DB` 仍为 `weknora_v083`，不能用它选择当前业务库。保留原 `JWT_SECRET`，关闭自动迁移和dirty自动恢复。0.9.0官方入口以appuser运行；挂载内容相同的 `/opt/weknora/config-v090.yaml`，其所有者为root、组为1000、权限0640；原root专用配置保留。恢复配置时保留该应用组读取权限。个人专用凭据仍在私有目录、权限0600；业务读取、维护及独立核验库权限继续分开。MCP只开放列表、目录、搜索和阅读四工具。2026-11-04起网页、CLI和MCP统一通过 `http://10.6.12.18` 直连内网服务器；其他成员使用个人网页登录账号及所需API/MCP凭据接入，具体步骤见[连接说明](connection.md)。SSH隧道接入已废弃，归档迁移记录中的隧道步骤仅供历史追溯。
 
-当前为资料阶段：页面阅读、手工维护和关键词搜索已开放，问答、导入处理和自动生成暂缓。11 个 Asynq 队列暂停、自动 housekeeping 关闭，原有失败与待处理状态保留；智谱网络恢复并验收前不恢复任务。Ollama 在服务器容器内运行 `bge-m3:567m`、输出1024维；其0.40.4镜像从固定官方镜像移除 GPU 专用目录制作，属于已验证的 CPU 派生镜像。
+2026-11-05升级按现场状态恢复队列：8个已注册队列中，`question`、`low`、`memory`暂停，`default`、`postprocess`、`summary`、`sync`、`wiki`未暂停；全部11个队列的暂停标记均与停写前一致。自动housekeeping继续关闭，遗留任务未清空或重投。模型配置和服务沿用现场；本轮不验证模型网络、问答、导入处理、自动生成及新增自动化能力。2026-10-15的模型验收基线为服务器CPU派生Ollama 0.40.4和1024维 `bge-m3:567m`，不将该历史基线当作本轮模型实测。
 
 旧补丁及构建输入封存于 `archives/weknora/server-extension-retired-2026-10-08.zip`，按配套清单定位。数据库中旧版本的 `page_metadata` 列暂保留，官方代码忽略它；这保留迁移前治理历史，不做破坏性删列。不再通过该列或自定义接口维护新记录。
 
@@ -38,9 +38,15 @@ CLI 的写入携带 `version`；原生 CAS 冲突409。回滚由 CLI 读历史�
 
 ## 备份与恢复
 
+2026-11-05升级的最终停写备份位于服务器私有目录 `/opt/weknora/upgrade-v090-20261105/backup-final/`，与 `/data/weknora` 数据卷分开，包含数据库、角色、文件、Redis完整持久化目录、Neo4j数据及离线dump、部署配置和校验清单。数据库、文件、Redis及Neo4j均实际完成隔离恢复验证；[本轮回执](../../../../outputs/weknora/upgrade-v090-20261105/verification.json)保留摘要和验证范围，不保存正文或凭据。旧库、旧镜像和历史备份继续保留。
+
+本轮已开放0.9.0写入。后续故障须先停写并保存最新数据，不能直接把旧库或旧镜像切回来覆盖新编辑；恢复使用与快照匹配的镜像、数据库、文件和Redis状态。本轮未演练开放新写入后的跨版本回退。
+
+### 2026-10-15迁机历史备份
+
 本次迁移完整备份位于本机私有目录 `~/.local/share/weknora-business/backups/server-20261015T093253Z/`，服务器的数据档案副本在 `/data/weknora/backups/server-20261015T093253Z/`。包含停写业务库、文件、Redis 完整持久化目录及 Neo4j dump；部署、原客户端配置与凭据只存私有目录。升级后的补充数据库备份和当前服务器配置位于 `/data/weknora/backups/server-v083-20261015T1000Z/`；它是补充快照，不能单独替代完整备份。原本机容器、卷及备份至少保留至2026-10-22，不自动删除。
 
-迁机停写备份工具 `tools/weknora/migration_backup.py` 已补齐 Redis、Neo4j 与实际本机配置，并在本轮实际使用。新版本恢复须在隔离的新库和新卷上执行，使用匹配镜像；升级后有新编辑时，反向恢复也须使用0.8.3，不能直接切回旧0.8.2数据。完整校验及故障适配见迁移记录。
+迁机停写备份工具 `tools/weknora/migration_backup.py` 已补齐Redis、Neo4j与实际本机配置，并在2026-10-15迁机时实际使用。该次恢复在隔离的新库和新卷上执行，使用匹配镜像；该次0.8.3升级后有新编辑时，反向恢复也须使用0.8.3，不能直接切回旧0.8.2数据。完整校验及故障适配见迁移记录。
 
 以下是迁移前的本机备份入口，保留用于历史恢复；脚本默认操作本机 Docker，**不能作为当前服务器的完整备份命令**：
 

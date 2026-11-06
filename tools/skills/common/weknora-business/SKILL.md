@@ -1,9 +1,9 @@
 ---
 name: weknora-business
-description: 查询、读取与维护 WeKnora 商品域业务规则及前端页面、交互和接口契约；结合 GitNexus、当前源码、审校与新鲜度检查。正文仅在原生 Wiki 维护。
+description: 查询、读取与维护 WeKnora 商品域业务规则、前端页面及接口调用方与字段契约；结合 GitNexus、当前源码、审校与新鲜度检查。正文仅在原生 Wiki 维护。
 metadata:
-  version: "3.8.5"
-  updated_at: "2026-11-04"
+  version: "3.8.6"
+  updated_at: "2026-11-05"
 ---
 
 # WeKnora 商品域业务知识
@@ -26,6 +26,8 @@ metadata:
 4. **判断信任**：逐页检查 `trust.reason_details`、`requires_source_check`、版本、语义日期、源码检查时间和基准。`matched` 仅表示召回，`query_intent` 仅为调用方分类；`partial`、撤回、失败或输入失效须补齐或报告未完成，退出0不升级可信度。
 5. **复核源码**：当前代码、最近变化、开发、排障、测试和影响分析始终结合GitNexus与当前源码，跨仓使用 `@item-domain`。其他已维护事实仅在无复核门禁时按适用基准回答；缺失、漂移、冲突、到期、驳回或待复核正文只作导航和源码分析。图谱降级、空结果或截断须补源码并记录限制，不自动刷新索引或group。
 6. **回答**：逐页说明实际已完整看到且用于结论的来源、必要未读、裁剪或失败。报告规则ID、当前页面版本、`semantic_verified_at`、源码检查时间和适用基准；空日期写“未核验”。未读规则只可导航；没有完备证据不能称“无必要未读页”。保留对象、阶段、分组和未知范围，局部结果不能外推全系统。
+
+询问“接口由哪些页面调用／页面用了哪些字段”时，按[接口反查](references/query.md#接口反查页面与字段)扩检路径、方法和页面业务词，并逐调用方区分请求、展示、操作及导出用途。用户限定只查Wiki时遵守范围，报告候选与契约覆盖缺口；候选目录不作为已确认调用关系。维护此类知识时按[共享接口聚合](references/frontend-aggregation.md#共享接口与调用方字段)补齐，效果验证区分固定检索与只查Wiki的独立回答。
 
 ```bash
 python3 -B .agents/skills/weknora-business/scripts/cli.py read summary/system-map --view compact
