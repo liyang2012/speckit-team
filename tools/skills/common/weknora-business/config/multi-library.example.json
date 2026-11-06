@@ -1,0 +1,18 @@
+{
+  "schema_version": 3,
+  "base_url": "https://weknora.example.invalid",
+  "reader": {"file": "~/.config/weknora-business/shared-reader.key"},
+  "writer": {"file": "~/.config/weknora-business/shared-writer.key"},
+  "mcp": {
+    "url": "https://weknora.example.invalid/mcp/REPLACE_WITH_ENDPOINT_ID",
+    "token_file": "~/.config/weknora-business/shared-mcp.key"
+  },
+  "review_days": 90,
+  "shared_repositories": [],
+  "format_policy": "external_only",
+  "verification": {"kb_id": "REPLACE_WITH_SHARED_VERIFICATION_KB_ID"},
+  "libraries": [
+    {"name": "product", "kb_id": "REPLACE_WITH_PRODUCT_KB_ID"},
+    {"name": "order", "kb_id": "REPLACE_WITH_ORDER_KB_ID"}
+  ]
+}

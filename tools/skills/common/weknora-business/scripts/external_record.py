@@ -131,7 +131,7 @@ def parse_audit(audit):
 
 def resolve(store, page, body, ref):
     if store.audit_store is None:
-        raise RecordError("未配置专用核验库，禁止使用业务凭据代读")
+        raise RecordError("未配置专用核验库，禁止从业务库代读核验记录")
     audit = store.audit_store.page(ref["audit_slug"])
     data = parse_audit(audit)
     if audit["version"] != ref["audit_version"] or audit.get("status") != "published":
