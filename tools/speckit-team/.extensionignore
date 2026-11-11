@@ -16,5 +16,6 @@ GATES-PLAN.md
 dist/
 *.zip
 *.sha256
+speckit-team-*-角色命令手册.xlsx
 # QA skills are distributed and installed independently.
 qa-kit/

@@ -26,6 +26,9 @@ BASE_DIR = Path(__file__).resolve().parent
 CONTRACTS_SPEC = importlib.util.spec_from_file_location("team_input_contracts", BASE_DIR / "contracts.py")
 input_contracts = importlib.util.module_from_spec(CONTRACTS_SPEC)
 CONTRACTS_SPEC.loader.exec_module(input_contracts)
+AUDIT_SPEC = importlib.util.spec_from_file_location("team_input_audit", BASE_DIR / "audit.py")
+input_audit = importlib.util.module_from_spec(AUDIT_SPEC)
+AUDIT_SPEC.loader.exec_module(input_audit)
 
 
 def safe_path(root, path):
@@ -279,7 +282,7 @@ def checklist_inputs(feature, roles):
                 raise ValueError(f"质量清单路径须为目录：{relative}")
             for path in sorted(directory.rglob("*")):
                 safe_path(feature, path)
-                if path.is_file():
+                if path.is_file() and not input_audit.is_ignored_metadata(path):
                     name = path.relative_to(feature).as_posix()
                     inputs[name] = input_digest(require_file(feature, name))
     return inputs
@@ -315,7 +318,7 @@ def review_fingerprint(root, feature, role, shared, template, role_receipts=None
         if contracts.exists():
             for path in sorted(contracts.rglob("*")):
                 safe_path(feature, path)
-                if path.is_file():
+                if path.is_file() and not input_audit.is_ignored_metadata(path):
                     inputs[path.relative_to(feature).as_posix()] = input_digest(require_file(feature, path.relative_to(feature)))
     task_sets = _validate_task_graph(feature, roles, required_roles(config))
     for dependency_role in task_sets:

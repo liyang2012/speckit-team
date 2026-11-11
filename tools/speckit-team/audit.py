@@ -3,6 +3,9 @@
 This is a final-state audit, not a sandbox or a record of every write event.
 Git ignore rules do not exclude source files. Only explicit cache directories
 are pruned, and tracked files inside those directories are still captured.
+Regular Finder/IDE personal metadata and fetch bookkeeping are ignored. Git
+references are compared logically, excluding remote-tracking refs; local refs,
+HEAD, index entries, configuration and unusual filesystem types stay protected.
 """
 
 from contextlib import contextmanager
@@ -50,6 +53,87 @@ def _changed(path):
     return ValueError(f"工作区扫描期间路径发生变化：{path}")
 
 
+def _git_parts(path):
+    parts = Path(path).parts
+    return parts[parts.index(".git") + 1:] if ".git" in parts else ()
+
+
+def _ordinary_ref_path(parts):
+    """Git silently skips hidden/lock paths; those must keep byte protection."""
+    return parts[:1] == ("refs",) and all(
+        part and not part.startswith(".") and not part.endswith((".", ".lock"))
+        and ".." not in part and "@{" not in part
+        and not any(ord(char) <= 32 or ord(char) == 127 or char in "~^:?*[\\" for char in part)
+        for part in parts[1:]
+    )
+
+
+def _metadata_candidate(path):
+    path = Path(path)
+    git = _git_parts(path)
+    return (path.name == ".DS_Store"
+            or path.parts[-2:] == (".idea", "workspace.xml")
+            or git in (("FETCH_HEAD",), ("FETCH_HEAD.lock",), ("packed-refs.lock",))
+            or (git[:2] == ("refs", "remotes") and path.name.endswith(".lock")
+                and _ordinary_ref_path((*git[:-1], git[-1][:-5]))))
+
+
+def is_ignored_metadata(path, info=None):
+    """Ignore exact ordinary background files, never same-named links/directories."""
+    if not _metadata_candidate(path):
+        return False
+    if info is None:
+        try:
+            info = Path(path).lstat()
+        except FileNotFoundError:
+            return False
+    return stat.S_ISREG(info.st_mode)
+
+
+def _ref_storage(path):
+    git = _git_parts(path)
+    return git == ("packed-refs",) or _ordinary_ref_path(git)
+
+
+def _same_storage_entry(path, old, new):
+    """Physical ref creation/removal is covered by the logical Git snapshot."""
+    if old == new:
+        return True
+    if _ref_storage(path) and (old is None or new is None):
+        record = old if new is None else new
+        return ((record["type"] == "file" and "sha256" not in record)
+                or (record["type"] == "directory" and _git_parts(path) != ("packed-refs",)))
+    return False
+
+
+def _same_git_state(old, new):
+    if old is None or new is None:
+        return old == new
+    metadata = {"gitdir_metadata", "common_metadata"}
+    if {k: v for k, v in old.items() if k not in metadata} != {k: v for k, v in new.items() if k not in metadata}:
+        return False
+    for key in metadata:
+        left, right = old.get(key, {}), new.get(key, {})
+        if any(not _same_storage_entry(Path(".git", path), left.get(path), right.get(path))
+               for path in left.keys() | right.keys()):
+            return False
+    return True
+
+
+def _directory_signature(descriptor, parts=()):
+    """Track identity and members, excluding ordinary background/ref file churn."""
+    identity = _signature(os.fstat(descriptor), directory=True)
+    names = set(os.listdir(descriptor))
+    for name in tuple(names):
+        path = Path(*parts, name)
+        if _metadata_candidate(path) or _ref_storage(path):
+            # Unknown disappearing types still fail instead of hiding a link.
+            info = os.stat(name, dir_fd=descriptor, follow_symlinks=False)
+            if is_ignored_metadata(path, info) or (_ref_storage(path) and stat.S_ISREG(info.st_mode)):
+                names.remove(name)
+    return identity, tuple(sorted(names))
+
+
 def _open_directory(name, *, dir_fd=None):
     return os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=dir_fd)
 
@@ -84,35 +168,47 @@ def _capture(parent_fd, name, info, relative):
             os.close(descriptor)
     elif record["type"] == "symlink":
         record["target"] = os.readlink(name, dir_fd=parent_fd)
-    if _signature(os.stat(name, dir_fd=parent_fd, follow_symlinks=False)) != _signature(info):
+    directory = record["type"] == "directory"
+    if (_signature(os.stat(name, dir_fd=parent_fd, follow_symlinks=False), directory=directory)
+            != _signature(info, directory=directory)):
         raise _changed(relative)
     return record
 
 
-def _git_metadata(directory, names):
+def _git_metadata(directory, names, references):
     """Read only selected small Git metadata, including external worktree dirs."""
     entries = {}
     descriptor = _open_directory(directory)
 
     def visit(parent_fd, name, parts):
         relative = _relative(parts)
+        path = Path(".git", *parts)
         try:
             info = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
         except FileNotFoundError:
             return
-        record = _capture(parent_fd, name, info, relative)
+        if is_ignored_metadata(path, info):
+            return
+        covered_ref = relative in references and not references[relative][1]
+        derived_ref = (parts == ("packed-refs",) or parts[:2] == ("refs", "remotes") or covered_ref)
+        if _ref_storage(path) and stat.S_ISREG(info.st_mode) and derived_ref:
+            record = {"type": "file", "mode": stat.S_IMODE(info.st_mode)}
+        else:
+            # for-each-ref omits dangling symbolic refs. Preserve their bytes
+            # and existence, as well as paths Git does not recognize as refs.
+            record = _capture(parent_fd, name, info, relative)
         entries[relative] = record
         if record["type"] == "directory":
             child_fd = _open_directory(name, dir_fd=parent_fd)
             try:
-                before = os.fstat(child_fd)
-                if _signature(before) != _signature(info):
+                before = _directory_signature(child_fd, (".git", *parts))
+                if before[0] != _signature(info, directory=True):
                     raise _changed(relative)
                 with os.scandir(child_fd) as children:
                     child_names = sorted(child.name for child in children)
                 for child in child_names:
                     visit(child_fd, child, (*parts, child))
-                if _signature(os.fstat(child_fd)) != _signature(before):
+                if _directory_signature(child_fd, (".git", *parts)) != before:
                     raise _changed(relative)
             finally:
                 os.close(child_fd)
@@ -129,14 +225,14 @@ def _git_state(executable, directory, relative):
     environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     environment["GIT_OPTIONAL_LOCKS"] = "0"
 
-    def read(arguments, accepted=(0,)):
+    def read(arguments, accepted=(0,), *, clean_stderr=False):
         result = subprocess.run(
             [executable, "--no-optional-locks", "-c", "core.fsmonitor=false",
              "-C", str(directory), *arguments],
             env=environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
             timeout=30,
         )
-        if result.returncode not in accepted:
+        if result.returncode not in accepted or (clean_stderr and result.stderr):
             raise ValueError(f"无法读取仓库审计状态：{relative}")
         return result.stdout
 
@@ -152,10 +248,19 @@ def _git_state(executable, directory, relative):
         if path.is_absolute() or ".." in path.parts or not path.parts:
             raise ValueError(f"仓库索引路径无效：{relative}")
         tracked.append(path.parts)
+    references = {}
+    for row in read(["for-each-ref", "--format=%(refname)%00%(objectname)%00%(symref)"], clean_stderr=True).splitlines():
+        fields = row.split(b"\0")
+        if len(fields) != 3:
+            raise ValueError(f"仓库引用格式无效：{relative}")
+        name, object_id, target = fields
+        if not name.startswith(b"refs/remotes/"):
+            references[os.fsdecode(name)] = (object_id.decode("ascii"), os.fsdecode(target))
     state = {
         "head": read(["rev-parse", "--verify", "--quiet", "HEAD"], (0, 1)).decode("ascii").strip(),
         "branch": os.fsdecode(read(["symbolic-ref", "-q", "HEAD"], (0, 1))).strip(),
         "index_sha256": hashlib.sha256(index).hexdigest(),
+        "references": references,
     }
     git_directory = Path(os.fsdecode(read(["rev-parse", "--absolute-git-dir"])).strip()).resolve()
     common_directory = Path(os.fsdecode(read(["rev-parse", "--git-common-dir"])).strip())
@@ -163,10 +268,10 @@ def _git_state(executable, directory, relative):
         common_directory = directory / common_directory
     common_directory = common_directory.resolve()
     names = ("HEAD", "config", "config.worktree", "commondir", "gitdir", "refs", "packed-refs", "hooks")
-    state["gitdir_metadata"] = _git_metadata(git_directory, names)
+    state["gitdir_metadata"] = _git_metadata(git_directory, names, references)
     if common_directory != git_directory:
         state["common_metadata"] = _git_metadata(
-            common_directory, ("config", "config.worktree", "refs", "packed-refs", "hooks")
+            common_directory, ("config", "config.worktree", "refs", "packed-refs", "hooks"), references
         )
     return state, tracked
 
@@ -179,37 +284,48 @@ def workspace_manifest(root):
     changes during the snapshot raise ValueError rather than reducing coverage.
     """
     root = Path(root).resolve()
-    entries, signatures, repositories = {}, {}, []
+    entries, signatures, directories, repositories = {}, {}, {}, []
     root_fd = None
     active_path = "."
 
-    def remember(parts, record, info, pruned=False):
+    def remember(parts, record, info, pruned=False, logical_ref=False):
         relative = _relative(parts)
         if relative in entries and entries[relative] != record:
             raise _changed(relative)
         entries[relative] = record
-        signatures[parts] = (_signature(info, directory=pruned), pruned)
+        directory = pruned or record["type"] == "directory"
+        if not logical_ref:
+            signatures[parts] = (_signature(info, directory=directory), directory)
 
     def walk(descriptor, parts):
         nonlocal active_path
-        before = os.fstat(descriptor)
+        before = _directory_signature(descriptor, parts)
+        directories[parts] = before
         with os.scandir(descriptor) as children:
             names = sorted(child.name for child in children)
         for name in names:
             child_parts = (*parts, name)
             active_path = _relative(child_parts)
-            info = os.stat(name, dir_fd=descriptor, follow_symlinks=False)
+            try:
+                info = os.stat(name, dir_fd=descriptor, follow_symlinks=False)
+            except FileNotFoundError:
+                if (_metadata_candidate(active_path) or _ref_storage(active_path)) and name not in before[1]:
+                    continue
+                raise
+            if is_ignored_metadata(active_path, info):
+                continue
             git_internal = ".git" in parts
             kind = _kind(info)
             skipped_index = git_internal and name == "index" and stat.S_ISREG(info.st_mode)
+            logical_ref = _ref_storage(active_path) and stat.S_ISREG(info.st_mode)
             pruned = (kind == "directory"
                       and (name in CACHE_DIRECTORIES
                            or (git_internal and name in GIT_RUNTIME_DIRECTORIES)))
-            if skipped_index or pruned:
+            if skipped_index or pruned or logical_ref:
                 record = {"type": kind, "mode": stat.S_IMODE(info.st_mode)}
             else:
                 record = _capture(descriptor, name, info, active_path)
-            remember(child_parts, record, info, pruned=pruned or skipped_index)
+            remember(child_parts, record, info, pruned=pruned or skipped_index, logical_ref=logical_ref)
             if name == ".git":
                 if record["type"] not in ("file", "directory"):
                     raise ValueError(f"仓库标记不能是符号链接或特殊文件：{active_path}")
@@ -217,12 +333,13 @@ def workspace_manifest(root):
             if record["type"] == "directory" and not pruned:
                 child_fd = _open_directory(name, dir_fd=descriptor)
                 try:
-                    if _signature(os.fstat(child_fd)) != _signature(info):
+                    if (_signature(os.fstat(child_fd), directory=True)
+                            != _signature(info, directory=True)):
                         raise _changed(active_path)
                     walk(child_fd, child_parts)
                 finally:
                     os.close(child_fd)
-        if _signature(os.fstat(descriptor)) != _signature(before):
+        if _directory_signature(descriptor, parts) != before:
             raise _changed(_relative(parts))
 
     try:
@@ -272,6 +389,8 @@ def workspace_manifest(root):
                     except FileNotFoundError:
                         # Existing worktree deletions are a valid dirty baseline.
                         continue
+                    if is_ignored_metadata(active_path, tracked_info):
+                        continue
                     record = _capture(parent_fd, parts[-1], tracked_info, active_path)
                     remember(parts, record, tracked_info, pruned=record["type"] == "directory")
         # Recheck metadata after hashing so later changes to earlier files fail.
@@ -284,9 +403,22 @@ def workspace_manifest(root):
                     current = os.stat(parts[-1], dir_fd=parent_fd, follow_symlinks=False)
             if _signature(current, directory=pruned) != expected:
                 raise _changed(active_path)
+        for parts, expected in directories.items():
+            active_path = _relative(parts)
+            if not parts:
+                current = _directory_signature(root_fd, parts)
+            else:
+                with _parent(root_fd, parts) as parent_fd:
+                    descriptor = _open_directory(parts[-1], dir_fd=parent_fd)
+                    try:
+                        current = _directory_signature(descriptor, parts)
+                    finally:
+                        os.close(descriptor)
+            if current != expected:
+                raise _changed(active_path)
         for repository in repositories:
             active_path = _relative(repository)
-            if _git_state(executable, root.joinpath(*repository), active_path)[0] != git[active_path]:
+            if not _same_git_state(_git_state(executable, root.joinpath(*repository), active_path)[0], git[active_path]):
                 raise _changed(f"{active_path}/.git")
         return {"root": str(root), "entries": entries, "git": git}
     except (OSError, subprocess.SubprocessError) as error:
@@ -343,7 +475,7 @@ def compare(before, after, *, allowed_paths=(), native_run_id=None):
     changes = []
     for relative in sorted(before["entries"].keys() | after["entries"].keys()):
         old, new = before["entries"].get(relative), after["entries"].get(relative)
-        if old == new:
+        if _same_storage_entry(relative, old, new):
             continue
         native_temp = (native is not None and str(Path(relative).parent) == native
                        and NATIVE_TEMP.fullmatch(Path(relative).name))
@@ -363,7 +495,7 @@ def compare(before, after, *, allowed_paths=(), native_run_id=None):
             kind = "modified"
         changes.append({"path": relative, "kind": kind})
     for repository in sorted(before["git"].keys() | after["git"].keys()):
-        if before["git"].get(repository) != after["git"].get(repository):
+        if not _same_git_state(before["git"].get(repository), after["git"].get(repository)):
             relative = ".git" if repository == "." else f"{repository}/.git"
             changes.append({"path": relative, "kind": "git_changed"})
     return changes

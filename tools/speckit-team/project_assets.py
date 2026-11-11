@@ -1,6 +1,7 @@
 """Resolve project-owned templates and skills without changing team protocols."""
 
 import hashlib
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -9,6 +10,9 @@ CONFIG = ".specify/team-assets.json"
 STAGES = {"contracts", "plan", "tasks", "analyze", "implement", "review", "converge", "handoff", "report"}
 ROLES = {"team", "frontend", "backend", "qa"}
 SLOTS = {f"{role}.{stage}" for role in ROLES for stage in STAGES} | {"qa.cases", "qa.run"}
+AUDIT_SPEC = importlib.util.spec_from_file_location("team_assets_audit", Path(__file__).with_name("audit.py"))
+asset_audit = importlib.util.module_from_spec(AUDIT_SPEC)
+AUDIT_SPEC.loader.exec_module(asset_audit)
 
 
 def digest(path):
@@ -122,6 +126,8 @@ def identity(feature, stage=None, role=None):
                 entry = local_file(root, value)
                 paths.add(entry)
                 for resource in entry.parent.rglob("*"):
+                    if asset_audit.is_ignored_metadata(resource):
+                        continue
                     if "__pycache__" in resource.parts or resource.name.startswith("test_") or resource.suffix == ".pyc":
                         continue
                     rel_parts = resource.relative_to(entry.parent).parts

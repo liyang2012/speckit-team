@@ -76,7 +76,7 @@ class PackageTests(unittest.TestCase):
     def test_manifest_exposes_eleven_namespaced_stages_without_global_overrides(self):
         manifest = yaml.safe_load((SOURCE / "extension.yml").read_text())
         self.assertEqual(manifest["extension"]["id"], "team")
-        self.assertEqual(manifest["extension"]["version"], "0.5.0")
+        self.assertRegex(manifest["extension"]["version"], r"^[0-9]+\.[0-9]+\.[0-9]+$")
         self.assertEqual(manifest["requires"]["speckit_version"], ">=1.2.2")
         self.assertEqual({item["name"] for item in manifest["provides"]["commands"]},
                          {"speckit.team." + stage for stage in STAGES})
@@ -172,7 +172,8 @@ class NativeExtensionTests(unittest.TestCase):
 
     def test_native_install_renders_all_eleven_skills_and_preserves_core_state(self):
         registry = json.loads((self.root / ".specify/extensions/.registry").read_text())
-        self.assertEqual(registry["extensions"]["team"]["version"], "0.5.0")
+        manifest = yaml.safe_load((SOURCE / "extension.yml").read_text())
+        self.assertEqual(registry["extensions"]["team"]["version"], manifest["extension"]["version"])
         self.assertEqual(set(registry["extensions"]["team"]["registered_commands"]["codex"]),
                          {"speckit.team." + stage for stage in STAGES})
         for stage in STAGES:

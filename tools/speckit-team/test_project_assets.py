@@ -10,6 +10,14 @@ from test_gates import StrictFixture, runner, workflow_inputs
 
 
 class ProjectAssetsTests(StrictFixture):
+    def test_finder_metadata_does_not_change_skill_asset_identity(self):
+        self.configure()
+        before = runner.project_assets.identity(self.feature)
+        self.write_root(".qoder/skills/own-qa/.DS_Store", "Finder data")
+        self.assertEqual(runner.project_assets.identity(self.feature), before)
+        self.write_root(".qoder/skills/own-qa/.policy.md", "real hidden skill guidance")
+        self.assertNotEqual(runner.project_assets.identity(self.feature), before)
+
     def configure(self):
         self.write_root(".specify/templates/own-plan.md", "# PROJECT QA PLAN\nOwn batches, dependencies and data")
         self.write_root(".specify/templates/own-tasks.md", "# PROJECT QA TASKS\nT001 owner=qa")

@@ -1,9 +1,7 @@
 import importlib.util
 import os
 from pathlib import Path
-import subprocess
 import tempfile
-from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -19,7 +17,7 @@ def missing():
         raise ValueError('missing runtime') from cause
 
 
-class RuntimeFallbackTests(unittest.TestCase):
+class RuntimeDependencyTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -31,39 +29,31 @@ class RuntimeFallbackTests(unittest.TestCase):
         self.env.start()
         self.addCleanup(self.env.stop)
 
-    def test_missing_imports_probe_then_reexec_known_project_python(self):
+    def test_missing_imports_preserve_cause_without_switching_project_python(self):
         with patch.object(runner.contract_tools, '_dependencies', side_effect=missing), \
-             patch.object(runner.subprocess, 'run', return_value=SimpleNamespace(returncode=0)) as probe, \
+             patch.object(runner.subprocess, 'run') as probe, \
              patch.object(runner.os, 'execv') as execute:
-            runner.check_runtime(self.root)
-            self.assertEqual(probe.call_args.args[0][0], str(self.python))
-            self.assertEqual(execute.call_args.args[0], str(self.python))
-            self.assertEqual(os.environ['SPECKIT_TEAM_REEXEC'], '1')
-
-    def test_no_site_and_reexec_guard_preserve_original_failure(self):
-        for flags, env in [(SimpleNamespace(no_site=1), {}), (SimpleNamespace(no_site=0), {'SPECKIT_TEAM_REEXEC': '1'})]:
-            with self.subTest(flags=flags), patch.object(runner.sys, 'flags', flags), \
-                 patch.dict(os.environ, env), patch.object(runner.contract_tools, '_dependencies', side_effect=missing), \
-                 patch.object(runner.subprocess, 'run') as probe:
-                with self.assertRaisesRegex(ValueError, 'missing runtime'):
-                    runner.check_runtime(self.root)
-                probe.assert_not_called()
-
-    def test_failed_probe_does_not_dispatch_or_hide_missing_dependencies(self):
-        with patch.object(runner.contract_tools, '_dependencies', side_effect=missing), \
-             patch.object(runner.subprocess, 'run', return_value=SimpleNamespace(returncode=1)), \
-             patch.object(runner.os, 'execv') as execute:
-            with self.assertRaisesRegex(ValueError, 'missing runtime'):
-                runner.check_runtime(self.root)
+            with self.assertRaisesRegex(ValueError, 'missing runtime') as error:
+                runner.check_runtime()
+            self.assertIsInstance(error.exception.__cause__, ImportError)
+            probe.assert_not_called()
             execute.assert_not_called()
+            self.assertNotIn('SPECKIT_TEAM_REEXEC', os.environ)
 
     def test_existing_dependencies_do_not_switch_interpreter(self):
-        with patch.object(runner.contract_tools, '_dependencies', return_value=()), patch.object(runner.subprocess, 'run') as probe:
-            runner.check_runtime(self.root)
+        with patch.object(runner.contract_tools, '_dependencies', return_value=()) as dependencies, \
+             patch.object(runner.subprocess, 'run') as probe, \
+             patch.object(runner.os, 'execv') as execute:
+            runner.check_runtime()
+            dependencies.assert_called_once_with()
             probe.assert_not_called()
+            execute.assert_not_called()
 
     def test_other_validation_failure_is_not_treated_as_missing_import(self):
-        with patch.object(runner.contract_tools, '_dependencies', side_effect=ValueError('invalid')), patch.object(runner.subprocess, 'run') as probe:
+        with patch.object(runner.contract_tools, '_dependencies', side_effect=ValueError('invalid')), \
+             patch.object(runner.subprocess, 'run') as probe, \
+             patch.object(runner.os, 'execv') as execute:
             with self.assertRaisesRegex(ValueError, 'invalid'):
-                runner.check_runtime(self.root)
+                runner.check_runtime()
             probe.assert_not_called()
+            execute.assert_not_called()

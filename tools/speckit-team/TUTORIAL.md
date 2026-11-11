@@ -1,6 +1,6 @@
 # speckit-team 使用教程：从共享需求到测试交付
 
-适用于扩展 `team 0.5.0`，要求 POSIX、Python `>=3.10` 及已安装依赖；安装需要 Spec Kit `>=1.2.2`。默认 Codex 执行器需要 Codex 和 Spec Kit CLI，Qoder 当前会话执行不需要这两个命令参与运行。两者优先共用项目 `.agents/skills` 中的 Spec Kit 入口；原生阶段仅在对应文件不存在时回退到本次代理的默认技能目录。Qoder／qoder-cn 使用 `--executor qoder`，备用目录为 `.qoder/skills`；路径不安全或检查报错不回退。实际验证范围以 verification 记录为准。
+适用于扩展 `team 0.5.1`，要求 POSIX、Python `>=3.10` 及已安装依赖；安装需要 Spec Kit `>=1.2.2`。默认 Codex 执行器需要 Codex 和 Spec Kit CLI，Qoder 当前会话执行不需要这两个命令参与运行。两者优先共用项目 `.agents/skills` 中的 Spec Kit 入口；原生阶段仅在对应文件不存在时回退到本次代理的默认技能目录。Qoder／qoder-cn 使用 `--executor qoder`，备用目录为 `.qoder/skills`；路径不安全或检查报错不回退。实际验证范围以 verification 记录为准。
 
 本教程用虚构的“筛选结果导出”需求说明操作。它不代表任何现有需求、业务规则、接口能力或已执行结果。需求目录、任务编号、版本、环境、人员和证据路径均应替换为实际值；JSON 示例只展示协议，不能原样提交为完成证据。
 

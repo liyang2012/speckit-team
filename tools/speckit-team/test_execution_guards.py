@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -175,6 +176,88 @@ class ReviewGuards(StrictFixture):
             self.invoke("review", "team", agent=agent)
         with self.assertRaises(ValueError):
             runner.current_review(self.feature, "team")
+
+
+class FinderMetadataGuards(StrictFixture):
+    def test_review_can_register_after_personal_ide_state_changes(self):
+        self.write_root(".idea/workspace.xml", "old personal IDE state")
+        self.write("frontend/.idea/workspace.xml", "old personal IDE state")
+
+        def metadata_update():
+            self.write_root(".idea/workspace.xml", "updated personal IDE state")
+            (self.feature / "frontend/.idea/workspace.xml").unlink()
+
+        result, _, output = self.invoke(
+            "review", "backend", agent=self.review_agent("backend", extra_write=metadata_update))
+        self.assertEqual(result, 0, output)
+        self.assertTrue(runner.current_review(self.feature, "backend")["passed"])
+
+    def test_plan_and_tasks_allow_only_finder_metadata_mutations(self):
+        self.write("backend/verification/history/.DS_Store", "old Finder data")
+        self.write("frontend/.DS_Store", "old Finder data")
+
+        def metadata_update(command, **kwargs):
+            self.write("backend/.DS_Store", "new Finder data")
+            self.write("backend/verification/history/.DS_Store", "updated Finder data")
+            (self.feature / "frontend/.DS_Store").unlink(missing_ok=True)
+            return subprocess.CompletedProcess(command, 0)
+
+        for stage in ("plan", "tasks"):
+            with self.subTest(stage=stage):
+                result, _, output = self.invoke(stage, "backend", agent=metadata_update)
+                self.assertEqual(result, 0, output)
+        self.assertIsNotNone(runner.check_role(
+            self.feature, "backend", "review", runner.accepted_fingerprint(self.feature)))
+
+    def test_review_can_register_after_finder_metadata_changes(self):
+        self.write("backend/verification/.DS_Store", "old Finder data")
+
+        def metadata_update():
+            self.write("contracts/.DS_Store", "new Finder data")
+            self.write("frontend/.DS_Store", "new Finder data")
+            (self.feature / "backend/verification/.DS_Store").unlink()
+
+        result, _, output = self.invoke(
+            "review", "backend", agent=self.review_agent("backend", extra_write=metadata_update))
+        self.assertEqual(result, 0, output)
+        self.assertTrue(runner.current_review(self.feature, "backend")["passed"])
+
+    def test_shared_and_review_inputs_ignore_only_regular_finder_metadata(self):
+        self.write("checklists/quality.md", "# Human quality checklist\n")
+        self.write("backend/contracts/README.md", "# Shared contract navigation\n")
+        shared = runner.accepted_fingerprint(self.feature)
+        review = runner.review_fingerprint(self.feature, "backend")
+        for relative in ("contracts/.DS_Store", "checklists/.DS_Store",
+                         "backend/contracts/.DS_Store"):
+            self.write(relative, "Finder data")
+        self.assertEqual(runner.accepted_fingerprint(self.feature), shared)
+        self.assertEqual(runner.review_fingerprint(self.feature, "backend"), review)
+        self.write("contracts/.policy.md", "# New hidden contract\n")
+        with self.assertRaisesRegex(ValueError, "重新评审并确认"):
+            runner.accepted_fingerprint(self.feature)
+
+    def test_same_named_directory_contents_and_symlinks_stay_protected(self):
+        self.write("backend/.DS_Store/human.md", "real source")
+        before = runner.protected_fingerprint(self.root, self.feature, "backend", "plan")
+        self.write("backend/.DS_Store/human.md", "changed source")
+        self.assertNotEqual(before, runner.protected_fingerprint(
+            self.root, self.feature, "backend", "plan"))
+        (self.feature / "frontend/.DS_Store").symlink_to(self.feature / "spec.md")
+        with self.assertRaisesRegex(ValueError, "符号链接"):
+            runner.protected_fingerprint(self.root, self.feature, "backend", "plan")
+
+    def test_protection_error_identifies_the_changed_file(self):
+        state = {
+            "review_before": None,
+            "coordination": str(self.feature / "coordination.md"),
+            "protected_before": runner.protected_fingerprint(
+                self.root, self.feature, "backend", "plan"),
+            "task_states_before": None,
+        }
+        self.write("frontend/plan.md", "unauthorized change")
+        with self.assertRaisesRegex(ValueError, r"frontend/plan\.md \(modified\)"):
+            runner.check_execution(self.root, self.feature,
+                                   SimpleNamespace(role="backend", stage="plan"), state)
 
 
 class ProjectRootTests(unittest.TestCase):

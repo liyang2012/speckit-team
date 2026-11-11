@@ -280,7 +280,7 @@ def shared_fingerprint(feature, *, normalized=True):
         contract_tools.validate_contracts(feature, required=strict_gates(feature))
     for path in sorted(contracts.rglob("*")):
         safe_path(feature, path)
-        if path.is_file() and path != feature / RECEIPT:
+        if path.is_file() and path != feature / RECEIPT and not audit.is_ignored_metadata(path):
             files.append(path)
     fingerprint = gates.input_digest if normalized else digest
     return {str(path.relative_to(feature)): fingerprint(path) for path in files}
@@ -683,7 +683,8 @@ def protected_fingerprint(root, feature, role, stage):
         paths.extend(root / relative for relative in assets)
     if stage == "analyze":
         paths.extend(path for path in feature.rglob("*") if path.is_file())
-        return {str(path): digest(safe_path(root, path)) if path.exists() else None for path in paths}
+        return {str(path): digest(safe_path(root, path)) if path.exists() else None
+                for path in paths if not audit.is_ignored_metadata(path)}
     coordination = coordination_path(feature, required=False)
     paths.extend(feature / name for name in ("coordination.md", "plan.md")
                  if stage != "contracts" or feature / name != coordination)
@@ -736,7 +737,8 @@ def protected_fingerprint(root, feature, role, stage):
                                                            for member in ("frontend", "backend", "qa"))):
             if history.exists():
                 paths.extend(path for path in history.rglob("*") if path.is_file())
-    return {str(path): digest(safe_path(root, path)) if path.exists() else None for path in paths}
+    return {str(path): digest(safe_path(root, path)) if path.exists() else None
+            for path in paths if not audit.is_ignored_metadata(path)}
 
 
 def validate_task_dependencies(feature, row):
@@ -1131,8 +1133,16 @@ def check_execution(root, feature, args, state):
     validate_feature_paths(feature)
     if coordination_path(feature, required=False) != Path(state["coordination"]):
         raise ValueError("执行期间共享协作说明路径被切换；未记录成功，请审阅实际变更")
-    if protected_fingerprint(root, feature, args.role, args.stage) != state["protected_before"]:
-        raise ValueError("受保护的共享文件、其他角色产物或活动 feature 指针被改动；未记录成功，请审阅实际变更")
+    protected_after = protected_fingerprint(root, feature, args.role, args.stage)
+    protected_before = state["protected_before"]
+    if protected_after != protected_before:
+        changes = []
+        for path in sorted(protected_before.keys() | protected_after.keys()):
+            if protected_before.get(path) != protected_after.get(path):
+                kind = "added" if path not in protected_before else "deleted" if path not in protected_after else "modified"
+                changes.append(f"{Path(path).relative_to(root)} ({kind})")
+        raise ValueError("受保护的共享文件、其他角色产物或活动 feature 指针被改动；"
+                         "未记录成功，请审阅实际变更：" + "; ".join(changes))
     if state["task_states_before"] is not None:
         state["remaining_tasks"] = check_implementation_tasks(feature, args.role, set(args.tasks), state["task_states_before"])
 

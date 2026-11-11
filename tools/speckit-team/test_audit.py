@@ -48,6 +48,15 @@ class WorkspaceAuditTests(unittest.TestCase):
         directory.mkdir(parents=True, exist_ok=True)
         self.git("init", "-q", directory=directory)
 
+    def commit_fixture(self, content, directory=None):
+        directory = directory or self.root
+        (directory / "fixture.txt").write_text(content, encoding="utf-8")
+        self.git("add", "fixture.txt", directory=directory)
+        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                 "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgSign=false",
+                 "commit", "-qm", "audit fixture", directory=directory)
+        return self.git("rev-parse", "HEAD", directory=directory).strip()
+
     def test_actual_existing_dirty_and_untracked_contents_are_the_baseline(self):
         self.write("src/service.py", "existing user edits\n")
         self.write("notes/untracked.md", "existing personal note\n")
@@ -160,7 +169,6 @@ class WorkspaceAuditTests(unittest.TestCase):
         found = {(item["path"], item["kind"]) for item in self.changes(before)}
         self.assertIn((".git/config", "modified"), found)
         self.assertIn((".git/hooks/pre-commit", "added"), found)
-        self.assertIn((".git/refs/tags/review-tag", "added"), found)
         self.assertIn((".git", "git_changed"), found)
 
     @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
@@ -353,6 +361,443 @@ class WorkspaceAuditTests(unittest.TestCase):
 
         with patch.object(audit.os, "scandir", side_effect=mutate), self.assertRaisesRegex(ValueError, "发生变化"):
             self.snapshot()
+
+    def test_metadata_exclusion_is_exact_and_does_not_follow_links(self):
+        metadata = self.write(".DS_Store")
+        self.assertTrue(audit.is_ignored_metadata(metadata))
+        self.assertFalse(audit.is_ignored_metadata(self.write(".DS_Store.backup")))
+        self.assertFalse(audit.is_ignored_metadata(self.root / "missing/.DS_Store"))
+        metadata.unlink()
+        metadata.mkdir()
+        self.assertFalse(audit.is_ignored_metadata(metadata))
+        metadata.rmdir()
+        metadata.symlink_to(self.write("ordinary.txt"))
+        self.assertFalse(audit.is_ignored_metadata(metadata))
+
+    def test_regular_metadata_create_modify_delete_do_not_hide_other_dotfiles(self):
+        metadata = self.write(".DS_Store", "finder before\n")
+        nested = self.write("nested/.DS_Store", "nested finder before\n")
+        self.write(".specify/rule.md")
+        self.write(".DS_Store.backup")
+        before = self.snapshot()
+        self.assertNotIn(".DS_Store", before["entries"])
+        self.assertNotIn("nested/.DS_Store", before["entries"])
+        metadata.write_text("finder after\n")
+        nested.unlink()
+        self.write(".specify/.DS_Store")
+        self.assertEqual(self.changes(before), [])
+        self.write(".specify/rule.md", "changed governance\n")
+        self.write(".DS_Store.backup", "changed ordinary hidden file\n")
+        found = {(item["path"], item["kind"]) for item in self.changes(before)}
+        self.assertEqual(found, {(".specify/rule.md", "modified"), (".DS_Store.backup", "modified")})
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_tracked_metadata_worktree_is_ignored_but_index_changes_are_protected(self):
+        self.init_git()
+        for relative in (".DS_Store", "node_modules/package/.DS_Store"):
+            self.write(relative, "indexed finder data\n")
+        self.git("add", "-f", ".DS_Store", "node_modules/package/.DS_Store")
+        before = self.snapshot()
+        self.assertNotIn(".DS_Store", before["entries"])
+        self.assertNotIn("node_modules/package/.DS_Store", before["entries"])
+        self.write(".DS_Store", "updated finder data\n")
+        (self.root / "node_modules/package/.DS_Store").unlink()
+        self.assertEqual(self.changes(before), [])
+        self.git("add", "-f", ".DS_Store")
+        self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(before))
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_finder_metadata_inside_git_does_not_hide_real_git_metadata_changes(self):
+        self.init_git()
+        self.write(".git/.DS_Store")
+        self.write(".git/hooks/.DS_Store")
+        before = self.snapshot()
+        self.write(".git/.DS_Store", "updated finder data\n")
+        (self.root / ".git/hooks/.DS_Store").unlink()
+        self.write(".git/refs/.DS_Store")
+        self.assertEqual(self.changes(before), [])
+        self.git("config", "core.filemode", "false")
+        self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(before))
+
+    def test_same_named_directory_link_and_file_type_changes_remain_protected(self):
+        metadata = self.write(".DS_Store")
+        before = self.snapshot()
+        metadata.unlink()
+        metadata.symlink_to("missing-target")
+        self.assertEqual(self.changes(before), [{"path": ".DS_Store", "kind": "added"}])
+        linked = self.snapshot()
+        metadata.unlink()
+        metadata.write_text("finder data\n")
+        self.assertEqual(self.changes(linked), [{"path": ".DS_Store", "kind": "deleted"}])
+        metadata.unlink()
+        metadata.mkdir()
+        self.write(".DS_Store/source.py")
+        directory = self.snapshot()
+        self.write(".DS_Store/source.py", "changed source\n")
+        self.assertEqual(self.changes(directory), [{"path": ".DS_Store/source.py", "kind": "modified"}])
+        metadata.chmod(0o700)
+        self.assertIn({"path": ".DS_Store", "kind": "mode_changed"}, self.changes(directory))
+
+    def test_metadata_creation_and_deletion_during_scan_are_tolerated(self):
+        self.write("source.py")
+        original = os.scandir
+        for operation in ("create", "delete"):
+            with self.subTest(operation=operation):
+                before = self.snapshot()
+                changed = False
+
+                def mutate(descriptor):
+                    nonlocal changed
+                    iterator = original(descriptor)
+                    if not changed:
+                        changed = True
+                        if operation == "create":
+                            self.write(".DS_Store")
+                        else:
+                            (self.root / ".DS_Store").unlink()
+                    return iterator
+
+                with patch.object(audit.os, "scandir", side_effect=mutate):
+                    after = self.snapshot()
+                self.assertEqual(audit.compare(before, after), [])
+
+    def test_metadata_churn_does_not_hide_source_addition_or_symlink_during_scan(self):
+        metadata = self.write(".DS_Store")
+        self.write("source.py")
+        original = os.scandir
+        for operation in ("add_source", "replace_metadata_with_link"):
+            with self.subTest(operation=operation):
+                changed = False
+
+                def mutate(descriptor):
+                    nonlocal changed
+                    iterator = original(descriptor)
+                    if not changed:
+                        changed = True
+                        metadata.unlink()
+                        if operation == "add_source":
+                            metadata.write_text("new finder data\n")
+                            self.write("new-source.py")
+                        else:
+                            metadata.symlink_to("missing-target")
+                    return iterator
+
+                with patch.object(audit.os, "scandir", side_effect=mutate), self.assertRaisesRegex(ValueError, "发生变化"):
+                    self.snapshot()
+
+    def test_metadata_churn_after_earlier_directory_scan_is_tolerated(self):
+        metadata = self.write("a/.DS_Store")
+        self.write("a/source.py")
+        self.write("z-source.py")
+        before = self.snapshot()
+        original = audit._capture
+
+        def mutate(parent_fd, name, info, relative):
+            if relative == "z-source.py":
+                metadata.unlink()
+                self.write(".DS_Store")
+            return original(parent_fd, name, info, relative)
+
+        with patch.object(audit, "_capture", side_effect=mutate):
+            after = self.snapshot()
+        self.assertEqual(audit.compare(before, after), [])
+
+    def test_metadata_disappearing_before_type_check_fails_closed(self):
+        metadata = self.root / ".DS_Store"
+        original = os.listdir
+        for kind in ("file", "directory", "symlink"):
+            with self.subTest(kind=kind):
+                if kind == "file":
+                    metadata.write_text("finder data\n")
+                elif kind == "directory":
+                    metadata.mkdir()
+                else:
+                    metadata.symlink_to("missing-target")
+                changed = False
+
+                def remove_before_type_check(descriptor):
+                    nonlocal changed
+                    names = original(descriptor)
+                    if not changed and ".DS_Store" in names:
+                        changed = True
+                        if kind == "directory":
+                            metadata.rmdir()
+                        else:
+                            metadata.unlink()
+                    return names
+
+                with patch.object(audit.os, "listdir", side_effect=remove_before_type_check):
+                    with self.assertRaisesRegex(ValueError, "无法完整读取工作区审计路径"):
+                        self.snapshot()
+                self.assertTrue(changed)
+
+    def test_only_regular_idea_workspace_files_are_ignored(self):
+        metadata_paths = (".idea/workspace.xml", "nested/.idea/workspace.xml")
+        protected_paths = (".idea/misc.xml", ".idea/workspace.xml.backup", "workspace.xml",
+                           "other/workspace.xml", ".idea/nested/workspace.xml")
+        for relative in (*metadata_paths, *protected_paths):
+            self.write(relative)
+        before = self.snapshot()
+        for relative in metadata_paths:
+            self.assertTrue(audit.is_ignored_metadata(self.root / relative))
+            self.assertNotIn(relative, before["entries"])
+        self.write(metadata_paths[0], "changed IDE layout\n")
+        (self.root / metadata_paths[1]).unlink()
+        self.assertEqual(self.changes(before), [])
+        self.write(metadata_paths[1], "recreated IDE layout\n")
+        self.assertEqual(self.changes(before), [])
+        for relative in protected_paths:
+            self.assertFalse(audit.is_ignored_metadata(self.root / relative))
+            self.write(relative, "protected project data changed\n")
+        self.assertEqual({(item["path"], item["kind"]) for item in self.changes(before)},
+                         {(relative, "modified") for relative in protected_paths})
+
+    def test_idea_workspace_directories_links_and_parent_mode_are_protected(self):
+        metadata = self.write(".idea/workspace.xml")
+        before = self.snapshot()
+        metadata.unlink()
+        metadata.symlink_to("missing-target")
+        self.assertFalse(audit.is_ignored_metadata(metadata))
+        self.assertEqual(self.changes(before), [{"path": ".idea/workspace.xml", "kind": "added"}])
+        linked = self.snapshot()
+        metadata.unlink()
+        metadata.write_text("IDE layout\n")
+        self.assertEqual(self.changes(linked), [{"path": ".idea/workspace.xml", "kind": "deleted"}])
+        metadata.unlink()
+        metadata.mkdir()
+        self.assertFalse(audit.is_ignored_metadata(metadata))
+        self.write(".idea/workspace.xml/source.py")
+        directory = self.snapshot()
+        self.write(".idea/workspace.xml/source.py", "changed source\n")
+        self.assertEqual(self.changes(directory),
+                         [{"path": ".idea/workspace.xml/source.py", "kind": "modified"}])
+        (self.root / ".idea").chmod(0o700)
+        self.assertIn({"path": ".idea", "kind": "mode_changed"}, self.changes(directory))
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_tracked_idea_workspace_worktree_is_ignored_but_index_stays_protected(self):
+        self.init_git()
+        self.write(".idea/workspace.xml", "indexed IDE layout\n")
+        self.git("add", "-f", ".idea/workspace.xml")
+        before = self.snapshot()
+        self.assertNotIn(".idea/workspace.xml", before["entries"])
+        self.write(".idea/workspace.xml", "updated IDE layout\n")
+        self.assertEqual(self.changes(before), [])
+        (self.root / ".idea/workspace.xml").unlink()
+        self.assertEqual(self.changes(before), [])
+        self.write(".idea/workspace.xml", "staged IDE layout\n")
+        self.git("add", "-f", ".idea/workspace.xml")
+        self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(before))
+
+    @unittest.skipUnless(GIT, "Git executable required for temporary local repositories")
+    def test_real_fetch_and_remote_ref_pruning_do_not_change_audit_semantics(self):
+        with tempfile.TemporaryDirectory(prefix="speckit-audit-remote-") as temporary:
+            remote = Path(temporary).resolve()
+            self.init_git(remote)
+            self.git("symbolic-ref", "HEAD", "refs/heads/main", directory=remote)
+            first = self.commit_fixture("first remote commit\n", directory=remote)
+            self.git("branch", "obsolete", first, directory=remote)
+            self.init_git()
+            self.git("remote", "add", "origin", str(remote))
+            self.git("-c", "gc.auto=0", "fetch", "--no-tags", "origin")
+            self.git("checkout", "-q", "-b", "local", "origin/main")
+            before = self.snapshot()
+            second = self.commit_fixture("second remote commit\n", directory=remote)
+            self.git("branch", "-D", "obsolete", directory=remote)
+            self.git("branch", "new-remote", second, directory=remote)
+            self.git("-c", "gc.auto=0", "fetch", "--no-tags", "--prune", "origin")
+            self.assertNotEqual(first, second)
+            self.assertEqual(self.git("rev-parse", "HEAD").strip(), first)
+            self.assertEqual(self.git("rev-parse", "refs/remotes/origin/main").strip(), second)
+            self.assertEqual(self.git("rev-parse", "refs/remotes/origin/new-remote").strip(), second)
+            self.assertEqual(self.git("for-each-ref", "refs/remotes/origin/obsolete").strip(), "")
+            self.assertIn(second, (self.root / ".git/FETCH_HEAD").read_text())
+            self.assertEqual(self.changes(before), [])
+            self.git("pack-refs", "--all", "--prune")
+            self.assertTrue((self.root / ".git/packed-refs").is_file())
+            self.assertEqual(self.changes(before), [])
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_ref_packing_is_ignored_but_each_nonremote_namespace_stays_protected(self):
+        self.init_git()
+        first = self.commit_fixture("first local commit\n")
+        second = self.commit_fixture("second local commit\n")
+        references = ("refs/heads/kept", "refs/tags/kept", "refs/notes/kept", "refs/custom/kept")
+        for reference in references:
+            self.git("update-ref", reference, first)
+        before = self.snapshot()
+        self.git("pack-refs", "--all", "--prune")
+        self.assertTrue((self.root / ".git/packed-refs").is_file())
+        self.assertEqual(self.changes(before), [])
+        for reference in references:
+            with self.subTest(reference=reference):
+                unchanged = self.snapshot()
+                self.git("update-ref", reference, second)
+                self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(unchanged))
+                changed = self.snapshot()
+                self.git("update-ref", "-d", reference)
+                self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(changed))
+                deleted = self.snapshot()
+                self.git("update-ref", reference, first)
+                self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(deleted))
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_nonremote_symbolic_ref_target_change_is_protected_even_at_same_commit(self):
+        self.init_git()
+        commit = self.commit_fixture("local commit\n")
+        self.git("update-ref", "refs/heads/target-a", commit)
+        self.git("update-ref", "refs/heads/target-b", commit)
+        self.git("symbolic-ref", "refs/custom/alias", "refs/heads/target-a")
+        before = self.snapshot()
+        self.git("symbolic-ref", "refs/custom/alias", "refs/heads/target-b")
+        self.assertEqual(self.git("rev-parse", "refs/custom/alias").strip(), commit)
+        self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(before))
+
+    @unittest.skipUnless(GIT, "Git executable required for temporary local worktrees")
+    def test_external_worktree_common_remote_updates_and_repacking_are_ignored(self):
+        with tempfile.TemporaryDirectory(prefix="speckit-audit-common-") as common_temp:
+            with tempfile.TemporaryDirectory(prefix="speckit-audit-remote-") as remote_temp:
+                common, remote = Path(common_temp).resolve(), Path(remote_temp).resolve()
+                self.init_git(remote)
+                self.git("symbolic-ref", "HEAD", "refs/heads/main", directory=remote)
+                first = self.commit_fixture("first remote commit\n", directory=remote)
+                self.init_git(common)
+                self.git("remote", "add", "origin", str(remote), directory=common)
+                self.git("-c", "gc.auto=0", "fetch", "--no-tags", "origin", directory=common)
+                self.git("checkout", "-q", "-b", "local", "origin/main", directory=common)
+                self.git("branch", "shared", first, directory=common)
+                self.git("worktree", "add", "--detach", str(self.root), "HEAD", directory=common)
+                before = self.snapshot()
+                second = self.commit_fixture("second remote commit\n", directory=remote)
+                self.git("-c", "gc.auto=0", "fetch", "--no-tags", "origin")
+                self.assertEqual(self.git("rev-parse", "refs/remotes/origin/main").strip(), second)
+                self.assertEqual(self.git("rev-parse", "HEAD").strip(), first)
+                self.assertEqual(self.changes(before), [])
+                self.git("pack-refs", "--all", "--prune", directory=common)
+                self.assertTrue((common / ".git/packed-refs").is_file())
+                self.assertEqual(self.changes(before), [])
+                self.git("update-ref", "refs/heads/shared", second, directory=common)
+                self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(before))
+
+    def test_idea_workspace_churn_during_directory_scan_is_tolerated(self):
+        workspace = self.write(".idea/workspace.xml")
+        self.write(".idea/misc.xml")
+        directory_info = workspace.parent.stat()
+        original = os.scandir
+        for operation in ("delete", "create"):
+            with self.subTest(operation=operation):
+                before = self.snapshot()
+                changed = False
+
+                def mutate(descriptor):
+                    nonlocal changed
+                    iterator = original(descriptor)
+                    info = os.fstat(descriptor)
+                    if not changed and (info.st_dev, info.st_ino) == (directory_info.st_dev, directory_info.st_ino):
+                        changed = True
+                        if operation == "delete":
+                            workspace.unlink()
+                        else:
+                            workspace.write_text("recreated IDE layout\n")
+                    return iterator
+
+                with patch.object(audit.os, "scandir", side_effect=mutate):
+                    after = self.snapshot()
+                self.assertTrue(changed)
+                self.assertEqual(audit.compare(before, after), [])
+
+    def test_git_runtime_names_outside_git_do_not_exclude_source(self):
+        protected_paths = ("FETCH_HEAD", "packed-refs", "refs/remotes/source.py")
+        for relative in protected_paths:
+            self.write(relative)
+        before = self.snapshot()
+        for relative in protected_paths:
+            self.write(relative, "changed source\n")
+        self.assertEqual({(item["path"], item["kind"]) for item in self.changes(before)},
+                         {(relative, "modified") for relative in protected_paths})
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_dangling_nonremote_symbolic_ref_add_change_and_delete_are_protected(self):
+        self.init_git()
+        before = self.snapshot()
+        self.git("symbolic-ref", "refs/heads/alias", "refs/heads/missing-one")
+        self.assertEqual(self.git("for-each-ref").strip(), "")
+        self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(before))
+        added = self.snapshot()
+        self.git("symbolic-ref", "refs/heads/alias", "refs/heads/missing-two")
+        self.assertEqual(self.git("for-each-ref").strip(), "")
+        self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(added))
+        changed = self.snapshot()
+        self.git("symbolic-ref", "--delete", "refs/heads/alias")
+        self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(changed))
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_invalid_ref_parent_contents_and_children_remain_protected(self):
+        self.init_git()
+        parents = (".git/refs/heads/.hidden", ".git/refs/heads/dir.lock",
+                   ".git/refs/remotes/origin/.hidden", ".git/refs/remotes/origin/dir.lock")
+        for parent in parents:
+            with self.subTest(parent=parent):
+                relative = f"{parent}/probe"
+                self.write(relative, "unrecognized ref data\n")
+                before = self.snapshot()
+                self.write(relative, "changed unrecognized ref data\n")
+                self.assertIn({"path": relative, "kind": "modified"}, self.changes(before))
+                unchanged = self.snapshot()
+                added_relative = f"{parent}/new-probe"
+                self.write(added_relative, "new unrecognized ref data\n")
+                self.assertIn({"path": added_relative, "kind": "added"}, self.changes(unchanged))
+                added = self.snapshot()
+                (self.root / added_relative).unlink()
+                self.assertIn({"path": added_relative, "kind": "deleted"}, self.changes(added))
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_remote_lock_files_under_invalid_ref_parents_remain_protected(self):
+        self.init_git()
+        for parent in (".hidden", "dir.lock"):
+            with self.subTest(parent=parent):
+                relative = f".git/refs/remotes/origin/{parent}/probe.lock"
+                path = self.write(relative, "unrecognized lock data\n")
+                self.assertFalse(audit.is_ignored_metadata(path))
+                before = self.snapshot()
+                self.assertIn(relative, before["entries"])
+                path.write_text("changed unrecognized lock data\n")
+                self.assertIn({"path": relative, "kind": "modified"}, self.changes(before))
+                changed = self.snapshot()
+                path.unlink()
+                self.assertIn({"path": relative, "kind": "deleted"}, self.changes(changed))
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_only_fetch_pack_and_valid_remote_ref_locks_are_ignored(self):
+        self.init_git()
+        allowed = (".git/FETCH_HEAD.lock", ".git/packed-refs.lock", ".git/refs/remotes/origin/main.lock")
+        for relative in allowed:
+            self.write(relative, "runtime lock\n")
+            self.assertTrue(audit.is_ignored_metadata(self.root / relative))
+        before = self.snapshot()
+        for relative in allowed:
+            self.assertNotIn(relative, before["entries"])
+            self.write(relative, "changed runtime lock\n")
+        self.assertEqual(self.changes(before), [])
+        for relative in allowed:
+            (self.root / relative).unlink()
+        self.assertEqual(self.changes(before), [])
+        for relative in allowed:
+            self.write(relative, "recreated runtime lock\n")
+        self.assertEqual(self.changes(before), [])
+        protected = (".git/index.lock", ".git/config.lock", ".git/refs/heads/local.lock")
+        for relative in protected:
+            with self.subTest(relative=relative):
+                absent = self.snapshot()
+                path = self.write(relative, "protected lock\n")
+                self.assertFalse(audit.is_ignored_metadata(path))
+                self.assertIn({"path": relative, "kind": "added"}, self.changes(absent))
+                added = self.snapshot()
+                path.write_text("changed protected lock\n")
+                self.assertIn({"path": relative, "kind": "modified"}, self.changes(added))
+                changed = self.snapshot()
+                path.unlink()
+                self.assertIn({"path": relative, "kind": "deleted"}, self.changes(changed))
 
 
 if __name__ == "__main__":
