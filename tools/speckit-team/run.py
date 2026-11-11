@@ -832,9 +832,9 @@ def accepted_fingerprint(feature):
         receipt.get("status") != "accepted"
         or not isinstance(reviewers, dict)
         or not all(isinstance(reviewers.get(r), str) and reviewers[r].strip()
-                   for r in gates.development_roles(gate_config(feature)))
+                   for r in gates.contract_confirmation_roles(gate_config(feature)))
     ):
-        raise ValueError("接口尚未由适用研发角色确认，请使用 accept-contracts 记录实际评审")
+        raise ValueError("接口尚未由指定契约确认角色确认，请使用 accept-contracts 记录实际评审")
     if receipt.get("files") != current:
         # Historical receipts have only byte hashes, not their old source text.
         # Preserve that identity while the original bytes still match; never
@@ -1064,7 +1064,7 @@ def parse_reviewers(values, required_roles=("frontend", "backend")):
             raise ValueError("评审人格式为 frontend=姓名、backend=姓名；每角色一项")
         reviewers[role] = name.strip()
     if not all(reviewers.get(role) for role in required_roles):
-        raise ValueError("接口确认必须提供实际适用研发角色的评审人：" + ", ".join(required_roles))
+        raise ValueError("接口确认必须提供实际指定契约确认角色的评审人：" + ", ".join(required_roles))
     return reviewers
 
 
@@ -1196,6 +1196,8 @@ def main():
     parser.add_argument("--qa", choices=("required", "not_applicable"))
     parser.add_argument("--dev-roles", nargs="+", choices=("frontend", "backend"),
                         help="仅 configure-gates：选择本需求参与的研发角色，未指定时保留原配置")
+    parser.add_argument("--contract-confirmation-roles", nargs="+", choices=("frontend", "backend"),
+                        help="仅 configure-gates：单独指定契约确认角色，不改变参与研发角色；旧配置默认全部研发角色")
     parser.add_argument("--reason", default="")
     parser.add_argument("--alternative", default="")
     parser.add_argument("--contracts", choices=("required", "not_applicable"),
@@ -1221,10 +1223,12 @@ def main():
         if args.reviewer and args.stage != "accept-contracts":
             raise ValueError("只有 accept-contracts 接受评审人参数")
         if args.stage == "configure-gates":
-            if not args.qa and not args.contracts and args.dev_roles is None:
-                raise ValueError("configure-gates 必须显式指定 --qa、--contracts 或 --dev-roles")
+            if not args.qa and not args.contracts and args.dev_roles is None and args.contract_confirmation_roles is None:
+                raise ValueError("configure-gates 必须显式指定 --qa、--contracts、--dev-roles 或 --contract-confirmation-roles")
             if args.dev_roles is not None and len(set(args.dev_roles)) != len(args.dev_roles):
                 raise ValueError("--dev-roles 不接受重复研发角色")
+            if args.contract_confirmation_roles is not None and len(set(args.contract_confirmation_roles)) != len(args.contract_confirmation_roles):
+                raise ValueError("--contract-confirmation-roles 不接受重复确认角色")
             if args.contracts == "not_applicable" and (not args.contracts_reason.strip() or not args.contracts_alternative.strip()):
                 raise ValueError("契约不适用必须提供 --contracts-reason 和 --contracts-alternative")
             if args.contracts != "not_applicable" and (args.contracts_reason or args.contracts_alternative):
@@ -1233,9 +1237,9 @@ def main():
                 raise ValueError("QA 不适用必须提供 --reason 和 --alternative")
             if args.qa == "required" and (args.reason or args.alternative):
                 raise ValueError("QA required 不接受不适用理由或替代检查")
-        elif args.qa or args.reason or args.alternative or args.contracts or args.contracts_reason or args.contracts_alternative or args.dev_roles is not None:
-            raise ValueError("只有 configure-gates 接受 QA/契约适用性及研发角色参数")
-        reviewers = parse_reviewers(args.reviewer, gates.development_roles(gate_config(feature))) if args.stage == "accept-contracts" else {}
+        elif args.qa or args.reason or args.alternative or args.contracts or args.contracts_reason or args.contracts_alternative or args.dev_roles is not None or args.contract_confirmation_roles is not None:
+            raise ValueError("只有 configure-gates 接受 QA/契约适用性、研发角色及契约确认角色参数")
+        reviewers = parse_reviewers(args.reviewer, gates.contract_confirmation_roles(gate_config(feature))) if args.stage == "accept-contracts" else {}
         mode = gate_config(feature)["mode"] if args.stage != "configure-gates" else "strict"
         context = review_context(feature, args.role) if args.stage == "review" and mode == "strict" else None
         coordination = coordination_path(feature, required=False)
@@ -1261,7 +1265,9 @@ def main():
                               "发现实际接口或跨边界协议变化时，先反馈并恢复契约 required，再继续依赖工作。")
         if mode == "strict":
             asset_context += ("\n本需求适用研发角色：" + ", ".join(gates.development_roles(gate_config(feature)))
-                              + "。仅这些角色参与研发评审和契约实际确认；未参与角色的既有资料保留。"
+                              + "。这些角色参与研发评审；未参与角色的既有资料保留。"
+                              + "契约确认角色：" + ", ".join(gates.contract_confirmation_roles(gate_config(feature)))
+                              + "。确认角色独立配置，不改变研发范围、任务依赖或角色评审要求。"
                               "研发角色各自完整评审通过即可推进本角色，不要求额外 team review；"
                               "实际跨角色任务依赖继续校验。既有团队发现的问题须由当前角色复核处理。"
                               "QA 适用性保持独立，QA plan/tasks/角色评审可以在研发开始编码后补齐，"
@@ -1300,7 +1306,7 @@ def main():
         if args.stage == "accept-contracts":
             print(f"将记录接口确认：{reviewers}")
         elif args.stage == "configure-gates":
-            print(f"将启用严格门禁，QA={args.qa or '保留当前配置'}，契约={args.contracts or '保留当前配置'}，研发角色={args.dev_roles or '保留当前配置'}；未修改旧产物。")
+            print(f"将启用严格门禁，QA={args.qa or '保留当前配置'}，契约={args.contracts or '保留当前配置'}，研发角色={args.dev_roles or '保留当前配置'}，契约确认角色={args.contract_confirmation_roles or '保留当前配置'}；未修改旧产物。")
         elif args.executor == "qoder":
             print("实际执行时由入口生成完整阶段指令，当前 Qoder 会话执行后通过 --finish 校验；不启动 Codex 或 specify workflow。")
         else:
@@ -1325,7 +1331,8 @@ def main():
             if args.stage == "configure-gates":
                 gates.configure_gates(root, feature, args.qa, args.reason, args.alternative,
                                       contracts=args.contracts, contracts_reason=args.contracts_reason,
-                                      contracts_alternative=args.contracts_alternative, dev_roles=args.dev_roles)
+                                      contracts_alternative=args.contracts_alternative, dev_roles=args.dev_roles,
+                                      contract_confirmation_roles=args.contract_confirmation_roles)
                 print("已登记严格门禁与适用性；契约 required 时须实际确认，后续角色方案及评审绑定当前配置。")
                 return 0
             if gate_config(feature)["mode"] != mode or feature_template_identity(feature, args.stage, args.role) != identity:

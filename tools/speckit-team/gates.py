@@ -118,14 +118,18 @@ def _validate_config(config):
                 _text(qa[key], f"qa.{key}")
     if "contracts" in config:
         contracts = config["contracts"]
-        _keys(contracts, ("status",), ("reason", "alternative"))
+        _keys(contracts, ("status",), ("reason", "alternative", "confirmation_roles"))
         if contracts["status"] not in ("required", "not_applicable"):
             raise ValueError("契约适用性必须为 required/not_applicable")
         if contracts["status"] == "not_applicable":
             _text(contracts.get("reason"), "contracts.reason")
             _text(contracts.get("alternative"), "contracts.alternative")
-        elif set(contracts) != {"status"}:
+        elif set(contracts) - {"status", "confirmation_roles"}:
             raise ValueError("契约 required 不接受不适用理由或替代检查")
+        if "confirmation_roles" in contracts:
+            roles = _texts(contracts["confirmation_roles"], "contracts.confirmation_roles", True)
+            if not set(roles).issubset(development_roles(config)):
+                raise ValueError("契约确认角色必须是本需求参与的 frontend/backend 研发角色")
     return config
 
 
@@ -155,7 +159,8 @@ def gate_config(root, feature):
 
 
 def configure_gates(root, feature, qa=None, reason="", alternative="", *, contracts=None,
-                    contracts_reason="", contracts_alternative="", dev_roles=None):
+                    contracts_reason="", contracts_alternative="", dev_roles=None,
+                    contract_confirmation_roles=None):
     feature = Path(feature)
     safe_path(root, feature)
     previous = gate_config(root, feature)
@@ -172,13 +177,19 @@ def configure_gates(root, feature, qa=None, reason="", alternative="", *, contra
     if "contracts" in previous:
         config["contracts"] = dict(previous["contracts"])
     if contracts is not None:
+        confirmation_roles = config.get("contracts", {}).get("confirmation_roles")
         config["contracts"] = {"status": contracts}
+        if confirmation_roles is not None:
+            config["contracts"]["confirmation_roles"] = list(confirmation_roles)
         if contracts == "not_applicable":
             config["contracts"].update({"reason": contracts_reason, "alternative": contracts_alternative})
         elif contracts_reason or contracts_alternative:
             raise ValueError("契约 required 不接受不适用理由或替代检查")
     elif contracts_reason or contracts_alternative:
         raise ValueError("契约不适用理由须同时指定 --contracts not_applicable")
+    if contract_confirmation_roles is not None:
+        _texts(contract_confirmation_roles, "contracts.confirmation_roles", True)
+        config.setdefault("contracts", {"status": "required"})["confirmation_roles"] = list(contract_confirmation_roles)
     if qa == "not_applicable":
         config["qa"].update({"reason": reason, "alternative": alternative})
     elif reason or alternative:
@@ -774,6 +785,11 @@ def development_roles(config):
     """Keep existing configurations on both development roles until explicitly scoped."""
     selected = config.get("development_roles", ["frontend", "backend"])
     return [role for role in ("frontend", "backend") if role in selected]
+
+
+def contract_confirmation_roles(config):
+    """Default to participating developers; explicit confirmation does not remove a developer."""
+    return list(config.get("contracts", {}).get("confirmation_roles", development_roles(config)))
 
 
 def review_roles(config, role):

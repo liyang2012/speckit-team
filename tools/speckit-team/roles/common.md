@@ -14,7 +14,7 @@
 
 1. 产品准备 PRD，产研测共同确定共享 spec.md。
 2. 契约 required 时，contracts 阶段只准备入口指定的共享协作说明（新需求根 coordination.md；旧需求兼容根 plan.md）与共享 contracts/ 草案，必须有 README 入口；HTTP 适用时生成 openapi.yaml，按实际需求与源码证据设计，不原样复制模板的虚构接口。无 HTTP 时明确维护 http-not-applicable.json（schema_version=1.0、真实 reason、非空 alternative_contracts），引用 contracts 内真实非空的协议/协作约定文档，不能引用 README、approval、gates 或声明自身充当。两种文件二选一；混合协议保留 OpenAPI 并另建非 HTTP 文档。HTTP 不适用与 QA 不适用分别判断。
-3. 契约 required 时，适用研发角色实际审阅后，通过 accept-contracts 记录对应实际评审人及当前输入指纹。AI 不代替人员作出接口确认；仅在已有实际确认及有效登记授权内通过入口记录，不编造评审人或手写 contracts/approval.json。
+3. 契约 required 时，指定确认角色实际审阅后，通过 accept-contracts 记录对应实际评审人及当前输入指纹。AI 不代替人员作出接口确认；仅在已有实际确认及有效登记授权内通过入口记录，不编造评审人或手写 contracts/approval.json。确认角色默认全部适用研发角色；用户可显式配置 contracts.confirmation_roles 为参与研发角色的非空子集，不改变研发范围、任务依赖或角色评审要求。
 4. 按显式 development_roles，单端、双端均由各研发角色完成本角色 plan → tasks → review 后，进入本角色编码、代码审查及适用 mock 自测；不额外强制 team review。各角色评审完整核对共享需求、契约、治理、清单、任务依赖、交付责任及提测映射，不缩减必查项。QA 的 plan/tasks/review 可并行准备或后补，不成为研发编码的统一前置；单独新增或更新未被依赖的 QA 材料不使适用研发评审失效。显式 QA 前置依赖仍必须存在、经过依赖检查并在实施前完成。AI 评审无阻塞时由入口放行，接口确认及风险接受仍由实际人员记录。
 5. 研发通过 handoff 准备或核对提测记录。只有实际版本已部署、配置与入口可用且证据完整时，才能记录提测完成；handoff 不自动部署。
 6. QA 在开始 qa implement 或 report 前完成自己的 plan/tasks/review，并具有有效的研发评审（适用研发角色各自的当前评审）；实际环境测试另核对版本、提测和授权准入条件。随后执行已分配且已授权的测试任务；记录缺陷、复测和必要回归，用 report 汇总质量结论。

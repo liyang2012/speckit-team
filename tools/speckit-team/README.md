@@ -1,6 +1,6 @@
 # Spec Kit Team 扩展
 
-扩展 ID 为 **team**，版本 **0.5.1**。要求 **POSIX、Python >=3.10** 及 requirements.txt 中的依赖。安装使用 **Spec Kit >=1.2.2**；Codex 执行器需要 Spec Kit 和 Codex CLI，Qoder 当前会话执行不依赖这两个命令。当前兼容验证针对 Spec Kit 1.2.3；Qoder 的实际模型内容质量另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
+扩展 ID 为 **team**，版本 **0.6.0**。要求 **POSIX、Python >=3.10** 及 requirements.txt 中的依赖。安装使用 **Spec Kit >=1.2.2**；Codex 执行器需要 Spec Kit 和 Codex CLI，Qoder 当前会话执行不依赖这两个命令。当前兼容验证针对 Spec Kit 1.2.3；Qoder 的实际模型内容质量另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
 
 角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。扩展提供十一个 Codex / Qoder 阶段入口，均调用本项目安装副本的 `run.py`，Codex 保留原生 Spec Kit 工作流，两种执行器共用现有团队门禁及结果校验。源码仍位于 `tools/speckit-team/`，旧 CLI 保留。私有 `workflow.yml` 按路径执行，不另外注册 workflow，不覆盖核心命令或公共 plan/tasks 模板。
 
@@ -34,6 +34,12 @@ specify extension remove team
 ```
 
 卸载由原生管理器删除安装包和生成命令，不删除源码、业务 feature 或历史证据。`--keep-config` 仅保留顶层 `*-config.yml` / `*-config.local.yml`；默认卸载将此类配置备份到 `.specify/extensions/.backup/team/`。不在安装目录保存独立人工资料。项目维护同步只处理已安装的 team，不因源码保留而重新安装。
+
+## 0.6.0 独立配置契约确认角色
+
+- 契约确认角色默认仍是全部 `development_roles`；用户明确指定后，可用 `configure-gates FEATURE --contract-confirmation-roles backend --execute` 将 `contracts.confirmation_roles` 配置为参与研发角色的非空子集。
+- 该配置不裁剪研发范围，不免除前后端各自评审、实际任务依赖或 QA 要求。确认角色变化参与输入指纹，旧确认失效；仍须通过 `accept-contracts` 登记当前版本的实际确认人，不能由 AI 代签。
+- 不提供新参数时保留已有配置，修改 QA 或契约适用性也保留确认角色。旧配置无需迁移；删减研发角色时，若已有确认角色不再参与，须同时显式调整确认角色。
 
 ## 0.5.1 修复文件保护与 Git 审计误报
 
@@ -105,7 +111,7 @@ team 更新不覆盖项目的 `.qoder/skills/qa-*` 和 QA 模板；QA Kit 更新
 
 ## 协作顺序与交付边界
 
-**共享需求 → 适用研发角色共同设计并确认契约 → 适用研发角色 plan/tasks 与角色评审 → 研发实施、审查和 mock 自测 → 部署并提测 → QA 执行、复测和回归 → 测试报告 → 产品验收与发布决策。QA plan/tasks/review 可并行准备或在研发编码后补齐，开始 QA implement/report 前须就绪。**
+**共享需求 → 适用研发角色共同设计、指定确认角色确认契约 → 适用研发角色 plan/tasks 与角色评审 → 研发实施、审查和 mock 自测 → 部署并提测 → QA 执行、复测和回归 → 测试报告 → 产品验收与发布决策。QA plan/tasks/review 可并行准备或在研发编码后补齐，开始 QA implement/report 前须就绪。**
 
 | 角色 | 主责与主要产物 | 交付边界 |
 | --- | --- | --- |
@@ -314,7 +320,7 @@ QA 报告绑定实际版本、环境和测试批次，说明范围、实际执�
 | 各角色 `.team-baseline.json` | 记录共享输入、方案/任务对应关系及模板身份；不手改绕过检查 |
 | 提测和测试报告记录 | 将版本、批次与实际证据关联；具体位置及字段见教程 |
 
-接口指纹包含根 `spec.md`、入口选定的共享协作说明（新文件 `coordination.md`，兼容旧根 `plan.md`）和共享 `contracts/` 中除确认记录以外的文件，严格模式还包含研发角色、QA 与契约适用性配置。契约 not_applicable 时允许缺少共享协作说明和协议文件，但现有共享文件及适用性配置仍参与绑定。共享文件的路径和内容参与绑定，手工改名也需要重新确认及协调后续基线；新增、删除和实质内容变化使旧确认失效，有限格式归一化按 0.4.0 说明处理。日志与报告不要放进 `contracts/`。重新运行角色 plan 时，内容和相关基线不变则保留有效 tasks 关联；实质变化仍需协调 tasks。
+接口指纹包含根 `spec.md`、入口选定的共享协作说明（新文件 `coordination.md`，兼容旧根 `plan.md`）和共享 `contracts/` 中除确认记录以外的文件，严格模式还包含研发角色、QA 与契约适用性及契约确认角色配置。契约 not_applicable 时允许缺少共享协作说明和协议文件，但现有共享文件及适用性配置仍参与绑定。共享文件的路径和内容参与绑定，手工改名也需要重新确认及协调后续基线；新增、删除和实质内容变化使旧确认失效，有限格式归一化按 0.4.0 说明处理。日志与报告不要放进 `contracts/`。重新运行角色 plan 时，内容和相关基线不变则保留有效 tasks 关联；实质变化仍需协调 tasks。
 
 入口明确设置 `SPECIFY_INIT_DIR` 为工作区、`SPECIFY_FEATURE_DIRECTORY` 为当前角色执行目录、`SPECIFY_FEATURE_NO_PERSIST=1`，保护现有活动 feature 指针。它只协调本机入口运行，没有跨机器锁或文件权限隔离。失败后核对原生 `.specify/workflows/runs/` 状态与已写文件，再通过入口重跑阶段；当前未封装安全恢复上下文，不脱离入口直接 resume。
 

@@ -102,6 +102,70 @@ class RoleGateTests(StrictFixture):
         self.select_roles("backend")
         self.rejected("accept-contracts", extra=("--reviewer", "frontend=Someone else"))
 
+    def test_explicit_backend_confirmation_keeps_both_development_roles(self):
+        frontend = {path.relative_to(self.feature): path.read_bytes()
+                    for path in (self.feature / "frontend").rglob("*") if path.is_file()}
+        self.rejected("accept-contracts", extra=("--reviewer", "backend=Backend reviewer"))
+        code, dispatch, output = self.invoke("configure-gates", extra=("--contract-confirmation-roles", "backend"))
+        self.assertEqual(code, 0, output)
+        dispatch.assert_not_called()
+        config = runner.gate_config(self.feature)
+        self.assertEqual(runner.gates.development_roles(config), ["frontend", "backend"])
+        self.assertEqual(runner.gates.required_roles(config), ["frontend", "backend", "qa"])
+        self.assertEqual(runner.gates.contract_confirmation_roles(config), ["backend"])
+        self.assertEqual(runner.gates.review_roles(config, "team"), ["frontend", "backend"])
+        with self.assertRaises(ValueError):
+            runner.accepted_fingerprint(self.feature)
+        code, dispatch, output = self.invoke("accept-contracts", extra=("--reviewer", "backend=Backend reviewer"))
+        self.assertEqual(code, 0, output)
+        dispatch.assert_not_called()
+        self.assertEqual(runner.read_json(self.feature / runner.RECEIPT)["reviewers"], {"backend": "Backend reviewer"})
+        runner.accepted_fingerprint(self.feature)
+        runner.record_baseline(self.feature, "backend", "plan")
+        runner.record_baseline(self.feature, "backend", "tasks")
+        self.review("backend")
+        self.implement("backend")
+        for path, data in frontend.items():
+            self.assertEqual((self.feature / path).read_bytes(), data)
+
+    def test_confirmation_roles_preserved_across_other_configuration_changes(self):
+        self.invoke("configure-gates", extra=("--contract-confirmation-roles", "backend"))
+        for extra in (("--qa", "not_applicable", "--reason", "No QA work", "--alternative", "Isolated tests"),
+                      ("--contracts", "not_applicable", "--contracts-reason", "No protocol change", "--contracts-alternative", "Caller checks"),
+                      ("--contracts", "required")):
+            code, _, output = self.invoke("configure-gates", extra=extra)
+            self.assertEqual(code, 0, output)
+            self.assertEqual(runner.gates.contract_confirmation_roles(runner.gate_config(self.feature)), ["backend"])
+
+    def test_confirmation_roles_must_be_nonempty_unique_participating_developers(self):
+        self.select_roles("backend")
+        original = (self.feature / "contracts/gates.json").read_bytes()
+        for roles in ([], ["qa"], ["backend", "backend"], ["frontend"], "backend"):
+            with self.subTest(roles=roles), self.assertRaises(ValueError):
+                runner.gates.configure_gates(self.root, self.feature, contract_confirmation_roles=roles)
+            self.assertEqual((self.feature / "contracts/gates.json").read_bytes(), original)
+        self.rejected("configure-gates", extra=("--contract-confirmation-roles", "backend", "backend"))
+
+    def test_confirmation_configuration_is_not_an_acceptance_override(self):
+        self.invoke("configure-gates", extra=("--contract-confirmation-roles", "backend"))
+        self.rejected("accept-contracts", extra=("--reviewer", "frontend=Other reviewer"))
+        self.rejected("accept-contracts", extra=("--contract-confirmation-roles", "backend", "--reviewer", "backend=Reviewer"))
+        self.rejected("plan", "backend", extra=("--contract-confirmation-roles", "backend"))
+        code, _, output = self.invoke("accept-contracts", extra=("--reviewer", "backend=Reviewer"))
+        self.assertEqual(code, 0, output)
+        self.invoke("configure-gates", extra=("--contract-confirmation-roles", "frontend", "backend"))
+        with self.assertRaises(ValueError):
+            runner.accepted_fingerprint(self.feature)
+        self.rejected("accept-contracts", extra=("--reviewer", "backend=Reviewer"))
+
+    def test_confirmation_selection_cannot_silently_follow_a_developer_removal(self):
+        self.invoke("configure-gates", extra=("--contract-confirmation-roles", "frontend"))
+        original = (self.feature / "contracts/gates.json").read_bytes()
+        self.rejected("configure-gates", extra=("--dev-roles", "backend"))
+        self.assertEqual((self.feature / "contracts/gates.json").read_bytes(), original)
+        code, _, output = self.invoke("configure-gates", extra=("--dev-roles", "backend", "--contract-confirmation-roles", "backend"))
+        self.assertEqual(code, 0, output)
+
     def test_role_change_invalidates_previous_confirmation_and_reviews(self):
         self.approve_development()
         self.invoke("configure-gates", extra=("--dev-roles", "backend"))

@@ -7,7 +7,7 @@ scripts:
 
 # Configure team gates
 
-参数：FEATURE --dev-roles frontend backend（双端）、--dev-roles frontend（仅前端）或 --dev-roles backend（仅后端）；可与 --qa required 或 --qa not_applicable --reason 理由 --alternative 替代检查组合。研发角色按已明确的需求范围选择，未指定时保留原配置，旧配置默认双端；不得根据目录缺失裁剪角色，不删除已有人工资料。QA 不适用须用户明确选择；QA 仍 required 时允许 plan/tasks/review 后补。该阶段不调用 AI，只有 --execute 才保存配置。
+参数：FEATURE --dev-roles frontend backend（双端）、--dev-roles frontend（仅前端）或 --dev-roles backend（仅后端）；可与 --qa required 或 --qa not_applicable --reason 理由 --alternative 替代检查组合。研发角色按已明确的需求范围选择，未指定时保留原配置，旧配置默认双端；不得根据目录缺失裁剪角色，不删除已有人工资料。QA 不适用须用户明确选择；QA 仍 required 时允许 plan/tasks/review 后补。契约确认默认要求全部适用研发角色；用户明确选择时可通过 --contract-confirmation-roles backend（或 frontend、frontend backend）单独指定确认角色，必须是参与研发角色的非空子集，不改变研发范围、任务依赖或角色评审。修改确认角色会使旧确认失效，仍须当前版本实际确认人。该阶段不调用 AI，只有 --execute 才保存配置。
 
 ## 项目与输入
 
