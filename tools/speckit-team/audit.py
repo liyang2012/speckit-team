@@ -4,8 +4,9 @@ This is a final-state audit, not a sandbox or a record of every write event.
 Git ignore rules do not exclude source files. Only explicit cache directories
 are pruned, and tracked files inside those directories are still captured.
 Regular Finder/IDE personal metadata and fetch bookkeeping are ignored. Git
-references are compared logically, excluding remote-tracking refs; local refs,
-HEAD, index entries, configuration and unusual filesystem types stay protected.
+references are compared logically, excluding remote-tracking refs and tags;
+local branches, HEAD, index entries, configuration and unusual filesystem types
+stay protected.
 """
 
 from contextlib import contextmanager
@@ -74,7 +75,7 @@ def _metadata_candidate(path):
     return (path.name == ".DS_Store"
             or path.parts[-2:] == (".idea", "workspace.xml")
             or git in (("FETCH_HEAD",), ("FETCH_HEAD.lock",), ("packed-refs.lock",))
-            or (git[:2] == ("refs", "remotes") and path.name.endswith(".lock")
+            or (git[:2] in (("refs", "remotes"), ("refs", "tags")) and path.name.endswith(".lock")
                 and _ordinary_ref_path((*git[:-1], git[-1][:-5]))))
 
 
@@ -190,7 +191,8 @@ def _git_metadata(directory, names, references):
         if is_ignored_metadata(path, info):
             return
         covered_ref = relative in references and not references[relative][1]
-        derived_ref = (parts == ("packed-refs",) or parts[:2] == ("refs", "remotes") or covered_ref)
+        derived_ref = (parts == ("packed-refs",)
+                       or parts[:2] in (("refs", "remotes"), ("refs", "tags")) or covered_ref)
         if _ref_storage(path) and stat.S_ISREG(info.st_mode) and derived_ref:
             record = {"type": "file", "mode": stat.S_IMODE(info.st_mode)}
         else:
@@ -254,7 +256,7 @@ def _git_state(executable, directory, relative):
         if len(fields) != 3:
             raise ValueError(f"仓库引用格式无效：{relative}")
         name, object_id, target = fields
-        if not name.startswith(b"refs/remotes/"):
+        if not name.startswith((b"refs/remotes/", b"refs/tags/")):
             references[os.fsdecode(name)] = (object_id.decode("ascii"), os.fsdecode(target))
     state = {
         "head": read(["rev-parse", "--verify", "--quiet", "HEAD"], (0, 1)).decode("ascii").strip(),

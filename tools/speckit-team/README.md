@@ -1,6 +1,6 @@
 # Spec Kit Team 扩展
 
-扩展 ID 为 **team**，版本 **0.6.0**。要求 **POSIX、Python >=3.10** 及 requirements.txt 中的依赖。安装使用 **Spec Kit >=1.2.2**；Codex 执行器需要 Spec Kit 和 Codex CLI，Qoder 当前会话执行不依赖这两个命令。当前兼容验证针对 Spec Kit 1.2.3；Qoder 的实际模型内容质量另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
+扩展 ID 为 **team**，版本 **0.6.1**。要求 **POSIX、Python >=3.10** 及 requirements.txt 中的依赖。安装使用 **Spec Kit >=1.2.2**；Codex 执行器需要 Spec Kit 和 Codex CLI，Qoder 当前会话执行不依赖这两个命令。当前兼容验证针对 Spec Kit 1.2.3；Qoder 的实际模型内容质量另行核验。首次使用请阅读 [使用教程](TUTORIAL.md)。
 
 角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。扩展提供十一个 Codex / Qoder 阶段入口，均调用本项目安装副本的 `run.py`，Codex 保留原生 Spec Kit 工作流，两种执行器共用现有团队门禁及结果校验。源码仍位于 `tools/speckit-team/`，旧 CLI 保留。私有 `workflow.yml` 按路径执行，不另外注册 workflow，不覆盖核心命令或公共 plan/tasks 模板。
 
@@ -35,6 +35,11 @@ specify extension remove team
 
 卸载由原生管理器删除安装包和生成命令，不删除源码、业务 feature 或历史证据。`--keep-config` 仅保留顶层 `*-config.yml` / `*-config.local.yml`；默认卸载将此类配置备份到 `.specify/extensions/.backup/team/`。不在安装目录保存独立人工资料。项目维护同步只处理已安装的 team，不因源码保留而重新安装。
 
+## 0.6.1 忽略 Git 标签变化
+
+- `refs/tags/*` 的新增、更新和删除不再阻止评审/分析登记，覆盖松散标签、packed-refs、嵌套仓库及 linked-worktree 的共享 Git 目录；合法标签路径的普通锁文件也按后台元数据处理。
+- HEAD、暂存区、本地分支、其他自定义引用、源码、配置及 hooks 继续保护；标签路径的权限、链接、特殊文件或非法路径变化不因此放开。此修正不改变阶段依赖或已有业务评审结论。
+
 ## 0.6.0 独立配置契约确认角色
 
 - 契约确认角色默认仍是全部 `development_roles`；用户明确指定后，可用 `configure-gates FEATURE --contract-confirmation-roles backend --execute` 将 `contracts.confirmation_roles` 配置为参与研发角色的非空子集。
@@ -44,7 +49,7 @@ specify extension remove team
 ## 0.5.1 修复文件保护与 Git 审计误报
 
 - 文件保护和输入指纹排除普通文件 `.DS_Store` 和 `.idea/workspace.xml`，后者按精确路径匹配，避免 Finder 和 IDE 自动更新阻塞阶段登记或使契约确认失效。
-- Git 审计容许后台 fetch 更新 `FETCH_HEAD` 和远端跟踪引用，以及不改变引用内容的存储重排。HEAD、暂存区、本地分支和标签等仍受保护。保护检查失败时列出变化路径。
+- Git 审计容许后台 fetch 更新 `FETCH_HEAD` 和远端跟踪引用，以及不改变引用内容的存储重排。0.5.1 当时仍保护标签；0.6.1 已追加标签豁免，当前规则见下文。保护检查失败时列出变化路径。
 
 ## 0.5.0 按需分析、研发影响范围与角色独立评审
 
@@ -267,7 +272,7 @@ python3 -B .specify/extensions/team/run.py configure-gates specs/实际需求 --
 
 文件保护、共享／评审输入及项目技能资源指纹明确排除普通文件 `.DS_Store`、精确路径 `.idea/workspace.xml`：目录显示元数据与 IDE 个人状态更新不会使契约确认失效或阻止阶段登记。此规则不使用 `.gitignore`，不排除整个 `.idea`、其他隐藏文件、同名目录中的内容或符号链接；已跟踪个人状态文件的暂存区变更仍受保护。
 
-Git 审计允许普通 `FETCH_HEAD`、远端跟踪引用 `refs/remotes/*` 的后台更新，以及引用逻辑不变时的 `packed-refs`／松散引用存储重排。所有非远端引用按名称、对象 ID、符号引用目标比较，继续保护 HEAD、当前分支、暂存区、本地分支、标签、其他非远端引用、配置和 hooks；fetch 若更新本地标签或自定义本地引用，仍会阻塞。引用存储同路径的权限变化、类型转换、链接及特殊文件仍检查，单次扫描发生无法确认类型或未遍历目录的竞态仍拒绝；只豁免普通 `FETCH_HEAD.lock`、`packed-refs.lock` 和远端引用锁，不放开 `index.lock`、`config.lock` 或本地分支锁。相同规则覆盖嵌套仓库及外部 linked-worktree 的共享 Git 目录。文件保护失败会列出实际变化路径；不自动清理、回滚或放行其他差异。
+Git 审计允许普通 `FETCH_HEAD`、远端跟踪引用 `refs/remotes/*` 和标签 `refs/tags/*` 的新增、更新及删除，以及受保护引用逻辑不变时的 `packed-refs`／松散引用存储重排。其余引用按名称、对象 ID、符号引用目标比较，继续保护 HEAD、当前分支、暂存区、本地分支、其他自定义引用、配置和 hooks；fetch 更新标签不再阻塞，更新受保护的本地分支或自定义引用仍会阻塞。引用存储同路径的权限变化、类型转换、链接及特殊文件仍检查，单次扫描发生无法确认类型或未遍历目录的竞态仍拒绝；只豁免普通 `FETCH_HEAD.lock`、`packed-refs.lock`、远端引用锁和标签锁，不放开 `index.lock`、`config.lock` 或本地分支锁。相同规则覆盖嵌套仓库及外部 linked-worktree 的共享 Git 目录。文件保护失败会列出实际变化路径；不自动清理、回滚或放行其他差异。
 
 AI 无阻塞时入口自动生成通过回执；CRITICAL/HIGH、明确 blocking 的问题及失败检查均阻塞，正常退出和 AI 自报通过不能替代结构与当前输入检查。最新评审尝试 pending 或 blocked 时不复用旧通过回执，修复后重新 review。plan/tasks/review/converge 可以在回执缺失时修复问题，代码审查和自测仍在实施阶段完成。
 

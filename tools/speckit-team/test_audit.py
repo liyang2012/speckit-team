@@ -158,14 +158,14 @@ class WorkspaceAuditTests(unittest.TestCase):
         self.assertIn({"path": ".git", "kind": "git_changed"}, self.changes(before))
 
     @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
-    def test_git_config_hooks_and_new_tag_refs_remain_protected(self):
+    def test_git_config_hooks_and_new_custom_refs_remain_protected(self):
         self.init_git()
         self.write("fixture.txt")
         object_id = self.git("hash-object", "-w", "fixture.txt").strip()
         before = self.snapshot()
         self.git("config", "core.filemode", "false")
         self.write(".git/hooks/pre-commit", "#!/bin/sh\nexit 0\n")
-        self.git("update-ref", "refs/tags/review-tag", object_id)
+        self.git("update-ref", "refs/custom/review-ref", object_id)
         found = {(item["path"], item["kind"]) for item in self.changes(before)}
         self.assertIn((".git/config", "modified"), found)
         self.assertIn((".git/hooks/pre-commit", "added"), found)
@@ -605,24 +605,34 @@ class WorkspaceAuditTests(unittest.TestCase):
             second = self.commit_fixture("second remote commit\n", directory=remote)
             self.git("branch", "-D", "obsolete", directory=remote)
             self.git("branch", "new-remote", second, directory=remote)
-            self.git("-c", "gc.auto=0", "fetch", "--no-tags", "--prune", "origin")
+            self.git("tag", "jenkins_tag_121", second, directory=remote)
+            self.git("-c", "gc.auto=0", "fetch", "--prune", "origin")
             self.assertNotEqual(first, second)
             self.assertEqual(self.git("rev-parse", "HEAD").strip(), first)
             self.assertEqual(self.git("rev-parse", "refs/remotes/origin/main").strip(), second)
             self.assertEqual(self.git("rev-parse", "refs/remotes/origin/new-remote").strip(), second)
             self.assertEqual(self.git("for-each-ref", "refs/remotes/origin/obsolete").strip(), "")
+            self.assertEqual(self.git("rev-parse", "refs/tags/jenkins_tag_121").strip(), second)
             self.assertIn(second, (self.root / ".git/FETCH_HEAD").read_text())
             self.assertEqual(self.changes(before), [])
             self.git("pack-refs", "--all", "--prune")
             self.assertTrue((self.root / ".git/packed-refs").is_file())
             self.assertEqual(self.changes(before), [])
+            self.git("update-ref", "refs/tags/jenkins_tag_121", first, directory=remote)
+            self.git("-c", "gc.auto=0", "fetch", "--force", "--tags", "origin")
+            self.assertEqual(self.git("rev-parse", "refs/tags/jenkins_tag_121").strip(), first)
+            self.assertEqual(self.changes(before), [])
+            self.git("tag", "-d", "jenkins_tag_121", directory=remote)
+            self.git("-c", "gc.auto=0", "fetch", "--prune", "--prune-tags", "origin")
+            self.assertEqual(self.git("for-each-ref", "refs/tags/jenkins_tag_121").strip(), "")
+            self.assertEqual(self.changes(before), [])
 
     @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
-    def test_ref_packing_is_ignored_but_each_nonremote_namespace_stays_protected(self):
+    def test_ref_packing_is_ignored_but_other_local_namespaces_stay_protected(self):
         self.init_git()
         first = self.commit_fixture("first local commit\n")
         second = self.commit_fixture("second local commit\n")
-        references = ("refs/heads/kept", "refs/tags/kept", "refs/notes/kept", "refs/custom/kept")
+        references = ("refs/heads/kept", "refs/notes/kept", "refs/custom/kept")
         for reference in references:
             self.git("update-ref", reference, first)
         before = self.snapshot()
@@ -669,8 +679,10 @@ class WorkspaceAuditTests(unittest.TestCase):
                 self.git("worktree", "add", "--detach", str(self.root), "HEAD", directory=common)
                 before = self.snapshot()
                 second = self.commit_fixture("second remote commit\n", directory=remote)
-                self.git("-c", "gc.auto=0", "fetch", "--no-tags", "origin")
+                self.git("tag", "jenkins_tag_829", second, directory=remote)
+                self.git("-c", "gc.auto=0", "fetch", "origin")
                 self.assertEqual(self.git("rev-parse", "refs/remotes/origin/main").strip(), second)
+                self.assertEqual(self.git("rev-parse", "refs/tags/jenkins_tag_829").strip(), second)
                 self.assertEqual(self.git("rev-parse", "HEAD").strip(), first)
                 self.assertEqual(self.changes(before), [])
                 self.git("pack-refs", "--all", "--prune", directory=common)
@@ -707,7 +719,7 @@ class WorkspaceAuditTests(unittest.TestCase):
                 self.assertEqual(audit.compare(before, after), [])
 
     def test_git_runtime_names_outside_git_do_not_exclude_source(self):
-        protected_paths = ("FETCH_HEAD", "packed-refs", "refs/remotes/source.py")
+        protected_paths = ("FETCH_HEAD", "packed-refs", "refs/remotes/source.py", "refs/tags/source.py")
         for relative in protected_paths:
             self.write(relative)
         before = self.snapshot()
@@ -735,7 +747,8 @@ class WorkspaceAuditTests(unittest.TestCase):
     def test_invalid_ref_parent_contents_and_children_remain_protected(self):
         self.init_git()
         parents = (".git/refs/heads/.hidden", ".git/refs/heads/dir.lock",
-                   ".git/refs/remotes/origin/.hidden", ".git/refs/remotes/origin/dir.lock")
+                   ".git/refs/remotes/origin/.hidden", ".git/refs/remotes/origin/dir.lock",
+                   ".git/refs/tags/.hidden", ".git/refs/tags/dir.lock")
         for parent in parents:
             with self.subTest(parent=parent):
                 relative = f"{parent}/probe"
@@ -768,9 +781,10 @@ class WorkspaceAuditTests(unittest.TestCase):
                 self.assertIn({"path": relative, "kind": "deleted"}, self.changes(changed))
 
     @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
-    def test_only_fetch_pack_and_valid_remote_ref_locks_are_ignored(self):
+    def test_only_fetch_pack_and_valid_remote_or_tag_ref_locks_are_ignored(self):
         self.init_git()
-        allowed = (".git/FETCH_HEAD.lock", ".git/packed-refs.lock", ".git/refs/remotes/origin/main.lock")
+        allowed = (".git/FETCH_HEAD.lock", ".git/packed-refs.lock",
+                   ".git/refs/remotes/origin/main.lock", ".git/refs/tags/jenkins_tag_829.lock")
         for relative in allowed:
             self.write(relative, "runtime lock\n")
             self.assertTrue(audit.is_ignored_metadata(self.root / relative))
@@ -798,6 +812,44 @@ class WorkspaceAuditTests(unittest.TestCase):
                 changed = self.snapshot()
                 path.unlink()
                 self.assertIn({"path": relative, "kind": "deleted"}, self.changes(changed))
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_nested_annotated_and_lightweight_tag_changes_are_ignored(self):
+        nested = self.root / "nested/repository"
+        self.init_git(nested)
+        first = self.commit_fixture("first commit\n", directory=nested)
+        second = self.commit_fixture("second commit\n", directory=nested)
+        before = self.snapshot()
+        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                 "-c", "tag.gpgSign=false", "tag", "-a", "release/annotated", "-m", "fixture", first,
+                 directory=nested)
+        self.git("tag", "release/lightweight", first, directory=nested)
+        self.assertEqual(self.changes(before), [])
+        self.git("pack-refs", "--all", "--prune", directory=nested)
+        packed = self.snapshot()
+        self.assertEqual(audit.compare(before, packed), [])
+        self.git("update-ref", "refs/tags/release/annotated", second, directory=nested)
+        self.git("update-ref", "refs/tags/release/lightweight", second, directory=nested)
+        self.assertEqual(self.changes(packed), [])
+        self.git("tag", "-d", "release/annotated", "release/lightweight", directory=nested)
+        self.assertEqual(self.changes(packed), [])
+        self.git("update-ref", "refs/heads/main", first, directory=nested)
+        self.assertIn({"path": "nested/repository/.git", "kind": "git_changed"}, self.changes(packed))
+
+    @unittest.skipUnless(GIT, "Git executable required for a temporary repository")
+    def test_tag_filesystem_links_and_permissions_remain_protected(self):
+        self.init_git()
+        commit = self.commit_fixture("commit\n")
+        self.git("tag", "kept", commit)
+        tag = self.root / ".git/refs/tags/kept"
+        before = self.snapshot()
+        tag.chmod(0o600)
+        self.assertIn({"path": ".git/refs/tags/kept", "kind": "mode_changed"}, self.changes(before))
+        tag.chmod(0o644)
+        before = self.snapshot()
+        tag.unlink()
+        tag.symlink_to("../../HEAD")
+        self.assertIn({"path": ".git/refs/tags/kept", "kind": "type_changed"}, self.changes(before))
 
 
 if __name__ == "__main__":

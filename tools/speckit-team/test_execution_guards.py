@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 from types import SimpleNamespace
@@ -176,6 +177,44 @@ class ReviewGuards(StrictFixture):
             self.invoke("review", "team", agent=agent)
         with self.assertRaises(ValueError):
             runner.current_review(self.feature, "team")
+
+    @unittest.skipUnless(shutil.which("git"), "Git executable required for a temporary repository")
+    def test_review_registers_after_tag_churn_but_still_rejects_source_changes(self):
+        self.write_root("fixture.txt", "tag target\n")
+        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        git_executable = shutil.which("git")
+
+        def git(*arguments):
+            result = subprocess.run(
+                [git_executable, "-C", str(self.root), *arguments],
+                env=environment, text=True, capture_output=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return result.stdout.strip()
+
+        git("init", "-q")
+        object_id = git("hash-object", "-w", "fixture.txt")
+
+        def tag_update():
+            git("update-ref", "refs/tags/jenkins_tag_121", object_id)
+            git("pack-refs", "--all", "--prune")
+
+        def tag_and_source_update():
+            git("update-ref", "-d", "refs/tags/jenkins_tag_121")
+            self.write_root("fixture.txt", "changed source\n")
+
+        # The fixture stubs executable discovery for AI dispatch; the audit
+        # still reads a real, isolated Git repository.
+        discovery = SimpleNamespace(which=lambda name: git_executable if name == "git" else None)
+        with patch.object(runner.audit, "shutil", discovery):
+            result, _, output = self.invoke(
+                "review", "backend", agent=self.review_agent("backend", extra_write=tag_update))
+            self.assertEqual(result, 0, output)
+            self.assertTrue(runner.current_review(self.feature, "backend")["passed"])
+            with self.assertRaises(SystemExit):
+                self.invoke("review", "backend", agent=self.review_agent("backend", extra_write=tag_and_source_update))
+            with self.assertRaises(ValueError):
+                runner.current_review(self.feature, "backend")
 
 
 class FinderMetadataGuards(StrictFixture):
