@@ -54,6 +54,23 @@ def confirmation_record(value):
 
 
 INDEX_COLUMNS = ["用例", "需求/验收", "批次/任务", "依赖/数据", "执行/复核"]
+REQUIREMENT_PREFIXES = {"BR", "AC", "FR", "NFR", "SC", "US"}
+
+
+def requirement_ids(value, case_id):
+    references = []
+    # ASCII boundaries also delimit an identifier directly adjacent to Chinese prose.
+    tokens = re.finditer(r"\b([A-Za-z]+)(?:(?:-[A-Za-z0-9]+)+|[0-9]+)(?:[/–—.][0-9]+[A-Za-z]*)*\b",
+                         value, re.ASCII)
+    for token in tokens:
+        reference, prefix = token[0], token[1]
+        if prefix.upper() not in REQUIREMENT_PREFIXES and not re.fullmatch(r"(?:[A-Z]+-)+[0-9]+[A-Za-z]?", reference):
+            continue
+        pattern = r"US-?[0-9]+" if prefix == "US" else r"[A-Z]+-[0-9]+[A-Za-z]?"
+        require(prefix in REQUIREMENT_PREFIXES and re.fullmatch(pattern, reference),
+                f"{case_id} 需求/验收编号无法识别：{reference}，请逐项填写规格中的完整编号")
+        references.append(reference)
+    return references
 
 
 def index_metadata(text):
@@ -78,7 +95,7 @@ def index_metadata(text):
         review = re.search(r"复核[ \t]*(A[1-9]\d*(?:[、,， \t]+A[1-9]\d*)*)", execution)
         require("复核" not in execution or review is not None, f"{cid} 关联索引人工复核编号缺失")
         rows[cid] = {
-            "需求": ", ".join(re.findall(r"\b(?:FR|NFR|SC)-\d+\b", req)),
+            "需求": requirement_ids(req, cid),
             "批次": ", ".join(re.findall(r"\bB\d+\b", work)),
             "人工复核": f"需要：{review.group(0)}" if review else "不需要",
             "人工复核断言": review.group(1) if review else "",
@@ -113,15 +130,17 @@ def case_baseline(text):
         require(cid not in result, "用例编号重复")
         pairs = re.findall(r"^- (需求|批次|C1|人工复核|人工复核断言)[:：][ \t]*(.*)$", body, re.M)
         require(len(pairs) == len({key for key, _ in pairs}), f"{cid} 字段重复")
-        fields = dict(pairs)
+        fields = {key: value.strip() for key, value in pairs}
+        if "需求" in fields:
+            fields["需求"] = requirement_ids(fields["需求"], cid)
         for key, value in indexed.get(cid, {}).items():
             if key in fields:
-                require(fields[key].strip() == value, f"{cid} 正文与关联索引冲突：{key}")
+                require(fields[key] == value, f"{cid} 正文与关联索引冲突：{key}")
             else:
                 fields[key] = value
         if "C1" not in fields and default_c1:
             fields["C1"] = default_c1
-        requirements = re.findall(r"\b(?:FR|NFR|SC)-\d+\b", fields.get("需求", ""))
+        requirements = fields.get("需求", [])
         batches = re.findall(r"\bB\d+\b", fields.get("批次", ""))
         require(bool(requirements) and len(requirements) == len(set(requirements)), f"{cid} 需求引用缺失或重复")
         require(len(batches) == 1, f"{cid} 必须属于一个批次")
@@ -161,6 +180,24 @@ def build_manifest(feature, batches, identifier):
                 {"id": cid, "requirements": item["requirements"],
                  "expected_assertions": item["expected_assertions"], "human_review": item["human_review"]}
                 for cid, item in selected.items()]}
+
+
+def delivery_requirements(cases, regression):
+    """Keep separately identified regression cases out of batch delivery claims."""
+    requirements = list(dict.fromkeys(case["requirement"] for case in cases))
+    extra = regression.get("scope", [])
+    if not isinstance(extra, list) or not all(isinstance(item, str) and item.strip() for item in extra):
+        raise ValueError("regression.scope 必须是需求条目字符串数组")
+    if not extra:
+        return requirements
+    extra = set(extra)
+    if regression.get("status") == "not_applicable" or not extra.issubset(requirements):
+        raise ValueError("regression.scope 必须关联本批额外回归用例并登记回归结果")
+    if regression.get("status") == "passed" and any(
+        case["status"] != "passed" for case in cases if case["requirement"] in extra
+    ):
+        raise ValueError("额外回归用例尚未全部通过，不能登记回归通过")
+    return [requirement for requirement in requirements if requirement not in extra]
 
 
 def validate(feature, record, loaded, evidence_fingerprint):
@@ -210,8 +247,6 @@ def validate(feature, record, loaded, evidence_fingerprint):
     target = run["target"]
     require(target["environment"] == record["environment"] and target.get("versions") == record["versions"]
             and target.get("validation_layer") == record["validation_layer"], "原始运行与报告版本/环境/验证层级不一致")
-    expected_scope = {req for item in selected.values() for req in item["requirements"]}
-    require(set(record["scope"]) == expected_scope, "报告需求范围与所选批次不一致")
     projected = {}
     for item in summary["case_results"]:
         status = item["status"]
@@ -220,6 +255,8 @@ def validate(feature, record, loaded, evidence_fingerprint):
             projected[f"{item['id']}:{req}"] = (req, status)
     actual = {item["id"]: (item["requirement"], item["status"]) for item in record["cases"]}
     require(actual == projected, "报告用例/状态与独立断言汇总不一致（不得遗漏或假报通过）")
+    expected_scope = delivery_requirements(record["cases"], record["regression"])
+    require(bool(expected_scope) and set(record["scope"]) == set(expected_scope), "报告交付范围与所选批次不一致")
     references = []
     for case in run["cases"]:
         for assertion in case["assertions"]:
@@ -307,11 +344,6 @@ def export_team_results(feature, run_rel, manifest_rel, batches=None, *, batch_i
     selected = {cid: item for cid, item in defined.items() if item["batch"] in batches}
     summary = module.summarize(run, manifest)
     run_cases = {c["id"]: c for c in run.get("cases", [])}
-    scope = []
-    for item in selected.values():
-        for req in item["requirements"]:
-            if req not in scope:
-                scope.append(req)
     cases = []
     for item in summary["case_results"]:
         cid = item["id"]
@@ -334,6 +366,8 @@ def export_team_results(feature, run_rel, manifest_rel, batches=None, *, batch_i
             else:
                 entry["reason"] = reason
             cases.append(entry)
+    scope = delivery_requirements(cases, regression)
+    require(bool(scope), "报告须包含本批交付用例，额外回归不能代替交付测试")
     target = run.get("target", {})
     statuses = [c["status"] for c in cases]
     has_open_blocking = any(d.get("blocking") and d.get("status") != "closed" for d in defects)
@@ -343,7 +377,8 @@ def export_team_results(feature, run_rel, manifest_rel, batches=None, *, batch_i
             and not any(d.get("status") == "open" for d in defects)
             and not has_open_blocking and not has_unretested and reg_ok):
         test_finished, conclusion = True, "passed"
-    elif statuses and "failed" not in statuses and not has_open_blocking and not has_unretested and reg_ok and conditions:
+    elif (any(case["status"] == "passed" and case["requirement"] in scope for case in cases)
+          and "failed" not in statuses and not has_open_blocking and not has_unretested and reg_ok and conditions):
         test_finished, conclusion = True, "conditional"
     else:
         test_finished = bool(statuses) and all(s in ("passed", "failed") for s in statuses)

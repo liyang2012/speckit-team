@@ -98,6 +98,30 @@ class DirectTests(QoderFixture):
         self.assertNotEqual(self.finish(record)[0], 0)
         self.assertEqual(before, (self.feature / "backend/.team-baseline.json").read_bytes())
 
+    def test_blank_plan_fails_finish_and_older_blank_baseline_cannot_start_tasks(self):
+        baseline = self.feature / "backend" / runner.BASELINE
+        original = baseline.read_bytes()
+        self.assertEqual(self.invoke_direct("plan")[0], 0)
+        record = self.pending()
+        self.write("backend/plan.md", "\ufeff\u3000\t\n")
+        code, output = self.finish(record)
+        self.assertNotEqual(code, 0)
+        self.assertIn("backend 方案为空", output)
+        self.assertEqual(baseline.read_bytes(), original)
+
+        previous = runner.read_json(baseline)
+        previous["plan"] = runner.gates.input_digest(self.feature / "backend/plan.md")
+        self.write_json("backend/" + runner.BASELINE, previous)
+        code, output = self.invoke_direct("tasks", execute=False)
+        self.assertNotEqual(code, 0)
+        self.assertIn("backend 方案为空", output)
+
+        self.assertEqual(self.invoke_direct("plan")[0], 0)
+        record = self.pending()
+        self.write("backend/plan.md", "# 后端方案\n依据共享契约校验审批结果。\n")
+        self.assertEqual(self.finish(record)[0], 0)
+        self.assertEqual(self.invoke_direct("tasks", execute=False)[0], 0)
+
     def test_strict_review_generates_current_receipt(self):
         code, output = self.invoke_direct("review")
         self.assertEqual(code, 0, output)
@@ -164,6 +188,35 @@ class DirectTests(QoderFixture):
         path = self.root / f".agents/skills/speckit-{name}/SKILL.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("# SIMULATION ONLY shared Spec Kit skill")
+
+    def test_converge_finish_rejects_source_and_shared_delivery_writes(self):
+        self.install_native("converge")
+        self.write_root("fictional-backend/src/Item.java", "class Item {}")
+        code, output = self.invoke_direct("converge")
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        self.write_root("fictional-backend/src/Item.java", "class Item { int state; }")
+        self.write("delivery.md", "SIMULATION ONLY shared output")
+        code, output = self.finish(record)
+        self.assertNotEqual(code, 0)
+        self.assertIn("收敛执行期间检测到范围外变化", output)
+        self.assertIn("fictional-backend/src/Item.java (modified)", output)
+        self.assertIn("specs/001-strict/delivery.md (added)", output)
+        directory, key = runner.direct_tools.storage(self.feature)
+        result = runner.read_json(directory / f"{key}-{record['run_id']}.result.json")
+        self.assertEqual(result["status"], "failed")
+
+    def test_converge_cannot_change_task_file_permissions(self):
+        self.install_native("converge")
+        path = self.feature / "backend/tasks.md"
+        path.chmod(0o644)
+        code, output = self.invoke_direct("converge")
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        path.chmod(0o755)
+        code, output = self.finish(record)
+        self.assertNotEqual(code, 0)
+        self.assertIn("不能修改任务文件权限", output)
 
     def test_tasks_cannot_erase_existing_completed_history(self):
         self.mark("backend", "T001")

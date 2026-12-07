@@ -162,7 +162,7 @@ def selected_profiles(config, stage, role, task_rows):
     return [contexts[name] for name in dict.fromkeys(names)]
 
 
-def context(feature, stage, role, team_dir, task_rows=()):
+def context(feature, stage, role, team_dir, task_rows=(), *, portable=False):
     loaded = load(feature)
     if loaded is None:
         return ""
@@ -172,27 +172,37 @@ def context(feature, stage, role, team_dir, task_rows=()):
     slot_skills = config.get("skills", {}).get(f"{role}.{stage}", [])
     if role == "team" and not slot_skills and f"team.{stage}" not in config.get("templates", {}):
         return ""
-    chunks = [f"项目资产配置：{root / CONFIG}。本阶段={stage}，角色={role}；仅执行入口选定阶段和任务。"]
+    # Only generated source labels depend on the checkout. User-authored text is
+    # included verbatim in both the portable identity and the dispatched prompt.
+    def label(path, *, bundled=False):
+        if not portable:
+            return str(path)
+        if bundled:
+            return "extension:" + path.relative_to(team_dir).as_posix()
+        return "project:" + path.relative_to(root).as_posix()
+
+    chunks = [f"项目资产配置：{label(root / CONFIG)}。本阶段={stage}，角色={role}；仅执行入口选定阶段和任务。"]
     profiles = selected_profiles(config, stage, role, task_rows)
     if profiles is not None:
         slot_skills = list(dict.fromkeys(p for profile in profiles for p in profile["resources"]))
     for relative in slot_skills:
         path = local_file(root, relative)
-        chunks.append(f"技能源：{path}\n{path.read_text(encoding='utf-8').strip()}")
+        chunks.append(f"技能源：{label(path)}\n{path.read_text(encoding='utf-8').strip()}")
     if config.get("context"):
         path = local_file(root, config["context"])
-        chunks.append(f"团队模式适配（用于解释上述技能的阶段、路径和格式）：{path}\n{path.read_text(encoding='utf-8').strip()}")
+        chunks.append(f"团队模式适配（用于解释上述技能的阶段、路径和格式）：{label(path)}\n{path.read_text(encoding='utf-8').strip()}")
     if profiles is not None:
         for relative in dict.fromkeys(p for profile in profiles for p in profile["templates"]):
             path = local_file(root, relative)
-            chunks.append(f"当前任务产物模板：{path}\n{path.read_text(encoding='utf-8').strip()}")
+            chunks.append(f"当前任务产物模板：{label(path)}\n{path.read_text(encoding='utf-8').strip()}")
     if role == "qa" and stage == "implement" and profiles is None:
         for slot, default in (("qa.cases", "qa/test-cases.md"), ("qa.run", None)):
             paths = templates(feature, slot)
-            if paths is None:
+            bundled = paths is None
+            if bundled:
                 paths = [team_dir / "templates" / default] if default else []
             for path in paths:
-                chunks.append(f"执行产物模板：{path}\n{path.read_text(encoding='utf-8').strip()}")
+                chunks.append(f"执行产物模板：{label(path, bundled=bundled)}\n{path.read_text(encoding='utf-8').strip()}")
     needs_result_protocol = stage == "report" or profiles is None or any("类型=verify" in row for row in task_rows)
     if role == "qa" and stage in ("implement", "report") and needs_result_protocol:
         # This JSON interchange protocol is enforced by run.py, independently of

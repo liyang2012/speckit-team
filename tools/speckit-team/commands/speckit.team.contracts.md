@@ -1,5 +1,5 @@
 ---
-description: Run the contracts stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 依据指定 Spec Kit Team 需求编写共享协作说明及 HTTP 或非 HTTP 契约草案，记录待确认事项。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py contracts --project-root . {ARGS}

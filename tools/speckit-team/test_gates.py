@@ -741,6 +741,29 @@ class StrictDeliveryTests(StrictFixture):
             self.write_json("qa/verification/test-results.json", record)
             self.rejected("report", "qa", agent=self.summary_agent("report", "qa"))
 
+    def test_environment_report_uses_only_the_handoffs_in_its_version_combination(self):
+        self.mark("backend", "T001", "T002", "T003")
+        self.handoff()
+        record = self.report_record("environment")
+        record["scope"] = ["FR-002"]
+        record["cases"][0]["requirement"] = "FR-002"
+        self.write_json("qa/verification/test-results.json", record)
+        self.rejected("report", "qa")
+        self.assertFalse((self.feature / "qa/verification/test-report.json").exists())
+
+        self.mark("frontend", "T002", "T003", "T006")
+        frontend = self.handoff_record("frontend")
+        frontend.update(scope=["FR-002"], task_ids=["T002", "T003", "T006"])
+        self.handoff("frontend", frontend)
+        self.rejected("report", "qa")
+        record["versions"]["frontend"] = "SIM-v1"
+        record["scope"].append("FR-001")
+        record["cases"].append({**record["cases"][0], "id": "CASE-002", "requirement": "FR-001"})
+        self.write_json("qa/verification/test-results.json", record)
+        result, _, output = self.invoke("report", "qa", agent=self.summary_agent("report", "qa"))
+        self.assertEqual(result, 0, output)
+        self.assertEqual(runner.current_report(self.feature)["conclusion"], "passed")
+
 
 class DependencyClosureTests(StrictFixture):
     """Dependency state is live evidence, including ancestors in other roles."""

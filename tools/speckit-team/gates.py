@@ -620,7 +620,30 @@ def _attempt_record(feature, role, run_id, status):
     paths = review_paths(feature, role)
     return {"schema_version": SCHEMA_VERSION, "role": role, "run_id": run_id,
             "status": status,
-            "output_paths": {name: str(paths[name]) for name in ("markdown", "result")}}
+            "output_paths": {name: paths[name].relative_to(feature.parent.parent).as_posix()
+                             for name in ("markdown", "result")}}
+
+
+def _archived_absolute_attempt(feature, role, attempt, relative):
+    """Prove a relocated, completed legacy attempt from its own archived receipt."""
+    outputs = attempt["output_paths"]
+    if attempt["status"] == "pending" or not isinstance(outputs, dict) or not isinstance(outputs.get("markdown"), str):
+        return False
+    markdown = Path(outputs["markdown"])
+    suffix = Path(relative["markdown"]).parts
+    if not markdown.is_absolute() or ".." in markdown.parts or markdown.parts[-len(suffix):] != suffix:
+        return False
+    old_root = markdown.parents[len(suffix) - 1]
+    if outputs != {name: str(old_root / path) for name, path in relative.items()}:
+        return False
+    archive = review_paths(feature, role)["receipt"].parent / "history/review" / attempt["run_id"] / "review-receipt.json"
+    if not safe_path(feature, archive).is_file():
+        return False
+    receipt = read_json(archive)
+    context = receipt.get("context")
+    return (receipt.get("role") == role and receipt.get("passed") is (attempt["status"] == "passed")
+            and isinstance(context, dict) and context.get("run_id") == attempt["run_id"]
+            and context.get("role") == role and context.get("output_paths") == outputs)
 
 
 def _validate_attempt(feature, role, attempt):
@@ -630,7 +653,10 @@ def _validate_attempt(feature, role, attempt):
     if not re.fullmatch(r"[a-f0-9]{32}", str(attempt["run_id"])) or attempt["status"] not in ("pending", "passed", "blocked"):
         raise ValueError("评审归属记录 run_id/status 无效")
     expected = _attempt_record(feature, role, attempt["run_id"], attempt["status"])
-    if attempt["output_paths"] != expected["output_paths"]:
+    relative = expected["output_paths"]
+    current_absolute = {name: str(feature.parent.parent / path) for name, path in relative.items()}
+    if (attempt["output_paths"] not in (relative, current_absolute)
+            and not _archived_absolute_attempt(feature, role, attempt, relative)):
         raise ValueError("评审归属记录不匹配当前本地输出路径")
     return attempt
 
@@ -723,9 +749,10 @@ def record_review(feature, role, context, current_fingerprint, template):
     return receipt
 
 
-def current_review(feature, role, fingerprint, template):
+def current_review(feature, role, fingerprint, template, *, receipt=None):
     paths = review_paths(feature, role)
-    receipt = read_json(require_file(feature, paths["receipt"].relative_to(feature)))
+    if receipt is None:
+        receipt = read_json(require_file(feature, paths["receipt"].relative_to(feature)))
     _keys(receipt, ("schema_version", "at", "role", "passed", "fingerprint", "template", "context", "result", "outputs", "archive"))
     if receipt["schema_version"] != SCHEMA_VERSION or receipt["role"] != role or receipt["passed"] is not True:
         raise ValueError(f"{role} 评审未通过")

@@ -27,7 +27,8 @@ sys.dont_write_bytecode = True
 TEAM_DIR = Path(__file__).resolve().parent
 STRICT_TEMPLATE_VERSION = "0.5.2"
 VERSION = STRICT_TEMPLATE_VERSION  # Legacy API: strict template version, not extension version.
-PROJECT_ADAPTER_VERSION = "1.3.0"
+PROJECT_ADAPTER_VERSION = "1.4.0"
+ABSOLUTE_CONTEXT_VERSION = "1.3.0"
 TEMPLATE_VERSION = "0.3.0"
 COORDINATION_TEMPLATE_VERSION = "0.4.2"
 CONTRACT_TEMPLATE_VERSION = "0.4.4"
@@ -109,6 +110,13 @@ def require_file(feature, relative):
     return path
 
 
+def require_role_plan(feature, role):
+    plan = require_file(feature, f"{role}/plan.md")
+    if not plan.read_text(encoding="utf-8-sig").strip():
+        raise ValueError(f"{role} 方案为空，请补充 {role}/plan.md 并重新运行该角色 plan")
+    return plan
+
+
 def coordination_path(feature, required=True):
     """Select one shared coordination file without migrating existing features."""
     current = safe_path(feature, feature / "coordination.md")
@@ -164,6 +172,13 @@ def template_sources(stage, role, mode="legacy", feature=None):
             paths = [protocol] if override is None else paths + [protocol]
         elif stage in ("contracts", "plan", "tasks", "implement", "report"):
             paths.append(TEAM_DIR / "templates/common/strict-gates.md")
+    if feature is not None and (stage in ("tasks", "analyze") or (stage == "review" and mode == "strict")):
+        members = [role]
+        if role == "team":
+            members = (analysis_roles(feature, role) if stage == "analyze"
+                       else gates.review_roles(gate_config(feature), role))
+        if any(safe_path(feature, feature / member / "data-model.md").is_file() for member in members):
+            paths.append(TEAM_DIR / "templates/common/field-constraints.md")
     for path in paths:
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
             raise ValueError(f"角色模板缺失或为空：{path}")
@@ -174,7 +189,7 @@ def compose_template(stage, role, mode="legacy", feature=None):
     return "\n\n".join(path.read_text(encoding="utf-8").strip() for path in template_sources(stage, role, mode, feature))
 
 
-def template_identity(stage, role, mode="legacy", feature=None):
+def template_identity(stage, role, mode="legacy", feature=None, *, recorded=None):
     def source_name(path):
         if path.is_relative_to(TEAM_DIR):
             return str(path.relative_to(TEAM_DIR))
@@ -187,9 +202,13 @@ def template_identity(stage, role, mode="legacy", feature=None):
     }
     assets = project_assets.identity(feature, stage=stage, role=role)
     if assets is not None:
-        record["project_adapter_version"] = PROJECT_ADAPTER_VERSION
+        # Replay a historical hash only with today's real source paths and bytes.
+        # A hash alone cannot establish the old checkout location after a move.
+        legacy_context = isinstance(recorded, dict) and recorded.get("project_adapter_version") == ABSOLUTE_CONTEXT_VERSION
+        context = project_assets.context(feature, stage, role, TEAM_DIR, portable=not legacy_context)
+        record["project_adapter_version"] = ABSOLUTE_CONTEXT_VERSION if legacy_context else PROJECT_ADAPTER_VERSION
         record["project_assets"] = assets
-        record["project_context_sha256"] = hashlib.sha256(project_assets.context(feature, stage, role, TEAM_DIR).encode()).hexdigest()
+        record["project_context_sha256"] = hashlib.sha256(context.encode()).hexdigest()
     return record
 
 
@@ -223,15 +242,19 @@ def strict_gates(feature):
     return gate_config(feature)["mode"] == "strict"
 
 
-def feature_template_identity(feature, stage, role):
-    return template_identity(stage, role, gate_config(feature)["mode"], feature)
+def feature_template_identity(feature, stage, role, recorded=None):
+    return template_identity(stage, role, gate_config(feature)["mode"], feature, recorded=recorded)
+
+
+def template_matches(feature, stage, role, recorded):
+    return recorded == feature_template_identity(feature, stage, role, recorded)
 
 
 def task_definition_digest(feature, role):
     return gates.input_text_digest(gates.task_definitions(feature, role))
 
 
-def review_fingerprint(feature, role):
+def review_fingerprint(feature, role, recorded_template=None):
     current = accepted_fingerprint(feature)
     config = gate_config(feature)
     role_receipts = None
@@ -242,14 +265,15 @@ def review_fingerprint(feature, role):
     else:
         check_role(feature, role, "review", current)
     return gates.review_fingerprint(feature.parent.parent, feature, role, current,
-                                    feature_template_identity(feature, "review", role),
+                                    feature_template_identity(feature, "review", role, recorded_template),
                                     role_receipts=role_receipts, team_dir=TEAM_DIR)
 
 
 def current_review(feature, role):
-    fingerprint = review_fingerprint(feature, role)
-    return gates.current_review(feature, role, fingerprint,
-                                feature_template_identity(feature, "review", role))
+    path = gates.review_paths(feature, role)["receipt"]
+    receipt = gates.read_json(gates.require_file(feature, path.relative_to(feature)))
+    fingerprint = review_fingerprint(feature, role, receipt.get("template"))
+    return gates.current_review(feature, role, fingerprint, fingerprint["template"], receipt=receipt)
 
 
 def review_context(feature, role):
@@ -406,7 +430,7 @@ def current_handoff(feature, role):
     receipt = read_json(require_file(feature, f"{role}/verification/handoff-receipt.json"))
     if receipt.get("fingerprint") != current or receipt.get("handoff_completed") is not True:
         raise ValueError(f"{role} 提测版本或证据已变化，请重新 handoff")
-    if receipt.get("template") != feature_template_identity(feature, "handoff", role):
+    if not template_matches(feature, "handoff", role, receipt.get("template")):
         raise ValueError(f"{role} 提测模板已变化，请重新 handoff")
     if receipt.get("output") != digest(require_file(feature, f"{role}/verification/handoff.md")):
         raise ValueError(f"{role} 提测汇总已变化，请重新 handoff")
@@ -432,14 +456,19 @@ def validate_report(feature):
     if not versions or any(role not in applicable or not isinstance(version, str) or not version.strip() for role, version in versions.items()):
         raise ValueError("必须给出本轮测试的适用 frontend/backend 版本")
     if record["validation_layer"] == "environment":
+        handed_off = set()
         for role, version in versions.items():
             handoff = current_handoff(feature, role)
             if handoff["version"] != version or handoff["environment"] != record["environment"]:
                 raise ValueError("测试版本/环境与当前提测记录不一致")
+            handoff_source = require_file(feature, f"{role}/verification/handoff.json")
+            handed_off.update(read_json(handoff_source)["scope"])
+        missing = set(scope) - handed_off
+        if missing:
+            raise ValueError("报告交付范围含本批版本尚未提测的需求：" + ", ".join(sorted(missing)))
     cases = list_field(record, "cases", True)
     ids = set()
     case_statuses = []
-    covered = set()
     for case in cases:
         if not isinstance(case, dict):
             raise ValueError("用例必须是对象")
@@ -447,10 +476,7 @@ def validate_report(feature):
         if identifier in ids:
             raise ValueError("用例编号重复")
         ids.add(identifier)
-        requirement = text_field(case, "requirement")
-        if requirement not in scope:
-            raise ValueError("用例引用不属于本轮 scope")
-        covered.add(requirement)
+        text_field(case, "requirement")
         status = case.get("status")
         if status not in ("passed", "failed", "blocked", "not_run"):
             raise ValueError("用例执行状态无效")
@@ -459,8 +485,6 @@ def validate_report(feature):
             evidence_fingerprint(feature, case.get("evidence"))
         else:
             text_field(case, "reason")
-    if covered != set(scope):
-        raise ValueError("本轮 scope 有需求未关联任何测试用例")
     defects = list_field(record, "defects")
     defect_ids = set()
     for defect in defects:
@@ -477,6 +501,8 @@ def validate_report(feature):
             raise ValueError("缺陷复测状态无效")
         evidence_fingerprint(feature, defect.get("evidence"))
     regression = object_field(record, "regression")
+    if set(scope) != set(qa_results.delivery_requirements(cases, regression)):
+        raise ValueError("报告交付范围与用例不一致，额外回归用例须单独列入 regression.scope")
     if regression.get("status") not in ("passed", "failed", "not_run", "not_applicable"):
         raise ValueError("回归状态无效")
     if regression["status"] in ("passed", "failed"):
@@ -496,6 +522,8 @@ def validate_report(feature):
     if conclusion in ("passed", "conditional"):
         if not record["test_finished"] or "failed" in case_statuses:
             raise ValueError("测试未结束或存在失败用例，不能给出通过结论")
+        if not any(case["status"] == "passed" and case["requirement"] in scope for case in cases):
+            raise ValueError("本批交付范围没有实际执行通过的用例，不能给出通过结论")
         if any((defect["blocking"] and defect["status"] != "closed") or
                (defect["status"] in ("fixed", "closed") and defect["retest"] != "passed") for defect in defects):
             raise ValueError("阻塞缺陷未关闭或修复缺陷未复测通过")
@@ -548,7 +576,7 @@ def current_report(feature):
     for key in ("test_finished", "conclusion", "validation_layer", "versions"):
         if receipt.get(key) != record[key]:
             raise ValueError("报告回执与已验证的质量结论不一致，请重新 report")
-    if receipt.get("template") != feature_template_identity(feature, "report", "qa"):
+    if not template_matches(feature, "report", "qa", receipt.get("template")):
         raise ValueError("报告模板已变化，请重新 report")
     return receipt
 
@@ -632,7 +660,7 @@ def summary_state(feature, role, stage, fingerprint):
             return output_hash, False
         completion = "handoff_completed" if stage == "handoff" else "report_delivered"
         current = (record.get("fingerprint") == fingerprint and record.get("output") == output_hash
-                   and record.get("template") == feature_template_identity(feature, stage, role)
+                   and template_matches(feature, stage, role, record.get("template"))
                    and record.get(completion) is True)
     return output_hash, current
 
@@ -797,6 +825,24 @@ def preserve_task_history(feature, role, previous):
             raise ValueError(f"任务 {identifier} 的编号或已有完成记录被覆盖，未记录任务基线")
 
 
+def check_convergence_tasks(path, role, before):
+    after = path.read_bytes().decode("utf-8")
+    if after == before:
+        return
+    if not after.startswith(before):
+        raise ValueError("converge 不能重写既有任务或人工内容")
+    addition = after[len(before):]
+    if before and not before.endswith(("\n", "\r")) and not addition.startswith(("\n", "\r")):
+        raise ValueError("converge 必须从新行追加缺口，不能修改已有末行")
+    tasks = list(gates.TASK_LINE.finditer(addition))
+    if not tasks:
+        raise ValueError("converge 没有新增缺口任务时须保留原文件")
+    for task in tasks:
+        owners = re.findall(r"负责人=([A-Za-z0-9_-]+)", task[5])
+        if task[2] != " " or owners != [role]:
+            raise ValueError(f"converge 只能追加当前角色未完成的缺口任务：{task[4]}")
+
+
 def implementation_tasks(feature, role):
     """Snapshot every row without imposing strict global parsing on legacy tasks."""
     content = require_file(feature, f"{role}/tasks.md").read_text(encoding="utf-8")
@@ -857,13 +903,13 @@ def check_role(feature, role, stage, current):
         return
     if strict_gates(feature):
         gates.project_governance(feature.parent.parent, feature, role)
-    plan = require_file(feature, f"{role}/plan.md")
+    plan = require_role_plan(feature, role)
     baseline = read_json(require_file(feature, f"{role}/{BASELINE}"))
     if baseline.get("shared") != current or not gates.input_matches(plan, baseline.get("plan")):
         raise ValueError(f"{role} 方案基线已变化，请重新运行该角色 plan 并审阅")
     if strict_gates(feature) and not gates.input_matches(require_file(feature, f"{role}/governance.json"), baseline.get("governance")):
         raise ValueError(f"{role} 治理登记尚未基于当前 plan 记录，请重新运行该角色 plan")
-    if "plan_template" in baseline and baseline["plan_template"] != feature_template_identity(feature, "plan", role):
+    if "plan_template" in baseline and not template_matches(feature, "plan", role, baseline["plan_template"]):
         compatible = (project_assets.load(feature) is None and coordination_path(feature).name == "plan.md"
                       and baseline["plan_template"] == legacy_plan_template_identity(role, gate_config(feature)["mode"]))
         if not compatible:
@@ -872,7 +918,7 @@ def check_role(feature, role, stage, current):
         tasks = require_file(feature, f"{role}/tasks.md")
         if not gates.input_matches(plan, baseline.get("tasks_plan")):
             raise ValueError(f"{role} 任务尚未基于当前方案生成，请重新运行 tasks")
-        if "tasks_template" in baseline and baseline["tasks_template"] != feature_template_identity(feature, "tasks", role):
+        if "tasks_template" in baseline and not template_matches(feature, "tasks", role, baseline["tasks_template"]):
             raise ValueError(f"{role} 任务模板已变化，请先审阅并重新 tasks")
         return tasks
 
@@ -1030,7 +1076,7 @@ def record_baseline(feature, role, stage):
     if strict_gates(feature):
         gates.project_governance(feature.parent.parent, feature, role)
     path = safe_path(feature, feature / role / BASELINE)
-    plan = require_file(feature, f"{role}/plan.md")
+    plan = require_role_plan(feature, role)
     plan_hash = gates.input_digest(plan)
     record = read_json(path) if path.exists() else {}
     if stage == "plan":
@@ -1041,14 +1087,14 @@ def record_baseline(feature, role, stage):
             record["governance"] = gates.input_digest(require_file(feature, f"{role}/governance.json"))
         unchanged = (previous.get("shared") == record["shared"]
                      and gates.input_matches(plan, previous.get("plan"))
-                     and previous.get("plan_template") == record["plan_template"]
+                     and template_matches(feature, "plan", role, previous.get("plan_template"))
                      and (not strict_gates(feature) or gates.input_matches(
                          require_file(feature, f"{role}/governance.json"), previous.get("governance"))))
         if (unchanged and (feature / role / "tasks.md").is_file()
                 and gates.input_matches(plan, previous.get("tasks_plan"))
-                and previous.get("tasks_template") == feature_template_identity(feature, "tasks", role)):
+                and template_matches(feature, "tasks", role, previous.get("tasks_template"))):
             record["tasks_plan"] = plan_hash
-            record["tasks_template"] = previous["tasks_template"]
+            record["tasks_template"] = feature_template_identity(feature, "tasks", role)
     else:
         require_file(feature, f"{role}/tasks.md")
         record["tasks_plan"] = plan_hash
@@ -1069,7 +1115,7 @@ def parse_reviewers(values, required_roles=("frontend", "backend")):
 
 
 def begin_stage(root, feature, args, mode, context, command, coordination, *, direct=False):
-    if args.role != "team" and args.stage != "analyze":
+    if args.role != "team" and args.stage not in ("analyze", "converge"):
         prepare_role(feature, args.role)
     if context is not None:
         context = review_context(feature, args.role)
@@ -1079,7 +1125,9 @@ def begin_stage(root, feature, args, mode, context, command, coordination, *, di
     evidence_before = None
     summary_before = None
     tasks_before = task_history(feature, args.role) if args.stage in ("tasks", "converge") else None
-    tasks_text_before = require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8") if args.stage == "converge" else None
+    tasks_text_before = None
+    if args.stage == "converge":
+        tasks_text_before = require_file(feature, f"{args.role}/tasks.md").read_bytes().decode("utf-8")
     if args.stage in ("handoff", "report"):
         evidence_before = handoff_fingerprint(feature, args.role) if args.stage == "handoff" else report_fingerprint(feature)
         archive = archive_existing_summary(feature, args.role, args.stage)
@@ -1094,7 +1142,7 @@ def begin_stage(root, feature, args, mode, context, command, coordination, *, di
     review_before = None
     review_outputs = ()
     native_run_id = None
-    if args.stage in ("review", "analyze"):
+    if args.stage in ("review", "analyze", "converge"):
         native_run_id = None if direct else uuid4().hex
         if native_run_id is not None:
             run_path = safe_path(root, root / ".specify/workflows/runs" / native_run_id)
@@ -1104,6 +1152,8 @@ def begin_stage(root, feature, args, mode, context, command, coordination, *, di
         if args.stage == "review" and mode == "strict":
             paths = gates.review_paths(feature, args.role)
             review_outputs = (paths["markdown"], paths["result"])
+        elif args.stage == "converge":
+            review_outputs = (feature / args.role / "tasks.md",)
         review_before = audit.workspace_manifest(root)
     return {
         "remaining_tasks": remaining_tasks,
@@ -1124,12 +1174,20 @@ def begin_stage(root, feature, args, mode, context, command, coordination, *, di
 
 def check_execution(root, feature, args, state):
     if state["review_before"] is not None:
-        changes = audit.compare(state["review_before"], audit.workspace_manifest(root),
+        before = state["review_before"]
+        after = audit.workspace_manifest(root)
+        changes = audit.compare(before, after,
                                 allowed_paths=[Path(path) for path in state["review_outputs"]], native_run_id=state["native_run_id"])
         if changes:
             details = "; ".join(f"{item['path']} ({item['kind']})" for item in changes)
-            label = "分析" if args.stage == "analyze" else "评审"
+            label = {"analyze": "分析", "review": "评审", "converge": "收敛"}[args.stage]
             raise ValueError(f"{label}执行期间检测到范围外变化：{details}；未登记成功，请审阅现场")
+        if args.stage == "converge":
+            path = require_file(feature, f"{args.role}/tasks.md")
+            name = path.relative_to(root).as_posix()
+            if before["entries"][name]["mode"] != after["entries"][name]["mode"]:
+                raise ValueError(f"converge 不能修改任务文件权限：{name}")
+            check_convergence_tasks(path, args.role, state["tasks_text_before"])
     validate_feature_paths(feature)
     if coordination_path(feature, required=False) != Path(state["coordination"]):
         raise ValueError("执行期间共享协作说明路径被切换；未记录成功，请审阅实际变更")
@@ -1174,8 +1232,6 @@ def finish_stage(root, feature, args, state, returncode):
             preserve_task_history(feature, args.role, state["tasks_before"])
             if state["mode"] == "strict":
                 gates.parse_tasks(feature, args.role)
-        if state["tasks_text_before"] is not None and not require_file(feature, f"{args.role}/tasks.md").read_text(encoding="utf-8").startswith(state["tasks_text_before"]):
-            raise ValueError("converge 必须追加缺口，不能重写既有任务或人工内容")
         record_baseline(feature, args.role, args.stage)
         if state["evidence_before"] is not None:
             output_after, _ = summary_state(feature, args.role, args.stage, state["evidence_before"])

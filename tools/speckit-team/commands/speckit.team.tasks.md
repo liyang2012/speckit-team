@@ -1,5 +1,5 @@
 ---
-description: Run the tasks stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 依据指定 Spec Kit Team 角色的计划生成或更新 tasks.md，标明负责人、完成条件及跨角色依赖。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py tasks --project-root . {ARGS}

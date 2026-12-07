@@ -159,8 +159,9 @@ class NativeCliTests(StrictFixture):
             "stage": stage, "role": role, "gate_mode": mode,
             "feature_dir": str(self.feature), "execution_dir": str(runner.execution_dir(self.feature, role)),
             "coordination_file": str(self.feature / coordination), "task_ids": "T001",
-            "template_content": runner.compose_template(stage, role, mode),
-            "template_identity": json.dumps(runner.template_identity(stage, role, mode)),
+            "template_content": runner.compose_template(stage, role, mode, self.feature),
+            "template_identity": json.dumps(runner.template_identity(stage, role, mode, self.feature)),
+            "project_context": "",
             "review_context": "SIMULATION ONLY review context",
         }
         command = [SPECIFY, "workflow", "run", str(self.workflow), "--json"]
@@ -175,6 +176,94 @@ class NativeCliTests(StrictFixture):
     def entry(self, stage, role="backend", expected=0):
         return self.process([sys.executable, "-B", str(self.team / "run.py"), stage, str(self.feature),
                              "--role", role, "--execute"], expected=expected)
+
+    def route_prompts(self, stage, role, mode="strict"):
+        self.configure_stub()
+        result, _, _, inputs = self.native(stage, role, mode)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        command = []
+        for key, value in inputs.items():
+            command.extend(["-i", key + "=" + value])
+        return self.calls()[0]["argv"][1], runner.direct_tools.render_request(command, self.root)
+
+    def test_model_rules_reach_codex_and_qoder_with_project_templates(self):
+        self.write_root(".specify/templates/custom.md", "# Project-specific layout")
+        slots = ("backend.tasks", "backend.analyze", "team.analyze", "backend.review", "team.review")
+        self.write_root(runner.project_assets.CONFIG, json.dumps({
+            "schema_version": "1.0", "templates": {slot: [".specify/templates/custom.md"] for slot in slots},
+        }))
+        initial = {stage: runner.template_identity(stage, "backend", "strict", self.feature)
+                   for stage in ("plan", "tasks", "review")}
+
+        protocol = "## 角色数据模型中的字段约束"
+        for prompt in self.route_prompts("tasks", "backend"):
+            self.assertIn("Project-specific layout", prompt)
+            self.assertNotIn(protocol, prompt)
+        self.write("backend/data-model.md", "# 历史物理快照\nArchivedRequest.remark VARCHAR(200)；本次没有读写。")
+        for prompt in self.route_prompts("analyze", "backend"):
+            self.assertIn("仅作物理结构快照或历史证据", prompt)
+            self.assertIn("没有模型或适用字段时，本项不适用", prompt)
+        self.write("backend/data-model.md",
+                   "# 本次消费\nRequest.remark VARCHAR(80)；处理既有空值。\n"
+                   "# 仅物理快照\nArchivedRequest.remark VARCHAR(200)；本次没有读写。")
+        for stage, role in (("tasks", "backend"), ("analyze", "backend"), ("analyze", "team"),
+                            ("review", "backend"), ("review", "team")):
+            with self.subTest(stage=stage, role=role):
+                for prompt in self.route_prompts(stage, role):
+                    for phrase in ("Project-specific layout", protocol, "Entity.field", "错实体或仅测试引用",
+                                   "仅作物理结构快照或历史证据", "单角色只判断本方责任", "双方位置和取值"):
+                        self.assertIn(phrase, prompt)
+        for role in ("team", "backend"):
+            for prompt in self.route_prompts("review", role, "legacy"):
+                self.assertIn("templates/common/field-constraints.md", prompt)
+        for prompt in self.route_prompts("analyze", "frontend"):
+            self.assertNotIn(protocol, prompt)
+        self.assertEqual(initial["plan"], runner.template_identity("plan", "backend", "strict", self.feature))
+        for stage in ("tasks", "review"):
+            self.assertNotEqual(initial[stage], runner.template_identity(stage, "backend", "strict", self.feature))
+        (self.feature / "backend/data-model.md").unlink()
+        for stage in ("tasks", "review"):
+            self.assertEqual(initial[stage], runner.template_identity(stage, "backend", "strict", self.feature))
+
+    def test_legacy_reviews_dispatch_only_the_selected_project_layout(self):
+        layouts = {"team": "Custom cross-role review outline.", "backend": "Custom backend review outline."}
+        for has_layout in (False, True):
+            if has_layout:
+                slots = {}
+                for role, text in layouts.items():
+                    path = f".specify/templates/{role}-review.md"
+                    self.write_root(path, text)
+                    slots[f"{role}.review"] = [path]
+                self.write_root(runner.project_assets.CONFIG, json.dumps({"schema_version": "1.0", "templates": slots}))
+            for has_model in (False, True):
+                model = self.feature / "backend/data-model.md"
+                if has_model:
+                    self.write("backend/data-model.md", "Request.remark VARCHAR(80)")
+                else:
+                    model.unlink(missing_ok=True)
+                for role in layouts:
+                    with self.subTest(role=role, has_layout=has_layout, has_model=has_model):
+                        for prompt in self.route_prompts("review", role, "legacy"):
+                            for owner, layout in layouts.items():
+                                self.assertEqual(prompt.count(layout), int(has_layout and owner == role))
+                            self.assertEqual(prompt.count("templates/common/field-constraints.md"), 1)
+                            self.assertNotIn("## 角色数据模型中的字段约束", prompt)
+
+    def test_role_convergence_dispatches_project_layout_with_append_only_scope(self):
+        layout = "Custom backend convergence outline."
+        self.write_root(".specify/templates/backend-converge.md", layout)
+        for has_layout in (False, True):
+            if has_layout:
+                self.write_root(runner.project_assets.CONFIG, json.dumps({
+                    "schema_version": "1.0",
+                    "templates": {"backend.converge": [".specify/templates/backend-converge.md"]},
+                }))
+            for role, mode in (("backend", "strict"), ("backend", "legacy"), ("frontend", "strict")):
+                with self.subTest(has_layout=has_layout, role=role, mode=mode):
+                    for prompt in self.route_prompts("converge", role, mode):
+                        self.assertEqual(prompt.count(layout), int(has_layout and role == "backend"))
+                        self.assertIn("只允许在本角色 tasks.md 追加缺口任务", prompt)
+                        self.assertIn("不能改共享或另一角色文件", prompt)
 
     def test_all_routes_use_real_cli_and_exactly_one_codex_dispatch(self):
         cases = [
@@ -271,6 +360,23 @@ class NativeCliTests(StrictFixture):
         self.assertNotIn("tasks_plan", baseline)
         self.assertEqual(self.pointer.read_bytes(), self.pointer_before)
         self.assertEqual(len(self.calls()), 1)
+
+    def test_public_converge_entry_allows_its_native_metadata_and_task_append_only(self):
+        path = self.feature / "backend/tasks.md"
+        original = path.read_text()
+        self.entry("converge")
+        self.assertEqual(path.read_text(), original)
+        native_id = self.calls()[0]["environment"]["SPECKIT_WORKFLOW_RUN_ID"]
+        state = runner.read_json(self.root / ".specify/workflows/runs" / native_id / "state.json")
+        self.assertEqual(state["status"], "completed")
+        content = original + "\n## Phase 2: Convergence\n\n- [ ] T007 负责人=backend；实际缺口\n"
+        self.configure_stub(writes={path.relative_to(self.root).as_posix(): content})
+        self.entry("converge")
+        self.assertEqual(path.read_text(), content)
+        self.configure_stub(writes={"fictional-backend/extra.md": "unexpected"})
+        output = self.entry("converge", expected=2)
+        self.assertIn("收敛执行期间检测到范围外变化", output.stderr)
+        self.assertIn("fictional-backend/extra.md (added)", output.stderr)
 
     def test_public_entry_keeps_partial_file_without_recording_failed_plan(self):
         baseline = self.feature / "backend" / runner.BASELINE

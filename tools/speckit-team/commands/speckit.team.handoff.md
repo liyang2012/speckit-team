@@ -1,5 +1,5 @@
 ---
-description: Run the handoff stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 根据指定 Spec Kit Team 前端或后端角色的 handoff.json 及版本、自测和部署证据，汇总研发提测交接说明。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py handoff --project-root . {ARGS}

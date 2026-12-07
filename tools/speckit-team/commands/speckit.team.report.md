@@ -1,5 +1,5 @@
 ---
-description: Run the report stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 根据指定 Spec Kit Team 需求的 QA 批次、test-results.json 及实际证据，生成包含缺陷、复测和未覆盖风险的测试报告。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py report --project-root . {ARGS}

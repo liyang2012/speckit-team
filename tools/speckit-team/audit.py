@@ -257,7 +257,8 @@ def _git_state(executable, directory, relative):
             raise ValueError(f"仓库引用格式无效：{relative}")
         name, object_id, target = fields
         if not name.startswith((b"refs/remotes/", b"refs/tags/")):
-            references[os.fsdecode(name)] = (object_id.decode("ascii"), os.fsdecode(target))
+            # Qoder persists this snapshot as JSON between prepare and finish.
+            references[os.fsdecode(name)] = [object_id.decode("ascii"), os.fsdecode(target)]
     state = {
         "head": read(["rev-parse", "--verify", "--quiet", "HEAD"], (0, 1)).decode("ascii").strip(),
         "branch": os.fsdecode(read(["symbolic-ref", "-q", "HEAD"], (0, 1))).strip(),

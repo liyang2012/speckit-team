@@ -1,5 +1,5 @@
 ---
-description: Run the implement stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 按用户选定的任务编号和角色，通过 Spec Kit Team 的评审与依赖检查后执行任务并记录实际验证结果。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py implement --project-root . {ARGS}

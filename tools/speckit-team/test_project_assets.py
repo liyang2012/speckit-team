@@ -4,7 +4,10 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
+import tempfile
+from unittest.mock import patch
 
 from test_gates import StrictFixture, runner, workflow_inputs
 
@@ -40,6 +43,97 @@ class ProjectAssetsTests(StrictFixture):
             self.assertEqual(runner.template_identity(stage, "qa", "strict"),
                              runner.feature_template_identity(self.feature, stage, "qa"))
         self.assertEqual(runner.project_assets.context(self.feature, "plan", "qa", runner.TEAM_DIR), "")
+
+    def test_configured_roles_can_resume_from_an_identical_checkout(self):
+        config = self.configure()
+        config["skills"]["backend.plan"] = config["skills"]["qa.plan"]
+        del config["templates"]["qa.cases"]  # Exercise the bundled fallback too.
+        self.write_root(runner.project_assets.CONFIG, json.dumps(config))
+        for role in ("backend", "qa"):
+            runner.record_baseline(self.feature, role, "plan")
+            runner.record_baseline(self.feature, role, "tasks")
+        self.approve()
+        identities = {stage: runner.feature_template_identity(self.feature, stage, "qa")
+                      for stage in ("plan", "tasks", "review", "implement", "report")}
+
+        with tempfile.TemporaryDirectory() as directory:
+            checkout = Path(directory).resolve() / "second checkout"
+            shutil.copytree(self.root, checkout)
+            moved = checkout / self.feature.relative_to(self.root)
+            extension = checkout / ".specify/extensions/team"
+            for name in ("roles", "templates"):
+                shutil.copytree(runner.TEAM_DIR / name, extension / name)
+            with patch.object(runner, "TEAM_DIR", extension), patch.object(self, "root", checkout), patch.object(self, "feature", moved):
+                for stage, identity in identities.items():
+                    self.assertEqual(identity, runner.feature_template_identity(moved, stage, "qa"))
+                def complete_qa_task(command, **kwargs):
+                    self.mark("qa", "T001")
+                    return subprocess.CompletedProcess(command, 0)
+                result, _, output = self.invoke("implement", "qa", ("--tasks", "T001"), agent=complete_qa_task)
+                self.assertEqual(result, 0, output)
+                self.review("qa")
+                prompt = runner.project_assets.context(moved, "implement", "qa", extension)
+                self.assertIn(str(checkout / ".qoder/skills/own-qa/SKILL.md"), prompt)
+                self.assertIn(str(extension / "templates/qa/test-cases.md"), prompt)
+                (checkout / "docs/team-context.md").write_text("Changed team guidance")
+                with self.assertRaisesRegex(ValueError, "方案模板已变化"):
+                    runner.validate_scope(checkout, str(moved), "tasks", "qa", [])
+
+    def test_old_absolute_identities_require_matching_source_paths_and_content(self):
+        current_identity = runner.template_identity
+        current_attempt = runner.gates._attempt_record
+
+        def old_identity(stage, role, mode="legacy", feature=None, **unused):
+            identity = current_identity(stage, role, mode, feature)
+            if "project_assets" in identity:
+                dispatched = runner.project_assets.context(feature, stage, role, runner.TEAM_DIR)
+                identity.update(project_adapter_version="1.3.0",
+                                project_context_sha256=hashlib.sha256(dispatched.encode()).hexdigest())
+            return identity
+
+        def old_attempt(feature, role, run_id, status):
+            attempt = current_attempt(feature, role, run_id, status)
+            paths = runner.gates.review_paths(feature, role)
+            attempt["output_paths"] = {key: str(paths[key]) for key in ("markdown", "result")}
+            return attempt
+
+        with patch.object(runner, "template_identity", old_identity), patch.object(runner.gates, "_attempt_record", old_attempt):
+            self.configure()
+            old_receipt = self.review("qa")
+        runner.validate_scope(self.root, str(self.feature), "review", "qa", [])
+        self.assertEqual(old_receipt, runner.current_review(self.feature, "qa"))
+        with tempfile.TemporaryDirectory() as directory:
+            checkout = Path(directory).resolve() / "second checkout"
+            shutil.copytree(self.root, checkout)
+            moved = checkout / self.feature.relative_to(self.root)
+            with self.assertRaisesRegex(ValueError, "方案模板已变化"):
+                runner.validate_scope(checkout, str(moved), "tasks", "qa", [])
+            # Once the new location has established its inputs, restart review
+            # only if the legacy marker agrees with the original archived run.
+            runner.record_baseline(moved, "qa", "plan")
+            runner.record_baseline(moved, "qa", "tasks")
+            with patch.object(self, "root", checkout), patch.object(self, "feature", moved):
+                path = self.review_paths("qa")["attempt"]
+                original = path.read_bytes()
+                tampered = json.loads(original)
+                tampered["output_paths"] = {key: "/different" + value for key, value in tampered["output_paths"].items()}
+                runner.write_json(path, tampered)
+                self.rejected("review", "qa", agent=lambda *a, **kw: self.fail("Unowned review dispatched"))
+                path.write_bytes(original)
+                archive = moved / old_receipt["archive"] / "review-receipt.json"
+                archived = archive.read_bytes()
+                archive.unlink()
+                self.rejected("review", "qa", agent=lambda *a, **kw: self.fail("Unverified review dispatched"))
+                archive.write_bytes(archived)
+                self.review("qa")
+        runner.record_baseline(self.feature, "qa", "plan")
+        baseline = runner.read_json(self.feature / "qa" / runner.BASELINE)
+        for stage in ("plan", "tasks"):
+            self.assertEqual(baseline[stage + "_template"],
+                             runner.feature_template_identity(self.feature, stage, "qa"))
+        self.write_root("docs/team-context.md", "Changed source content at the original path")
+        with self.assertRaisesRegex(ValueError, "方案模板已变化"):
+            runner.current_review(self.feature, "qa")
 
     def test_custom_layout_replaces_bundled_layout_and_retains_strict_protocol(self):
         self.configure()

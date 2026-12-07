@@ -13,14 +13,14 @@ report 读取 qa/verification/test-results.json，只汇总当前实际结果，
 | batch_id / environment | 实际批次、环境，非空文本 |
 | validation_layer | `mock` 或 `environment`；`environment` 需匹配当前各研发角色实际提测版本/环境与回执 |
 | versions | 非空对象，实际 `frontend`/`backend` 角色映射到实际版本字符串；明确本轮验证的版本组合 |
-| scope | 非空需求/验收条目字符串数组，每条都有用例引用 |
-| cases | 非空数组；每项含唯一 `id`、属于 scope 的 `requirement`、`status`（`passed/failed/blocked/not_run`）；通过/失败有非空 `evidence`，阻塞/未执行有 `reason` |
+| scope | 本批交付的需求或验收条目，至少一项，每项关联用例。环境报告只可选取本批 versions 所列角色已提测范围中的条目，可以验证其中一部分。 |
+| cases | 本批全部用例。每项含唯一 `id`、属于交付 scope 或额外 regression.scope 的 `requirement`、`status`（`passed/failed/blocked/not_run`）。通过或失败须提供非空 `evidence`，阻塞或未执行须填写 `reason`。 |
 | defects | 数组；每项含唯一 `id`、`status`（`open/fixed/closed`）、布尔 `blocking`、`retest`（`passed/failed/not_run/not_applicable`）、非空 `evidence`、实际 `owner` |
-| regression | 对象，`status` 为 `passed/failed/not_run/not_applicable`；通过/失败有非空 `evidence`，未执行/不适用有 `reason` |
+| regression | `status` 为 `passed/failed/not_run/not_applicable`。通过或失败有非空 `evidence`，未执行或不适用有 `reason`。可在证据中记录独立回归。额外回归用例与交付用例同批时，可用 `regression.scope` 单列这些用例关联的需求编号，与顶层 scope 分开。 |
 | conclusion / test_finished | `passed/failed/conditional` / 布尔值；依据实际退出条件，二者分别填写 |
 | conditions | 数组；有条件通过必有实际条件，每项含 `description`、真实 `accepted_by`、非空接受决定 `evidence`；无实际接受记录不能编造签认 |
 
-证据引用采用需求目录内相对路径的非空文件，或 HTTPS 制品/记录链接；远端链接仅引用，入口未核验其实际内容。没有实际执行、版本不匹配、失败用例、未关闭阻塞缺陷、修复缺陷未复测或必要回归未通过时，不得生成通过结论。严格通过还要求当前范围用例全部通过且无未修复缺陷；有条件通过必须说明差异、实际接受决定及证据。自动回执绑定版本/输入/证据指纹，不证明内容语义或真实业务验收。
+证据引用采用需求目录内相对路径的非空文件，或 HTTPS 制品/记录链接；远端链接仅引用，入口未核验其实际内容。通过或有条件通过均须有至少一条本批交付用例实际执行通过。整批未执行时可交付测试未结束的失败报告。版本不匹配、失败用例、未关闭阻塞缺陷、修复缺陷未复测或必要回归未通过时，不得生成通过结论。严格通过还要求当前范围用例全部通过且无未修复缺陷；有条件通过必须说明差异、实际接受决定及证据。自动回执绑定版本/输入/证据指纹，不证明内容语义或真实业务验收。
 
 ## 版本、输入与执行范围
 

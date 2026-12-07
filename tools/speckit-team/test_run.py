@@ -108,6 +108,20 @@ class TeamScopeTests(TeamFixture):
         self.write("backend/tasks.md", "- [x] T001 负责人=backend；已测试\n")
         self.check("review", "backend")
 
+    def test_legacy_empty_plan_is_rejected_even_with_matching_original_byte_hash(self):
+        baseline = self.feature / "backend" / runner.BASELINE
+        original = baseline.read_bytes()
+        self.write("backend/plan.md", "")
+        with self.assertRaisesRegex(ValueError, "backend 方案为空"):
+            runner.record_baseline(self.feature, "backend", "plan")
+        self.assertEqual(baseline.read_bytes(), original)
+
+        record = runner.read_json(baseline)
+        record["plan"] = runner.digest(self.feature / "backend/plan.md")
+        self.write("backend/" + runner.BASELINE, json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "backend 方案为空"):
+            self.check("tasks", "backend")
+
     def test_role_task_owner_and_duplicate_checks(self):
         for content in (
             "- [ ] T001 负责人=frontend；错误\n",
@@ -593,6 +607,7 @@ class DeliveryEvidenceTests(TeamFixture):
     def test_conditional_report_requires_named_acceptance_and_evidence(self):
         record = self.report_record()
         record["conclusion"] = "conditional"
+        record["cases"].append({**record["cases"][0], "id": "CASE-002"})
         record["cases"][0].update(status="blocked", reason="SIMULATION ONLY: optional dependency unavailable")
         self.write_json("qa/verification/test-results.json", record)
         with self.assertRaises(ValueError):
@@ -610,6 +625,22 @@ class DeliveryEvidenceTests(TeamFixture):
         self.write_json("qa/verification/test-results.json", record)
         with self.assertRaises(ValueError):
             runner.validate_report(self.feature)
+
+    def test_legacy_handoff_remains_valid_and_limits_environment_delivery_claims(self):
+        self.deliver("handoff", "backend")
+        handoff_path = self.feature / "backend/verification/handoff-receipt.json"
+        old_receipt = handoff_path.read_bytes()
+        record = self.report_record("environment")
+        record["versions"] = {"backend": "v1"}
+        self.write_json("qa/verification/test-results.json", record)
+        self.deliver("report", "qa")
+        self.assertEqual(runner.current_report(self.feature)["conclusion"], "passed")
+        record["scope"] = ["FR-002"]
+        record["cases"][0]["requirement"] = "FR-002"
+        self.write_json("qa/verification/test-results.json", record)
+        with self.assertRaisesRegex(ValueError, "尚未提测.*FR-002"):
+            runner.current_report(self.feature)
+        self.assertEqual(handoff_path.read_bytes(), old_receipt)
 
     def test_role_and_stage_restrictions_do_not_dispatch(self):
         for stage, role in (("handoff", "qa"), ("handoff", "team"), ("report", "backend"), ("report", "team")):
@@ -1027,6 +1058,25 @@ class DeliveryEvidenceTests(TeamFixture):
         self.assertEqual(dispatch.call_count, 1)
         self.assertEqual((self.feature / "qa/tasks.md").read_text(encoding="utf-8"), appended)
         self.check("implement", "qa", ["T003"])
+
+    def test_converge_preserves_existing_bytes_and_adds_only_pending_role_tasks(self):
+        original = "# 既有说明\r\n\r\n- [ ] T001 负责人=qa；待办"
+        new_task = "\n- [ ] T002 负责人=qa；验证缺口\n"
+        path = self.feature / "qa/tasks.md"
+        for replacement in (original.replace("\r\n", "\n") + new_task,
+                            original + "延长旧任务" + new_task,
+                            original + "\n## 空章节\n",
+                            original + new_task.replace("[ ]", "[x]"),
+                            original + new_task.replace("负责人=qa", "负责人=backend")):
+            with self.subTest(replacement=replacement):
+                path.write_bytes(original.encode())
+
+                def write_invalid(command, **kwargs):
+                    path.write_bytes(replacement.encode())
+                    return subprocess.CompletedProcess(command, 0)
+
+                with self.assertRaises(SystemExit):
+                    self.run_stage("converge", "qa", write_invalid)
 
     def test_failed_report_source_cannot_be_promoted_by_editing_receipt_fields(self):
         record = self.report_record()

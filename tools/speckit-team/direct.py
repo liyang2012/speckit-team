@@ -71,7 +71,9 @@ def runtime_identity():
 def render_request(command, root, *, executor="qoder"):
     import yaml  # Runtime dependencies are checked by run.py before dispatch.
 
-    inputs = {}
+    workflow = yaml.safe_load((TEAM_DIR / "workflow.yml").read_text(encoding="utf-8"))
+    inputs = {"inputs." + name: definition["default"] for name, definition in workflow["inputs"].items()
+              if "default" in definition}
     for index, argument in enumerate(command):
         if argument == "-i":
             key, _, value = command[index + 1].partition("=")
@@ -82,7 +84,6 @@ def render_request(command, root, *, executor="qoder"):
         # One pass: template text and user data containing braces stay literal.
         return TOKEN.sub(lambda match: inputs[match[1]], value)
 
-    workflow = yaml.safe_load((TEAM_DIR / "workflow.yml").read_text(encoding="utf-8"))
     steps = workflow["steps"]
     for _ in range(4):  # Current workflow has at most three nested switches.
         if len(steps) != 1:

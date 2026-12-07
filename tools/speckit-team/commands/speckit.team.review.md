@@ -1,5 +1,5 @@
 ---
-description: Run the review stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 对照当前共享需求和契约，评审指定 Spec Kit Team 角色或团队的计划、任务和跨角色依赖，记录评审结论与阻塞问题。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py review --project-root . {ARGS}

@@ -1,6 +1,7 @@
 """Temporary-workspace review-audit regressions; no real feature or AI runs."""
 
 import importlib.util
+import json
 import os
 from pathlib import Path
 import shutil
@@ -635,7 +636,8 @@ class WorkspaceAuditTests(unittest.TestCase):
         references = ("refs/heads/kept", "refs/notes/kept", "refs/custom/kept")
         for reference in references:
             self.git("update-ref", reference, first)
-        before = self.snapshot()
+        # Current-session execution reloads the original Git snapshot from JSON.
+        before = json.loads(json.dumps(self.snapshot()))
         self.git("pack-refs", "--all", "--prune")
         self.assertTrue((self.root / ".git/packed-refs").is_file())
         self.assertEqual(self.changes(before), [])

@@ -218,6 +218,27 @@ class QaResultsTests(StrictFixture):
         with self.assertRaises(ValueError):
             runner.qa_results.build_manifest(self.feature, ["B1"], "SIM")
 
+    def test_inline_requirements_preserve_current_and_historical_ids(self):
+        cases = CASES.replace("FR-001", "规则BR-001a与验收AC-002A（旧备注：按 read-only 场景核对）", 1)
+        cases = cases.replace("FR-001", "FR-001 / NFR-001；SC-001，US1、US-2")
+        self.write("qa/test-cases.md", cases)
+        manifest = runner.qa_results.build_manifest(self.feature, ["B1"], "SIM")
+        self.assertEqual([case["requirements"] for case in manifest["cases"]],
+                         [["BR-001a", "AC-002A"], ["FR-001", "NFR-001", "SC-001", "US1", "US-2"]])
+
+    def test_mixed_references_report_unknown_or_abbreviated_id_from_either_layout(self):
+        for invalid in ("XYZ-002", "AC-XYZ", "ac-002", "BR-003/004"):
+            value = f"FR-001；{invalid}"
+            cases = CASES.replace("FR-001", value, 1)
+            row = f"| TC-001 | {value} | B1 | 无 | 接口；AI |"
+            index = "| 用例 | 需求/验收 | 批次/任务 | 依赖/数据 | 执行/复核 |\n" + row
+            for layout in (cases, CASES + "\n" + index):
+                self.write("qa/test-cases.md", layout)
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError) as error:
+                    runner.qa_results.build_manifest(self.feature, ["B1"], "SIM")
+                self.assertIn("TC-001", str(error.exception))
+                self.assertIn(invalid, str(error.exception))
+
     def test_generator_cli_does_not_overwrite_or_execute(self):
         command = [sys.executable, str(runner.TEAM_DIR / "qa_results.py"), str(self.feature),
                    "--batch", "B1", "--manifest-id", "SIM-cli", "--output", "qa/verification/cli-manifest.json"]
@@ -266,6 +287,7 @@ class QaResultsTests(StrictFixture):
 - C1：已确认（Fixture only, 2026-01-01）
 
 ## TC-001 synthetic approval
+- 需求：FR-001、AC-001
 - 前置条件：fixture ready
 - 步骤：
   1. run check
@@ -290,6 +312,8 @@ class QaResultsTests(StrictFixture):
         self.write("qa/test-cases.md", indexed_cases)
         manifest = runner.qa_results.build_manifest(self.feature, ["B1"], "SIM-indexed")
         self.assertEqual(manifest["scope"], ["TC-001", "TC-002"])
+        self.assertEqual([case["requirements"] for case in manifest["cases"]],
+                         [["FR-001", "AC-001"], ["FR-001", "AC-002"]])
         self.assertEqual(manifest["cases"][1]["human_review"],
                          {"required": True, "required_assertions": ["TC-002-A1"]})
         self.manifest = manifest
@@ -302,6 +326,13 @@ class QaResultsTests(StrictFixture):
             "reviewed_at": "2026-01-01T00:00:00Z", "evidence": ["qa/verification/case.md"]
         }
         self.save()
+        with self.assertRaisesRegex(ValueError, "报告"):
+            self.validate()
+        record = self.export(self.assessment())
+        self.assertEqual(record["scope"], ["FR-001", "AC-001", "AC-002"])
+        self.assertEqual([case["id"] for case in record["cases"]],
+                         ["TC-001:FR-001", "TC-001:AC-001", "TC-002:FR-001", "TC-002:AC-002"])
+        self.write_json("qa/verification/test-results.json", record)
         self.validate()
 
     def test_export_team_results_projects_valid_record_and_cli_writes_file(self):
@@ -374,6 +405,55 @@ class QaResultsTests(StrictFixture):
         self.assertEqual(record["conclusion"], "passed")
         self.write_json("qa/verification/test-results.json", record)
         self.validate()
+
+    def test_zero_execution_with_risk_acceptance_can_only_deliver_a_failed_report(self):
+        self.run["cases"].clear()
+        self.save()
+        assessment = {**self.assessment(), "conditions": [self.condition()]}
+        record = self.export(assessment)
+        self.assertEqual([case["status"] for case in record["cases"]], ["not_run", "not_run"])
+        self.assertEqual((record["conclusion"], record["test_finished"]), ("failed", False))
+        self.write_json("qa/verification/test-results.json", record)
+        result, _, output = self.invoke("report", "qa", agent=self.summary_agent("report", "qa"))
+        self.assertEqual(result, 0, output)
+        self.assertEqual(runner.current_report(self.feature)["conclusion"], "failed")
+        for conclusion in ("conditional", "passed"):
+            with self.subTest(conclusion=conclusion):
+                self.write_json("qa/verification/test-results.json", {
+                    **record, "conclusion": conclusion, "test_finished": True})
+                with self.assertRaisesRegex(ValueError, "没有实际执行通过的用例"):
+                    self.validate()
+
+    def test_environment_batch_keeps_additional_regression_cases_outside_the_delivery_scope(self):
+        self.write("qa/test-cases.md", CASES.replace("FR-001", "FR-002", 1))
+        self.manifest = runner.qa_results.build_manifest(self.feature, ["B1"], "SIM-only")
+        self.run["baseline"] = self.manifest["baseline"]
+        self.run["target"]["validation_layer"] = "environment"
+        self.save()
+        self.mark("backend", "T001", "T002", "T003")
+        self.handoff()
+        assessment = self.assessment()
+        assessment["regression"] = {"scope": ["FR-002"], "status": "passed",
+                                    "evidence": ["qa/verification/case.md"]}
+        record = self.export(assessment)
+        self.assertEqual(record["scope"], ["FR-001"])
+        self.assertEqual({case["requirement"] for case in record["cases"]}, {"FR-001", "FR-002"})
+        self.assertEqual(record["regression"]["scope"], ["FR-002"])
+        self.write_json("qa/verification/test-results.json", record)
+        result, _, output = self.invoke("report", "qa", agent=self.summary_agent("report", "qa"))
+        self.assertEqual(result, 0, output)
+        self.assertEqual(runner.current_report(self.feature)["conclusion"], "passed")
+
+        # An executed regression case cannot make the unexecuted delivery case pass.
+        self.run["cases"].pop()
+        self.save()
+        assessment["conditions"] = [self.condition()]
+        record = self.export(assessment)
+        self.assertEqual((record["conclusion"], record["test_finished"]), ("failed", False))
+        self.write_json("qa/verification/test-results.json", {
+            **record, "conclusion": "conditional", "test_finished": True})
+        with self.assertRaisesRegex(ValueError, "没有实际执行通过的用例"):
+            self.validate()
 
     def test_export_conditional_requires_actual_acceptance_fields(self):
         assessment = self.assessment()

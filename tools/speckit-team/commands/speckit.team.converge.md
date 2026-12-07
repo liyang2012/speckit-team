@@ -1,5 +1,5 @@
 ---
-description: Run the converge stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 将选定 Spec Kit Team 角色的实际实现与共享需求、角色计划和任务对照，在该角色 tasks.md 追加已核实的缺口任务。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py converge --project-root . {ARGS}

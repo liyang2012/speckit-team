@@ -1,5 +1,5 @@
 ---
-description: Run the accept-contracts stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 已有适用研发角色对当前版本契约的实际确认和确认人姓名时，为指定 Spec Kit Team 需求登记确认记录。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py accept-contracts --project-root . {ARGS}

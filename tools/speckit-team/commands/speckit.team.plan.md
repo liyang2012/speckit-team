@@ -1,5 +1,5 @@
 ---
-description: Run the plan stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 依据指定 Spec Kit Team 需求的共享规格和适用契约，编写或更新前端、后端或 QA 角色的 plan.md。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py plan --project-root . {ARGS}

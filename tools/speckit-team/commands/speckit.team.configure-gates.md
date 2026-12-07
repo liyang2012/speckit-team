@@ -1,5 +1,5 @@
 ---
-description: Run the configure-gates stage for an identified Spec Kit team feature through its installed preview-first entry point.
+description: 为指定的 Spec Kit Team 需求配置参与研发的角色、QA 或契约的适用性，以及契约确认角色。
 argument-hint: FEATURE [stage options] [--executor codex|qoder] [--execute]
 scripts:
   py: -B .specify/extensions/team/run.py configure-gates --project-root . {ARGS}
