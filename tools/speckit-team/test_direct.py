@@ -9,13 +9,15 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from test_gates import StrictFixture, runner, workflow_inputs
+from test_gates import StrictFixture, runner
 
 
-class QoderFixture(StrictFixture):
+class SessionFixture(StrictFixture):
+    session_flags = ("--executor", "qoder")
+
     def setUp(self):
         super().setUp()
-        self.sessions = tempfile.TemporaryDirectory(prefix="team-qoder-session-test-")
+        self.sessions = tempfile.TemporaryDirectory(prefix="team-session-test-")
         self.addCleanup(self.sessions.cleanup)
         directory = Path(self.sessions.name)
         self.storage_patch = patch.object(runner.direct_tools, "storage", side_effect=lambda feature: (
@@ -25,7 +27,7 @@ class QoderFixture(StrictFixture):
 
     def invoke_direct(self, stage="plan", role="backend", extra=(), execute=True):
         argv = ["run.py", stage, str(self.feature), "--project-root", str(self.root),
-                "--role", role, "--executor", "qoder", *extra]
+                "--role", role, *self.session_flags, *extra]
         if execute:
             argv.append("--execute")
         output = io.StringIO()
@@ -51,12 +53,13 @@ class QoderFixture(StrictFixture):
                                          "--finish", record["run_id"], *kwargs.get("extra", ())))
 
 
-class DirectTests(QoderFixture):
+class SessionProtocolCases:
     def test_preview_has_no_writes_or_cli_dependency(self):
         before = runner.audit.workspace_manifest(self.root)
         code, output = self.invoke_direct(execute=False)
         self.assertEqual(code, 0, output)
-        self.assertIn("执行器=qoder", output)
+        executor = "codex" if "--in-session" in self.session_flags else "qoder"
+        self.assertIn(f"执行器={executor}", output.lower())
         self.assertNotIn("specify workflow run", output)
         self.assertEqual(before, runner.audit.workspace_manifest(self.root))
         self.assertEqual(list(Path(self.sessions.name).iterdir()), [])
@@ -70,7 +73,7 @@ class DirectTests(QoderFixture):
         self.assertIn(runner.compose_template("plan", "backend", "strict", self.feature), request)
         self.assertIn("SPECIFY_FEATURE_NO_PERSIST=1", request)
         self.assertNotIn("{{ inputs.", request)
-        self.write("backend/plan.md", "# Current Qoder plan\nSIMULATION ONLY")
+        self.write("backend/plan.md", "# Current session plan\nSIMULATION ONLY")
         code, output = self.finish(record)
         self.assertEqual(code, 0, output)
         baseline = runner.read_json(self.feature / "backend/.team-baseline.json")
@@ -128,7 +131,7 @@ class DirectTests(QoderFixture):
         record = self.pending()
         context = record["state"]["context"]
         paths = self.review_paths("backend")
-        paths["markdown"].write_text("# SIMULATION ONLY current Qoder review")
+        paths["markdown"].write_text("# SIMULATION ONLY current session review")
         paths["result"].write_text(json.dumps(self.review_result(context, "backend")))
         code, output = self.finish(record)
         self.assertEqual(code, 0, output)
@@ -154,18 +157,6 @@ class DirectTests(QoderFixture):
         self.assertNotEqual(self.finish(record)[0], 0)
         path.write_bytes(original)
         self.assertEqual(self.invoke_direct(extra=("--cancel", record["run_id"]))[0], 0)
-
-    def test_missing_shared_file_uses_current_qoder_directory(self):
-        self.install_native("implement")
-        self.write_root(".specify/init-options.json", '{"ai":"codex"}')
-        self.write_root(".qoder/skills/speckit-converge/SKILL.md", "# SIMULATION ONLY Qoder fallback")
-        code, output = self.invoke_direct("converge")
-        self.assertEqual(code, 0, output)
-        record = self.pending()
-        directory, key = runner.direct_tools.storage(self.feature)
-        request = (directory / f"{key}-{record['run_id']}.md").read_text()
-        self.assertIn(str(self.root / ".qoder/skills/speckit-converge/SKILL.md"), request)
-        self.assertNotIn(str(self.root / ".agents/skills/speckit-converge/SKILL.md"), request)
 
     def test_nested_workflow_rendering_uses_shared_skill_without_qoder_directory(self):
         native = self.root / ".agents/skills/speckit-converge/SKILL.md"
@@ -273,6 +264,20 @@ class DirectTests(QoderFixture):
         self.assertEqual(code, 0, output)
         self.assertTrue(runner.read_json(self.feature / "qa/verification/test-report.json")["report_delivered"])
 
+
+class DirectTests(SessionProtocolCases, SessionFixture):
+    def test_missing_shared_file_uses_current_qoder_directory(self):
+        self.install_native("implement")
+        self.write_root(".specify/init-options.json", '{"ai":"codex"}')
+        self.write_root(".qoder/skills/speckit-converge/SKILL.md", "# SIMULATION ONLY Qoder fallback")
+        code, output = self.invoke_direct("converge")
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        directory, key = runner.direct_tools.storage(self.feature)
+        request = (directory / f"{key}-{record['run_id']}.md").read_text()
+        self.assertIn(str(self.root / ".qoder/skills/speckit-converge/SKILL.md"), request)
+        self.assertNotIn(str(self.root / ".agents/skills/speckit-converge/SKILL.md"), request)
+
     def test_rendering_does_not_evaluate_nested_template_tokens_in_data(self):
         command = ["specify", "workflow", "run", "unused"]
         for name, value in {"stage": "plan", "feature_dir": str(self.feature), "role": "backend",
@@ -305,9 +310,11 @@ class DirectTests(QoderFixture):
             "coordination_file": "coordination.md",
         }
         command = [argument for key, value in values.items() for argument in ("-i", f"{key}={value}")]
-        request = runner.direct_tools.render_request(command, self.root)
-        self.assertIn(str(self.root / ".agents/skills/speckit-analyze/SKILL.md"), request)
-        self.assertNotIn(".qoder/skills", request)
+        for executor in ("codex", "qoder"):
+            with self.subTest(executor=executor):
+                request = runner.direct_tools.render_request(command, self.root, executor=executor)
+                self.assertIn(str(self.root / ".agents/skills/speckit-analyze/SKILL.md"), request)
+                self.assertNotIn(".qoder/skills", request)
 
     def test_shared_skill_wins_when_current_agent_also_has_a_copy(self):
         self.install_native("implement")
@@ -358,7 +365,59 @@ class DirectTests(QoderFixture):
             runner.direct_tools.resolve_native_skill(self.root, "speckit.converge", "qoder")
 
 
-class ContractApplicabilityTests(QoderFixture):
+class CodexSessionTests(SessionProtocolCases, SessionFixture):
+    session_flags = ("--in-session",)
+
+    def test_qoder_cannot_finish_or_cancel_a_codex_run(self):
+        before = (self.feature / "backend" / runner.BASELINE).read_bytes()
+        code, output = self.invoke_direct()
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        with patch.object(self, "session_flags", ("--executor", "qoder")):
+            for action in ("--finish", "--cancel"):
+                with self.subTest(action=action):
+                    code, _ = self.invoke_direct(extra=(action, record["run_id"]))
+                    self.assertNotEqual(code, 0)
+                    self.assertEqual(self.pending()["run_id"], record["run_id"])
+        code, output = self.invoke_direct(extra=("--cancel", record["run_id"]))
+        self.assertEqual(code, 0, output)
+        self.assertEqual(before, (self.feature / "backend" / runner.BASELINE).read_bytes())
+        directory, key = runner.direct_tools.storage(self.feature)
+        result = runner.read_json(directory / f"{key}-{record['run_id']}.result.json")
+        self.assertEqual(result["status"], "cancelled")
+
+    def test_contracts_and_local_registration_with_no_cli(self):
+        (self.feature / runner.RECEIPT).unlink()
+        code, output = self.invoke_direct("configure-gates", "team", extra=("--contracts", "required"))
+        self.assertEqual(code, 0, output)
+        self.assertEqual(runner.gate_config(self.feature)["contracts"]["status"], "required")
+        code, output = self.invoke_direct("contracts", "team")
+        self.assertEqual(code, 0, output)
+        record = self.pending()
+        self.write("contracts/README.md", "# SIMULATION ONLY current contract")
+        code, output = self.finish(record)
+        self.assertEqual(code, 0, output)
+        self.assertFalse((self.feature / runner.RECEIPT).exists())
+        code, output = self.invoke_direct("accept-contracts", "team", extra=(
+            "--reviewer", "frontend=Fixture frontend", "--reviewer", "backend=Fixture backend"))
+        self.assertEqual(code, 0, output)
+        receipt = runner.read_json(self.feature / runner.RECEIPT)
+        self.assertEqual(receipt["files"], runner.shared_fingerprint(self.feature))
+        self.assertEqual(receipt["reviewers"], {"frontend": "Fixture frontend", "backend": "Fixture backend"})
+        self.assertFalse(list(Path(self.sessions.name).glob("*.pending.json")))
+
+    def test_converge_rejects_qoder_only_skill_before_preparing(self):
+        self.write_root(".qoder/skills/speckit-converge/SKILL.md", "# Qoder only")
+        before = runner.audit.workspace_manifest(self.root)
+        code, output = self.invoke_direct("converge")
+        self.assertNotEqual(code, 0)
+        self.assertIn("Spec Kit Skill 缺失", output)
+        self.assertNotIn(".qoder/skills", output)
+        self.assertEqual(before, runner.audit.workspace_manifest(self.root))
+        self.assertFalse(list(Path(self.sessions.name).glob("*.pending.json")))
+
+
+class ContractApplicabilityTests(SessionFixture):
     def configure(self, *extra):
         return self.invoke_direct("configure-gates", "team", extra=extra)
 

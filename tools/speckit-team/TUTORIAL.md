@@ -1,6 +1,6 @@
 # speckit-team 使用教程：从共享需求到测试交付
 
-适用于扩展 `team 0.5.1`，要求 POSIX、Python `>=3.10` 及已安装依赖；安装需要 Spec Kit `>=1.2.2`。默认 Codex 执行器需要 Codex 和 Spec Kit CLI，Qoder 当前会话执行不需要这两个命令参与运行。两者优先共用项目 `.agents/skills` 中的 Spec Kit 入口；原生阶段仅在对应文件不存在时回退到本次代理的默认技能目录。Qoder／qoder-cn 使用 `--executor qoder`，备用目录为 `.qoder/skills`；路径不安全或检查报错不回退。实际验证范围以 verification 记录为准。
+Team 要求 POSIX、Python `>=3.10` 及已安装依赖。安装需要 Spec Kit `>=1.2.2`。Codex 和 Qoder 聊天默认在当前会话执行 Team 阶段。使用独立 CLI 运行 AI 阶段时需要 `specify` 和 `codex` 两个可执行文件。扩展版本见 [extension.yml](extension.yml)。
 
 本教程用虚构的“筛选结果导出”需求说明操作。它不代表任何现有需求、业务规则、接口能力或已执行结果。需求目录、任务编号、版本、环境、人员和证据路径均应替换为实际值；JSON 示例只展示协议，不能原样提交为完成证据。
 
@@ -43,9 +43,9 @@ analyze 是独立按需分析，不是角色评审或编码的新前置。图中
 
 “研发自测通过”“研发提测完成”“QA 报告交付”“QA 测试通过”“业务接受”“发布”分别判断。QA 可以交付不通过报告；产品和相关负责人决定风险接受及发布，AI 不代签。
 
-## Qoder 直接执行与无契约需求
+## 当前会话执行与无契约需求
 
-Qoder 接入、当前会话执行和契约不适用配置见 [README 对应用法](README.md#qoder-当前会话用法)。以下未指定执行器的示例保留默认 Codex 路径；Qoder 的 AI 阶段追加 `--executor qoder`，按返回文件执行后调用 `--finish`，不能在准备指令后就报告完成。配置与实际接口接受仍为本地入口操作，不启动 AI。
+直接在聊天中调用任一 Team Skill 即可。Codex 自动传 `--in-session`，Qoder 自动传 `--executor qoder`。AI 阶段由当前会话读取本轮指令、完成工作，再通过 `--finish` 校验。门禁配置和实际契约确认在本地一次完成。希望改用独立 CLI 时，在聊天中明确说“用独立 CLI 执行”。下文的终端示例直接调用 `run.py … --execute`，其中 AI 阶段沿用原生工作流。见 [执行方式](README.md#当前会话执行与独立-cli)。
 
 当用户明确本次没有接口或跨边界协议变化时，可 `configure-gates --contracts not_applicable --contracts-reason '实际理由' --contracts-alternative '实际替代检查' --execute`，然后跳过下面的 contracts 和 accept-contracts，直接各角色 plan。无需空契约、共享协作说明或前后端确认人；现有人工资料不删除，角色边界记入角色方案。QA、评审、依赖、自测和交付证据独立判断。仅无 HTTP 但仍有 Dubbo/MQ 等协议时继续原流程。恢复 `--contracts required` 后实际设计和确认，不能沿用配置变更前的通过回执。
 
@@ -60,7 +60,7 @@ TEAM_PROJECT_ROOT="$PWD"
 TEAM_ENTRY="$TEAM_PROJECT_ROOT/.specify/extensions/team/run.py"
 python3 --version
 specify version
-command -v codex  # 仅默认 Codex 执行器需要
+command -v codex  # 仅在使用独立 CLI 运行 AI 阶段时需要
 python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" --help
 ```
 
@@ -68,9 +68,9 @@ python3 -B "$TEAM_ENTRY" --project-root "$TEAM_PROJECT_ROOT" --help
 
 本教程后续终端例子复用 `TEAM_ENTRY` 与 `TEAM_PROJECT_ROOT`。从子目录运行时仍传已定位根的绝对路径，不能根据 feature 参数选择另一个项目。源码旧 CLI 可将 `TEAM_ENTRY` 改为源码检出的 `tools/speckit-team/run.py`；不改变 feature 或门禁。
 
-Codex 中可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend`，以及同名十阶段 Skill。CLI 默认预览；Codex 可以把当前项目、feature、阶段及角色任务范围的明确自然语言要求或有效会话授权转换为 `--execute`。只读、预览、授权撤回或范围不明时不加入该参数，授权不自动跨阶段。接口接受仍需要当前版本的真实确认与实际人员，QA 不适用仍需要明确选择及理由，不据阶段执行授权推断真实环境或 Git 操作授权。`$speckit-specify`、`$speckit-clarify` 继续负责共享需求。Skill 名称不是终端命令；直接普通 `$speckit-plan` 不提供团队角色模板。
+聊天中可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend` 等 11 个阶段 Skill。CLI 默认预览。Skill 可以根据对当前项目、feature、阶段及角色任务范围的有效授权传入 `--execute`。实际运行 `analyze` 只授权本阶段的只读检查。接口接受需要当前版本的真实确认与实际人员，QA 不适用需要明确选择及理由。真实环境和 Git 操作按各自授权执行。共享需求由 `$speckit-specify`、`$speckit-clarify` 处理。
 
-执行时显示原生运行状态与编号。只有 `completed` 且产物检查通过才登记结果；`paused`、失败或坏结果保留现场，不自动回滚或直接绕过团队入口 resume。进程完成不代表真实环境或业务验收通过。
+独立 CLI 会显示原生运行状态与编号。只有 `completed` 且产物检查通过才登记结果。暂停、失败或产物校验有误时保留现场，通过 Team 入口处理。真实环境或业务验收按相应证据判断。
 
 Constitution 共用工作区规则，不为每个角色复制。角色说明见 [roles/](roles/)，公共与角色模板见 [templates/](templates/)。
 
@@ -87,7 +87,7 @@ $speckit-specify
 产品主责，前端、后端与 QA 共同评审。
 明确目标、范围、规则和可验收场景，未知问题保留待澄清。
 本轮只维护共享规格，不生成角色计划或实施代码。
-不要沿用其他需求的活动目录；不执行 Git 写操作。
+使用本需求的规格目录。按我为本需求提供的项目和分支名，在阶段开始前依照宪章完成相关业务仓库的分支准备。
 ```
 
 已有正式 feature 时明确给出目录并维护原规格，不重复新建。`.specify/assessments/` 的评估材料不是团队执行目录。使用 `$speckit-clarify` 解决影响设计的疑问。
@@ -451,12 +451,12 @@ handoff 和 report 两阶段在实际派发前保存已有汇总正文及回执�
 | 研发角色、契约确认角色或 QA/契约适用性变化 | 调用者 configure-gates 明确登记 → 契约 required 时实际重新确认接口 → 协调所需 plan/tasks → 适用角色 review |
 | 执行证据补充 | 记录 verification，按最终输入及版本重新核对提测/报告 |
 | 修复版本、提测输入/证据变化 | 旧提测记录/报告失效；修复部署后重新 handoff，新批次 results 再 report |
-| 阶段失败/中断 | 核对已写文件和原生运行状态，修复具体问题，再由同一入口重跑阶段 |
+| 阶段失败/中断 | 核对已写文件。当前会话还有待校验编号时按本轮指令完成或取消，独立 CLI 查原生运行状态。需要重跑时经同一入口执行 |
 | 汇总人工内容、坏旧回执或快照冲突 | 查看 summary-attempts 原文备份及当前文件；备份不授予通过，冲突或残缺先核对，不手改有效回执绕过校验 |
 
 方案内容及相关基线不变时，重跑 plan 保留有效 tasks 关联；实质变化后再协调 tasks。输入只按 README 0.4.0 说明归一化明确格式差异，不对文字改写、代码块、缩进或清单状态作同义推断。旧原字节摘要不能追认已发生的格式变更；回执和实际证据仍逐字节核验。保留任务编号、人工内容、勾选、来源和证据，不手改基线或提测完成记录规避检查。
 
-原生运行记录位于 `.specify/workflows/runs/`，可用 `specify workflow status` 查看。当前入口未封装安全恢复上下文，不脱离入口直接使用原生 resume。
+独立 CLI 的原生运行记录位于 `.specify/workflows/runs/`，可用 `specify workflow status` 查看。恢复执行时从 Team 入口重新检查阶段上下文。
 
 ## 12. 常见问题与速查
 

@@ -1,8 +1,8 @@
 # Spec Kit Team 扩展
 
-扩展 ID 为 **team**，版本 **0.6.2**。要求 **POSIX、Python >=3.10** 及 requirements.txt 中的依赖。安装使用 **Spec Kit >=1.2.2**。Codex 执行器需要 Spec Kit 和 Codex CLI，Qoder 可在当前会话内执行。已在 Spec Kit 1.4.5 和 1.4.8 下验证扩展安装、阶段调度和结果登记，验证使用临时项目和本地 Codex 进程替身。首次使用请阅读 [使用教程](TUTORIAL.md)。
+扩展 ID 为 **team**，版本 **0.7.0**。要求 **POSIX、Python >=3.10** 及 requirements.txt 中的依赖。安装使用 **Spec Kit >=1.2.2**。全部 11 个 Team Skill 默认在当前 Codex 或 Qoder 聊天中执行。终端脚本仍可使用独立 CLI 运行完整阶段。已在 Spec Kit 1.4.5 和 1.4.8 下验证扩展安装、阶段调度和结果登记，验证使用临时项目和本地 Codex 进程替身。首次使用请阅读 [使用教程](TUTORIAL.md)。
 
-角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。扩展提供十一个 Codex / Qoder 阶段入口，均调用本项目安装副本的 `run.py`，Codex 保留原生 Spec Kit 工作流，两种执行器共用现有团队门禁及结果校验。源码仍位于 `tools/speckit-team/`，旧 CLI 保留。私有 `workflow.yml` 按路径执行，不另外注册 workflow，不覆盖核心命令或公共 plan/tasks 模板。
+角色说明规定责任，模板规定产物内容，Workflow 规定阶段与依赖。聊天和终端均调用本项目安装副本的 `run.py`，共用团队门禁与结果校验。源码位于 `tools/speckit-team/`。独立 CLI 按路径执行私有 `workflow.yml`，使用扩展自己的命令和模板。
 
 ## 安装、分发与更新
 
@@ -13,7 +13,7 @@ specify extension add /实际源码目录/tools/speckit-team --dev
 python3 -m pip install -r .specify/extensions/team/requirements.txt
 ```
 
-`--dev` 复制包到 `.specify/extensions/team/`，安装器按已安装集成生成 Codex `.agents/skills/speckit-team-*/SKILL.md` / Qoder `.qoder/skills/speckit-team-*/SKILL.md`；它不链接源码、不热加载。Python 依赖须在运行入口的同一解释器中显式安装，扩展安装不会安装 pip 依赖。清单中的工具声明不代替运行时检查。只读预览不会自动调用 AI；Codex 执行 AI 阶段要求 `specify` 与 `codex` 可用；Qoder 读取入口生成的指令并在当前会话执行。
+`--dev` 复制包到 `.specify/extensions/team/`，安装器按已安装集成生成 Codex `.agents/skills/speckit-team-*/SKILL.md` / Qoder `.qoder/skills/speckit-team-*/SKILL.md`。更新源码后须重新安装。Python 依赖须在运行入口的同一解释器中显式安装。通过独立 CLI 派发 AI 阶段时，入口会检查 PATH 中的 `specify` 和 `codex`。
 
 原生生成的命令可能优先选择项目 `.venv/bin/python`；以生成 Skill 中实际展开的解释器为准。若它与终端的 `python3` 不同，使用该解释器执行上面的依赖安装步骤。
 
@@ -34,6 +34,10 @@ specify extension remove team
 ```
 
 卸载由原生管理器删除安装包和生成命令，不删除源码、业务 feature 或历史证据。`--keep-config` 仅保留顶层 `*-config.yml` / `*-config.local.yml`；默认卸载将此类配置备份到 `.specify/extensions/.backup/team/`。不在安装目录保存独立人工资料。项目维护同步只处理已安装的 team，不因源码保留而重新安装。
+
+## 0.7.0 Team 命令默认在当前会话执行
+
+全部 11 个 Team Skill 默认由当前会话处理。需要 AI 的阶段由入口准备指令，再通过 `--finish` 校验结果。原有终端 `run.py … --execute` 继续支持独立 CLI。操作方法见[当前会话执行与独立 CLI](#当前会话执行与独立-cli)。
 
 ## 0.6.2 角色字段约束的任务引用与评审
 
@@ -219,9 +223,9 @@ python3 -B "$TEAM_ENTRY" contracts "$TEAM_FEATURE_DIR" --project-root "$TEAM_PRO
 
 源码旧入口 `python3 tools/speckit-team/run.py ... --project-root /实际项目根` 仍可用。项目根优先采用显式参数，再采用已有项目环境/当前目录发现；歧义或不能定位时拒绝，不从 feature 参数跳转项目。
 
-Codex 可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-plan specs/实际需求 --role backend` 等十一个阶段 Skill；Skill 名称不是终端命令。扩展命令保留用户参数；当前项目、feature、阶段和角色任务范围已有明确执行授权时，Codex 可以加入 `--execute`。只读、预览或评估请求不加入，授权不自动延伸到其他阶段。
+在 Codex 或 Qoder 聊天中可调用 `$speckit-team-plan specs/实际需求 --role backend` 等阶段 Skill。Skill 按当前项目、feature、角色与任务范围使用已有执行授权，预览或范围尚未明确时只检查前置条件。明确要求运行 `analyze` 即可执行该阶段的只读检查。每次授权只适用于选定阶段。
 
-终端 CLI 默认只预览，不写文件、不启动 AI；传入 `--execute` 才执行当前阶段。Codex 可根据上述有效授权传入该参数，不要求用户重复输入。预览也检查前置条件，不能用空文件冒充已经完成的产物。默认 Codex AI 阶段需要终端可找到 `specify` 和 `codex`；Qoder 使用下述当前会话执行协议；OpenAPI 校验依赖见 [requirements.txt](requirements.txt)，由开发者在执行入口的 Python 环境中显式安装，缺失时入口明确拒绝且不会自动安装。Python 要求及安装方式见教程。
+终端 CLI 默认只预览，传入 `--execute` 才执行当前阶段。已有脚本直接运行 `run.py … --execute` 时，AI 阶段仍通过原生工作流一次运行到结束。OpenAPI 校验依赖由开发者在执行入口的 Python 环境中显式安装。见 [requirements.txt](requirements.txt)。
 
 | 阶段 | 作用与边界 |
 | --- | --- |
@@ -238,17 +242,21 @@ Codex 可使用 `$speckit-team-contracts specs/实际需求`、`$speckit-team-pl
 | `handoff FEATURE --role frontend/backend` | 根据实际版本和证据准备/核对提测记录；不承担部署 |
 | `report FEATURE --role qa` | 基于指定批次和版本的实际结果交付测试报告；不自动判定可发布 |
 
-### Qoder 当前会话用法
+<a id="qoder-当前会话用法"></a>
 
-Qoder 优先读取项目 `.agents/skills` 下的 `speckit-team-plan` 等共享 Skill，以及原生 implement/converge/analyze 对应入口。原生阶段按技能文件判断是否缺失，缺失时回退到本次 Qoder 代理的 `.qoder/skills`，不因共享目录存在就跳过回退。本工作区保持 Codex 为安装器的当前集成，通过已有维护入口生成共享 Skills；已有共享入口时无需维护第二份副本，也不自动恢复已删除的目录。
+### 当前会话执行与独立 CLI
 
-命令源会指导 Qoder 追加 `--executor qoder`；它完整读取执行指令，在当前会话完成该阶段，再调用指令给出的 `--finish`。已有明确会话授权可复用，不要求反复确认。终端也可显式调用：
+聊天中默认使用当前会话。Codex Skill 自动传 `--in-session`，Qoder / qoder-cn 自动传 `--executor qoder`。两个客户端都优先读取项目 `.agents/skills` 中的原生 Skill。某个文件缺失时，Qoder 才到自己的 `.qoder/skills` 查找该文件。
+
+`configure-gates` 和 `accept-contracts` 由本地脚本直接校验并登记。其余九个阶段由入口准备本轮指令和执行编号，当前会话读取完整指令并执行，然后原样运行指令中的 `--finish`。校验通过后才可报告完成。`analyze` 只校验只读范围。需要终止本轮时，按指令使用 `--cancel` 保留现场。
+
+聊天中明确要求“用独立 CLI 执行”时，Skill 使用 `--executor codex` 并省略 `--in-session`。以下终端命令会直接运行独立 CLI。
 
 ```bash
-python3 -B .specify/extensions/team/run.py plan specs/实际需求 --project-root . --role backend --executor qoder --execute
+python3 -B .specify/extensions/team/run.py plan specs/实际需求 --project-root . --role backend --execute
 ```
 
-入口返回指令路径、执行编号和完成命令。尚未 finish 时仅为准备就绪；失败不登记基线或通过回执。严格 review 与 Codex 路径一样比较整个工作区、Git 状态和指定输出范围；不要在评审期间同时修改其他工作。两阶段快照是最终状态检查，不是权限隔离，也不能识别改写后又完全恢复的操作。
+严格 review 比较执行前后的工作区、Git 状态和指定输出范围。评审期间请避免同时修改其他工作。该检查只能发现最终快照之间的差异。
 
 完全不涉及接口或跨边界协议变化时，先显式配置（可以预览，追加 --execute 才记录）：
 
@@ -258,7 +266,7 @@ python3 -B .specify/extensions/team/run.py configure-gates specs/实际需求 --
 
 随后直接 plan。契约配置与角色适用性独立；前后端通过 `--dev-roles` 选择，QA 通过 `--qa` 配置。纯无 HTTP 场景和完全无协议变化分别判断，不能因没写契约文件就自动跳过。
 
-具体提测/报告参数和证据字段见 [教程](TUTORIAL.md)。CLI 没有 `--role product`；产品通过共享 spec 与业务验收记录参与。每次只运行选定阶段，不自动进入下一阶段、不部署、不发布、不执行 Git 写操作。
+具体提测/报告参数和证据字段见 [教程](TUTORIAL.md)。产品通过共享 spec 与业务验收记录参与，CLI 角色为 `backend`、`frontend` 和 `qa`。按工作区宪章第 VII 条，在调用 CLI 前完成相关业务仓库的目标分支准备。每次调用只运行选定阶段。部署、发布及 Git 写操作由对应的已授权步骤执行。
 
 任务使用本地 `T001` 等编号，同行只允许一个 `负责人=当前角色`。同一编号可在不同角色文件中出现；严格模式的明确任务依赖写 `backend:T001` 等形式，同角色也带前缀。任务不是测试用例：QA 任务跟踪设计、准备、执行和交接，用例描述数据、步骤和预期，报告记录实际结果。
 
@@ -335,16 +343,16 @@ QA 报告绑定实际版本、环境和测试批次，说明范围、实际执�
 
 接口指纹包含根 `spec.md`、入口选定的共享协作说明（新文件 `coordination.md`，兼容旧根 `plan.md`）和共享 `contracts/` 中除确认记录以外的文件，严格模式还包含研发角色、QA 与契约适用性及契约确认角色配置。契约 not_applicable 时允许缺少共享协作说明和协议文件，但现有共享文件及适用性配置仍参与绑定。共享文件的路径和内容参与绑定，手工改名也需要重新确认及协调后续基线；新增、删除和实质内容变化使旧确认失效，有限格式归一化按 0.4.0 说明处理。日志与报告不要放进 `contracts/`。重新运行角色 plan 时，内容和相关基线不变则保留有效 tasks 关联；实质变化仍需协调 tasks。
 
-入口明确设置 `SPECIFY_INIT_DIR` 为工作区、`SPECIFY_FEATURE_DIRECTORY` 为当前角色执行目录、`SPECIFY_FEATURE_NO_PERSIST=1`，保护现有活动 feature 指针。它只协调本机入口运行，没有跨机器锁或文件权限隔离。失败后核对原生 `.specify/workflows/runs/` 状态与已写文件，再通过入口重跑阶段；当前未封装安全恢复上下文，不脱离入口直接 resume。
+入口明确设置 `SPECIFY_INIT_DIR` 为工作区、`SPECIFY_FEATURE_DIRECTORY` 为当前角色执行目录、`SPECIFY_FEATURE_NO_PERSIST=1`，保护现有活动 feature 指针。它只协调本机入口运行，没有跨机器锁或文件权限隔离。独立 CLI 失败后核对原生 `.specify/workflows/runs/` 状态与已写文件，再通过 Team 入口重跑阶段。
 
-入口读取 `specify workflow run --json` 的原生运行结果。只有退出码为 0 且结果明确为 `completed` 时，才继续产物校验及基线/回执登记；原生 `paused` 也可能返回 0，因此不能只依据退出码。暂停、失败、结果缺失或无法解析均不登记阶段完成，继续核对受保护文件并保留现场。终端显示原生状态、运行编号及错误，AI 进度仍实时输出；`completed` 本身不替代团队门禁或业务验收。
+独立 CLI 路径读取 `specify workflow run --json` 的原生运行结果。只有退出码为 0 且结果明确为 `completed` 时，才继续产物校验及基线/回执登记。原生 `paused` 也可能返回 0。暂停、失败、结果缺失或无法解析时，入口仍核对受保护文件并保留现场。终端显示原生状态、运行编号及错误，AI 进度实时输出。业务验收另按实际证据判断。
 
 旧需求继续沿用升级兼容清单指定的流程，迁移操作见教程；无 QA 短流程在明确迁移前仍可使用。已存在 QA 内容需保持完整，不为通过检查删除人工内容。旧无模板元数据的基线仍兼容；更早共享 plan/tasks 模式先明确迁移范围，保留原文、编号和证据。
 
 ## 配置与验证
 
 - [workflow.yml](workflow.yml)：阶段、角色上下文、模板加载与写入范围。
-- [run.py](run.py)：路径、基线、证据检查和执行入口；[direct.py](direct.py) 负责 Qoder 当前会话执行的指令、快照与交回校验；[gates.py](gates.py) 负责严格门禁与评审协议，[contracts.py](contracts.py) 负责离线 OpenAPI 与明确无 HTTP 契约校验。
+- `run.py` 负责路径、基线、证据检查和执行入口。`direct.py` 负责 Codex 与 Qoder 当前会话的指令、快照与交回校验。`gates.py` 负责严格门禁与评审协议，`contracts.py` 负责离线 OpenAPI 与明确无 HTTP 契约校验。[run.py](run.py) · [direct.py](direct.py) · [gates.py](gates.py) · [contracts.py](contracts.py)
 - [roles/](roles/)：公共约定及产品、前端、后端、QA 的职责。
 - [templates/](templates/)：公共和角色专用产物模板。
 - [extension.yml](extension.yml) 与 [commands/](commands/)：原生扩展清单和十一个薄入口；无自动 hooks/events。

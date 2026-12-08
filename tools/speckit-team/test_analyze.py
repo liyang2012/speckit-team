@@ -11,7 +11,7 @@ import subprocess
 import sys
 import unittest
 
-from test_direct import QoderFixture
+from test_direct import SessionFixture
 from test_gates import StrictFixture, runner, workflow_inputs
 import test_native_cli
 
@@ -194,12 +194,12 @@ class AnalyzeScopeTests(StrictFixture):
                     path.write_bytes(original)
 
 
-class AnalyzeQoderTests(QoderFixture):
+class AnalyzeSessionCases:
     def setUp(self):
         super().setUp()
         remove_review_prerequisites(self.feature)
 
-    def test_qoder_analysis_uses_team_prompt_and_finishes_without_feature_writes(self):
+    def test_session_analysis_uses_team_prompt_and_finishes_without_feature_writes(self):
         before = runner.audit.workspace_manifest(self.root)
         code, output = self.invoke_direct("analyze", "team")
         self.assertEqual(code, 0, output)
@@ -214,14 +214,14 @@ class AnalyzeQoderTests(QoderFixture):
         self.assertEqual(code, 0, output)
         self.assertEqual(before, runner.audit.workspace_manifest(self.root))
 
-    def test_qoder_analysis_preview_does_not_create_session(self):
+    def test_session_analysis_preview_does_not_create_session(self):
         before = runner.audit.workspace_manifest(self.root)
         code, output = self.invoke_direct("analyze", "backend", execute=False)
         self.assertEqual(code, 0, output)
         self.assertEqual(before, runner.audit.workspace_manifest(self.root))
         self.assertEqual(list(Path(self.sessions.name).iterdir()), [])
 
-    def test_qoder_analysis_cannot_save_report_or_modify_sources(self):
+    def test_session_analysis_cannot_save_report_or_modify_sources(self):
         self.assertEqual(self.invoke_direct("analyze", "backend")[0], 0)
         record = self.pending()
         self.write("backend/verification/analysis.md", "# Should stay in conversation\n")
@@ -229,6 +229,14 @@ class AnalyzeQoderTests(QoderFixture):
         self.assertNotEqual(code, 0)
         self.assertIn("范围外变化", output)
         self.assertFalse((self.feature / "backend/verification/review-receipt.json").exists())
+
+
+class AnalyzeQoderTests(AnalyzeSessionCases, SessionFixture):
+    pass
+
+
+class AnalyzeCodexSessionTests(AnalyzeSessionCases, SessionFixture):
+    session_flags = ("--in-session",)
 
 
 @unittest.skipUnless(test_native_cli.SPECIFY, "Installed Spec Kit CLI required; no automatic installation")

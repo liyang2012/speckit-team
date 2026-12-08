@@ -235,6 +235,7 @@ class NativeExtensionTests(unittest.TestCase):
                 self.assertEqual(len(blocks), 1)
                 arguments = shlex.split(blocks[0])
                 self.assertIn("-B", arguments)
+                self.assertIn("--in-session", arguments)
                 self.assertNotIn("--execute", arguments)
                 self.assertEqual(arguments[-1], "$ARGUMENTS")
                 output = self.process([*arguments[:-1], "--help"])
@@ -314,27 +315,30 @@ class NativeExtensionTests(unittest.TestCase):
         self.assert_protected()
 
 
-    def test_qoder_uses_shared_skills_without_codex_or_specify_on_path(self):
+    def test_installed_sessions_complete_using_the_printed_command_without_cli_on_path(self):
         skill = self.root / ".agents/skills/speckit-team-plan/SKILL.md"
-        self.assertTrue(skill.is_file())
         self.assertIn("--executor qoder", skill.read_text())
-        for stage in STAGES:
-            self.assertTrue((self.root / f".agents/skills/speckit-team-{stage}/SKILL.md").is_file())
         self.assertFalse((self.root / ".qoder").exists())
         env = dict(self.env, PATH="")
         command = [sys.executable, "-B", str(self.installed / "run.py")]
-        self.process([*command, "configure-gates", "specs/001-simulation", "--project-root", str(self.root),
+        feature_args = ["specs/001-simulation", "--project-root", str(self.root)]
+        self.process([*command, "configure-gates", *feature_args, "--in-session",
                       "--contracts", "not_applicable", "--contracts-reason", "No protocol changes in fixture",
                       "--contracts-alternative", "Isolated fixture checks", "--execute"], env=env)
-        result = self.process([*command, "plan", "specs/001-simulation", "--project-root", str(self.root),
-                               "--role", "backend", "--executor", "qoder", "--execute"], env=env)
-        run_id = re.search(r"Qoder 执行已准备，尚未完成：([a-f0-9]{32})", result.stdout)[1]
-        self.write("specs/001-simulation/backend/plan.md", "# SIMULATION ONLY Qoder backend plan")
-        self.write("specs/001-simulation/backend/governance.json", json.dumps({
-            "schema_version": "1.0", "repositories": [], "no_repository_reason": "SIMULATION ONLY fixture"}))
-        self.process([*command, "plan", "specs/001-simulation", "--project-root", str(self.root),
-                      "--role", "backend", "--executor", "qoder", "--execute", "--finish", run_id], env=env)
-        self.assertTrue((self.feature / "backend/.team-baseline.json").is_file())
+        for client, flags in (("Codex", ["--in-session"]), ("Qoder", ["--executor", "qoder"])):
+            with self.subTest(client=client):
+                result = self.process([*command, "plan", *feature_args, "--role", "backend",
+                                       *flags, "--execute"], env=env)
+                finish = shlex.split(result.stdout.splitlines()[-1])
+                self.assertEqual(finish[-2], "--finish")
+                self.assertIn(f"{client} 执行已准备，尚未完成：{finish[-1]}", result.stdout)
+                for flag in flags:
+                    self.assertIn(flag, finish)
+                self.write("specs/001-simulation/backend/plan.md", f"# SIMULATION ONLY {client} backend plan")
+                self.write("specs/001-simulation/backend/governance.json", json.dumps({
+                    "schema_version": "1.0", "repositories": [], "no_repository_reason": "SIMULATION ONLY fixture"}))
+                self.process(finish, env=env)
+                self.assertTrue((self.feature / "backend/.team-baseline.json").is_file())
         self.assertEqual(self.calls(), [])
         self.assert_protected()
 

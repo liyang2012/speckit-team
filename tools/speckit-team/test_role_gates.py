@@ -4,7 +4,7 @@ import copy
 import shutil
 import subprocess
 
-from test_direct import QoderFixture
+from test_direct import SessionFixture
 from test_gates import StrictFixture, runner
 
 
@@ -245,7 +245,7 @@ class RoleGateTests(StrictFixture):
         self.assertEqual(runner.current_review(self.feature, "team"), receipt)
 
 
-class RoleDirectTests(QoderFixture):
+class RoleDirectTests(SessionFixture):
     def test_qoder_single_role_review_and_implementation_with_deferred_qa(self):
         code, output = self.invoke_direct("configure-gates", "team", extra=("--dev-roles", "backend"))
         self.assertEqual(code, 0, output)

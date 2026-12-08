@@ -7,7 +7,7 @@ fictional test artifact; these checks do not claim model or deployment quality.
 import shutil
 import subprocess
 
-from test_direct import QoderFixture
+from test_direct import SessionFixture
 from test_gates import StrictFixture, runner
 
 
@@ -373,7 +373,7 @@ class SingleRoleReviewTests(StrictFixture):
         self.assertEqual(before, after)
 
 
-class SingleRoleQoderTests(QoderFixture):
+class SingleRoleQoderTests(SessionFixture):
     def qoder_role_can_code(self, role, single_role=True):
         if single_role:
             select_development(self, role)

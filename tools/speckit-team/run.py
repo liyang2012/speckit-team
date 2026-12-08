@@ -1261,17 +1261,20 @@ def main():
     parser.add_argument("--contracts-reason", default="")
     parser.add_argument("--contracts-alternative", default="")
     parser.add_argument("--executor", choices=("codex", "qoder"), default="codex",
-                        help="codex 保留原生派发；qoder 由当前会话执行并交回入口校验")
-    parser.add_argument("--finish", help="校验并完成当前 Qoder 执行编号")
-    parser.add_argument("--cancel", help="终止当前 Qoder 执行编号，保留现场且不登记成功")
+                        help="选择客户端。终端默认用 Codex CLI，Qoder 使用当前会话")
+    parser.add_argument("--in-session", action="store_true",
+                        help="由当前会话执行阶段，再按本轮指令交回校验")
+    parser.add_argument("--finish", help="校验并完成本轮会话执行编号")
+    parser.add_argument("--cancel", help="终止本轮会话执行编号，保留现场且不登记成功")
     parser.add_argument("--execute", action="store_true", help="实际执行；默认只预览")
     args = parser.parse_args()
+    in_session = args.in_session or args.executor == "qoder"
     try:
         check_runtime()
         root = resolve_project_root(args.project_root)
         if args.finish or args.cancel:
-            if args.executor != "qoder" or not args.execute or (args.finish and args.cancel):
-                raise ValueError("--finish/--cancel 须配合 --executor qoder --execute，且二选一")
+            if not in_session or not args.execute or (args.finish and args.cancel):
+                raise ValueError("--finish/--cancel 二选一，须在会话模式（--in-session 或 --executor qoder）配合 --execute 使用")
             return direct_tools.complete(root, args,
                                          check_execution=check_execution, finish_stage=finish_stage,
                                          validate_scope=validate_scope, template_identity=feature_template_identity)
@@ -1363,15 +1366,15 @@ def main():
             print(f"将记录接口确认：{reviewers}")
         elif args.stage == "configure-gates":
             print(f"将启用严格门禁，QA={args.qa or '保留当前配置'}，契约={args.contracts or '保留当前配置'}，研发角色={args.dev_roles or '保留当前配置'}，契约确认角色={args.contract_confirmation_roles or '保留当前配置'}；未修改旧产物。")
-        elif args.executor == "qoder":
-            print("实际执行时由入口生成完整阶段指令，当前 Qoder 会话执行后通过 --finish 校验；不启动 Codex 或 specify workflow。")
+        elif in_session:
+            print("实际执行时由入口生成完整阶段指令，当前会话执行后通过 --finish 校验。")
         else:
             # Keep previews readable; the actual argv contains the complete template.
             print(shlex.join(command[:16]))
             print("实际调度会传入上述角色模板的完整正文及身份。")
         return 0
-    if args.executor == "codex" and args.stage not in ("accept-contracts", "configure-gates") and (shutil.which("specify") is None or shutil.which("codex") is None):
-        parser.error("实际执行需要 PATH 中存在 specify 和 codex")
+    if not in_session and args.stage not in ("accept-contracts", "configure-gates") and (shutil.which("specify") is None or shutil.which("codex") is None):
+        parser.error("独立 CLI 执行需要 PATH 中存在 specify 和 codex")
     lock_dir, lock_name = direct_tools.storage(feature)
     with (lock_dir / f"{lock_name}.lock").open("a") as lock:
         try:
@@ -1399,11 +1402,11 @@ def main():
                 write_json(feature / RECEIPT, record)
                 print("已记录指定人员对当前需求、协作说明和接口版本的确认；未调用 AI。")
                 return 0
-            if args.executor == "qoder":
-                direct_tools.render_request(command, root)
+            if in_session:
+                direct_tools.render_request(command, root, executor=args.executor)
             state, env = begin_stage(root, feature, args, mode, context, command, coordination,
-                                     direct=args.executor == "qoder")
-            if args.executor == "qoder":
+                                     direct=in_session)
+            if in_session:
                 direct_tools.prepare(root, feature, args, state, command, env, identity)
                 return 0
             try:
