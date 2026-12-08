@@ -1,0 +1,21 @@
+# Only runtime files, commands and user documentation belong in an installation.
+.git/
+.specify-dev/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+test_*.py
+test_fixtures/
+rehearse.py
+package.py
+verification/
+PLAN.md
+GATES-PLAN.md
+dist/
+*.zip
+*.sha256
+speckit-team-*-角色命令手册.xlsx
+# QA skills are distributed and installed independently.
+qa-kit/

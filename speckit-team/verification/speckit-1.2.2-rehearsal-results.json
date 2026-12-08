@@ -1,0 +1,624 @@
+{
+  "mode": "offline_simulation",
+  "team_version": "0.4.0",
+  "result": "passed",
+  "legacy": {
+    "mode": "legacy_offline_simulation",
+    "team_version": "0.4.0",
+    "result": "passed",
+    "steps": [
+      {
+        "stage": "contracts",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "contracts",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "accept-contracts",
+        "role": "team",
+        "result": "local_record_completed"
+      },
+      {
+        "stage": "plan",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "tasks",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "accept-contracts",
+        "role": "team",
+        "result": "local_record_completed"
+      },
+      {
+        "stage": "plan",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "tasks",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "plan",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "tasks",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "plan",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "tasks",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "implement",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "implement",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "implement",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "handoff",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "handoff",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "report",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "report",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      }
+    ],
+    "expected_rejections": [
+      "both_shared_names_block_contracts",
+      "both_shared_names_block_confirmation",
+      "shared_rename_invalidates_confirmation",
+      "malformed_yaml_cannot_be_confirmed",
+      "missing_local_reference_cannot_be_confirmed",
+      "remote_reference_cannot_be_confirmed",
+      "missing_encoding_header_cannot_be_confirmed",
+      "remote_encoding_header_cannot_be_confirmed",
+      "missing_content_schema_cannot_be_confirmed",
+      "remote_content_schema_cannot_be_confirmed",
+      "completed_frontend_whitespace_task_reset_rejected",
+      "completed_backend_whitespace_task_reset_rejected",
+      "old_version_report_rejected",
+      "delivered_report_cannot_be_reused_for_changed_version",
+      "blocked_case_cannot_be_claimed_passed"
+    ],
+    "feature_pointer_preserved": true,
+    "temporary_feature_removed_after_run": true,
+    "artifact_manifest": {
+      "backend/.team-baseline.json": "0316cbdd6d53f2600badcfd7af6db5bfa65b91be68ee321a8184c65b27efbf08",
+      "backend/plan.md": "a1693b4f31b58315709b32f0ac8ba7254289c28feef55d255df4e39624c6f8a4",
+      "backend/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+      "backend/tasks.md": "22da32f7c17ac3ebe250feddb6c532541e9dd8ebbb2297bab2f58ada0c3b51c5",
+      "backend/verification/code-review.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+      "backend/verification/deployment.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+      "backend/verification/execution.md": "706a07e64c12d07589da771a7f469a56ea793046024c9449bd5dbb92c019f0a8",
+      "backend/verification/handoff-receipt.json": "457535cfb5345e3b3a0a76c53e72c722dbca3981f7e76dd4aae71a4a579bb96d",
+      "backend/verification/handoff.json": "129816269db12504d86fcf14d990c9ba46df724b04e66c1b927affb2a769edb2",
+      "backend/verification/handoff.md": "d9442f1ececaa318645115a8b67fbc1a4493a2cc53b718f6211114ae06335f02",
+      "backend/verification/history/handoff/d34500b220772f2852128bd2/handoff-receipt.json": "d54247b7d9b3f12aa299a195f8c5a746cc5b14707079515c18222793cab92aaa",
+      "backend/verification/history/handoff/d34500b220772f2852128bd2/handoff.md": "d9442f1ececaa318645115a8b67fbc1a4493a2cc53b718f6211114ae06335f02",
+      "backend/verification/history/handoff/d34500b220772f2852128bd2/input.json": "129816269db12504d86fcf14d990c9ba46df724b04e66c1b927affb2a769edb2",
+      "backend/verification/self-test-results.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+      "contracts/README.md": "2a4b47c65ecb6c5646840c132c884df5d3aa57776cb5bc219ab7b102351a1db7",
+      "contracts/approval.json": "dd3dc833c2136caef1c16810fa8becf745c09827899b411fd64362cf96bc285d",
+      "contracts/openapi.yaml": "69b4a53e8d8b8ebb38ee4a0de62011cd755945eb8758651ce8d20262ea5ff95c",
+      "coordination.md": "9d13f980531d9177005fa60cf6b912b3a68500840420dd5a980ef044050e1545",
+      "delivery.md": "c6b591d36f1ded3a32ee0a128c507a2f592eec385b72135fd1083ce1825b4bed",
+      "frontend/.team-baseline.json": "d4c857e2d2b79d1c71df6da33f350cd8c9f01f77d350d2ae76df7e9103b23926",
+      "frontend/plan.md": "2940894e8eaa7e5e542ef8ebb8a7bb16e3e0b5e124fe867e965442a0cd72b36f",
+      "frontend/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+      "frontend/tasks.md": "8b25798f55b3c9812c8c15d1bb1b0c01ce62f5726f9b4b2cca7ec7aea27ade40",
+      "frontend/verification/code-review.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+      "frontend/verification/deployment.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+      "frontend/verification/execution.md": "706a07e64c12d07589da771a7f469a56ea793046024c9449bd5dbb92c019f0a8",
+      "frontend/verification/handoff-receipt.json": "b62eb5ff63df60ba08f32909577822efce3f02d7d8ba6e57f9744ad919f40ce2",
+      "frontend/verification/handoff.json": "a782ef1ec5e2bbc5874fe5b6f64f62a8391963d41c1bb523ad80aa0e9881ecb2",
+      "frontend/verification/handoff.md": "d9442f1ececaa318645115a8b67fbc1a4493a2cc53b718f6211114ae06335f02",
+      "frontend/verification/history/handoff/5bb0a6e5400f3dce679c60a6/handoff-receipt.json": "adaab9f8288fe3b91d987aa50cf293b05f242dcc81609123ed69c743f2f60415",
+      "frontend/verification/history/handoff/5bb0a6e5400f3dce679c60a6/handoff.md": "d9442f1ececaa318645115a8b67fbc1a4493a2cc53b718f6211114ae06335f02",
+      "frontend/verification/history/handoff/5bb0a6e5400f3dce679c60a6/input.json": "a782ef1ec5e2bbc5874fe5b6f64f62a8391963d41c1bb523ad80aa0e9881ecb2",
+      "frontend/verification/self-test-results.md": "42816b0480644b12cfc768248bae12b4a136f26e6c912b28bb00c6408d84d3c4",
+      "qa/.team-baseline.json": "cc6d4db2c49c04fa63f92dcc3869bcf539ac6e325cc1bb1652e7b5096a4f3cbc",
+      "qa/plan.md": "58cb0af47be2a35359d002783f6b53677f75e42cb17fe8277c18549fc31a8912",
+      "qa/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+      "qa/tasks.md": "e117e338450004ed91f746355b102484f00c6fa7ed721f70a4be7088960f1e86",
+      "qa/test-cases.md": "88a6a9a16f7e890a642b92bd05890a6bd547914c3a3e4a4d929c70368ffe10ea",
+      "qa/verification/execution.md": "706a07e64c12d07589da771a7f469a56ea793046024c9449bd5dbb92c019f0a8",
+      "qa/verification/history/report/799f0d8096d7bb6a3a332e62/input.json": "40ddb948e41577599d6ffadd812b42edee1ec235a7e85ae225f5c1bdf5b32e8a",
+      "qa/verification/history/report/799f0d8096d7bb6a3a332e62/test-report.json": "bad46c8ce65da91ddcb9577f0c525b19f7a61c6db6c0d906bae4822f1decfeae",
+      "qa/verification/history/report/799f0d8096d7bb6a3a332e62/test-report.md": "46353bd9a1bee24e9c838487b190fabf39c500577d349220bb9fe205a26e7186",
+      "qa/verification/history/summary-attempts/52368cc6f9a3bab341511b040c59df021766c25f2d652809a09a9cde074e6826/archive.json": "52368cc6f9a3bab341511b040c59df021766c25f2d652809a09a9cde074e6826",
+      "qa/verification/history/summary-attempts/52368cc6f9a3bab341511b040c59df021766c25f2d652809a09a9cde074e6826/test-report.json": "7fb165c73df320b2c728a1744b3e62fee6b3e35110b80a15ada1b3de64cfb69f",
+      "qa/verification/history/summary-attempts/52368cc6f9a3bab341511b040c59df021766c25f2d652809a09a9cde074e6826/test-report.md": "46353bd9a1bee24e9c838487b190fabf39c500577d349220bb9fe205a26e7186",
+      "qa/verification/results.md": "60f89f650786456261c1ca0547b0fc4007dba52ce290be13a493cab8c364cd73",
+      "qa/verification/test-report.json": "21f26505ed92551cae9128514e510742442708bf8174e8128ac26d150505dadc",
+      "qa/verification/test-report.md": "46353bd9a1bee24e9c838487b190fabf39c500577d349220bb9fe205a26e7186",
+      "qa/verification/test-results.json": "40ddb948e41577599d6ffadd812b42edee1ec235a7e85ae225f5c1bdf5b32e8a",
+      "spec.md": "635621dae80d25d2bd2453d2386d886d3503c2f719ee97984daba3d4c860dfa9"
+    },
+    "simulated_report": {
+      "report_delivered": true,
+      "test_finished": true,
+      "conclusion": "passed",
+      "validation_layer": "environment",
+      "versions": {
+        "frontend": "SIM-v1",
+        "backend": "SIM-v1"
+      }
+    },
+    "limits": [
+      "No AI process, external system, deployment or Git operation was started.",
+      "Fixture artifacts and evidence are fictional declarations.",
+      "This does not verify generative content quality, application mock tests, real environment behavior or business acceptance."
+    ]
+  },
+  "strict": {
+    "mode": "strict_offline_simulation",
+    "team_version": "0.4.0",
+    "result": "passed",
+    "steps": [
+      {
+        "stage": "contracts",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "contracts",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "accept-contracts",
+        "role": "team",
+        "result": "local_record_completed"
+      },
+      {
+        "stage": "plan",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "tasks",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "accept-contracts",
+        "role": "team",
+        "result": "local_record_completed"
+      },
+      {
+        "stage": "accept-contracts",
+        "role": "team",
+        "result": "local_record_completed"
+      },
+      {
+        "stage": "plan",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "tasks",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "plan",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "tasks",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "plan",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "tasks",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "implement",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "implement",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "implement",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "handoff",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "handoff",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "report",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "handoff",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "frontend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "review",
+        "role": "team",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "handoff",
+        "role": "backend",
+        "result": "simulated_dispatch_completed"
+      },
+      {
+        "stage": "report",
+        "role": "qa",
+        "result": "simulated_dispatch_completed"
+      }
+    ],
+    "expected_rejections": [
+      "qa_na_without_basis_rejected",
+      "both_shared_names_block_contracts",
+      "both_shared_names_block_confirmation",
+      "shared_rename_invalidates_confirmation",
+      "missing_encoding_header_cannot_be_confirmed",
+      "remote_encoding_header_cannot_be_confirmed",
+      "missing_content_schema_cannot_be_confirmed",
+      "remote_content_schema_cannot_be_confirmed",
+      "strict_missing_openapi_cannot_be_confirmed",
+      "coexisting_http_and_not_applicable_cannot_be_confirmed",
+      "implement_without_review_rejected",
+      "pre_handoff_depends_on_handoff_phase_rejected",
+      "all_checked_circular_dependencies_rejected",
+      "role_passed_team_missing_rejected",
+      "spoofed_critical_passed_rejected",
+      "changed_project_governance_blocks_old_review",
+      "changed_shared_checklist_blocks_old_review",
+      "explicit_quality_blocker_records_blocked_review",
+      "changed_role_checklist_requires_current_review",
+      "completed_whitespace_task_reset_rejected",
+      "completed_whitespace_task_delete_rejected",
+      "handoff_missing_scope_task_rejected",
+      "report_old_handoff_version_rejected",
+      "reopened_prerequisite_invalidates_handoff",
+      "indirect_qa_dependency_blocks_implementation",
+      "indirect_qa_dependency_blocks_handoff",
+      "reopened_indirect_qa_task_invalidates_handoff",
+      "reopened_indirect_qa_task_invalidates_report",
+      "reopened_indirect_qa_task_blocks_environment_report"
+    ],
+    "feature_pointer_preserved": true,
+    "temporary_feature_removed_after_run": true,
+    "artifact_manifest": {
+      "backend/.team-baseline.json": "75cf45a468c49ee13d4db2e0331a24547a3b8509361a7b4377cb7acd48d2e804",
+      "backend/governance.json": "4d2ab260fea49d8333bc40babf7d607e8d620e42c9aa61c9de8ef207bf70d78d",
+      "backend/plan.md": "7f0851acfd3485a944c7363ad140f52899851cd88f4c4e8c01838d9451528ef5",
+      "backend/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+      "backend/tasks.md": "c140293c4a27c82954a3eefaf08de7e7d180a2ed7df5bc34f6c9ca19a9798918",
+      "backend/verification/code-review.md": "d66a204222935fd918c66b182d394b5603ea7a75a1fb16d9d6a2f886038c700e",
+      "backend/verification/deployment.md": "d66a204222935fd918c66b182d394b5603ea7a75a1fb16d9d6a2f886038c700e",
+      "backend/verification/execution.md": "da9785812bf45e7eac4c91863b28be152d459e350afd30d1e47b00081200f546",
+      "backend/verification/handoff-receipt.json": "a08a0ecc90ade666db1c04738d75f400f927741609cd3201145057949b7920a5",
+      "backend/verification/handoff.json": "a164af445a9d77f63fa084b1c505f6f3d144471b236d9583dbcc03f82388032f",
+      "backend/verification/handoff.md": "20ee9a5ed6bff648c3ec3c9d82e906f5e46ab3360dafc0de9f00003d71bb6f2f",
+      "backend/verification/history/handoff/230cb112fde8a29c01edee76/handoff-receipt.json": "7811ca04074dd10f099639302c8efdb198a21b836b7ebeb75be1461a5b57c4d2",
+      "backend/verification/history/handoff/230cb112fde8a29c01edee76/handoff.md": "20ee9a5ed6bff648c3ec3c9d82e906f5e46ab3360dafc0de9f00003d71bb6f2f",
+      "backend/verification/history/handoff/230cb112fde8a29c01edee76/input.json": "a164af445a9d77f63fa084b1c505f6f3d144471b236d9583dbcc03f82388032f",
+      "backend/verification/history/handoff/c8eaa68088e27e6a8bd3bfe3/handoff-receipt.json": "ceb4db7819dbbd04e985933f0e4e65d73a31bd07676ebd1e3d56e6b969a37316",
+      "backend/verification/history/handoff/c8eaa68088e27e6a8bd3bfe3/handoff.md": "94832d2bc6c190fcdae976d84f9746bd5b882ad33858d4132b187afbb20bd465",
+      "backend/verification/history/handoff/c8eaa68088e27e6a8bd3bfe3/input.json": "a164af445a9d77f63fa084b1c505f6f3d144471b236d9583dbcc03f82388032f",
+      "backend/verification/history/review/074718fdb57f4234a58962b85b0f7bd0/review-receipt.json": "c2cf2da9eee3aa04637df757517c9367b0cddf4da35c0aecd31b41bfd9de79dc",
+      "backend/verification/history/review/074718fdb57f4234a58962b85b0f7bd0/review.json": "1a40cebf3bad3cfbf775ddf3e0fa3ec0394245a1a10d2d4b95735588067d2705",
+      "backend/verification/history/review/074718fdb57f4234a58962b85b0f7bd0/review.md": "2501dc337622c7934f82e6e73bb7c1193c0683ba893a47bd9e961c9a4094fad0",
+      "backend/verification/history/review/08800e72f08a49288b2cd32246d277d3/review-receipt.json": "2f41344cc84bc0259a005032ba2d31d238aa02e4afb9f69aa64543463a2a89d5",
+      "backend/verification/history/review/08800e72f08a49288b2cd32246d277d3/review.json": "442766ba0d69626a618bc75ff7fbda3aa03cd786d24e9ab4366b5a72d8e91197",
+      "backend/verification/history/review/08800e72f08a49288b2cd32246d277d3/review.md": "f4027647c99d3f4b1a8ccc8a2589321c0a06a554f0ba61dcac05ca400f85dd91",
+      "backend/verification/history/review/0b8a4b9ea7d046c4bc3110baff6437e2/review-receipt.json": "c7f47473877152ac96ca07220a34c7a00afef530d7395e96416d3e3140b87415",
+      "backend/verification/history/review/0b8a4b9ea7d046c4bc3110baff6437e2/review.json": "21e99d6220dd6653b5bad637e0550ed884e954b708c24a96c747d83ea98aa7e1",
+      "backend/verification/history/review/0b8a4b9ea7d046c4bc3110baff6437e2/review.md": "f2b57a7d360d6fce526d11d8fafb42bc309973e8c50f0f241966abd732312db7",
+      "backend/verification/history/review/58772d497c1a4178995d53526733edf9/review-receipt.json": "bf0f2ea9ff8067d27700d64538a66a504885b71a05485dd921ce4d92b0de81ec",
+      "backend/verification/history/review/58772d497c1a4178995d53526733edf9/review.json": "2b47b377d364d736bc273fa6db2c67cb79f74bbeead20e4783c5a38a2a6a7bdb",
+      "backend/verification/history/review/58772d497c1a4178995d53526733edf9/review.md": "c56a7f79f67f065b92995085056c260c96c6241f3b2bda6db7bc2154a110e73d",
+      "backend/verification/history/review/dabfbdcc72624f0d8eaacd54ae4181ae/review-receipt.json": "4ef794e870170f4fca9aa7209ca247738a38d3ffa92425860cb55243e1fd515c",
+      "backend/verification/history/review/dabfbdcc72624f0d8eaacd54ae4181ae/review.json": "c3a9f5611d82457c2976fc7bd347b229c23277287449fd866ac4d3d2caf77200",
+      "backend/verification/history/review/dabfbdcc72624f0d8eaacd54ae4181ae/review.md": "703743f1279d9f40bcc71c9a143bd2c0c4d99a6a6e2c8fb9fc028990ace21dba",
+      "backend/verification/history/review-attempts/041b56850833487baba304e63ab887a8/archive.json": "7ecde65d1e806b1f5b85f1ebc3424a6a07f7c14190f6a3b10daa9a24106b03c4",
+      "backend/verification/history/review-attempts/041b56850833487baba304e63ab887a8/attempt.json": "a3777bec672004659ba4ed493c6cb02dc04363cce7da21255708c359ff991e47",
+      "backend/verification/history/review-attempts/041b56850833487baba304e63ab887a8/previous-receipt.json": "8ab702e5a6e6d2e0861ba6bab2638980b81f00579c0fe6f6e399601b8ef6aead",
+      "backend/verification/history/review-attempts/041b56850833487baba304e63ab887a8/review.json": "7e7e72d348dc40621c010a6235df5bb8d3f24b14c3f1c119f51a5040bfeacb35",
+      "backend/verification/history/review-attempts/041b56850833487baba304e63ab887a8/review.md": "f483cc009d12e5032ead46e57886cd7c11069122fe6080ff51f0770902c396b0",
+      "backend/verification/history/review-attempts/074718fdb57f4234a58962b85b0f7bd0/archive.json": "25c166f89ed1b78c4d3a8827bd08ce4a1334b7f08091673c5a7912d4e96d6c60",
+      "backend/verification/history/review-attempts/074718fdb57f4234a58962b85b0f7bd0/attempt.json": "7668ed208bd66a46d3ee65024c40e18329dee6f278cf9d827e9da29eec0713c3",
+      "backend/verification/history/review-attempts/074718fdb57f4234a58962b85b0f7bd0/previous-receipt.json": "8274031658e7075495f4a0369645501c818451b57d9d23ff0a095bd5ffff6306",
+      "backend/verification/history/review-attempts/074718fdb57f4234a58962b85b0f7bd0/review.json": "1a40cebf3bad3cfbf775ddf3e0fa3ec0394245a1a10d2d4b95735588067d2705",
+      "backend/verification/history/review-attempts/074718fdb57f4234a58962b85b0f7bd0/review.md": "2501dc337622c7934f82e6e73bb7c1193c0683ba893a47bd9e961c9a4094fad0",
+      "backend/verification/history/review-attempts/0b8a4b9ea7d046c4bc3110baff6437e2/archive.json": "245e1054754a36dc999aae9f2d63294bec9e5a68edd3bbb362fcd6861a10fc6b",
+      "backend/verification/history/review-attempts/0b8a4b9ea7d046c4bc3110baff6437e2/attempt.json": "8dae428f6598df2461fb8d90f2c640f274799f47e91337a18c74cafa599a9955",
+      "backend/verification/history/review-attempts/0b8a4b9ea7d046c4bc3110baff6437e2/previous-receipt.json": "675007614dba78d4faf2200caaa4d2a14f24b08792b4f9a1f30b6eb490eff484",
+      "backend/verification/history/review-attempts/0b8a4b9ea7d046c4bc3110baff6437e2/review.json": "21e99d6220dd6653b5bad637e0550ed884e954b708c24a96c747d83ea98aa7e1",
+      "backend/verification/history/review-attempts/0b8a4b9ea7d046c4bc3110baff6437e2/review.md": "f2b57a7d360d6fce526d11d8fafb42bc309973e8c50f0f241966abd732312db7",
+      "backend/verification/history/review-attempts/10e721fbf54f456a95658056bddba44c/archive.json": "5b3d3ff7fc97303e8edf02534ebb8cb5a24e179ee9063de7f7d944bbfb6078ed",
+      "backend/verification/history/review-attempts/10e721fbf54f456a95658056bddba44c/attempt.json": "99067e94638b66f99f965cd537dd1bf7c2c6bceff10e3582147f47917897d797",
+      "backend/verification/history/review-attempts/10e721fbf54f456a95658056bddba44c/review.json": "ab8ff63e7d8f5088cc41652d2696be71d4a6a3caf668620ccbaf4f7041e3ff70",
+      "backend/verification/history/review-attempts/10e721fbf54f456a95658056bddba44c/review.md": "8bcf200964dd736501ab7f0e7ee76c8a7006b876eb350a246150f99db70a78f0",
+      "backend/verification/history/review-attempts/2b4df4dc18934586ac2cd978ef840a1c/archive.json": "fff6cfa474cc51efa3b480e20fc9d30661566ef9f1147ed07200994448861141",
+      "backend/verification/history/review-attempts/2b4df4dc18934586ac2cd978ef840a1c/attempt.json": "c39c8ec98d7c9d7d1905366a6b03c21ffc013a342b70181e51dbdc4e1934cd96",
+      "backend/verification/history/review-attempts/2b4df4dc18934586ac2cd978ef840a1c/review.json": "bfbd9f1a111c728551f227c58182e80b4fd26d3bda59677b4b2e0c889dfd6df2",
+      "backend/verification/history/review-attempts/2b4df4dc18934586ac2cd978ef840a1c/review.md": "32dbe57d8cccca10e878bc3e3eb52ca5267e49b57b75c95ecb60724c45077146",
+      "backend/verification/history/review-attempts/58772d497c1a4178995d53526733edf9/archive.json": "ef6ffcfbbd4f1dbcb10e6e7676d43aee37a8ff6d21591b797e31dc9e78b39642",
+      "backend/verification/history/review-attempts/58772d497c1a4178995d53526733edf9/attempt.json": "71caec26b036f7b5278ae6903e9005c75dfd9201a483f994569ad33efca3c583",
+      "backend/verification/history/review-attempts/58772d497c1a4178995d53526733edf9/previous-receipt.json": "43aea2e608502d074819f59404c6bfd57e5895f217f31b039f85064e4c32cb16",
+      "backend/verification/history/review-attempts/58772d497c1a4178995d53526733edf9/review.json": "2b47b377d364d736bc273fa6db2c67cb79f74bbeead20e4783c5a38a2a6a7bdb",
+      "backend/verification/history/review-attempts/58772d497c1a4178995d53526733edf9/review.md": "c56a7f79f67f065b92995085056c260c96c6241f3b2bda6db7bc2154a110e73d",
+      "backend/verification/history/review-attempts/dabfbdcc72624f0d8eaacd54ae4181ae/archive.json": "8b43f8aaf02dd3faa8b5611682b0c4ce7e7310fe0556dade416a8df0461c3ba9",
+      "backend/verification/history/review-attempts/dabfbdcc72624f0d8eaacd54ae4181ae/attempt.json": "bcf873ade6b71c43b092c3063ecc43a2e2d1471912928270d1aa1452a242898f",
+      "backend/verification/history/review-attempts/dabfbdcc72624f0d8eaacd54ae4181ae/previous-receipt.json": "8ab702e5a6e6d2e0861ba6bab2638980b81f00579c0fe6f6e399601b8ef6aead",
+      "backend/verification/history/review-attempts/dabfbdcc72624f0d8eaacd54ae4181ae/review.json": "c3a9f5611d82457c2976fc7bd347b229c23277287449fd866ac4d3d2caf77200",
+      "backend/verification/history/review-attempts/dabfbdcc72624f0d8eaacd54ae4181ae/review.md": "703743f1279d9f40bcc71c9a143bd2c0c4d99a6a6e2c8fb9fc028990ace21dba",
+      "backend/verification/history/summary-attempts/56a5ee5caeef75f4b8675cfbb35438893be42ddabba66c4c9feee134d02ce89e/archive.json": "56a5ee5caeef75f4b8675cfbb35438893be42ddabba66c4c9feee134d02ce89e",
+      "backend/verification/history/summary-attempts/56a5ee5caeef75f4b8675cfbb35438893be42ddabba66c4c9feee134d02ce89e/handoff-receipt.json": "963297cf9fb3a5a5b02cf9d45cbc2d14cf0d33e41b15b1761abe3a51c37eb57d",
+      "backend/verification/history/summary-attempts/56a5ee5caeef75f4b8675cfbb35438893be42ddabba66c4c9feee134d02ce89e/handoff.md": "94832d2bc6c190fcdae976d84f9746bd5b882ad33858d4132b187afbb20bd465",
+      "backend/verification/history/summary-attempts/66167dbfafcd3fced4409a01ac87930cfa194fd277223ca88e90b2f29b02cad7/archive.json": "66167dbfafcd3fced4409a01ac87930cfa194fd277223ca88e90b2f29b02cad7",
+      "backend/verification/history/summary-attempts/66167dbfafcd3fced4409a01ac87930cfa194fd277223ca88e90b2f29b02cad7/handoff.md": "99c1cacbf09bd70d0f28f5b89c0d08e8e888e9f1068287818c3f8152b084ff39",
+      "backend/verification/history/summary-attempts/f6b6b6050551d2a0a79f069c4640d2da77d9119a605e71b0adeb7c33008611aa/archive.json": "f6b6b6050551d2a0a79f069c4640d2da77d9119a605e71b0adeb7c33008611aa",
+      "backend/verification/history/summary-attempts/f6b6b6050551d2a0a79f069c4640d2da77d9119a605e71b0adeb7c33008611aa/handoff-receipt.json": "731be1f09c42a0bc867976bf67d1588477016a7624d71c7f98bd393930301a23",
+      "backend/verification/history/summary-attempts/f6b6b6050551d2a0a79f069c4640d2da77d9119a605e71b0adeb7c33008611aa/handoff.md": "1aeafef998e45e9ea48e0f3c84bf93a66952e7c972dfa06cb89cc5aa9569e544",
+      "backend/verification/review-attempt.json": "b4ea4cb14ccbe507c72d0de66bb9ef85212307b8552a5d10c71d6377e0f0b9e8",
+      "backend/verification/review-receipt.json": "e522e607ded9f4a47e840d9081ae4c2422a5b398e33fae8039efad1747cf32e1",
+      "backend/verification/review.json": "442766ba0d69626a618bc75ff7fbda3aa03cd786d24e9ab4366b5a72d8e91197",
+      "backend/verification/review.md": "f4027647c99d3f4b1a8ccc8a2589321c0a06a554f0ba61dcac05ca400f85dd91",
+      "backend/verification/self-test.md": "d66a204222935fd918c66b182d394b5603ea7a75a1fb16d9d6a2f886038c700e",
+      "contracts/README.md": "38d8603c5dbfe333a5f5dff709f651db299adbadb74c796023357ed4494779fd",
+      "contracts/approval.json": "00fb2749b629770f09170264513ae02e6793c61b3ccbf6e73dff0e10b611749e",
+      "contracts/openapi.yaml": "87d3004b01a55a7817edca4bfb0ffff9d62afe9858b65711a3a2bab019e0fc65",
+      "coordination.md": "528ea994f758ab66988ccd6a2686d95812eabe5747bef4ab6bef50da43f33239",
+      "frontend/.team-baseline.json": "ef836ff31074a4a87ad32a19b4476fd87f75ac5168cc3776ee52ec4f8ebee90b",
+      "frontend/governance.json": "b9528453cfc230337b95dcad8dd974b9e0c1167862ba1bb3504523810bf46a01",
+      "frontend/plan.md": "51ac54c8ae9ff63df6a82c8f3331c8bb5065c656d65fe459496499c58ac2c1b9",
+      "frontend/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+      "frontend/tasks.md": "1eb212144aaa0b9212e40342aa4b74a23e182732218f45a1d2203cd4da3e88f9",
+      "frontend/verification/code-review.md": "d66a204222935fd918c66b182d394b5603ea7a75a1fb16d9d6a2f886038c700e",
+      "frontend/verification/deployment.md": "d66a204222935fd918c66b182d394b5603ea7a75a1fb16d9d6a2f886038c700e",
+      "frontend/verification/execution.md": "da9785812bf45e7eac4c91863b28be152d459e350afd30d1e47b00081200f546",
+      "frontend/verification/handoff-receipt.json": "fbfa8357fc7251da3f842542def894c44ce91a1a1c9dcbf85a3ae02b7a9ae4ab",
+      "frontend/verification/handoff.json": "b5f87166779e97b9425f19aea7a9f429dd901b07d8e17747ee8ea645df32b3d9",
+      "frontend/verification/handoff.md": "72000c50ffb885a4a19ce15ce0d920aeb14260b71a2a09c1e59294da238e9925",
+      "frontend/verification/history/handoff/02dbc25e86c5de93a11eb380/handoff-receipt.json": "3c4f01959dcc7971e840ba855c9a63c9fe5d58f09ca5a5db3a4e78a749699e5e",
+      "frontend/verification/history/handoff/02dbc25e86c5de93a11eb380/handoff.md": "72000c50ffb885a4a19ce15ce0d920aeb14260b71a2a09c1e59294da238e9925",
+      "frontend/verification/history/handoff/02dbc25e86c5de93a11eb380/input.json": "b5f87166779e97b9425f19aea7a9f429dd901b07d8e17747ee8ea645df32b3d9",
+      "frontend/verification/history/review/3d0908fd4954478993f44350a6e4871d/review-receipt.json": "ff5bf178196b89ff2b06ee32ff1c0e909b715ed0ed80a764300e1f04e9ba99e3",
+      "frontend/verification/history/review/3d0908fd4954478993f44350a6e4871d/review.json": "101618c82db86ec98c716a4cb978e42ae26bcac0f072a76a68a5ac2b47b0a789",
+      "frontend/verification/history/review/3d0908fd4954478993f44350a6e4871d/review.md": "8fb81cbbdfb92c79061e7099dfc1de6192a047bf8495c2a334b0265bec4d5e8c",
+      "frontend/verification/history/review/8ebdd337b1b34d54a77c9df39cab11c3/review-receipt.json": "b036581f44920d39d5f952779b27a46f44fba18ace9f2c9d68db3ca07b398731",
+      "frontend/verification/history/review/8ebdd337b1b34d54a77c9df39cab11c3/review.json": "80fc0d6fe2edf65ae0afab32182c918343e87e8fa46ace50ca6a94e9eb36464f",
+      "frontend/verification/history/review/8ebdd337b1b34d54a77c9df39cab11c3/review.md": "890f53e0db8a68688422f3f65c272568e6b3b8623c97603dd2fd40a4b67a051d",
+      "frontend/verification/history/review-attempts/8ebdd337b1b34d54a77c9df39cab11c3/archive.json": "369b1e2bed7cdd05eb75f6f1d73efb29fc24fdfe393d45d0bf2fc2f0fc76d116",
+      "frontend/verification/history/review-attempts/8ebdd337b1b34d54a77c9df39cab11c3/attempt.json": "062a67ca763c7333dbefe5f709671873802e73f88ce9d588986a6e428dbe1d9d",
+      "frontend/verification/history/review-attempts/8ebdd337b1b34d54a77c9df39cab11c3/previous-receipt.json": "a2d2bfdaf9a040a67afe7dab8c1e3489795ea25b3dc751c626b70dec5615daeb",
+      "frontend/verification/history/review-attempts/8ebdd337b1b34d54a77c9df39cab11c3/review.json": "80fc0d6fe2edf65ae0afab32182c918343e87e8fa46ace50ca6a94e9eb36464f",
+      "frontend/verification/history/review-attempts/8ebdd337b1b34d54a77c9df39cab11c3/review.md": "890f53e0db8a68688422f3f65c272568e6b3b8623c97603dd2fd40a4b67a051d",
+      "frontend/verification/history/summary-attempts/ce37bbf51ce3e746e3b0e58f74b4e9ac2f71d839c02e5bd2126ed0571a6a87bb/archive.json": "ce37bbf51ce3e746e3b0e58f74b4e9ac2f71d839c02e5bd2126ed0571a6a87bb",
+      "frontend/verification/history/summary-attempts/ce37bbf51ce3e746e3b0e58f74b4e9ac2f71d839c02e5bd2126ed0571a6a87bb/handoff.md": "e1f88a176a4703cc734f9859460bdcedb7ef11c7aa7b639b48850d48fb12dab7",
+      "frontend/verification/review-attempt.json": "d3d23d510ba438ef1a437c30259befed576a76010c85ddf0f7b1dc3244c80d79",
+      "frontend/verification/review-receipt.json": "e0d9a2363a0bdee625be910248692c21a706b05517751b214d8dd911351aeccb",
+      "frontend/verification/review.json": "101618c82db86ec98c716a4cb978e42ae26bcac0f072a76a68a5ac2b47b0a789",
+      "frontend/verification/review.md": "8fb81cbbdfb92c79061e7099dfc1de6192a047bf8495c2a334b0265bec4d5e8c",
+      "frontend/verification/self-test.md": "d66a204222935fd918c66b182d394b5603ea7a75a1fb16d9d6a2f886038c700e",
+      "qa/.team-baseline.json": "a8b55ffd9b283689cc455e23772c72870456a844eb6750aaa8a27b5fb1abf6b3",
+      "qa/checklists/advisory.md": "8e5aa15376cbc99e0e367764eabce0df7ab99a2ae703e30b56ba49ab61b95ddb",
+      "qa/governance.json": "963554058af823380b3b52457670ffb1fd834080a600579fc154aefeee0ae636",
+      "qa/plan.md": "8f350af1e3770807631325bdcaa9a7a10a3e1d05fe2795c5d56178dd962fca8b",
+      "qa/spec.md": "eb3f4f95107007ebb09f44127431caf2a8c3b1317bef8255d92ac9c88aa7fe9c",
+      "qa/tasks.md": "9270e0c12ed08106283581ef4dab3edfaadfa3d51183032e88f8ea12348b04a7",
+      "qa/verification/case.md": "d66a204222935fd918c66b182d394b5603ea7a75a1fb16d9d6a2f886038c700e",
+      "qa/verification/execution.md": "da9785812bf45e7eac4c91863b28be152d459e350afd30d1e47b00081200f546",
+      "qa/verification/history/report/452aa17faad571e59712df99/input.json": "9512a72b841d1fe687a4ef10c8685a44c9e09d7901ba01158fed63296cd0916a",
+      "qa/verification/history/report/452aa17faad571e59712df99/test-report.json": "279457c92e037b2b1bad49f40df08e281b8cb09c31e159d3903243596a3c5a68",
+      "qa/verification/history/report/452aa17faad571e59712df99/test-report.md": "0080aaf64ba09a9051c2eaef50a77722ac6d0be9587151588eaf683f34f52173",
+      "qa/verification/history/report/eac31adfb21bf1ce01500535/input.json": "9512a72b841d1fe687a4ef10c8685a44c9e09d7901ba01158fed63296cd0916a",
+      "qa/verification/history/report/eac31adfb21bf1ce01500535/test-report.json": "eeca8c9824db0e53f0f748dd3f7291a0be55afa732ab1e64d43e34dafb9146cc",
+      "qa/verification/history/report/eac31adfb21bf1ce01500535/test-report.md": "35be9be3d2b9d0467863a1ce62bd4ce7d11bd53b4e3674f775250f793c07398d",
+      "qa/verification/history/review/3d837b89830e4823aeb1a91f3ee03241/review-receipt.json": "c7309aff80ee623ac81f646a347d813fae0b5a363d3bff294b36fde238c818c2",
+      "qa/verification/history/review/3d837b89830e4823aeb1a91f3ee03241/review.json": "f67adc155cba0553f2fb791858350051735c27abe58e9dfc2e0f9a187accaa2c",
+      "qa/verification/history/review/3d837b89830e4823aeb1a91f3ee03241/review.md": "0ea244dee9086402b21d7cff50908869e2323a8779e07c1e23c1d81d6b0b2811",
+      "qa/verification/history/review/a453a636662d473c98bd36a15a94ab09/review-receipt.json": "cd1a0010ea550557f5386a00c63daee56d62a75983c44e8a9beff7f94dd9b002",
+      "qa/verification/history/review/a453a636662d473c98bd36a15a94ab09/review.json": "9b0d37c4832ca3d19cb793e84e38fca4d124bc988c3e00b467dbc4c124b85220",
+      "qa/verification/history/review/a453a636662d473c98bd36a15a94ab09/review.md": "203e684c924a9223f1bd960894d381f46972c37e96c1eebd871d6a1492541d73",
+      "qa/verification/history/review/d980a8123a974a53ab8358d156d95ce7/review-receipt.json": "18e8d543212f2ba4bdba58285b00d7d0e739469ecd569a3ee405313b57043d0d",
+      "qa/verification/history/review/d980a8123a974a53ab8358d156d95ce7/review.json": "c6a20dab9e99812bbd6f52d1856e3a8c27f487d78a7db43be44342cca5240050",
+      "qa/verification/history/review/d980a8123a974a53ab8358d156d95ce7/review.md": "16200748097e0edf13ed08e70d2b5b18d00e2847d3af2c722ace9b852fb45f90",
+      "qa/verification/history/review-attempts/3d837b89830e4823aeb1a91f3ee03241/archive.json": "04dfb052327b3fb7cbffb9799bf85584f597bc003d96c3bd1b5d29077dc62b7f",
+      "qa/verification/history/review-attempts/3d837b89830e4823aeb1a91f3ee03241/attempt.json": "96c13dfcddf055225ef5e453f544d31d1565ab4bc371153cbf9f837fd255e6f9",
+      "qa/verification/history/review-attempts/3d837b89830e4823aeb1a91f3ee03241/previous-receipt.json": "7f4ce6910f198b5eac991e8bc15a2c7b0179e08e43549044dabc6416d6f0624d",
+      "qa/verification/history/review-attempts/3d837b89830e4823aeb1a91f3ee03241/review.json": "f67adc155cba0553f2fb791858350051735c27abe58e9dfc2e0f9a187accaa2c",
+      "qa/verification/history/review-attempts/3d837b89830e4823aeb1a91f3ee03241/review.md": "0ea244dee9086402b21d7cff50908869e2323a8779e07c1e23c1d81d6b0b2811",
+      "qa/verification/history/review-attempts/a453a636662d473c98bd36a15a94ab09/archive.json": "1b99ed9ebbbca181b56f17bba2e41cf976686968b0e64b26d0789bc0a5059a17",
+      "qa/verification/history/review-attempts/a453a636662d473c98bd36a15a94ab09/attempt.json": "d4002d0d53511366b9f8f4cee07272e71e090d4ea801309e69e7f756e57ac1a8",
+      "qa/verification/history/review-attempts/a453a636662d473c98bd36a15a94ab09/previous-receipt.json": "cbfaf211b10ff0f812f18be2f2b75f98514175619bec25911fa2c1fce65dc7ab",
+      "qa/verification/history/review-attempts/a453a636662d473c98bd36a15a94ab09/review.json": "9b0d37c4832ca3d19cb793e84e38fca4d124bc988c3e00b467dbc4c124b85220",
+      "qa/verification/history/review-attempts/a453a636662d473c98bd36a15a94ab09/review.md": "203e684c924a9223f1bd960894d381f46972c37e96c1eebd871d6a1492541d73",
+      "qa/verification/history/summary-attempts/748da976449ebb58ef3e31e26c26ac1b8b2e701fc047cab8519360e383f24409/archive.json": "748da976449ebb58ef3e31e26c26ac1b8b2e701fc047cab8519360e383f24409",
+      "qa/verification/history/summary-attempts/748da976449ebb58ef3e31e26c26ac1b8b2e701fc047cab8519360e383f24409/test-report.md": "7bb1f48fe23167f3e3c545773e96da54a1fa20481cc72b001d5087063535fcea",
+      "qa/verification/history/summary-attempts/822ea0364f2dbc4fc06e75d8a2d6844dbab6966e087f2ac6980ec47ef85f5463/archive.json": "822ea0364f2dbc4fc06e75d8a2d6844dbab6966e087f2ac6980ec47ef85f5463",
+      "qa/verification/history/summary-attempts/822ea0364f2dbc4fc06e75d8a2d6844dbab6966e087f2ac6980ec47ef85f5463/test-report.json": "b7de32c0fb58f476ccb594533a158db52121d4df8c021a60a71a7c78cac002a9",
+      "qa/verification/history/summary-attempts/822ea0364f2dbc4fc06e75d8a2d6844dbab6966e087f2ac6980ec47ef85f5463/test-report.md": "35be9be3d2b9d0467863a1ce62bd4ce7d11bd53b4e3674f775250f793c07398d",
+      "qa/verification/review-attempt.json": "e1e72280a551bd0fab1dfefe9980875ddbd62ccb9c185275ff711a44c6a0e721",
+      "qa/verification/review-receipt.json": "59700a8624f2d80600e97f8b3776b020147df21c24228fbc00ca7766ef74f7ab",
+      "qa/verification/review.json": "c6a20dab9e99812bbd6f52d1856e3a8c27f487d78a7db43be44342cca5240050",
+      "qa/verification/review.md": "16200748097e0edf13ed08e70d2b5b18d00e2847d3af2c722ace9b852fb45f90",
+      "qa/verification/test-report.json": "6648fa2f88cd810f00585bbbac4ecd405e97f9f3f7ebdaa0c717553d336e25a7",
+      "qa/verification/test-report.md": "0080aaf64ba09a9051c2eaef50a77722ac6d0be9587151588eaf683f34f52173",
+      "qa/verification/test-results.json": "9512a72b841d1fe687a4ef10c8685a44c9e09d7901ba01158fed63296cd0916a",
+      "spec.md": "bce5bded339ca4556621381a02ec37003f3f04c78b3e4d3ffbde8be035b8a8e7",
+      "verification/history/review/0d5f734902684a9d814bed7e099caec6/review-receipt.json": "83be8d15b83df5dea039974ca6b72e7bfc4d7ba023e8e813a560bbe1fdaa1d55",
+      "verification/history/review/0d5f734902684a9d814bed7e099caec6/review.json": "8b0bca437060e8ab9fbf8985e2766f4f286ee2705ab85a019b79ae7504230d81",
+      "verification/history/review/0d5f734902684a9d814bed7e099caec6/review.md": "fa2a60ac7b9c1e488ab0a235f81ed3e27c30f3a8c5f8ea441315845c3c147058",
+      "verification/history/review/6b3c04ed2b0e421d9d6bd76293e2e37e/review-receipt.json": "6090dcec879c15b6e7c4c54737b9a6d679063f44ddc6b18f76f7bf28a23aa154",
+      "verification/history/review/6b3c04ed2b0e421d9d6bd76293e2e37e/review.json": "4743a3676eabbdcda903480e04513581beb1443a62d7fdf5fb7d2bb6ddea76d5",
+      "verification/history/review/6b3c04ed2b0e421d9d6bd76293e2e37e/review.md": "34e680a377333e1eb74a3f265f9c75a9df70cbd8e8744d73efd911899ddd04f5",
+      "verification/history/review/9c15006b18104858bd64afaaebe6f155/review-receipt.json": "9cdfeead2211aef3875be28f536e972c94e8794111aabcacab07b300aff0b84e",
+      "verification/history/review/9c15006b18104858bd64afaaebe6f155/review.json": "f8b597ba148f95758747ab611d3ed8f1077a55bcb0fb090a5feddb881f186520",
+      "verification/history/review/9c15006b18104858bd64afaaebe6f155/review.md": "52741e289e2b54ef0552288cc00fcb2ce8d6bcf44c3ea15f8a814d46eb1aba51",
+      "verification/history/review/e07c9e12e7524146a75917c61ff773b3/review-receipt.json": "2c7910c75640f9f170fd51cfc17beff0850faaecba0c8aef333e7a9e2c356b1b",
+      "verification/history/review/e07c9e12e7524146a75917c61ff773b3/review.json": "26dfcf02e090b9e88517c751b0932f0382a11526b6771005da85b0023c054a76",
+      "verification/history/review/e07c9e12e7524146a75917c61ff773b3/review.md": "8aeb1cd9952d39d014bc03df7a69fe2de56ce14cdcf15a7f6c99c94e41409283",
+      "verification/history/review-attempts/6b3c04ed2b0e421d9d6bd76293e2e37e/archive.json": "c53ce8371bd1a747c1e30848604aa6499975ed2c3bb727b572e279e73058c493",
+      "verification/history/review-attempts/6b3c04ed2b0e421d9d6bd76293e2e37e/attempt.json": "3c12fd2ae61c255fb230b6ee1cc58f0c8a20fadee37d19f0832eee7354d4123b",
+      "verification/history/review-attempts/6b3c04ed2b0e421d9d6bd76293e2e37e/previous-receipt.json": "ce0d43f7d5813a46e1cd0c48a07cc0f52198c5aead8a1581ac9d9786d14ce323",
+      "verification/history/review-attempts/6b3c04ed2b0e421d9d6bd76293e2e37e/review.json": "4743a3676eabbdcda903480e04513581beb1443a62d7fdf5fb7d2bb6ddea76d5",
+      "verification/history/review-attempts/6b3c04ed2b0e421d9d6bd76293e2e37e/review.md": "34e680a377333e1eb74a3f265f9c75a9df70cbd8e8744d73efd911899ddd04f5",
+      "verification/history/review-attempts/9c15006b18104858bd64afaaebe6f155/archive.json": "6ce07aab22faa2513b6884ee6d6ac91c2fef1e0ed72d4eafe3514c44e8a64f3a",
+      "verification/history/review-attempts/9c15006b18104858bd64afaaebe6f155/attempt.json": "f10104f2194e40a04b93cc3d710c1abc3f183319835410876e473ba42327ca84",
+      "verification/history/review-attempts/9c15006b18104858bd64afaaebe6f155/previous-receipt.json": "2d19d744503af761b78cf76ce0a1ca3d558379d09b9f4660614d7de29504bff3",
+      "verification/history/review-attempts/9c15006b18104858bd64afaaebe6f155/review.json": "f8b597ba148f95758747ab611d3ed8f1077a55bcb0fb090a5feddb881f186520",
+      "verification/history/review-attempts/9c15006b18104858bd64afaaebe6f155/review.md": "52741e289e2b54ef0552288cc00fcb2ce8d6bcf44c3ea15f8a814d46eb1aba51",
+      "verification/history/review-attempts/e07c9e12e7524146a75917c61ff773b3/archive.json": "684c5dff8300e4a187223ec10b307b3a48976a6cce346d78bc560c39295470ef",
+      "verification/history/review-attempts/e07c9e12e7524146a75917c61ff773b3/attempt.json": "f658e08e1af6943ad9fc885df004c8c6bd993cf8fb6d2f2cbc648ea66b17b4c1",
+      "verification/history/review-attempts/e07c9e12e7524146a75917c61ff773b3/previous-receipt.json": "046abdfa10c02ecbd5be01a705a6827d89484f359fda4e115384eb87a16ecf54",
+      "verification/history/review-attempts/e07c9e12e7524146a75917c61ff773b3/review.json": "26dfcf02e090b9e88517c751b0932f0382a11526b6771005da85b0023c054a76",
+      "verification/history/review-attempts/e07c9e12e7524146a75917c61ff773b3/review.md": "8aeb1cd9952d39d014bc03df7a69fe2de56ce14cdcf15a7f6c99c94e41409283",
+      "verification/team-review-attempt.json": "a9a90eafa46c8e0ada39f6a46a462a0756c6b963397090ede532db58891a362f",
+      "verification/team-review-receipt.json": "2d1b66d3a638c9ec52582b97d601f0686d47a95265d994d2f86a2ae777791c7e",
+      "verification/team-review.json": "8b0bca437060e8ab9fbf8985e2766f4f286ee2705ab85a019b79ae7504230d81",
+      "verification/team-review.md": "fa2a60ac7b9c1e488ab0a235f81ed3e27c30f3a8c5f8ea441315845c3c147058"
+    },
+    "simulated_report": {
+      "report_delivered": true,
+      "test_finished": true,
+      "conclusion": "passed",
+      "validation_layer": "environment",
+      "versions": {
+        "backend": "SIM-v1"
+      }
+    },
+    "limits": [
+      "SIMULATION ONLY: shared deterministic fixture, real main entry point, mocked workflow dispatcher.",
+      "No AI process, real application mock test, external environment, deployment or Git operation.",
+      "Passing protocol checks does not prove AI review semantic quality or business acceptance."
+    ]
+  },
+  "feature_pointer_preserved": true,
+  "limits": [
+    "All artifacts and evidence are fictional; no AI, external system, deployment or Git process ran."
+  ]
+}

@@ -1,0 +1,64 @@
+schema_version: "1.0"
+
+extension:
+  id: team
+  name: "Spec Kit Team"
+  version: "0.7.0"
+  description: "Role-specific planning, version-bound reviews and evidence handoffs for a shared Spec Kit feature."
+  effect: read-write
+
+requires:
+  speckit_version: ">=1.2.2"
+  tools:
+    - name: python3
+      required: true
+      description: "Python >=3.10 on POSIX, with requirements.txt explicitly installed in the same interpreter."
+    - name: codex
+      required: false
+      description: "Required only for independent Codex CLI dispatch of AI stages. Chat Skills run in the current Codex or Qoder session by default."
+
+provides:
+  commands:
+    - name: speckit.team.configure-gates
+      file: commands/speckit.team.configure-gates.md
+      description: "Configure development roles and explicit QA/contract applicability for an identified shared feature."
+    - name: speckit.team.contracts
+      file: commands/speckit.team.contracts.md
+      description: "Prepare shared team coordination and HTTP or non-HTTP contracts for an identified feature."
+    - name: speckit.team.accept-contracts
+      file: commands/speckit.team.accept-contracts.md
+      description: "Record actual contract confirmation by the applicable development roles for an identified team feature."
+    - name: speckit.team.plan
+      file: commands/speckit.team.plan.md
+      description: "Prepare the selected frontend, backend or QA plan with team templates and project governance."
+    - name: speckit.team.tasks
+      file: commands/speckit.team.tasks.md
+      description: "Prepare the selected role's dependency-ordered team tasks while preserving existing work."
+    - name: speckit.team.review
+      file: commands/speckit.team.review.md
+      description: "Review a selected role or the team against current shared inputs and record validated review results."
+    - name: speckit.team.analyze
+      file: commands/speckit.team.analyze.md
+      description: "Analyze shared and role-specific artifacts on demand without modifying files or adding an implementation gate."
+    - name: speckit.team.implement
+      file: commands/speckit.team.implement.md
+      description: "Execute explicitly selected team role tasks through current review and dependency gates."
+    - name: speckit.team.converge
+      file: commands/speckit.team.converge.md
+      description: "Compare the selected role's implementation with its current plan and tasks through the team entry point."
+    - name: speckit.team.handoff
+      file: commands/speckit.team.handoff.md
+      description: "Summarize a frontend or backend handoff from actual version, deployment and verification evidence."
+    - name: speckit.team.report
+      file: commands/speckit.team.report.md
+      description: "Summarize a QA batch from actual results without substituting a report for quality or release acceptance."
+  scripts:
+    - name: team-run
+      file: run.py
+      description: "Preview-first team stage entry point with explicit project root support."
+      runtimes: [python]
+
+tags:
+  - team
+  - planning
+  - review
